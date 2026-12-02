@@ -21,7 +21,7 @@ export function PlayerTestimonials() {
   return (
     <section
       id="testimonials"
-      className="relative bg-[#0b131b] text-white py-16 sm:py-24 overflow-hidden border-t border-white/[0.06]"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 overflow-hidden border-t border-white/[0.06]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

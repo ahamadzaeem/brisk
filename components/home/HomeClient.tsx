@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/home/Hero';
+import { AboutBrisk } from '@/components/home/AboutBrisk';
 import { TwoStagesOverview } from '@/components/home/TwoStagesOverview';
 import { OnlineDevelopment } from '@/components/home/OnlineDevelopment';
 import { ResidentialDevelopment } from '@/components/home/ResidentialDevelopment';
@@ -50,7 +51,7 @@ export function HomeClient() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b131b] relative">
+    <div className="min-h-screen flex flex-col bg-[#000000] relative">
       <LoadingScreen />
       <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
 
@@ -58,27 +59,31 @@ export function HomeClient() {
         {/* 1. 16:9 Hero + Integrated Capability Bar */}
         <Hero onOpenEnquiry={() => setEnquiryOpen(true)} />
 
+        {/* 2. About Us: Introducing BRISK */}
+        <AboutBrisk onOpenEnquiry={() => setEnquiryOpen(true)} />
+        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
+
         {/* 2.5 Two Development Stages Overview */}
         <TwoStagesOverview />
-        <SectionDivider variant="stadium-line" topBg="#0b131b" bottomBg="#0b131b" />
+        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
         {/* 3. Stage 01: Online Development (Dark) */}
         <OnlineDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
 
         {/* Stage 01 -> Stage 02: Torn White Paper Transition */}
-        <SectionDivider variant="torn" topBg="#0b131b" bottomBg="#f3f1eb" />
+        <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" />
 
         {/* 4. Stage 02: Residential Development (Light Paper) */}
         <ResidentialDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
 
         {/* Stage 02 -> People: Charcoal Torn Paper Transition */}
-        <SectionDivider variant="torn-dark" topBg="#f3f1eb" bottomBg="#0b131b" />
+        <SectionDivider variant="torn-dark" topBg="#f3f1eb" bottomBg="#000000" />
 
         {/* 5. The People Behind The Game (Dark) */}
         <PeopleBehindGame onOpenEnquiry={() => setEnquiryOpen(true)} />
 
         {/* People -> Player Stories: Torn White Paper Transition */}
-        <SectionDivider variant="torn" topBg="#0b131b" bottomBg="#f3f1eb" flip />
+        <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" flip />
 
         {/* 6. Player Stories & Experiences (Light Paper) */}
         <PlayerStories />
@@ -87,19 +92,19 @@ export function HomeClient() {
         <PlayerTestimonials />
 
         {/* Player Testimonials -> Beyond The Pitch: Charcoal Torn Paper Transition */}
-        <SectionDivider variant="torn-dark" topBg="#0b131b" bottomBg="#0b131b" />
+        <SectionDivider variant="torn-dark" topBg="#000000" bottomBg="#000000" />
 
         {/* 7. Beyond The Pitch (Dark) */}
         <BeyondPitch />
 
         {/* Beyond -> Stage 03 Professional Pathway: Stadium Line Transition */}
-        <SectionDivider variant="stadium-line" topBg="#0b131b" bottomBg="#0b131b" />
+        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
         {/* 8. Stage 03: Launch & Advance (Professional Pathway) */}
         <ProfessionalPathway onOpenEnquiry={() => setEnquiryOpen(true)} />
 
         {/* Stage 03 -> Ultimate Ambition: Stadium Line Transition */}
-        <SectionDivider variant="stadium-line" topBg="#0b131b" bottomBg="#0b131b" />
+        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
         {/* 9. Our Ultimate Ambition (Centered Stadium Climax) */}
         <UltimateAmbition onOpenEnquiry={() => setEnquiryOpen(true)} />

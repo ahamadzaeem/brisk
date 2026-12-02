@@ -17,7 +17,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#0b131b] flex flex-col justify-between pt-20 sm:pt-24 pb-4 overflow-hidden"
+      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-between pt-20 sm:pt-24 pb-4 overflow-hidden"
     >
       {/* Deepest Stadium Sunset Background (10-15% on left, more visible on right) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -33,14 +33,14 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(11,19,27,0.92) 0%, rgba(11,19,27,0.88) 36%, rgba(11,19,27,0.52) 56%, rgba(11,19,27,0.22) 80%, rgba(11,19,27,0.35) 100%)',
+              'linear-gradient(90deg, rgba(0, 0, 0,0.92) 0%, rgba(0, 0, 0,0.88) 36%, rgba(0, 0, 0,0.52) 56%, rgba(0, 0, 0,0.22) 80%, rgba(0, 0, 0,0.35) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,19,27,0.75) 0%, transparent 18%, transparent 82%, #0b131b 100%)',
+              'linear-gradient(180deg, rgba(0, 0, 0,0.75) 0%, transparent 18%, transparent 82%, #000000 100%)',
           }}
         />
       </div>
@@ -55,7 +55,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
       >
         <div className="relative w-full aspect-[16/10]">
           <Image
-            src="/images/hero/player-cutout.png"
+            src="/images/hero/player-cutout-v2.png"
             alt={HERO_CONTENT.imageAlt}
             fill
             priority
@@ -106,7 +106,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
           {/* Mobile Player Preview */}
           <div className="md:hidden relative w-full max-w-[360px] aspect-[16/10] mx-auto my-4">
             <Image
-              src="/images/hero/player-cutout.png"
+              src="/images/hero/player-cutout-v2.png"
               alt={HERO_CONTENT.imageAlt}
               fill
               priority

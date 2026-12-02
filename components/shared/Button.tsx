@@ -23,9 +23,9 @@ export function BriskButton({
     'group inline-flex items-center justify-center gap-2.5 font-display font-bold uppercase tracking-wide rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ccff00]';
 
   const variants = {
-    lime: 'bg-[#ccff00] hover:bg-[#d9ff3d] text-[#0b131b] text-sm sm:text-base px-6 py-3 shadow-[0_0_24px_rgba(204,255,0,0.35)] hover:-translate-y-0.5',
+    lime: 'bg-[#ccff00] hover:bg-[#d9ff3d] text-[#000000] text-sm sm:text-base px-6 py-3 shadow-[0_0_24px_rgba(204,255,0,0.35)] hover:-translate-y-0.5',
     outline:
-      'bg-[#0b131b]/80 hover:bg-[#ff5500] text-white border border-[#ff5500]/65 hover:border-[#ff5500] text-xs sm:text-sm px-5 py-2.5 hover:-translate-y-0.5',
+      'bg-[#000000]/80 hover:bg-[#ff5500] text-white border border-[#ff5500]/65 hover:border-[#ff5500] text-xs sm:text-sm px-5 py-2.5 hover:-translate-y-0.5',
     story:
       'bg-[#0b1521]/85 hover:bg-white/10 text-white border border-white/25 text-sm sm:text-base px-5 py-3 hover:-translate-y-0.5',
   };

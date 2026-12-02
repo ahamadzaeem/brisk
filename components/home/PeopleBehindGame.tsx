@@ -14,7 +14,7 @@ export function PeopleBehindGame({ onOpenEnquiry }: PeopleBehindGameProps) {
   return (
     <section
       id="people"
-      className="relative bg-[#0b131b] text-white py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
         {/* Wide Unobstructed Coaching Huddle Photograph */}
@@ -27,8 +27,8 @@ export function PeopleBehindGame({ onOpenEnquiry }: PeopleBehindGameProps) {
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b131b]/85 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-5 bg-[#0b131b]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-5 bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
               THE PEOPLE BEHIND THE GAME
             </div>
           </div>

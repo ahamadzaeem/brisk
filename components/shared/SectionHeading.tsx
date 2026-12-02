@@ -20,7 +20,7 @@ export function SectionHeading({
   const accentClasses = {
     orange: 'text-[#ff5500]',
     lime: lightMode ? 'text-[#5b8700]' : 'text-[#ccff00]',
-    white: lightMode ? 'text-[#0b131b]' : 'text-white',
+    white: lightMode ? 'text-[#000000]' : 'text-white',
   };
 
   return (
@@ -42,7 +42,7 @@ export function SectionHeading({
 
       <h2
         className={`font-display font-extrabold italic uppercase leading-[0.95] text-3xl sm:text-5xl lg:text-[52px] tracking-tight ${
-          lightMode ? 'text-[#0b131b]' : 'text-white'
+          lightMode ? 'text-[#000000]' : 'text-white'
         }`}
       >
         <span className="block">{titleTop}</span>

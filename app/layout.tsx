@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { Barlow_Condensed, Outfit, Caveat } from 'next/font/google';
+import { Oswald, Outfit, Caveat } from 'next/font/google';
 import './globals.css';
 
-const barlowCondensed = Barlow_Condensed({
+const oswald = Oswald({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  style: ['normal', 'italic'],
-  variable: '--font-barlow',
+  weight: ['500', '600', '700'],
+  variable: '--font-oswald',
   display: 'swap',
 });
 
@@ -44,9 +43,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${outfit.variable} ${caveat.variable}`}
+      className={`${oswald.variable} ${outfit.variable} ${caveat.variable}`}
     >
-      <body className="min-h-screen bg-[#0b131b] text-slate-50 antialiased selection:bg-[#ff5500] selection:text-white">
+      <body className="min-h-screen bg-[#000000] text-slate-50 antialiased selection:bg-[#ff5500] selection:text-white">
         {children}
       </body>
     </html>

@@ -52,7 +52,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
   return (
     <section
       id="online-development"
-      className="relative bg-[#0b131b] text-white py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 overflow-hidden"
     >
       {/* Subtle Background Atmosphere */}
       <div className="absolute inset-0 pitch-grid opacity-30 pointer-events-none" />
@@ -117,7 +117,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
                         isActive
-                          ? 'bg-[#ccff00] text-[#0b131b] border-[#ccff00]'
+                          ? 'bg-[#ccff00] text-[#000000] border-[#ccff00]'
                           : 'bg-[#ff5500]/10 text-[#ff5500] border-[#ff5500]/35'
                       }`}
                     >
@@ -190,7 +190,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
                         isActive
-                          ? 'bg-[#ccff00] text-[#0b131b] border-[#ccff00]'
+                          ? 'bg-[#ccff00] text-[#000000] border-[#ccff00]'
                           : 'bg-[#ff5500]/10 text-[#ff5500] border-[#ff5500]/35'
                       }`}
                     >
@@ -209,11 +209,11 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
 
                     {card.hasTracker && (
                       <div className="flex items-center gap-1.5 pt-1">
-                        <span className="w-5 h-5 rounded-full bg-[#ccff00] text-[#0b131b] text-[10px] font-black flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#ccff00] text-[#000000] text-[10px] font-black flex items-center justify-center">
                           ✓
                         </span>
                         <span className="w-4 h-[2px] bg-[#ccff00]" />
-                        <span className="w-5 h-5 rounded-full bg-[#ccff00] text-[#0b131b] text-[10px] font-black flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#ccff00] text-[#000000] text-[10px] font-black flex items-center justify-center">
                           ✓
                         </span>
                         <span className="w-4 h-[2px] bg-white/25" />

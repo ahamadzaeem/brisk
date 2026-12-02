@@ -18,8 +18,8 @@ interface SectionDividerProps {
 
 export function SectionDivider({
   variant,
-  topBg = '#0b131b',
-  bottomBg = '#0b131b',
+  topBg = '#000000',
+  bottomBg = '#000000',
   flip = false,
 }: SectionDividerProps) {
   if (variant === 'torn' || variant === 'torn-dark' || variant === 'diagonal') {

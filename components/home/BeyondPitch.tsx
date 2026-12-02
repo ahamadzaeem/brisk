@@ -23,7 +23,7 @@ export function BeyondPitch() {
   return (
     <section
       id="beyond-the-pitch"
-      className="relative bg-[#0b131b] text-white py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Copy */}

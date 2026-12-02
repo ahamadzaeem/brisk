@@ -14,7 +14,7 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
   return (
     <section
       id="professional-pathway"
-      className="relative bg-[#0b131b] text-white py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
         {/* Top Split Header + Stadium Visual */}
@@ -59,12 +59,12 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
                   className="object-cover object-center"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0b131b]/85 via-[#0b131b]/80 to-[#0b131b]/95 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#000000]/85 via-[#000000]/80 to-[#000000]/95 pointer-events-none" />
 
               <div className="relative z-10 flex flex-col items-center space-y-2.5">
                 {STAGE_THREE_CONTENT.progression.map((step, idx) => (
                   <React.Fragment key={step}>
-                    <div className="w-full max-w-md rounded-xl border border-[#ff5500]/40 bg-[#0b131b]/85 px-4 py-3 text-center shadow-sm">
+                    <div className="w-full max-w-md rounded-xl border border-[#ff5500]/40 bg-[#000000]/85 px-4 py-3 text-center shadow-sm">
                       <span className="font-display font-bold tracking-[0.14em] text-xs sm:text-sm uppercase text-white">
                         {step}
                       </span>

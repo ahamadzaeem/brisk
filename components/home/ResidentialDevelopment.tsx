@@ -23,8 +23,8 @@ function buildPillarCardTexture(
   const ctx = canvas.getContext('2d');
   if (!ctx) return '';
 
-  // Dark Navy Card Background (#0b131b)
-  ctx.fillStyle = '#0b131b';
+  // Dark Navy Card Background (#000000)
+  ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Top Orange-to-Lime Gradient Accent Bar
@@ -135,13 +135,13 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
   return (
     <section
       id="residential-development"
-      className="relative bg-[#f3f1eb] text-[#0b131b] py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#f3f1eb] text-[#000000] py-16 sm:py-24 overflow-hidden"
     >
       {/* Subtle Paper Dot-Grid Texture */}
       <div
         className="absolute inset-0 pointer-events-none opacity-45"
         style={{
-          backgroundImage: 'radial-gradient(rgba(11,19,27,0.08) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(0, 0, 0,0.08) 1px, transparent 1px)',
           backgroundSize: '20px 20px',
         }}
       />
@@ -175,12 +175,12 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               <span className="bg-[#ff5500] text-white font-display font-bold italic text-xs px-2.5 py-0.5 rounded">
                 STAGE 02
               </span>
-              <span className="font-display font-bold tracking-[0.18em] text-xs sm:text-sm uppercase text-[#0b131b]">
+              <span className="font-display font-bold tracking-[0.18em] text-xs sm:text-sm uppercase text-[#000000]">
                 RESIDENTIAL DEVELOPMENT
               </span>
             </div>
 
-            <h2 className="font-display font-extrabold italic uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[54px] text-[#0b131b]">
+            <h2 className="font-display font-extrabold italic uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[54px] text-[#000000]">
               <span className="block">{STAGE_TWO_CONTENT.headlineTop}</span>
               <span className="block text-[#ff5500]">{STAGE_TWO_CONTENT.headlineAccent}</span>
             </h2>
@@ -188,7 +188,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         </div>
 
         {/* Full-Width Academy Visual */}
-        <Reveal className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[260px] sm:min-h-[360px] rounded-3xl overflow-hidden border border-[#0b131b]/15 bg-[#0b131b] shadow-2xl">
+        <Reveal className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[260px] sm:min-h-[360px] rounded-3xl overflow-hidden border border-[#000000]/15 bg-[#000000] shadow-2xl">
           <Image
             src={STAGE_TWO_CONTENT.image}
             alt={STAGE_TWO_CONTENT.imageAlt}
@@ -196,8 +196,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b131b]/70 via-transparent to-transparent" />
-          <div className="absolute bottom-4 left-5 bg-[#0b131b]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/70 via-transparent to-transparent" />
+          <div className="absolute bottom-4 left-5 bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
             BRISK RESIDENTIAL DEVELOPMENT CENTRE
           </div>
         </Reveal>
@@ -208,7 +208,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             <span className="text-[#ff5500] font-black text-lg leading-none" aria-hidden="true">
               //
             </span>
-            <h3 className="font-display font-bold tracking-[0.22em] text-xs sm:text-sm uppercase text-[#0b131b]">
+            <h3 className="font-display font-bold tracking-[0.22em] text-xs sm:text-sm uppercase text-[#000000]">
               RESIDENTIAL DEVELOPMENT PILLARS — DRAG OR CLICK TO EXPLORE
             </h3>
           </div>
@@ -218,7 +218,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               <CircularGallery
                 items={galleryItems}
                 bend={2.5}
-                textColor="#0b131b"
+                textColor="#000000"
                 borderRadius={0.05}
                 scrollEase={0.05}
                 autoScroll={0}
@@ -244,10 +244,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               key={item}
               className="flex items-center gap-4 bg-white border border-slate-200 hover:border-[#ff5500]/60 rounded-2xl p-5 shadow-sm transition-colors"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#0b131b] text-[#ccff00] flex items-center justify-center flex-shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#000000] text-[#ccff00] flex items-center justify-center flex-shrink-0">
                 {eligibilityIcons[idx]}
               </div>
-              <p className="text-xs sm:text-sm text-[#0b131b] font-semibold leading-snug">
+              <p className="text-xs sm:text-sm text-[#000000] font-semibold leading-snug">
                 {item}
               </p>
             </Reveal>

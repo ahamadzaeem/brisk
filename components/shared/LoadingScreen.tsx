@@ -34,7 +34,7 @@ export function LoadingScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b131b] transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#000000] transition-opacity duration-400 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       aria-live="polite"

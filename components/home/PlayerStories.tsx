@@ -10,7 +10,7 @@ export function PlayerStories() {
   return (
     <section
       id="stories"
-      className="relative bg-[#f3f1eb] text-[#0b131b] py-16 sm:py-24 overflow-hidden"
+      className="relative bg-[#f3f1eb] text-[#000000] py-16 sm:py-24 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Copy */}
@@ -40,7 +40,7 @@ export function PlayerStories() {
 
         {/* Right: Slanted Triptych Showcase matching template */}
         <Reveal className="lg:col-span-7" delay={0.1}>
-          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border-2 border-[#0b131b]/15 shadow-2xl clip-image-angled bg-[#0b131b]">
+          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border-2 border-[#000000]/15 shadow-2xl clip-image-angled bg-[#000000]">
             <Image
               src={STORIES_CONTENT.image}
               alt={STORIES_CONTENT.imageAlt}

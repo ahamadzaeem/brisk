@@ -12,7 +12,7 @@ export function UltimateAmbition({ onOpenEnquiry }: UltimateAmbitionProps) {
   return (
     <section
       id="ultimate-ambition"
-      className="relative bg-[#0b131b] text-white py-24 sm:py-32 overflow-hidden text-center"
+      className="relative bg-[#000000] text-white py-24 sm:py-32 overflow-hidden text-center"
     >
       {/* Full-Width Sunset Pitch & Ball Background (No baked-in text) */}
       <Image
@@ -26,11 +26,11 @@ export function UltimateAmbition({ onOpenEnquiry }: UltimateAmbitionProps) {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(11,19,27,0.55) 0%, rgba(11,19,27,0.88) 72%, #0b131b 100%)',
+            'radial-gradient(circle at center, rgba(0, 0, 0,0.55) 0%, rgba(0, 0, 0,0.88) 72%, #000000 100%)',
         }}
       />
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0b131b] to-transparent pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b131b] to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#000000] to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#000000] to-transparent pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
         <Reveal className="space-y-4">

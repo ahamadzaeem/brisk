@@ -11,7 +11,7 @@ export function Footer({ onOpenEnquiry }: FooterProps) {
   return (
     <footer
       id="footer"
-      className="bg-[#0b131b] border-t border-white/10 pt-14 pb-8 text-slate-300"
+      className="bg-[#000000] border-t border-white/10 pt-14 pb-8 text-slate-300"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">

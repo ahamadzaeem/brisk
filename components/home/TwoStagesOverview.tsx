@@ -125,7 +125,7 @@ export function TwoStagesOverview() {
     <section
       ref={sectionRef}
       id="two-stages"
-      className="relative bg-[#0b131b] text-white pt-16 sm:pt-20 pb-16 sm:pb-24 overflow-hidden border-t border-white/[0.06]"
+      className="relative bg-[#000000] text-white pt-16 sm:pt-20 pb-16 sm:pb-24 overflow-hidden border-t border-white/[0.06]"
     >
       {/* Animated Top-Down Football Ground Blueprint — Top Half Only for Maximum Visibility */}
       <div className="absolute top-0 left-0 right-0 h-[280px] sm:h-[320px] z-0 pointer-events-none select-none overflow-hidden">
@@ -319,7 +319,7 @@ export function TwoStagesOverview() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,19,27,0.45) 0%, transparent 25%, transparent 72%, #0b131b 100%)',
+              'linear-gradient(180deg, rgba(0, 0, 0,0.45) 0%, transparent 25%, transparent 72%, #000000 100%)',
           }}
         />
       </div>
@@ -347,10 +347,10 @@ export function TwoStagesOverview() {
           {stages.map((stage) => (
             <Reveal
               key={stage.key}
-              className="group relative rounded-3xl overflow-hidden border border-white/80 hover:border-[#ff5500] shadow-[0_24px_55px_rgba(0,0,0,0.45)] transition-all duration-300 bg-white text-[#0b131b] flex flex-col justify-between"
+              className="group relative rounded-3xl overflow-hidden border border-white/80 hover:border-[#ff5500] shadow-[0_24px_55px_rgba(0,0,0,0.45)] transition-all duration-300 bg-white text-[#000000] flex flex-col justify-between"
             >
                 {/* Top Photo Strip */}
-                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-[#0b131b]">
+                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-[#000000]">
                   <Image
                     src={stage.image}
                     alt={stage.title}
@@ -374,7 +374,7 @@ export function TwoStagesOverview() {
                         {stage.icon}
                       </div>
                       <div>
-                        <h3 className="font-display font-extrabold italic uppercase text-2xl sm:text-3xl text-[#0b131b] leading-none">
+                        <h3 className="font-display font-extrabold italic uppercase text-2xl sm:text-3xl text-[#000000] leading-none">
                           {stage.title}
                         </h3>
                         <p className="text-xs font-bold text-[#ff5500] mt-0.5">{stage.subtitle}</p>
@@ -402,7 +402,7 @@ export function TwoStagesOverview() {
                     <span className="text-[11px] text-slate-500 font-medium">{stage.note}</span>
                     <a
                       href={stage.href}
-                      className="inline-flex items-center gap-2 bg-[#ccff00] hover:bg-[#d9ff3d] text-[#0b131b] font-display font-bold uppercase text-xs px-5 py-2.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-sm"
+                      className="inline-flex items-center gap-2 bg-[#ccff00] hover:bg-[#d9ff3d] text-[#000000] font-display font-bold uppercase text-xs px-5 py-2.5 rounded-full transition-transform hover:-translate-y-0.5 shadow-sm"
                     >
                       <span>{stage.cta}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

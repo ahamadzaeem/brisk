@@ -82,7 +82,7 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenEnquiry}
-            className="inline-flex items-center gap-1.5 bg-[#ccff00] hover:bg-[#d9ff3d] text-[#0b131b] font-display font-bold uppercase text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer transition-all shadow-[0_0_20px_rgba(204,255,0,0.35)] hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 bg-[#ccff00] hover:bg-[#d9ff3d] text-[#000000] font-display font-bold uppercase text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer transition-all shadow-[0_0_20px_rgba(204,255,0,0.35)] hover:-translate-y-0.5"
           >
             <span>Apply Now</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -103,7 +103,7 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0b131b]/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 space-y-2">
+        <div className="lg:hidden bg-[#000000]/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 space-y-2">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.label}
@@ -121,7 +121,7 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
                 setMobileOpen(false);
                 onOpenEnquiry();
               }}
-              className="inline-flex items-center gap-1.5 bg-[#ccff00] text-[#0b131b] font-display font-bold uppercase text-sm px-5 py-2.5 rounded-full cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#ccff00] text-[#000000] font-display font-bold uppercase text-sm px-5 py-2.5 rounded-full cursor-pointer"
             >
               <span>Apply Now</span>
               <ArrowUpRight className="w-4 h-4" />

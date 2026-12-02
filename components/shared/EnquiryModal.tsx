@@ -70,7 +70,7 @@ export function EnquiryModal({
                   type="text"
                   required
                   placeholder="Player Full Name"
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 />
                 <input
                   type="number"
@@ -80,7 +80,7 @@ export function EnquiryModal({
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
                   placeholder="Player Age"
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 />
               </div>
 
@@ -90,7 +90,7 @@ export function EnquiryModal({
                     type="text"
                     required
                     placeholder="Parent / Guardian Name & Contact"
-                    className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-lg px-3.5 py-2 text-sm text-white outline-none"
+                    className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-lg px-3.5 py-2 text-sm text-white outline-none"
                   />
                   <label className="flex items-start gap-2 text-xs text-slate-200 cursor-pointer">
                     <input type="checkbox" required className="mt-0.5 accent-[#ccff00]" />
@@ -107,13 +107,13 @@ export function EnquiryModal({
                   type="text"
                   required
                   placeholder="Primary Position (e.g. Midfielder)"
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 />
                 <input
                   type="text"
                   required
                   placeholder="City / State"
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 />
               </div>
 
@@ -121,11 +121,11 @@ export function EnquiryModal({
                 <input
                   type="text"
                   placeholder="Playing Experience (e.g. School / Academy)"
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 />
                 <select
                   defaultValue={defaultProgramme}
-                  className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                  className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
                 >
                   <option>Stage 01 — Online Development</option>
                   <option>Stage 02 — Residential Development</option>
@@ -136,12 +136,12 @@ export function EnquiryModal({
               <textarea
                 rows={3}
                 placeholder="Development goals or message"
-                className="w-full bg-[#0b131b] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none resize-none"
+                className="w-full bg-[#000000] border border-white/15 focus:border-[#ff5500] rounded-xl px-4 py-2.5 text-sm text-white outline-none resize-none"
               />
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#ccff00] hover:bg-[#d8ff33] text-[#0b131b] font-display font-bold uppercase text-sm py-3.5 rounded-full cursor-pointer transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#ccff00] hover:bg-[#d8ff33] text-[#000000] font-display font-bold uppercase text-sm py-3.5 rounded-full cursor-pointer transition-all"
               >
                 <span>Preview Enquiry Submission</span>
                 <ArrowUpRight className="w-4 h-4" />
