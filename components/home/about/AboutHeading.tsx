@@ -7,7 +7,7 @@ export function AboutHeading() {
     <div className="lg:col-span-7">
       <div className="about-eyebrow flex items-center gap-3 mb-4">
         <span className="inline-block w-8 h-[2px] bg-[#ff5500]" />
-        <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-[#ff5500]">
+        <p className="text-sm sm:text-base font-bold tracking-[0.26em] uppercase text-[#ff5500]">
           ABOUT BRISK PRO FOOTBALL MASTERY
         </p>
       </div>

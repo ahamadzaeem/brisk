@@ -11,10 +11,11 @@ export interface FooterColumn {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#online-development' },
+  { label: 'About', href: '#about' },
+  { label: 'Stages', href: '/stages' },
   { label: 'Programmes', href: '#online-development', hasDropdown: true },
-  { label: 'The Pathway', href: '#professional-pathway' },
-  { label: 'Team', href: '#people' },
+  { label: 'The Pathway', href: '#the-pathway' },
+  { label: 'Team', href: '#people-behind-brisk' },
   { label: 'Facilities', href: '#residential-development' },
 ];
 

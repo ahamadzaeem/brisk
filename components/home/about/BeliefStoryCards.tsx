@@ -47,7 +47,7 @@ function GlassCard({ eyebrow, eyebrowColor, children }: GlassCardProps) {
       <div className="relative z-10 flex flex-col h-full justify-between space-y-5">
         <div>
           <p
-            className="text-[11px] font-semibold tracking-[0.24em] uppercase mb-3"
+            className="text-sm sm:text-base font-bold tracking-[0.24em] uppercase mb-3"
             style={{ color: eyebrowColor }}
           >
             {eyebrow}

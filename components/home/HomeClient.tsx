@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,11 +8,15 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/home/Hero';
 import { AboutBrisk } from '@/components/home/AboutBrisk';
+import { PeopleAndRealPlayers } from '@/components/home/PeopleAndRealPlayers';
 import { TwoStagesOverview } from '@/components/home/TwoStagesOverview';
+import { JourneyToStageOneBridge } from '@/components/home/JourneyToStageOneBridge';
 import { OnlineDevelopment } from '@/components/home/OnlineDevelopment';
+import { StageOneToTwoBridge } from '@/components/home/StageOneToTwoBridge';
 import { ResidentialDevelopment } from '@/components/home/ResidentialDevelopment';
+import { StageTwoToThreeBridge } from '@/components/home/StageTwoToThreeBridge';
 import { ProfessionalPathway } from '@/components/home/ProfessionalPathway';
-import { PeopleBehindGame } from '@/components/home/PeopleBehindGame';
+import { BriskDifference } from '@/components/home/BriskDifference';
 import { PlayerStories } from '@/components/home/PlayerStories';
 import { PlayerTestimonials } from '@/components/home/PlayerTestimonials';
 import { BeyondPitch } from '@/components/home/BeyondPitch';
@@ -63,54 +67,57 @@ export function HomeClient() {
         <AboutBrisk onOpenEnquiry={() => setEnquiryOpen(true)} />
         <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
-        {/* 2.5 Two Development Stages Overview */}
-        <TwoStagesOverview />
+        {/* 3. The People Behind BRISK & Learn From Real Players */}
+        <PeopleAndRealPlayers onOpenEnquiry={() => setEnquiryOpen(true)} />
         <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
-        {/* 3. Stage 01: Online Development (Dark) */}
+        {/* 4. Know Your 3-Stage BRISK Football Mastery Journey */}
+        <TwoStagesOverview />
+
+        {/* 4.5 Intro -> Stage 01 Kickoff Bridge */}
+        <JourneyToStageOneBridge />
+
+        {/* 5. Stage 01: Online Player Development */}
         <OnlineDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
 
-        {/* Stage 01 -> Stage 02: Torn White Paper Transition */}
-        <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" />
+        {/* 5.5 Stage 01 -> Stage 02 Cinematic Football Bridge Transition */}
+        <StageOneToTwoBridge />
 
-        {/* 4. Stage 02: Residential Development (Light Paper) */}
+        {/* 6. Stage 02: Residential Development Center (Light Paper) */}
         <ResidentialDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
 
-        {/* Stage 02 -> People: Charcoal Torn Paper Transition */}
-        <SectionDivider variant="torn-dark" topBg="#f3f1eb" bottomBg="#000000" />
+        {/* 6.5 Stage 02 -> Stage 03 Transition */}
+        <StageTwoToThreeBridge />
 
-        {/* 5. The People Behind The Game (Dark) */}
-        <PeopleBehindGame onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-        {/* People -> Player Stories: Torn White Paper Transition */}
-        <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" flip />
-
-        {/* 6. Player Stories & Experiences (Light Paper) */}
-        <PlayerStories />
-
-        {/* 6.5 Player Testimonials (10 ReflectiveCards) */}
-        <PlayerTestimonials />
-
-        {/* Player Testimonials -> Beyond The Pitch: Charcoal Torn Paper Transition */}
-        <SectionDivider variant="torn-dark" topBg="#000000" bottomBg="#000000" />
-
-        {/* 7. Beyond The Pitch (Dark) */}
-        <BeyondPitch />
-
-        {/* Beyond -> Stage 03 Professional Pathway: Stadium Line Transition */}
-        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
-
-        {/* 8. Stage 03: Launch & Advance (Professional Pathway) */}
+        {/* 7. Stage 03: Brisk Professional Pathway */}
         <ProfessionalPathway onOpenEnquiry={() => setEnquiryOpen(true)} />
 
-        {/* Stage 03 -> Ultimate Ambition: Stadium Line Transition */}
+        {/* 7.5 The Brisk Difference */}
+        <BriskDifference />
+
+        {/* Stage 03 -> Player Stories: Torn Light Transition */}
+        <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" flip />
+
+        {/* 8. Player Stories & Experiences (Light Paper) */}
+        <PlayerStories />
+
+        {/* 8.5 Player Testimonials (10 ReflectiveCards) */}
+        <PlayerTestimonials />
+
+        {/* Player Testimonials -> Beyond The Pitch */}
         <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
-        {/* 9. Our Ultimate Ambition (Centered Stadium Climax) */}
+        {/* 9. Beyond The Pitch (Dark) */}
+        <BeyondPitch />
+
+        {/* Beyond -> Ultimate Ambition */}
+        <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
+
+        {/* 10. Our Ultimate Ambition (Centered Stadium Climax) */}
         <UltimateAmbition onOpenEnquiry={() => setEnquiryOpen(true)} />
       </main>
 
-      {/* 10. Footer */}
+      {/* 11. Footer */}
       <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
 
       <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
