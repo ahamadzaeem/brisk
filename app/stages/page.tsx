@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { PageShell } from '@/components/layout/PageShell';
 import {
   ArrowLeft,
   ArrowRight,
@@ -226,9 +227,10 @@ export default function StagesPage() {
   const [resCat, setResCat] = useState<ResCatKey>('academics');
 
   return (
-    <main className="min-h-screen bg-[#000000] text-white">
-      {/* Top Sticky Stage Navigation Bar */}
-      <div className="sticky top-0 z-40 bg-black/85 backdrop-blur-lg border-b border-white/10">
+    <PageShell>
+      <div className="min-h-screen bg-[#000000] text-white">
+        {/* Top Stage Jump Bar */}
+        <div className="sticky top-20 z-30 bg-black/85 backdrop-blur-lg border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#the-pathway"
@@ -502,7 +504,8 @@ export default function StagesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
+    </PageShell>
   );
 }
 

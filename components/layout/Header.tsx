@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, Play, ArrowUpRight, X } from 'lucide-react';
 import { NAV_LINKS } from '@/data/navigation';
 
@@ -11,6 +12,7 @@ interface HeaderProps {
 }
 
 export function Header({ onOpenEnquiry }: HeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -49,22 +51,28 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-1.5 bg-[#0b1521]/85 border border-white/15 rounded-full px-5 py-2 backdrop-blur-md"
         >
-          {NAV_LINKS.map((item, idx) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                idx === 0 ? 'text-white' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              {idx === 0 && <span className="w-2 h-2 rounded-full bg-[#ff5500]" />}
-              <span>{item.label}</span>
-              {item.hasDropdown && <ChevronDown className="w-3.5 h-3.5 opacity-70" />}
-              {idx === 0 && (
-                <span className="absolute bottom-0.5 left-4 right-4 h-[2px] bg-[#ccff00] rounded-full" />
-              )}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? pathname === '/'
+                : !item.href.startsWith('/#') && pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {isActive && <span className="w-2 h-2 rounded-full bg-[#ff5500]" />}
+                <span>{item.label}</span>
+                {item.hasDropdown && <ChevronDown className="w-3.5 h-3.5 opacity-70" />}
+                {isActive && (
+                  <span className="absolute bottom-0.5 left-4 right-4 h-[2px] bg-[#ccff00] rounded-full" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right Actions */}

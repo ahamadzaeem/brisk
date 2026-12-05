@@ -449,6 +449,57 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
           </div>
         </div>
 
+        {/* BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
+        <div className="rounded-3xl bg-[#0a1017] border border-white/15 p-7 sm:p-10 space-y-6 shadow-2xl">
+          <div className="space-y-2.5 max-w-3xl">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs tracking-widest px-3.5 py-1">
+              BRISK EXCLUSIVE TRIAL PATHWAY
+            </span>
+            <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-white leading-tight pt-1">
+              YOUR NEXT OPPORTUNITY COULD BE{' '}
+              <span className="text-[#ccff00]">CLOSER THAN YOU THINK.</span>
+            </h3>
+            <p className="text-base text-slate-200 leading-relaxed">
+              At the appropriate stage of development, Brisk works to provide eligible students
+              with exclusive trial opportunities created specifically through Brisk’s football
+              network and partnerships.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl bg-black/70 border border-white/12 p-6 space-y-2">
+              <div className="flex items-center gap-2 text-[#ff5500] font-display font-bold uppercase text-lg">
+                <Flag className="w-5 h-5" />
+                <span>INDIA</span>
+              </div>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Trials and assessment opportunities with selected professional and high-level
+                football clubs and development environments across India.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-black/70 border border-white/12 p-6 space-y-2">
+              <div className="flex items-center gap-2 text-[#ccff00] font-display font-bold uppercase text-lg">
+                <Globe className="w-5 h-5" />
+                <span>BEYOND INDIA</span>
+              </div>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Where suitable opportunities and partnerships exist, eligible Brisk players may
+                also be considered for club environments outside India.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2 text-xs sm:text-sm text-slate-400 pt-3 border-t border-white/10">
+            <Info className="w-4 h-4 text-[#ff5500] flex-shrink-0 mt-0.5" />
+            <p>
+              Trial opportunities are subject to player performance, age eligibility, club
+              requirements, availability and selection. Brisk does not guarantee professional
+              contracts or selection.
+            </p>
+          </div>
+        </div>
+
         {/* CTA to Full 8-Pillar Stage 3 Details on /stages */}
         <div className="rounded-3xl bg-gradient-to-r from-[#0e1620] via-[#090e14] to-[#000000] border border-white/15 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1.5">

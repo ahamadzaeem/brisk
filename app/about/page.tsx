@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { PageShell } from '@/components/layout/PageShell';
 
 const STAGES = [
   {
@@ -61,7 +62,8 @@ const ECOSYSTEM_PILLARS = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#000000] text-white py-20 sm:py-28">
+    <PageShell>
+      <div className="min-h-screen bg-[#000000] text-white py-14 sm:py-20">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
         <div>
           <Link
@@ -228,7 +230,8 @@ export default function AboutPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
+    </PageShell>
   );
 }
 
