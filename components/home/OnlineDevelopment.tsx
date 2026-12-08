@@ -451,12 +451,29 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
 
             <div className="lg:col-span-5 space-y-4 bg-white/[0.03] border border-white/12 rounded-2xl p-6 sm:p-7">
               <p className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#ff5500]">
-                BUILD YOUR FOUNDATION · PERSONALIZED DEVELOPMENT
+                BUILD YOUR FOUNDATION · PERSONALIZED ONLINE PLAYER DEVELOPMENT
               </p>
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                Your journey begins with understanding you as a player — designed around your age,
-                position, current ability, physical condition, experience, goals and long-term
-                potential.
+                Your journey with Brisk begins with{' '}
+                <strong className="text-white">understanding you as a player</strong> — where you
+                are now, what you need to improve and what you are working towards.
+              </p>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Every player is different. Each player receives a{' '}
+                <strong className="text-white">
+                  development pathway designed around their individual needs
+                </strong>
+                , including their age, position, current ability, physical condition, experience,
+                goals and long-term potential.
+              </p>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Through{' '}
+                <strong className="text-white">
+                  structured football training, physical preparation, football intelligence,
+                  nutrition, performance support, mentorship and education
+                </strong>
+                , players develop the qualities needed to become more complete, consistent and
+                confident footballers.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <BriskButton variant="lime" onClick={onOpenEnquiry}>
@@ -529,9 +546,37 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
             </div>
           </div>
 
-          {/* "Stage 1 Helps Players" — Balanced 2-Column Compact Playbook (Zero Dead Space) */}
-          <div className="space-y-8 pt-4">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          {/* "Stage 1 Helps Players" — Balanced 2-Column Compact Playbook with Animated Background */}
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#05070a] p-6 sm:p-10 space-y-8">
+            {/* Animated Background Layer */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              {/* Soft drifting lime & orange ambient glows */}
+              <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/10 blur-[110px] animate-pulse" />
+              <div
+                className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/12 blur-[110px] animate-pulse"
+                style={{ animationDelay: '1.5s', animationDuration: '5s' }}
+              />
+              {/* Subtle tactical pitch grid */}
+              <div
+                className="absolute inset-0 opacity-[0.07]"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, rgba(204,255,0,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(204,255,0,0.4) 1px, transparent 1px)',
+                  backgroundSize: '48px 48px',
+                }}
+              />
+              {/* Rotating tactical radar rings */}
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full border border-dashed border-[#ccff00]/15 animate-spin"
+                style={{ animationDuration: '45s' }}
+              />
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] rounded-full border border-[#ff5500]/15 animate-spin"
+                style={{ animationDuration: '30s', animationDirection: 'reverse' }}
+              />
+            </div>
+
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff5500] mb-1.5">
                   // 7 KEY OUTCOMES
@@ -546,7 +591,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
               {STAGE_ONE_HELPS.map((item, idx) => {
                 const isActive = activeOutcome === idx;
                 return (
@@ -684,8 +729,11 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
           </div>
 
           {/* 6 Reasons: WHY LEARN FROM REAL PROFESSIONAL PLAYERS? */}
-          <div className="space-y-8 pt-4">
-            <div>
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#05070a] p-6 sm:p-10 space-y-8">
+            {/* Alive Tactical Passing-Network Canvas Background */}
+            <ProAdvantageCanvasBg />
+
+            <div className="relative z-10">
               <div className="flex items-center gap-3 mb-2">
                 <span className="inline-block w-6 h-[2px] bg-[#ff5500]" />
                 <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#ff5500]">
@@ -697,7 +745,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {WHY_PRO_REASONS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -751,5 +799,91 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
         </div>
       </div>
     </section>
+  );
+}
+
+function ProAdvantageCanvasBg() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId = 0;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const nodes = Array.from({ length: 32 }, (_, i) => ({
+      x: Math.random() * (canvas.width || 1000),
+      y: Math.random() * (canvas.height || 600),
+      vx: (Math.random() - 0.5) * 0.65,
+      vy: (Math.random() - 0.5) * 0.65,
+      r: Math.random() * 2 + 1.5,
+      color: i % 3 === 0 ? '#ff5500' : '#ccff00',
+    }));
+
+    const draw = () => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 170) {
+            const alpha = (1 - dist / 170) * 0.28;
+            ctx.strokeStyle =
+              a.color === '#ff5500' || b.color === '#ff5500'
+                ? `rgba(255, 85, 0, ${alpha})`
+                : `rgba(204, 255, 0, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = a.color;
+        ctx.globalAlpha = 0.75;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+      aria-hidden="true"
+    />
   );
 }

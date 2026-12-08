@@ -9,14 +9,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/home/Hero';
 import { AboutBrisk } from '@/components/home/AboutBrisk';
 import { PeopleAndRealPlayers } from '@/components/home/PeopleAndRealPlayers';
-import { TwoStagesOverview } from '@/components/home/TwoStagesOverview';
-import { JourneyToStageOneBridge } from '@/components/home/JourneyToStageOneBridge';
-import { OnlineDevelopment } from '@/components/home/OnlineDevelopment';
-import { StageOneToTwoBridge } from '@/components/home/StageOneToTwoBridge';
-import { ResidentialDevelopment } from '@/components/home/ResidentialDevelopment';
-import { StageTwoToThreeBridge } from '@/components/home/StageTwoToThreeBridge';
-import { ProfessionalPathway } from '@/components/home/ProfessionalPathway';
-import { BriskDifference } from '@/components/home/BriskDifference';
+import { HomeHighlights } from '@/components/home/HomeHighlights';
 import { PlayerStories } from '@/components/home/PlayerStories';
 import { PlayerTestimonials } from '@/components/home/PlayerTestimonials';
 import { BeyondPitch } from '@/components/home/BeyondPitch';
@@ -71,29 +64,8 @@ export function HomeClient() {
         <PeopleAndRealPlayers onOpenEnquiry={() => setEnquiryOpen(true)} />
         <SectionDivider variant="stadium-line" topBg="#000000" bottomBg="#000000" />
 
-        {/* 4. Know Your 3-Stage BRISK Football Mastery Journey */}
-        <TwoStagesOverview />
-
-        {/* 4.5 Intro -> Stage 01 Kickoff Bridge */}
-        <JourneyToStageOneBridge />
-
-        {/* 5. Stage 01: Online Player Development */}
-        <OnlineDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-        {/* 5.5 Stage 01 -> Stage 02 Cinematic Football Bridge Transition */}
-        <StageOneToTwoBridge />
-
-        {/* 6. Stage 02: Residential Development Center (Light Paper) */}
-        <ResidentialDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-        {/* 6.5 Stage 02 -> Stage 03 Transition */}
-        <StageTwoToThreeBridge />
-
-        {/* 7. Stage 03: Brisk Professional Pathway */}
-        <ProfessionalPathway onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-        {/* 7.5 The Brisk Difference */}
-        <BriskDifference />
+        {/* 4. 3-Stage Pathway Overview + Links to /journey */}
+        <HomeHighlights />
 
         {/* Stage 03 -> Player Stories: Torn Light Transition */}
         <SectionDivider variant="torn" topBg="#000000" bottomBg="#f3f1eb" flip />

@@ -1,178 +1,315 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
-import { PageShell } from '@/components/layout/PageShell';
+import { Eye, Target, Sliders, Repeat, Flame, Trophy } from 'lucide-react';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { EnquiryModal } from '@/components/shared/EnquiryModal';
+import { BriskButton } from '@/components/shared/Button';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SPECIALIST_DISCIPLINES = [
-  { num: '01', title: 'Professional Footballers', desc: 'Active and former pros bringing real matchday standards and mentorship.' },
-  { num: '02', title: 'Experienced Coaches', desc: 'Technical and tactical coaches shaping structured player progression.' },
-  { num: '03', title: 'Football Technical Experts', desc: 'Specialists focused on ball mastery, biomechanics and position craft.' },
-  { num: '04', title: 'Performance Specialists', desc: 'Strength, conditioning, sports science, nutrition and recovery experts.' },
-  { num: '05', title: 'Management Professionals', desc: 'Guiding career pathways, club exposure and professional readiness.' },
+const DRILL_LOOP = [
+  'Watch it.',
+  'Understand it.',
+  'Practise it.',
+  'Repeat it.',
+  'Improve it.',
 ];
 
-const PRO_PLAYERS = [
-  { id: 'p1', name: 'Arjun Kuruniyan', badge: 'ISL Player', position: 'Winger' },
-  { id: 'p2', name: 'Vishnu Kola', badge: 'ISL Player', position: 'Midfielder' },
-  { id: 'p3', name: 'Danish Farooq', badge: 'ISL Player', position: 'Forward' },
-  { id: 'p4', name: 'Rohan Sandhu', badge: 'ISL Player', position: 'Defender' },
-  { id: 'p5', name: 'Karthik Nair', badge: 'ISL Player', position: 'Attacking Midfielder' },
-  { id: 'p6', name: 'Kabir Thapa', badge: 'ISL Player', position: 'Full Back' },
+const WHY_PRO_REASONS = [
+  {
+    num: '01',
+    icon: Eye,
+    accent: '#ccff00',
+    title: 'SEE THE TECHNIQUE',
+    desc: 'Players can clearly observe how a professional performs the movement, helping them understand the correct technique and execution.',
+  },
+  {
+    num: '02',
+    icon: Target,
+    accent: '#ff5500',
+    title: 'LEARN THROUGH REAL EXAMPLES',
+    desc: 'Professional demonstrations give players a realistic reference point for what quality execution can look like.',
+  },
+  {
+    num: '03',
+    icon: Sliders,
+    accent: '#ccff00',
+    title: 'UNDERSTAND THE DETAILS',
+    desc: 'Body positioning, balance, movement, timing, control and speed can be difficult to understand through written instructions alone. Seeing them performed makes those details easier to recognise.',
+  },
+  {
+    num: '04',
+    icon: Repeat,
+    accent: '#ff5500',
+    title: 'BUILD BETTER TRAINING HABITS',
+    desc: 'Players have a professional example to follow during their individual practice, helping them focus on quality rather than simply completing repetitions.',
+  },
+  {
+    num: '05',
+    icon: Flame,
+    accent: '#ccff00',
+    title: 'MAKE INDIVIDUAL TRAINING MORE ENGAGING',
+    desc: 'Professional-player demonstrations bring the training closer to the real game and can give young players greater motivation to practise consistently.',
+  },
+  {
+    num: '06',
+    icon: Trophy,
+    accent: '#ff5500',
+    title: 'CONNECT TRAINING TO THE PROFESSIONAL GAME',
+    desc: 'Every drill becomes part of a bigger picture — developing the technical and physical qualities required to progress towards higher levels of football.',
+  },
 ];
 
-export default function PeoplePage() {
-  const rootRef = useRef<HTMLDivElement>(null);
+function PeoplePitchCanvas({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
+    let animId = 0;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const formation = [
+      { x: 0.08, y: 0.5 },
+      { x: 0.24, y: 0.18 },
+      { x: 0.22, y: 0.39 },
+      { x: 0.22, y: 0.61 },
+      { x: 0.24, y: 0.82 },
+      { x: 0.48, y: 0.28 },
+      { x: 0.45, y: 0.5 },
+      { x: 0.48, y: 0.72 },
+      { x: 0.76, y: 0.22 },
+      { x: 0.82, y: 0.5 },
+      { x: 0.76, y: 0.78 },
+    ].map((p, i) => ({ ...p, phase: i * 0.75 }));
+
+    const passSequence = [0, 2, 6, 5, 8, 9, 10, 7, 6, 3, 1, 5, 9];
+    let passIdx = 0;
+    let progress = 0;
+
+    const lineColor =
+      theme === 'dark' ? 'rgba(204, 255, 0, 0.10)' : 'rgba(0, 0, 0, 0.08)';
+    const playerColor =
+      theme === 'dark' ? 'rgba(204, 255, 0, 0.30)' : 'rgba(255, 85, 0, 0.25)';
+    const ringColor =
+      theme === 'dark' ? 'rgba(204, 255, 0, 0.45)' : 'rgba(255, 85, 0, 0.40)';
+    const passColor =
+      theme === 'dark' ? 'rgba(255, 85, 0, 0.42)' : 'rgba(255, 85, 0, 0.45)';
+    const ballColor = theme === 'dark' ? '#ccff00' : '#ff5500';
+
+    const draw = (time: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 1.5;
+      const pad = 32;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+      ctx.beginPath();
+      ctx.moveTo(w / 2, pad);
+      ctx.lineTo(w / 2, h - pad);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.13, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const boxW = Math.min(150, w * 0.13);
+      const boxH = Math.min(300, h * 0.38);
+      ctx.strokeRect(pad, h / 2 - boxH / 2, boxW, boxH);
+      ctx.strokeRect(w - pad - boxW, h / 2 - boxH / 2, boxW, boxH);
+
+      const pts = formation.map((p) => ({
+        x: p.x * w + Math.sin(time * 0.0011 + p.phase) * 16,
+        y: p.y * h + Math.cos(time * 0.0013 + p.phase) * 14,
+      }));
+
+      pts.forEach((pt, idx) => {
+        ctx.fillStyle = idx === 0 ? 'rgba(255, 85, 0, 0.38)' : playerColor;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = idx === 0 ? 'rgba(255, 85, 0, 0.55)' : ringColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      progress += 0.016;
+      if (progress >= 1) {
+        progress = 0;
+        passIdx = (passIdx + 1) % passSequence.length;
+      }
+
+      const fromPt = pts[passSequence[passIdx]];
+      const toPt = pts[passSequence[(passIdx + 1) % passSequence.length]];
+
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = passColor;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.lineTo(toPt.x, toPt.y);
+      ctx.stroke();
+      ctx.restore();
+
+      const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
+      const by = fromPt.y + (toPt.y - fromPt.y) * progress;
+
+      ctx.fillStyle = ballColor;
+      ctx.shadowColor = ballColor;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [theme]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+      aria-hidden="true"
+    />
+  );
+}
+
+export default function PeoplePage() {
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to('.ppl-marquee', { xPercent: -50, duration: 32, repeat: -1, ease: 'none' });
-      gsap.to('.ppl-ring-cw', { rotation: 360, duration: 48, repeat: -1, ease: 'none' });
-      gsap.to('.ppl-ring-ccw', { rotation: -360, duration: 58, repeat: -1, ease: 'none' });
-      gsap.to('.ppl-trail', { strokeDashoffset: -420, duration: 11, repeat: -1, ease: 'none' });
-
-      gsap.from('.ppl-reveal', {
-        y: 28,
-        opacity: 0,
+      gsap.from('.people-hero-reveal', {
+        y: 22,
         duration: 0.7,
         stagger: 0.1,
         ease: 'power3.out',
-        immediateRender: false,
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        clearProps: 'transform',
       });
-    }, el);
 
+      gsap.from('.people-reason-card', {
+        y: 20,
+        scale: 0.98,
+        duration: 0.5,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.people-reasons-grid',
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    }, pageRef);
+
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, []);
 
   return (
-    <PageShell>
-      <div ref={rootRef} className="relative overflow-hidden">
-        {/* Kinetic Background */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute inset-0 pitch-grid opacity-25" />
-          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-[#ff5500]/12 blur-[150px] animate-float-slow" />
-          <div className="absolute top-1/3 -right-24 w-[540px] h-[540px] rounded-full bg-[#ccff00]/10 blur-[150px] animate-float-reverse" />
+    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#000000] text-white">
+      <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
 
-          <svg viewBox="0 0 800 800" className="ppl-ring-cw absolute top-24 left-1/2 -translate-x-1/2 w-[780px] h-[780px] opacity-[0.08]">
-            <circle cx="400" cy="400" r="350" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="10 14" />
-            <circle cx="400" cy="400" r="260" fill="none" stroke="#ffffff" strokeWidth="1" strokeDasharray="4 10" />
-          </svg>
-          <svg viewBox="0 0 800 800" className="ppl-ring-ccw absolute bottom-32 left-1/2 -translate-x-1/2 w-[620px] h-[620px] opacity-[0.07]">
-            <circle cx="400" cy="400" r="280" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="14 12" />
-          </svg>
-
-          <svg viewBox="0 0 1440 800" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-            <path className="ppl-trail" d="M -120 300 C 360 180, 960 400, 1560 160" fill="none" stroke="#ff5500" strokeOpacity="0.26" strokeWidth="2" strokeDasharray="180 260" />
-            <path className="ppl-trail" d="M -100 680 C 420 520, 980 740, 1540 460" fill="none" stroke="#ccff00" strokeOpacity="0.2" strokeWidth="1.8" strokeDasharray="160 280" />
-          </svg>
-
-          <div className="absolute top-20 left-0 w-[200%] flex whitespace-nowrap opacity-[0.07] select-none">
-            <div className="ppl-marquee flex items-center gap-12 font-display font-bold uppercase text-[90px] sm:text-[130px] leading-none tracking-tight">
-              <span>ONE GAME · MANY EXPERTS · ONE PURPOSE · REAL PLAYERS ·</span>
-              <span>ONE GAME · MANY EXPERTS · ONE PURPOSE · REAL PLAYERS ·</span>
-            </div>
+      <main className="flex-1 pt-20 sm:pt-24">
+        {/* ================================================================= */}
+        {/* HERO: THE PEOPLE BEHIND BRISK PRO FOOTBALL MASTERY                */}
+        {/* ================================================================= */}
+        <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-b border-white/10">
+          <PeoplePitchCanvas theme="dark" />
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/12 blur-[110px] animate-pulse" />
+            <div
+              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/14 blur-[110px] animate-pulse"
+              style={{ animationDelay: '1.5s', animationDuration: '5s' }}
+            />
           </div>
-        </div>
 
-        {/* Section 1: Hero + Ecosystem */}
-        <section className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-16">
-          <div className="space-y-5 max-w-5xl">
-            <p className="ppl-reveal text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#ff5500]">
-              // THE PEOPLE BEHIND BRISK PRO FOOTBALL MASTERY
-            </p>
-            <h1 className="ppl-reveal font-display font-bold uppercase text-4xl sm:text-6xl lg:text-[74px] leading-[0.93] text-white">
-              BUILT BY PEOPLE WHO <span className="text-[#ccff00]">KNOW THE GAME.</span>
-              <span className="block mt-2 text-3xl sm:text-5xl lg:text-[52px] text-[#ff5500]">
-                DRIVEN BY PEOPLE WHO WANT TO DEVELOP THE NEXT GENERATION.
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+            <div className="people-hero-reveal max-w-4xl space-y-4">
+              <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-xs px-3.5 py-1 rounded">
+                THE PEOPLE BEHIND BRISK PRO FOOTBALL MASTERY
               </span>
-            </h1>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 ppl-reveal relative min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border border-white/15 bg-[#090d12] shadow-2xl">
-              <Image
-                src="/images/people/people-ecosystem.jpg"
-                alt="The football professionals, coaches, and performance specialists behind BRISK Pro Football Mastery"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-center"
-              />
+              <h1 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-6xl lg:text-7xl text-white">
+                BUILT BY PEOPLE WHO KNOW THE GAME.{' '}
+                <span className="text-[#ccff00]">
+                  DRIVEN BY PEOPLE WHO WANT TO DEVELOP THE NEXT GENERATION.
+                </span>
+              </h1>
             </div>
 
-            <div className="lg:col-span-5 ppl-reveal space-y-4 text-base sm:text-[17px] text-slate-200 leading-relaxed flex flex-col justify-center">
-              <p>
-                Brisk Pro Football Mastery is built around a wider community of football
-                professionals, connected to the highest levels of the professional football
-                ecosystem.
-              </p>
-              <p>
-                Their experience and connections extend across the playing, coaching, technical,
-                performance and management sides of football — bringing Brisk closer to the
-                realities, standards and opportunities of the professional game.
-              </p>
-              <p className="border-l-4 border-[#ccff00] pl-4 text-white font-medium">
-                Rather than being built around one individual or one area of expertise, Brisk brings
-                together different professional perspectives around one common purpose: developing
-                footballers to their highest potential.
-              </p>
-              <p>
-                The people connected to Brisk contribute their experience, knowledge, guidance and
-                professional perspective to help shape how players learn, train, develop and prepare
-                for the demands of the modern game.
-              </p>
-            </div>
-          </div>
-
-          {/* 5 Connected Disciplines */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {SPECIALIST_DISCIPLINES.map((d) => (
-              <div
-                key={d.num}
-                className="ppl-reveal rounded-2xl bg-[#0a1017] border border-white/12 hover:border-[#ccff00]/55 p-5 space-y-2 transition-colors"
-              >
-                <span className="font-display font-bold text-2xl text-[#ccff00]">{d.num}</span>
-                <h2 className="font-display font-bold uppercase text-lg text-white leading-tight">
-                  {d.title}
-                </h2>
-                <p className="text-sm text-slate-300 leading-snug">{d.desc}</p>
+            <div className="people-hero-reveal grid grid-cols-1 lg:grid-cols-2 gap-6 text-base sm:text-lg text-slate-300 leading-relaxed">
+              <div className="space-y-4">
+                <p>
+                  Brisk Pro Football Mastery is built around a wider community of football
+                  professionals, connected to the highest levels of professional football
+                  ecosystem.
+                </p>
+                <p>
+                  This includes professional footballers, experienced coaches, football technical
+                  experts, performance specialists, management professionals and other highly
+                  experienced contributors who bring knowledge and insight from different areas of
+                  the game.
+                </p>
+                <p>
+                  Their experience and connections extend across the playing, coaching, technical,
+                  performance and management sides of football — bringing Brisk closer to the
+                  realities, standards and opportunities of the professional game.
+                </p>
               </div>
-            ))}
-          </div>
-
-          {/* Triad Manifesto */}
-          <div className="rounded-3xl bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent border border-white/15 p-7 sm:p-10 lg:p-12 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-white/12 items-center">
-              <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl text-[#ff5500] whitespace-nowrap">01 //</span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-white whitespace-nowrap">ONE GAME.</h3>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl text-[#ccff00] whitespace-nowrap">02 //</span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-[#ccff00] whitespace-nowrap">MANY EXPERTS.</h3>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl text-[#ff5500] whitespace-nowrap">03 //</span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-white whitespace-nowrap">ONE PURPOSE.</h3>
+              <div className="space-y-4">
+                <p>
+                  Rather than being built around one individual or one area of expertise, Brisk
+                  brings together different professional perspectives around one common purpose:
+                  developing footballers to their highest potential.
+                </p>
+                <p>
+                  The people connected to Brisk contribute their experience, knowledge, guidance and
+                  professional perspective to help shape how players learn, train, develop and
+                  prepare for the demands of the modern game.
+                </p>
               </div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <p className="lg:col-span-6 font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-                To help develop better footballers, better athletes and{' '}
-                <span className="text-[#ccff00]">better-prepared professionals.</span>
+
+            <div className="people-hero-reveal rounded-3xl bg-[#0d1117]/90 border border-white/15 p-7 sm:p-10 space-y-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-5 font-display font-bold uppercase text-2xl sm:text-4xl">
+                <span className="text-white">ONE GAME.</span>
+                <span className="text-[#ff5500]">MANY EXPERTS.</span>
+                <span className="text-[#ccff00]">ONE PURPOSE.</span>
+              </div>
+              <p className="text-base sm:text-lg text-white font-semibold">
+                To help develop better footballers, better athletes and better-prepared
+                professionals.
               </p>
-              <p className="lg:col-span-6 text-base sm:text-lg text-slate-200 lg:border-l lg:border-white/15 lg:pl-8">
+              <p className="text-base text-slate-300">
                 Because the journey to professional football should be guided by people who
                 understand what the game demands at the highest level.
               </p>
@@ -180,62 +317,137 @@ export default function PeoplePage() {
           </div>
         </section>
 
-        {/* Section 2: Learn From Real Players (White Editorial) */}
-        <section className="relative z-10 bg-[#ffffff] text-[#000000] py-20 sm:py-24">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div>
-                <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#ff5500] mb-2">
-                  // PROFESSIONAL PLAYERS
-                </p>
-                <h2 className="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.92] text-[#000000]">
-                  LEARN FROM <span className="text-[#ff5500]">REAL PLAYERS.</span>
-                </h2>
-              </div>
-              <Link
-                href="/stages"
-                className="inline-flex items-center gap-2 bg-[#000000] hover:bg-[#ff5500] text-[#ccff00] hover:text-white font-display font-bold uppercase text-sm px-6 py-3 rounded-full transition-colors self-start"
-              >
-                <span>Explore Stages</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+        {/* ================================================================= */}
+        {/* LEARN FROM THE REAL PLAYERS                                       */}
+        {/* ================================================================= */}
+        <section className="relative overflow-hidden bg-[#f3f1eb] text-[#000000] py-16 sm:py-24">
+          <PeoplePitchCanvas theme="light" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+            <div className="max-w-4xl space-y-4">
+              <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-xs px-3.5 py-1 rounded">
+                LEARN FROM THE REAL PLAYERS
+              </span>
+              <h2 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-[#000000]">
+                SEE HOW THE PROFESSIONALS DO IT.{' '}
+                <span className="text-[#ff5500]">THEN MAKE IT YOURS.</span>
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {PRO_PLAYERS.map((player) => (
-                <article
-                  key={player.id}
-                  className="relative rounded-[24px] overflow-hidden bg-[#000000] shadow-xl min-h-[420px] flex flex-col justify-end"
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111923] via-[#0a0f14] to-[#000000]" aria-hidden="true">
-                    <div className="absolute inset-0 pitch-grid opacity-20" />
-                    <div className="absolute inset-x-0 top-1/3 flex flex-col items-center justify-center gap-2 opacity-30">
-                      <span className="w-16 h-16 rounded-full border border-dashed border-white/40 flex items-center justify-center font-display font-bold text-lg text-[#ccff00]">
-                        PRO
-                      </span>
-                      <span className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-slate-300">
-                        PLAYER PHOTO SLOT
-                      </span>
-                    </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-slate-800 leading-relaxed">
+                <p>
+                  Your training should be demonstrated by people who understand the demands of
+                  professional football.
+                </p>
+                <p>
+                  As part of Stage 1, the individualized training drills provided to Brisk players
+                  are demonstrated through videos performed by real professional footballers.
+                </p>
+                <p>
+                  Instead of simply being told how a drill should be done, players can see the
+                  movement, technique, speed, body position and execution performed by experienced
+                  professionals.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-[#000000] text-white p-7 sm:p-8 space-y-3 shadow-xl">
+                {DRILL_LOOP.map((step, i) => (
+                  <div
+                    key={step}
+                    className="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 px-4 py-3"
+                  >
+                    <span className="font-display font-bold uppercase text-lg text-white">
+                      {step}
+                    </span>
+                    <span className="font-display font-bold text-sm text-[#ccff00] tabular-nums">
+                      0{i + 1}
+                    </span>
                   </div>
-                  <div className="relative z-10 p-6 space-y-2.5">
-                    <h3 className="text-2xl font-bold text-white">{player.name}</h3>
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-xs px-3.5 py-1">
-                        {player.badge}
-                      </span>
-                      <span className="text-sm font-semibold text-[#ff5500] uppercase tracking-wider">
-                        {player.position}
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>
-      </div>
-    </PageShell>
+
+        {/* ================================================================= */}
+        {/* WHY LEARN FROM REAL PROFESSIONAL PLAYERS?                         */}
+        {/* ================================================================= */}
+        <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10">
+          <PeoplePitchCanvas theme="dark" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+                // THE PRO ADVANTAGE
+              </p>
+              <h2 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white">
+                WHY LEARN FROM{' '}
+                <span className="text-[#ccff00]">REAL PROFESSIONAL PLAYERS?</span>
+              </h2>
+            </div>
+
+            <div className="people-reasons-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {WHY_PRO_REASONS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.num}
+                    className="people-reason-card rounded-2xl p-6 sm:p-7 border border-white/15 bg-[#0d1117]/90 hover:border-[#ccff00]/60 transition-all space-y-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center border"
+                        style={{
+                          borderColor: `${item.accent}44`,
+                          backgroundColor: `${item.accent}14`,
+                          color: item.accent,
+                        }}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-display font-bold text-3xl text-white/15 tabular-nums">
+                        {item.num}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold uppercase text-xl text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="rounded-3xl bg-[#0d1117]/90 border border-white/15 p-7 sm:p-10 space-y-4">
+              <p className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
+                NOT JUST A DRILL VIDEO.{' '}
+                <span className="text-[#ccff00]">A PROFESSIONAL EXAMPLE TO LEARN FROM.</span>
+              </p>
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+                At Brisk, we want young players to see what professional-level execution looks like
+                from the very beginning of their development.
+              </p>
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+                Because when you are learning the game, it matters who you learn from.
+              </p>
+              <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-4 font-display font-bold uppercase text-lg sm:text-xl text-[#ff5500]">
+                  <span>REAL PLAYERS.</span>
+                  <span>REAL DEMONSTRATIONS.</span>
+                  <span className="text-[#ccff00]">REAL FOOTBALL.</span>
+                </div>
+                <BriskButton variant="lime" onClick={() => setEnquiryOpen(true)}>
+                  APPLY NOW
+                </BriskButton>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
+      <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+    </div>
   );
 }
-

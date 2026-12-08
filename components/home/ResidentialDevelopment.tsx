@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { STAGE_TWO_CONTENT } from '@/data/features';
 import { BriskButton } from '@/components/shared/Button';
+import { RESIDENTIAL_18_ITEMS } from '@/components/journey/JourneyDetails';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -497,6 +498,19 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
             <div className="lg:col-span-5 space-y-4">
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
+                Stage 1 is designed to build the player’s foundation through{' '}
+                <strong className="text-[#000000]">
+                  personalized, structured and professionally supervised development.
+                </strong>
+              </p>
+              <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
+                <strong className="text-[#000000]">
+                  Stage 2 takes the player into a complete development environment — combining
+                  professional football training, regular academic schooling, sports science,
+                  personal development and exposure to the professional football world.
+                </strong>
+              </p>
+              <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
                 At the Brisk Residential Development Center, players don’t simply live at an
                 academy. They study, train, compete, recover, learn and grow in an environment
                 designed to prepare them for both professional football and life beyond football.
@@ -533,21 +547,29 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </div>
           </div>
 
-          {/* 10 Interconnected Pillars — Clean 5-Column Editorial Grid */}
-          <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500] text-center">
-              // 10 INTERCONNECTED PILLARS
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {/* 10 Interconnected Pillars — Architectural Bento Grid */}
+          <div className="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                // 10 INTERCONNECTED PILLARS
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                THE COMPLETE RESIDENTIAL ECOSYSTEM
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               {TEN_MODEL_PILLARS.map((p, i) => (
                 <div
                   key={p}
-                  className="group rounded-2xl bg-[#000000] hover:bg-[#ff5500] text-white px-4 py-3.5 flex items-center gap-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                  className="group relative rounded-2xl bg-[#f3f1eb] hover:bg-[#000000] border border-black/8 hover:border-[#ccff00]/60 p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[112px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <span className="font-display font-bold text-lg text-[#ccff00] group-hover:text-black tabular-nums flex-shrink-0">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold leading-tight">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display font-bold text-2xl sm:text-3xl text-[#ff5500] group-hover:text-[#ccff00] tabular-nums leading-none transition-colors">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="h-2 w-2 rounded-full bg-black/15 group-hover:bg-[#ccff00] transition-colors" />
+                  </div>
+                  <span className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug text-[#000000] group-hover:text-white transition-colors">
                     {p}
                   </span>
                 </div>
@@ -580,80 +602,60 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </p>
           </div>
 
-          {/* Train-Track Daily Routine Conveyor */}
-          <div className="relative space-y-6">
-            {/* Horizontal Rail Track (Desktop) */}
+          {/* Continuous Vertical-Spine Daily Routine Timeline (01 -> 07) */}
+          <div className="relative pt-4">
+            {/* Continuous Glowing Spine */}
             <div
-              className="hidden lg:block pointer-events-none absolute top-[52px] left-10 right-10 h-1 bg-white/10 rounded-full"
+              className="pointer-events-none absolute left-5 lg:left-1/2 top-0 bottom-0 w-0.5 lg:-translate-x-1/2 bg-gradient-to-b from-[#ccff00] via-[#ff5500] to-[#ccff00] opacity-60"
               aria-hidden="true"
-            >
-              <div className="h-full w-full bg-gradient-to-r from-[#ff5500] via-[#ccff00] to-[#ff5500] opacity-70 rounded-full" />
-            </div>
+            />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {DAILY_ROUTINE.slice(0, 4).map((item, idx) => {
+            <div className="space-y-6 lg:space-y-4">
+              {DAILY_ROUTINE.map((item, idx) => {
                 const Icon = item.icon;
+                const isEven = idx % 2 === 0;
+                const isLime = idx % 2 === 0;
                 return (
-                  <div key={item.slot} className="relative flex flex-col items-center">
-                    {/* Train Car Node on Rail */}
-                    <div className="hidden lg:flex items-center justify-center w-11 h-11 rounded-full bg-[#ccff00] text-black font-display font-bold text-base ring-4 ring-black shadow-[0_0_20px_rgba(204,255,0,0.5)] mb-4 z-10">
-                      0{idx + 1}
-                    </div>
-                    <div className="w-full flex-1 group rounded-2xl bg-gradient-to-b from-[#131b24] to-[#080b0f] border border-white/15 hover:border-[#ccff00] p-5 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ff5500]">
-                            0{idx + 1} · {item.slot}
-                          </span>
-                          <Icon className="w-5 h-5 text-[#ccff00]" />
-                        </div>
-                        <h4 className="font-display font-bold uppercase text-xl text-white group-hover:text-[#ccff00] transition-colors leading-tight">
-                          {item.activity}
-                        </h4>
+                  <div
+                    key={item.slot}
+                    className={`relative flex items-center lg:justify-between pl-14 lg:pl-0 ${
+                      isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                    }`}
+                  >
+                    {/* Card */}
+                    <div className="w-full lg:w-[calc(50%-2.75rem)] group rounded-2xl bg-gradient-to-b from-[#131b24] to-[#080b0f] border border-white/15 hover:border-[#ccff00]/70 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-0.5">
+                      <div className="flex items-center justify-between mb-2">
+                        <span
+                          className={`text-xs font-display font-bold uppercase tracking-widest ${
+                            isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                          }`}
+                        >
+                          0{idx + 1} · {item.slot}
+                        </span>
+                        <Icon className={`w-5 h-5 ${isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'}`} />
                       </div>
+                      <h4 className="font-display font-bold uppercase text-xl text-white group-hover:text-[#ccff00] transition-colors leading-tight mb-1.5">
+                        {item.activity}
+                      </h4>
                       <p className="text-sm text-slate-300 leading-snug">{item.detail}</p>
                     </div>
+
+                    {/* Numbered Node on Continuous Spine */}
+                    <div
+                      className={`absolute left-0 lg:left-1/2 lg:-translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full font-display font-bold text-sm ring-4 ring-black z-10 ${
+                        isLime
+                          ? 'bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.45)]'
+                          : 'bg-[#ff5500] text-white shadow-[0_0_20px_rgba(255,85,0,0.45)]'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </div>
+
+                    {/* Spacer for alternating desktop layout */}
+                    <div className="hidden lg:block lg:w-[calc(50%-2.75rem)]" />
                   </div>
                 );
               })}
-            </div>
-
-            {/* Row 2: Cars 05 -> 07 */}
-            <div className="relative pt-2">
-              <div
-                className="hidden lg:block pointer-events-none absolute top-[60px] left-16 right-16 h-1 bg-white/10 rounded-full"
-                aria-hidden="true"
-              >
-                <div className="h-full w-full bg-gradient-to-r from-[#ccff00] via-[#ff5500] to-[#ccff00] opacity-70 rounded-full" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                {DAILY_ROUTINE.slice(4).map((item, offset) => {
-                  const idx = offset + 4;
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.slot} className="relative flex flex-col items-center">
-                      <div className="hidden lg:flex items-center justify-center w-11 h-11 rounded-full bg-[#ff5500] text-white font-display font-bold text-base ring-4 ring-black shadow-[0_0_20px_rgba(255,85,0,0.5)] mb-4 z-10">
-                        0{idx + 1}
-                      </div>
-                      <div className="w-full flex-1 group rounded-2xl bg-gradient-to-b from-[#131b24] to-[#080b0f] border border-white/15 hover:border-[#ff5500] p-5 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ccff00]">
-                              0{idx + 1} · {item.slot}
-                            </span>
-                            <Icon className="w-5 h-5 text-[#ff5500]" />
-                          </div>
-                          <h4 className="font-display font-bold uppercase text-xl text-white group-hover:text-[#ff5500] transition-colors leading-tight">
-                            {item.activity}
-                          </h4>
-                        </div>
-                        <p className="text-sm text-slate-300 leading-snug">{item.detail}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           </div>
         </div>
@@ -678,6 +680,53 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             <span>Explore Full Stage 2</span>
             <ArrowRight className="w-4 h-4" />
           </a>
+        </div>
+
+        {/* 18-Part Residential Curriculum Grid */}
+        <div className="space-y-8 pt-2">
+          <div className="max-w-3xl space-y-3">
+            <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
+              THE COMPLETE 18-PART RESIDENTIAL CURRICULUM
+            </span>
+            <h3 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-[#000000]">
+              EVERY PILLAR OF{' '}
+              <span className="text-[#ff5500]">STAGE 2 LIFE &amp; TRAINING.</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {RESIDENTIAL_18_ITEMS.map((item) => (
+            <div
+              key={item.num}
+              className="rounded-2xl bg-white border border-black/10 p-6 sm:p-7 space-y-3 shadow-sm hover:border-[#ff5500]/50 transition-colors"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                    {item.tagline}
+                  </p>
+                  <h3 className="font-display font-bold uppercase text-2xl text-[#000000]">
+                    {item.title}
+                  </h3>
+                </div>
+                <span className="font-display font-bold text-4xl text-black/15 tabular-nums leading-none">
+                  {item.num}
+                </span>
+              </div>
+              <p className="text-base text-slate-700 leading-relaxed">{item.desc}</p>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/10">
+                {item.bullets.map((b) => (
+                  <span
+                    key={b}
+                    className="rounded-md bg-[#f3f1eb] px-2.5 py-1 text-xs font-medium text-slate-800"
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          </div>
         </div>
 
         {/* ================================================================= */}

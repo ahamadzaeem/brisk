@@ -1,0 +1,799 @@
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  CheckCircle2,
+  Smartphone,
+  RefreshCw,
+} from 'lucide-react';
+
+const APP_MODULES = {
+  football: {
+    label: 'Football Training',
+    items: [
+      'Individualized technical drills',
+      'Position-specific exercises',
+      'Clear demonstration videos',
+      'Weekly practice objectives',
+    ],
+  },
+  strength: {
+    label: 'Strength & Conditioning',
+    items: [
+      'Customized workout videos',
+      'Correct technique instructions',
+      'Progressive training programmes',
+    ],
+  },
+  nutrition: {
+    label: 'Sports Nutrition',
+    items: [
+      'Individualized nutrition plans',
+      'Two-week meal cycles',
+      'Nutrition guidance based on training requirements',
+    ],
+  },
+} as const;
+
+type AppTabKey = keyof typeof APP_MODULES;
+
+const TWELVE_STEPS = [
+  {
+    num: '01',
+    title: 'PLAYER ENQUIRY',
+    subtitle: 'Start Your Journey',
+    desc: 'The player registers with Brisk and begins the professional development pathway.',
+  },
+  {
+    num: '02',
+    title: 'PLAYER ASSESSMENT',
+    subtitle: 'We Get to Know You',
+    desc: 'Brisk collects the necessary information about the player — including playing experience, position, age, physical profile, goals, strengths, weaknesses and development needs.',
+  },
+  {
+    num: '03',
+    title: 'EXPERT ANALYSIS',
+    subtitle: 'Your Development Blueprint',
+    desc: 'Brisk’s coaching panel analyses the player’s complete profile and develops an individualized pathway based on the player’s current level and long-term objectives.',
+  },
+  {
+    num: '04',
+    title: 'BUILD YOUR EXPERT TEAM',
+    subtitle: 'The Right Experts for Your Development',
+    desc: 'Based on the player’s requirements, Brisk’s coaching panel assigns the appropriate professionals. The team works together under the direction of Brisk’s coaching panel.',
+    bullets: [
+      'Football Coach',
+      'Strength & Conditioning Coach',
+      'Sports Nutritionist',
+      'Sports Physiotherapist',
+      'Professional Footballer Mentor',
+    ],
+  },
+  {
+    num: '05',
+    title: 'PERSONALIZED DEVELOPMENT PLAN',
+    subtitle: 'Everything Built Around You',
+    desc: 'The assigned experts collaborate to create the player’s individualized plan. The complete plan is reviewed by Brisk’s coaching panel before implementation.',
+    bullets: [
+      'Football development plan',
+      'Technical drill programme',
+      'Strength & conditioning programme',
+      'Nutrition plan',
+      'Recovery and injury-prevention strategy',
+    ],
+  },
+  {
+    num: '06',
+    title: 'PROFESSIONAL CONTENT CREATION',
+    subtitle: 'Learn From Professional Footballers',
+    desc: 'Brisk’s team prepares customized training content for the player, including individualized football drill videos demonstrated by professional footballers, with clear instructions on how each exercise should be performed. Customized nutrition and physical-development programmes are also provided.',
+  },
+  {
+    num: '07',
+    title: 'YOUR BRISK APP',
+    subtitle: 'Your Personal Training Hub',
+    desc: 'The player receives exclusive access to the Brisk mobile app. Through the app, the player receives their personalized training programme.',
+    isAppStep: true,
+  },
+  {
+    num: '08',
+    title: 'TRAIN → SUBMIT → ANALYSE → CORRECT',
+    subtitle: 'Your Coach Is Always Watching Your Development',
+    desc: 'Players don’t simply receive drills and train alone. After completing assigned football drills, players submit their practice for review. The assigned football coach analyses the player’s execution, identifies errors and provides corrections and guidance.',
+    loopBadge: 'TRAIN → SUBMIT → ANALYSE → CORRECT → IMPROVE',
+  },
+  {
+    num: '09',
+    title: 'PROGRESSIVE DEVELOPMENT',
+    subtitle: 'Your Programme Evolves With You',
+    desc: 'As the player improves, the programme evolves. The Strength & Conditioning Coach regularly updates the player’s physical programme, while the Sports Nutritionist updates the nutrition plan according to the player’s development and requirements. The football programme is also progressively advanced as the player demonstrates competency.',
+  },
+  {
+    num: '10',
+    title: 'PROFESSIONAL FOOTBALLER MENTORSHIP',
+    subtitle: 'Learn From Someone Who Has Lived the Game',
+    desc: 'Every player is assigned a mentor from the professional football environment. Through live online interactive sessions and selected meet-ups, players receive practical guidance. Learn the game. Learn the profession. Learn from experience.',
+    bullets: [
+      'Professional football',
+      'Training discipline',
+      'Match preparation',
+      'Player lifestyle',
+      'Career development',
+      'The realities of the professional game',
+    ],
+  },
+  {
+    num: '11',
+    title: 'FOOTBALL THEORY & GAME INTELLIGENCE',
+    subtitle: 'Don’t Just Play the Game. Understand it.',
+    desc: 'Once players reach the required stage of development, they gain access to Brisk’s periodic online football theory classes. The objective is to develop players who can think as well as play.',
+    bullets: [
+      'Football Fundamentals',
+      'Football IQ',
+      'Game Understanding',
+      'Tactical Principles',
+      'Positional Understanding',
+      'Decision Making',
+      'Match Analysis',
+      'Team Structure',
+      'Attacking & Defensive Principles',
+      'Professional Football Knowledge',
+    ],
+  },
+  {
+    num: '12',
+    title: 'CONTINUOUS DEVELOPMENT',
+    subtitle: 'The Cycle Never Stops',
+    desc: 'The player’s individual training, assessment, correction, physical development, nutrition, mentorship and football education continue as an integrated development cycle. As the player progresses, the level of training progresses with them.',
+  },
+];
+
+export const RESIDENTIAL_18_ITEMS = [
+  {
+    num: '01',
+    title: 'REGULAR ACADEMIC SCHOOLING',
+    tagline: 'YOUR EDUCATION SHOULD NEVER STOP',
+    desc: 'At Brisk, we believe a young footballer’s education is just as important as their football development. Develop the Footballer. Educate the Person. Prepare for Life. The residential schedule will be structured so that school education and football development work together rather than compete with each other.',
+    bullets: ['Regular school curriculum', 'Classroom learning', 'Mathematics', 'Examinations and assessments', 'Academic progress monitoring', 'Study and homework periods'],
+  },
+  {
+    num: '03',
+    title: 'ACADEMIC PERFORMANCE SUPPORT',
+    tagline: 'Disciplined Footballer, Disciplined Student',
+    desc: 'Brisk’s responsibility doesn’t end at providing access to school. We want players to understand that being a professional footballer also requires discipline away from the pitch.',
+    bullets: ['Study planning', 'Homework', 'Examination preparation', 'Time management', 'Balancing school and football', 'Academic progress monitoring'],
+  },
+  {
+    num: '04',
+    title: 'LIVE THE FOOTBALLER’S LIFESTYLE',
+    tagline: 'Every part of the day contributes to becoming a better footballer.',
+    desc: 'Players live within a structured environment designed around football development.',
+    bullets: ['Professional football training', 'Academic education', 'Strength & conditioning', 'Recovery', 'Sports nutrition', 'Football education', 'Tactical development', 'Match preparation', 'Personal development', 'Rest and recovery', 'Performance monitoring', 'Discipline and lifestyle management'],
+  },
+  {
+    num: '05',
+    title: 'ELITE FOOTBALL TRAINING',
+    tagline: 'Train With Purpose. Train With Progression.',
+    desc: 'Players receive intensive, progressive football training designed according to their age, position, playing level, physical profile, technical ability, tactical understanding and development objectives.',
+    bullets: ['Technical: Ball mastery, first touch, passing, receiving, dribbling, finishing, 1v1 attacking & defending', 'Tactical: Positional play, decision making, game understanding, attacking & defensive principles, transitions, set pieces, match analysis', 'Position-Specific Development tailored to positional demands'],
+  },
+  {
+    num: '06',
+    title: 'PROFESSIONAL STRENGTH & CONDITIONING',
+    tagline: 'Build a Body That Can Handle Professional Football',
+    desc: 'Training loads are progressively managed according to the player’s age, development stage and football demands.',
+    bullets: ['Strength', 'Speed', 'Acceleration', 'Agility', 'Power', 'Mobility', 'Balance', 'Endurance', 'Coordination', 'Football-specific conditioning'],
+  },
+  {
+    num: '07',
+    title: 'SPORTS SCIENCE, RECOVERY & INJURY PREVENTION',
+    tagline: 'Train. Recover. Adapt. Perform.',
+    desc: 'Professional football is not only about training harder. It is about training intelligently.',
+    bullets: ['Recovery', 'Mobility', 'Injury prevention', 'Load management', 'Physical assessment', 'Performance monitoring', 'Sports physiotherapy', 'Sleep and recovery education'],
+  },
+  {
+    num: '08',
+    title: 'INDIVIDUALIZED SPORTS NUTRITION',
+    tagline: 'Fuel Your Performance',
+    desc: 'The objective is to teach players not simply what to eat, but how professional athletes use nutrition to support performance and recovery.',
+    bullets: ['Daily nutrition', 'Training-day nutrition', 'Match-day nutrition', 'Recovery nutrition', 'Hydration', 'Body composition goals', 'Performance requirements'],
+  },
+  {
+    num: '09',
+    title: 'TRAIN WITH PROFESSIONAL COACHES',
+    tagline: 'Don’t just learn football from a textbook. Learn from people who have lived it.',
+    desc: 'Players will have opportunities for training sessions, workshops and interactions with professional coaches and football experts who have excelled in the field.',
+    bullets: ['Professional training standards', 'Tactical thinking', 'Match preparation', 'Player mentality', 'Professional discipline', 'Career development', 'The realities of professional football'],
+  },
+  {
+    num: '10',
+    title: 'INTERACT WITH PROFESSIONAL FOOTBALLERS',
+    tagline: 'BRING THE PROFESSIONAL GAME CLOSER',
+    desc: 'These experiences help young players understand the real demands, lifestyle and mindset of professional football.',
+    bullets: ['Player interaction sessions', 'Mentorship sessions', 'Football discussions', 'Training visits', 'Workshops', 'Career conversations', 'Selected meet-ups'],
+  },
+  {
+    num: '11',
+    title: 'TRAIN ALONGSIDE PROFESSIONAL PLAYERS',
+    tagline: 'SEE THE STANDARD. EXPERIENCE THE INTENSITY.',
+    desc: 'At selected opportunities, Brisk players may have the opportunity to train alongside professional footballers (subject to player eligibility, scheduling and professional-player availability).',
+    bullets: ['Professional training intensity', 'Speed of play', 'Decision-making under pressure', 'Professional standards', 'Training discipline', 'The difference between youth and professional football'],
+  },
+  {
+    num: '12',
+    title: 'PRACTICE MATCHES AGAINST PROFESSIONAL TEAMS',
+    tagline: 'Training prepares you. Competition reveals you. Play. Compete. Adapt. Improve.',
+    desc: 'Where opportunities are available, Brisk will facilitate practice matches and competitive experiences against professional clubs, professional development teams and high-level opposition.',
+    bullets: ['Higher match intensity', 'Faster decision making', 'Physical competition', 'Tactical challenges', 'Match pressure', 'Professional match environments'],
+  },
+  {
+    num: '13',
+    title: 'MATCH ANALYSIS & PERFORMANCE REVIEW',
+    tagline: 'Every match becomes an opportunity to learn.',
+    desc: 'Players receive structured feedback and their individual development plans are adjusted accordingly.',
+    bullets: ['What did you do well?', 'Where did you struggle?', 'What decisions could have been better?', 'What must you improve before the next match?'],
+  },
+  {
+    num: '14',
+    title: 'FOOTBALL IQ & PROFESSIONAL EDUCATION',
+    tagline: 'We don’t just develop players who can play football. We develop players who understand professional football.',
+    desc: 'Players continue their football education off and on the pitch.',
+    bullets: ['Football IQ', 'Tactical analysis', 'Positional understanding', 'Match analysis', 'Decision making', 'Professional behaviour', 'Communication', 'Leadership', 'Mental preparation', 'Media awareness', 'Career planning'],
+  },
+  {
+    num: '15',
+    title: 'PERSONALITY & PROFESSIONAL DEVELOPMENT',
+    tagline: 'Develop the person. Develop the player.',
+    desc: 'Talent alone is not enough. Brisk helps players develop the qualities required to handle the professional environment.',
+    bullets: ['Discipline', 'Confidence', 'Responsibility', 'Leadership', 'Communication', 'Time management', 'Teamwork', 'Professional conduct', 'Resilience', 'Respect'],
+  },
+  {
+    num: '16',
+    title: 'EXPOSURE TO THE FOOTBALL ECOSYSTEM',
+    tagline: 'Understand how professional football actually works beyond the pitch.',
+    desc: 'Players will be introduced to the different components of the professional football world.',
+    bullets: ['Professional clubs', 'Coaches', 'Scouts', 'Football experts', 'Player representatives', 'Agents', 'Performance specialists', 'Football organizations'],
+  },
+];
+
+function FootballTacticalCanvasBg() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId = 0;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // 4-3-3 tactical formation normalized coordinates (0..1)
+    const formation = [
+      { x: 0.1, y: 0.5 },
+      { x: 0.25, y: 0.2 },
+      { x: 0.23, y: 0.4 },
+      { x: 0.23, y: 0.6 },
+      { x: 0.25, y: 0.8 },
+      { x: 0.48, y: 0.3 },
+      { x: 0.45, y: 0.5 },
+      { x: 0.48, y: 0.7 },
+      { x: 0.75, y: 0.22 },
+      { x: 0.8, y: 0.5 },
+      { x: 0.75, y: 0.78 },
+    ].map((p, i) => ({
+      ...p,
+      phase: i * 0.7,
+    }));
+
+    const passSequence = [0, 2, 6, 5, 8, 9, 10, 7, 6, 3, 1, 5, 9];
+    let passIdx = 0;
+    let progress = 0;
+
+    const draw = (time: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Pitch lines
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.08)';
+      ctx.lineWidth = 1.5;
+      const pad = 40;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+      // Halfway line & center circle
+      ctx.beginPath();
+      ctx.moveTo(w / 2, pad);
+      ctx.lineTo(w / 2, h - pad);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.12, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Penalty boxes
+      const boxW = Math.min(160, w * 0.14);
+      const boxH = Math.min(320, h * 0.4);
+      ctx.strokeRect(pad, h / 2 - boxH / 2, boxW, boxH);
+      ctx.strokeRect(w - pad - boxW, h / 2 - boxH / 2, boxW, boxH);
+
+      // Update & draw players
+      const pts = formation.map((p) => ({
+        x: p.x * w + Math.sin(time * 0.001 + p.phase) * 14,
+        y: p.y * h + Math.cos(time * 0.0012 + p.phase) * 12,
+      }));
+
+      pts.forEach((pt, idx) => {
+        ctx.fillStyle = idx === 0 ? 'rgba(255, 85, 0, 0.35)' : 'rgba(204, 255, 0, 0.25)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = idx === 0 ? 'rgba(255, 85, 0, 0.5)' : 'rgba(204, 255, 0, 0.4)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Animate ball passing along sequence
+      progress += 0.015;
+      if (progress >= 1) {
+        progress = 0;
+        passIdx = (passIdx + 1) % passSequence.length;
+      }
+
+      const fromPt = pts[passSequence[passIdx]];
+      const toPt = pts[passSequence[(passIdx + 1) % passSequence.length]];
+
+      // Dashed pass line
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(255, 85, 0, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.lineTo(toPt.x, toPt.y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Moving football
+      const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
+      const by = fromPt.y + (toPt.y - fromPt.y) * progress;
+
+      ctx.fillStyle = '#ccff00';
+      ctx.shadowColor = '#ccff00';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(bx, by, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+      aria-hidden="true"
+    />
+  );
+}
+
+export function Stage1FullModel() {
+  const [appTab, setAppTab] = useState<AppTabKey>('football');
+
+  return (
+    <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10">
+      <FootballTacticalCanvasBg />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        <div className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#ff5500]">
+            // COMPLETE STAGE 1 BREAKDOWN
+          </p>
+          <h2 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white">
+            THE BRISK ONLINE PLAYER{' '}
+            <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {TWELVE_STEPS.map((st) => (
+            <div
+              key={st.num}
+              className="rounded-2xl bg-[#0a1017] border border-white/15 hover:border-[#ccff00]/60 p-6 sm:p-7 transition-all"
+            >
+              <div className="flex items-start justify-between gap-4 mb-3">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff5500]">
+                    STEP {st.num} · {st.subtitle}
+                  </span>
+                  <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white mt-0.5">
+                    {st.title}
+                  </h3>
+                </div>
+                <span className="font-display font-bold text-4xl text-[#ccff00]/80 tabular-nums leading-none">
+                  {st.num}
+                </span>
+              </div>
+              <p className="text-base text-slate-200 leading-relaxed">{st.desc}</p>
+
+              {st.bullets && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {st.bullets.map((b) => (
+                    <span
+                      key={b}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] border border-white/12 px-3 py-1 text-xs sm:text-sm text-slate-100"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
+                      <span>{b}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {st.loopBadge && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#ccff00]/12 border border-[#ccff00]/40 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00]">
+                  <RefreshCw className="w-4 h-4" />
+                  <span>{st.loopBadge}</span>
+                </div>
+              )}
+
+              {st.isAppStep && (
+                <div className="mt-5 rounded-xl bg-black/75 border border-white/15 p-4 space-y-3">
+                  <div className="flex flex-wrap gap-2">
+                    {(Object.keys(APP_MODULES) as AppTabKey[]).map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setAppTab(key)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-display font-bold uppercase tracking-wider cursor-pointer ${
+                          appTab === key
+                            ? 'bg-[#ccff00] text-black'
+                            : 'bg-white/[0.06] text-slate-200 hover:bg-white/15'
+                        }`}
+                      >
+                        <Smartphone className="w-3.5 h-3.5" />
+                        <span>{APP_MODULES[key].label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {APP_MODULES[appTab].items.map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-sm text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-[#ccff00] flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Stage2FullCurriculum() {
+  return (
+    <section className="py-16 sm:py-24 bg-[#f3f1eb] text-[#000000] border-t border-black/10">
+      <div className="container mx-auto px-4 max-w-7xl space-y-12">
+        <div className="max-w-3xl space-y-4">
+          <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
+            THE COMPLETE 18-PART RESIDENTIAL CURRICULUM
+          </span>
+          <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl text-[#000000]">
+            EVERY PILLAR OF{' '}
+            <span className="text-[#ff5500]">STAGE 2 LIFE & TRAINING.</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {RESIDENTIAL_18_ITEMS.map((item) => (
+            <div
+              key={item.num}
+              className="rounded-2xl bg-white border border-black/10 p-6 sm:p-7 space-y-3 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                    {item.tagline}
+                  </p>
+                  <h3 className="font-display font-bold uppercase text-2xl text-[#000000]">
+                    {item.title}
+                  </h3>
+                </div>
+                <span className="font-display font-bold text-4xl text-black/15 tabular-nums leading-none">
+                  {item.num}
+                </span>
+              </div>
+              <p className="text-base text-slate-700 leading-relaxed">{item.desc}</p>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/10">
+                {item.bullets.map((b) => (
+                  <span
+                    key={b}
+                    className="rounded-md bg-[#f3f1eb] px-2.5 py-1 text-xs font-medium text-slate-800"
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const STAGE_3_FULL_PILLARS = [
+  {
+    num: '01',
+    title: 'PLAYER READINESS ASSESSMENT',
+    tagline: 'Right Opportunity at the Right Stage',
+    intro:
+      'Before a player enters the professional pathway, Brisk conducts a comprehensive assessment of their readiness. The assessment can consider:',
+    bullets: [
+      'Technical ability',
+      'Tactical understanding',
+      'Football IQ',
+      'Position-specific ability',
+      'Physical performance',
+      'Match performance',
+      'Mental readiness',
+      'Professional behaviour',
+      'Training discipline',
+      'Development trajectory',
+    ],
+    closing:
+      'The objective is not simply to send a player to a trial. The objective is to identify the right opportunity at the right stage of the player’s development.',
+  },
+  {
+    num: '02',
+    title: 'EXCLUSIVE BRISK TRIALS',
+    tagline: 'A TRIAL ENVIRONMENT CREATED FOR BRISK ATHLETES',
+    badge: 'BRISK ATHLETES ONLY',
+    intro:
+      'One of the defining features of Stage 3 is Brisk’s exclusive trial pathway. These scouting events are designed specifically for eligible Brisk athletes who have successfully progressed through the Brisk development pathway.',
+    bullets: [
+      'No outside athletes participate in Brisk-exclusive trials',
+      'Participating clubs & scouts evaluate a concentrated group of Brisk-developed players',
+    ],
+    closing:
+      'This allows participating clubs and scouts to evaluate a concentrated group of players who have already undergone Brisk’s structured development process.',
+  },
+  {
+    num: '03',
+    title: 'INDIA’S TOP-TIER CLUB EXPOSURE',
+    tagline: 'BRING THE CLUBS TO THE PLAYERS',
+    intro:
+      'Brisk will seek to organize exclusive scouting and trial opportunities where top-tier Indian professional clubs can evaluate eligible Brisk athletes. Potential opportunities may include:',
+    bullets: [
+      'Club scouting days',
+      'Exclusive trials',
+      'Player assessments',
+      'Position-specific evaluations',
+      'Training sessions',
+      'Practice matches',
+      'Club-coach assessments',
+    ],
+    closing: 'The objective is to create a direct bridge between: BRISK ATHLETE → PROFESSIONAL CLUB',
+  },
+  {
+    num: '04',
+    title: 'INTERNATIONAL CLUB EXPOSURE',
+    tagline: 'BEYOND INDIA',
+    intro:
+      'Brisk’s professional pathway is not limited to India. Where partnerships and opportunities are available, Brisk will seek to provide eligible athletes with exposure to selected professional clubs and football organizations internationally. Potential opportunities can include:',
+    bullets: [
+      'International trials',
+      'Club assessment programmes',
+      'Overseas training opportunities',
+      'International showcases',
+      'Development camps',
+      'Professional club environments',
+      'Exposure to international coaches and scouts',
+    ],
+    closing: 'YOUR DEVELOPMENT MAY BEGIN IN INDIA. YOUR OPPORTUNITIES DON’T HAVE TO END THERE.',
+  },
+  {
+    num: '05',
+    title: 'PROFESSIONAL CLUB TRANSITION SUPPORT',
+    tagline: 'GETTING SELECTED IS ONLY THE BEGINNING',
+    intro:
+      'Moving from an academy environment into professional football can be a major transition. Brisk can continue supporting the athlete through this stage, where appropriate and with the player’s club. Support may include:',
+    bullets: [
+      'Transition planning',
+      'Communication support',
+      'Understanding the new environment',
+      'Training adaptation',
+      'Lifestyle guidance',
+      'Nutrition support',
+      'Strength & conditioning support',
+      'Recovery guidance',
+      'Mental-performance support',
+      'Academic/career planning',
+    ],
+    closing:
+      'We don’t want to simply help a player enter a club. We want to help them adapt, develop and succeed there.',
+  },
+  {
+    num: '06',
+    title: 'BRISK ATHLETE PERFORMANCE SUPPORT',
+    tagline: 'Ongoing S&C, Nutrition & Lifestyle',
+    intro:
+      'Once a player enters professional football, their development does not stop. Where appropriate and permitted by the player’s club, Brisk can continue providing or coordinating additional support in areas such as:',
+    subGroups: [
+      {
+        label: 'Strength & Conditioning',
+        items: [
+          'Individualized gym programming',
+          'Strength development',
+          'Speed and acceleration',
+          'Mobility',
+          'Conditioning',
+          'Recovery protocols',
+          'Injury-risk reduction',
+          'Training-load management in coordination with the club',
+        ],
+      },
+      {
+        label: 'Nutrition & Lifestyle',
+        items: [
+          'Individual nutrition planning',
+          'Training-day nutrition',
+          'Match-day nutrition',
+          'Recovery nutrition',
+          'Hydration',
+          'Sleep habits',
+          'Travel nutrition',
+          'Body-composition management',
+        ],
+      },
+    ],
+    closing: '',
+  },
+  {
+    num: '07',
+    title: 'SPORTS PSYCHOLOGY & MENTAL PERFORMANCE',
+    tagline: 'THE PROFESSIONAL GAME IS AS MUCH MENTAL AS PHYSICAL',
+    intro:
+      'The transition into professional football can bring new pressures. Brisk can help athletes access appropriate mental-performance support for:',
+    bullets: [
+      'Confidence',
+      'Performance pressure',
+      'Competition for positions',
+      'Selection and non-selection',
+      'Match anxiety',
+      'Handling criticism',
+      'Resilience',
+      'Maintaining focus',
+      'Managing setbacks',
+      'Professional discipline',
+    ],
+    closing: 'Build the mind that can handle the level.',
+  },
+  {
+    num: '08',
+    title: 'CONTINUING FOOTBALL DEVELOPMENT',
+    tagline: 'BECOMING A PROFESSIONAL IS NOT THE FINISH LINE',
+    intro:
+      'After entering professional football, Brisk can continue helping athletes identify areas for development. The player’s pathway may continue through:',
+    bullets: ['Technical Development', 'Tactical Development', 'Physical Development'],
+    closing: 'Technical Development ↓ Tactical Development ↓ Physical Development',
+  },
+];
+
+export function Stage3FullPathway() {
+  return (
+    <section className="py-16 sm:py-24 bg-[#000000] text-white border-t border-white/10">
+      <div className="container mx-auto px-4 max-w-7xl space-y-12">
+        <div className="max-w-3xl space-y-4">
+          <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
+            THE BRISK PROFESSIONAL PATHWAY · ALL 8 PILLARS
+          </span>
+          <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl text-white">
+            FROM DEVELOPMENT TO{' '}
+            <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
+          </h2>
+          <p className="text-base sm:text-lg text-white/75 leading-relaxed">
+            Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the beginning
+            of the next chapter. And Brisk’s relationship with the player doesn’t have to end when
+            the player signs — we aim to continue supporting our athletes as they progress through
+            professional football.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {STAGE_3_FULL_PILLARS.map((pillar) => (
+            <div
+              key={pillar.num}
+              className="rounded-2xl bg-[#0d1117] border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-4 hover:border-[#ccff00]/50 transition-colors"
+            >
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                      {pillar.tagline}
+                    </p>
+                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <span className="font-display font-bold text-4xl text-[#ccff00]/30 tabular-nums leading-none">
+                    {pillar.num}
+                  </span>
+                </div>
+
+                {pillar.badge && (
+                  <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-[11px] px-3 py-1">
+                    {pillar.badge}
+                  </span>
+                )}
+
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">{pillar.intro}</p>
+
+                {pillar.bullets && (
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                    {pillar.bullets.map((b) => (
+                      <span
+                        key={b}
+                        className="rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90"
+                      >
+                        {b}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {pillar.subGroups && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+                    {pillar.subGroups.map((sg) => (
+                      <div key={sg.label} className="space-y-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#ccff00]">
+                          {sg.label}
+                        </p>
+                        <ul className="space-y-1">
+                          {sg.items.map((item) => (
+                            <li key={item} className="text-xs text-white/80 flex items-start gap-1.5">
+                              <span className="text-[#ff5500] mt-0.5">•</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {pillar.closing && (
+                <p className="text-xs sm:text-sm font-semibold text-[#ccff00] pt-3 border-t border-white/10">
+                  {pillar.closing}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+

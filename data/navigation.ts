@@ -12,7 +12,7 @@ export interface FooterColumn {
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Stages', href: '/stages' },
+  { label: 'The Journey', href: '/journey' },
   { label: 'People', href: '/people' },
   { label: 'The Pathway', href: '/#the-pathway' },
   { label: 'Facilities', href: '/#residential-development' },

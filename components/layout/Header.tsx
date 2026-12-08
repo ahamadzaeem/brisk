@@ -1,143 +1,204 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Menu, Play, ArrowUpRight, X } from 'lucide-react';
-import { NAV_LINKS } from '@/data/navigation';
+import gsap from 'gsap';
+import { ArrowUpRight, X } from 'lucide-react';
 
 interface HeaderProps {
   onOpenEnquiry: () => void;
 }
 
+const DRAWER_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'About Brisk', href: '/about' },
+  { label: 'Our Three Stage Pathway', href: '/journey' },
+  { label: 'People Behind Brisk', href: '/people' },
+  { label: 'Our Community', href: '/#beyond' },
+  { label: 'Testimonials', href: '/#stories' },
+  { label: 'Contact', href: '/#footer' },
+];
+
 export function Header({ onOpenEnquiry }: HeaderProps) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (!menuOpen) return;
+    const ctx = gsap.context(() => {
+      if (backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.35, ease: 'power2.out' }
+        );
+      }
+      if (panelRef.current) {
+        gsap.fromTo(
+          panelRef.current,
+          { x: '100%' },
+          { x: '0%', duration: 0.45, ease: 'power3.out' }
+        );
+      }
+      gsap.fromTo(
+        '.drawer-nav-item',
+        { x: 28, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, stagger: 0.055, delay: 0.15, ease: 'power3.out' }
+      );
+    });
+    return () => ctx.revert();
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    if (!panelRef.current || !backdropRef.current) {
+      setMenuOpen(false);
+      return;
+    }
+    gsap.to(backdropRef.current, { opacity: 0, duration: 0.25, ease: 'power2.in' });
+    gsap.to(panelRef.current, {
+      x: '100%',
+      duration: 0.32,
+      ease: 'power3.in',
+      onComplete: () => setMenuOpen(false),
+    });
+  };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent py-4 transition-all duration-300">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-        {/* Brand */}
-        <Link href="#home" className="flex items-center gap-3.5">
-          <div className="relative h-14 w-[145px] sm:h-16 sm:w-[175px] md:h-[72px] md:w-[195px] flex-shrink-0">
-            <Image
-              src="/images/brisk-logo.png"
-              alt="BRISK Pro Football Mastery"
-              fill
-              priority
-              sizes="195px"
-              className="object-contain object-left"
-            />
-          </div>
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent py-4 transition-all duration-300">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+          {/* Brand */}
+          <Link href="/" className="flex items-center gap-3.5">
+            <div className="relative h-14 w-[145px] sm:h-16 sm:w-[175px] md:h-[72px] md:w-[195px] flex-shrink-0">
+              <Image
+                src="/images/brisk-logo.png"
+                alt="BRISK Pro Football Mastery"
+                fill
+                priority
+                sizes="195px"
+                className="object-contain object-left"
+              />
+            </div>
 
-          <div className="hidden sm:block h-7 w-px bg-white/15" aria-hidden="true" />
+            <div className="hidden sm:block h-7 w-px bg-white/15" aria-hidden="true" />
 
-          <div className="hidden sm:flex flex-col text-[9px] leading-tight tracking-[0.14em] text-slate-300 uppercase font-medium">
-            <span>PLAYER DEVELOPMENT</span>
-            <span>CAREER PATHWAY</span>
-          </div>
-        </Link>
-
-        {/* Desktop Pill Nav */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1.5 bg-[#0b1521]/85 border border-white/15 rounded-full px-5 py-2 backdrop-blur-md"
-        >
-          {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href === '/'
-                ? pathname === '/'
-                : !item.href.startsWith('/#') && pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {isActive && <span className="w-2 h-2 rounded-full bg-[#ff5500]" />}
-                <span>{item.label}</span>
-                {item.hasDropdown && <ChevronDown className="w-3.5 h-3.5 opacity-70" />}
-                {isActive && (
-                  <span className="absolute bottom-0.5 left-4 right-4 h-[2px] bg-[#ccff00] rounded-full" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="#stories"
-            className="flex items-center gap-2 text-xs font-medium text-slate-200 hover:text-white transition-colors"
-          >
-            <span className="w-7 h-7 rounded-full border border-white/35 flex items-center justify-center">
-              <Play className="w-3 h-3 fill-white ml-0.5" />
-            </span>
-            <span>Watch Our Story</span>
+            <div className="hidden sm:flex flex-col text-[9px] leading-tight tracking-[0.14em] text-slate-300 uppercase font-medium">
+              <span>PLAYER DEVELOPMENT</span>
+              <span>CAREER PATHWAY</span>
+            </div>
           </Link>
 
-          <button
-            type="button"
-            onClick={onOpenEnquiry}
-            className="inline-flex items-center gap-1.5 bg-[#ccff00] hover:bg-[#d9ff3d] text-[#000000] font-display font-bold uppercase text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer transition-all shadow-[0_0_20px_rgba(204,255,0,0.35)] hover:-translate-y-0.5"
-          >
-            <span>Apply Now</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden p-2 rounded-lg border border-white/15 text-white cursor-pointer"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-[#000000]/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 space-y-2">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2 text-sm font-medium text-slate-200 hover:text-[#ccff00]"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="pt-3 flex items-center gap-3">
+          {/* Right Corner: Apply CTA + 3-Line Menu Trigger */}
+          <div className="flex items-center gap-3 sm:gap-4">
             <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenEnquiry();
-              }}
-              className="inline-flex items-center gap-1.5 bg-[#ccff00] text-[#000000] font-display font-bold uppercase text-sm px-5 py-2.5 rounded-full cursor-pointer"
+              onClick={onOpenEnquiry}
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#ccff00] hover:bg-[#ff5500] text-[#000000] hover:text-white font-display font-bold uppercase text-xs px-5 py-2.5 rounded-full transition-colors"
             >
               <span>Apply Now</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="group w-12 h-12 rounded-full bg-[#0b1521]/90 border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer"
+            >
+              <span className="w-5 h-0.5 bg-white group-hover:bg-[#ccff00] transition-all" />
+              <span className="w-5 h-0.5 bg-white group-hover:bg-[#ccff00] transition-all" />
+              <span className="w-3.5 h-0.5 bg-[#ff5500] self-end mr-3.5 group-hover:w-5 transition-all" />
             </button>
           </div>
         </div>
+      </header>
+
+      {/* Half-Page Right-to-Left GSAP Side Panel */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-[100] flex justify-end">
+          {/* Backdrop */}
+          <div
+            ref={backdropRef}
+            onClick={closeMenu}
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            aria-hidden="true"
+          />
+
+          {/* Side Panel (~half page on desktop) */}
+          <aside
+            ref={panelRef}
+            aria-label="Site Navigation"
+            className="relative z-10 w-full sm:w-[480px] lg:w-[46vw] max-w-[640px] h-full bg-[#05080d] border-l border-white/15 text-white flex flex-col justify-between p-7 sm:p-10 lg:p-12 overflow-y-auto shadow-2xl"
+          >
+            {/* Top Bar */}
+            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+              <span className="font-display font-bold uppercase tracking-[0.22em] text-xs text-[#ccff00]">
+                BRISK NAVIGATION
+              </span>
+              <button
+                type="button"
+                onClick={closeMenu}
+                aria-label="Close navigation menu"
+                className="w-10 h-10 rounded-full border border-white/20 hover:border-[#ff5500] hover:text-[#ff5500] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="py-8 flex flex-col gap-3">
+              {DRAWER_LINKS.map((item, idx) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : !item.href.startsWith('/#') && pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className={`drawer-nav-item group flex items-center justify-between py-3 border-b border-white/8 transition-colors ${
+                      isActive ? 'text-[#ccff00]' : 'text-white hover:text-[#ccff00]'
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-display font-bold text-sm text-[#ff5500] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-tight">
+                        {item.label}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Bottom CTA */}
+            <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
+                From Potential to Professional
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  onOpenEnquiry();
+                }}
+                className="inline-flex items-center justify-center gap-2 bg-[#ccff00] hover:bg-[#ff5500] text-[#000000] hover:text-white font-display font-bold uppercase text-xs px-6 py-3 rounded-full transition-colors cursor-pointer"
+              >
+                <span>Apply Now</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </aside>
+        </div>
       )}
-    </header>
+    </>
   );
 }
-
