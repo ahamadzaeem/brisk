@@ -157,6 +157,21 @@ export const RESIDENTIAL_18_ITEMS = [
     bullets: ['Regular school curriculum', 'Classroom learning', 'Mathematics', 'Examinations and assessments', 'Academic progress monitoring', 'Study and homework periods'],
   },
   {
+    num: '02',
+    title: 'A BALANCED DAILY ROUTINE',
+    tagline: 'Structured Around the Athlete-Student Lifestyle',
+    desc: 'The Brisk environment is structured around a balanced athlete-student lifestyle. The exact timetable naturally varies according to age group, school schedule, training load, competition calendar and player requirements.',
+    bullets: [
+      'Morning: Academic Schooling',
+      'Afternoon: Football Training / Technical Development',
+      'Later Session: Strength & Conditioning / Individual Development',
+      'Recovery: Nutrition + Recovery + Physiotherapy',
+      'Evening: Study / Homework / Academic Support',
+      'Football Education: Football IQ / Tactical Education / Match Analysis',
+      'Night: Recovery & Sleep',
+    ],
+  },
+  {
     num: '03',
     title: 'ACADEMIC PERFORMANCE SUPPORT',
     tagline: 'Disciplined Footballer, Disciplined Student',
