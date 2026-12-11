@@ -269,6 +269,31 @@ export const RESIDENTIAL_18_ITEMS = [
     desc: 'Players will be introduced to the different components of the professional football world.',
     bullets: ['Professional clubs', 'Coaches', 'Scouts', 'Football experts', 'Player representatives', 'Agents', 'Performance specialists', 'Football organizations'],
   },
+  {
+    num: '17',
+    title: 'EXCLUSIVE TRIAL OPPORTUNITIES',
+    tagline: 'YOUR NEXT OPPORTUNITY COULD BE CLOSER THAN YOU THINK.',
+    desc: 'At the appropriate stage of development, Brisk will work to provide eligible students with exclusive trial opportunities with selected football clubs in India and internationally. Trial opportunities are subject to player performance, age eligibility, club requirements, availability and selection. Brisk does not guarantee professional contracts or selection.',
+    bullets: [
+      'INDIA: Trials and assessment opportunities with selected professional and high-level football clubs and development environments',
+      'BEYOND INDIA: Consideration for trial opportunities with clubs and football environments outside India where suitable partnerships exist',
+      'FROM DEVELOPMENT → EXPOSURE → OPPORTUNITY',
+      'Train at Brisk. Develop at Brisk. Compete at Brisk. Get exposed to the football world. Earn your opportunity.',
+    ],
+  },
+  {
+    num: '18',
+    title: 'THE BRISK PERFORMANCE REVIEW',
+    tagline: 'Continuous 7-Dimension Monitoring',
+    desc: 'Throughout the residential programme, each player’s development is continuously monitored across Technical, Tactical, Physical, Mental, Nutritional, Match Performance, and Professional Development.',
+    bullets: [
+      'What the player has achieved',
+      'What needs improvement',
+      'Whether the player is ready for the next level',
+      'Which opportunities are appropriate',
+      'What the next development phase should be',
+    ],
+  },
 ];
 
 function FootballTacticalCanvasBg() {
