@@ -29,8 +29,33 @@ export default function JourneyPage() {
         <JourneyToStageOneBridge />
 
         {/* Stage 1 Core + Complete 12-Step Model */}
-        <OnlineDevelopment onOpenEnquiry={() => setEnquiryOpen(true)} />
-        <Stage1FullModel />
+        <OnlineDevelopment
+          onOpenEnquiry={() => setEnquiryOpen(true)}
+          afterIntroSlot={<Stage1FullModel />}
+        />
+
+        {/* Stage 1 Join CTA Banner (above Foundation of the Journey) */}
+        <section className="bg-[#000000] py-8">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="rounded-3xl bg-[#0b1118] border border-white/15 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="space-y-1.5">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                  // START STAGE 1 TODAY
+                </p>
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
+                  READY TO BUILD YOUR FOUNDATION?{' '}
+                  <span className="text-[#ccff00]">JOIN THE BRISK ONLINE PROGRAMME.</span>
+                </h3>
+              </div>
+              <a
+                href="/#footer"
+                className="inline-flex items-center gap-2 bg-[#ccff00] hover:bg-[#ff5500] text-[#000000] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-all flex-shrink-0"
+              >
+                <span>JOIN STAGE 1 PROGRAMME ↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* Stage 1 -> Stage 2 Animated Football Bridge */}
         <StageOneToTwoBridge />

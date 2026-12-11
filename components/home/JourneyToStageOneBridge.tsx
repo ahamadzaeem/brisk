@@ -69,8 +69,8 @@ export function JourneyToStageOneBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-5">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-xs tracking-[0.2em] px-4 py-1.5 shadow-[0_0_24px_rgba(204,255,0,0.4)]">
-          <Sparkles className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-7 py-3 shadow-[0_0_28px_rgba(204,255,0,0.45)]">
+          <Sparkles className="w-5 h-5" />
           <span>KICKOFF · STAGE 01 BEGINS</span>
         </div>
 

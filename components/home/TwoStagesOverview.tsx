@@ -384,9 +384,9 @@ export function TwoStagesOverview() {
         {/* Header: KNOW YOUR BRISK PRO FOOTBALL MASTERY JOURNEY */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.05] border border-white/15 px-4 py-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse" />
-              <span className="text-xs font-semibold tracking-[0.22em] uppercase text-[#ccff00]">
+            <div className="inline-flex items-center gap-3 rounded-full bg-white/[0.06] border border-white/20 px-6 py-2.5">
+              <span className="w-3 h-3 rounded-full bg-[#ccff00] animate-pulse" />
+              <span className="text-sm sm:text-base font-bold tracking-[0.22em] uppercase text-[#ccff00]">
                 THE THREE-STAGE PATHWAY
               </span>
             </div>

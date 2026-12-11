@@ -16,6 +16,7 @@ const DRAWER_LINKS = [
   { label: 'About Brisk', href: '/about' },
   { label: 'Our Three Stage Pathway', href: '/journey' },
   { label: 'People Behind Brisk', href: '/people' },
+  { label: 'Learn From Real Players', href: '/learn-from-real-players' },
   { label: 'Our Community', href: '/#beyond' },
   { label: 'Testimonials', href: '/#stories' },
   { label: 'Contact', href: '/#footer' },

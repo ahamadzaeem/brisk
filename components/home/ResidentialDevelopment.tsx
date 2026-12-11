@@ -498,16 +498,18 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
             <div className="lg:col-span-5 space-y-4">
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
-                Stage 1 is designed to build the player’s foundation through{' '}
+                <span className="font-bold text-[#ff5500]">Stage 1</span> is designed to build the
+                player’s foundation through{' '}
                 <strong className="text-[#000000]">
                   personalized, structured and professionally supervised development.
                 </strong>
               </p>
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
+                <span className="font-bold text-[#ff5500]">Stage 2</span> takes the player into a
+                complete development environment{' '}
                 <strong className="text-[#000000]">
-                  Stage 2 takes the player into a complete development environment — combining
-                  professional football training, regular academic schooling, sports science,
-                  personal development and exposure to the professional football world.
+                  — combining professional football training, regular academic schooling, sports
+                  science, personal development and exposure to the professional football world.
                 </strong>
               </p>
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
@@ -547,26 +549,27 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </div>
           </div>
 
-          {/* 10 Interconnected Pillars — Architectural Bento Grid */}
+          {/* 10 Interconnected Pillars — Architectural Bento Grid (No Numbering) */}
           <div className="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-                // 10 INTERCONNECTED PILLARS
-              </p>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                THE COMPLETE RESIDENTIAL ECOSYSTEM
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                  // THE COMPLETE RESIDENTIAL ECOSYSTEM
+                </p>
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
+                  THE RESIDENTIAL PROGRAMME IS BUILT AROUND{' '}
+                  <span className="text-[#ff5500]">INTERCONNECTED PILLARS.</span>
+                </h3>
+              </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {TEN_MODEL_PILLARS.map((p, i) => (
+              {TEN_MODEL_PILLARS.map((p) => (
                 <div
                   key={p}
-                  className="group relative rounded-2xl bg-[#f3f1eb] hover:bg-[#000000] border border-black/8 hover:border-[#ccff00]/60 p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[112px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group relative rounded-2xl bg-[#f3f1eb] hover:bg-[#000000] border border-black/8 hover:border-[#ccff00]/60 p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[96px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-display font-bold text-2xl sm:text-3xl text-[#ff5500] group-hover:text-[#ccff00] tabular-nums leading-none transition-colors">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
+                    <span className="h-1.5 w-6 rounded-full bg-[#ff5500] group-hover:bg-[#ccff00] transition-colors" />
                     <span className="h-2 w-2 rounded-full bg-black/15 group-hover:bg-[#ccff00] transition-colors" />
                   </div>
                   <span className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug text-[#000000] group-hover:text-white transition-colors">
@@ -694,38 +697,50 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {RESIDENTIAL_18_ITEMS.map((item) => (
-            <div
-              key={item.num}
-              className="rounded-2xl bg-white border border-black/10 p-6 sm:p-7 space-y-3 shadow-sm hover:border-[#ff5500]/50 transition-colors"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
-                    {item.tagline}
-                  </p>
-                  <h3 className="font-display font-bold uppercase text-2xl text-[#000000]">
-                    {item.title}
-                  </h3>
+          <div className="divide-y divide-black/10 border-t border-b border-black/10">
+            {RESIDENTIAL_18_ITEMS.map((item, idx) => (
+              <div
+                key={item.num}
+                className={`py-10 sm:py-12 px-4 sm:px-8 rounded-2xl transition-colors ${
+                  idx % 2 === 0 ? 'bg-white/80' : 'bg-[#f3f1eb]'
+                }`}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Left: Number, Tagline, Title & Full Description */}
+                  <div className="lg:col-span-6 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display font-bold text-3xl sm:text-4xl text-[#ff5500] tabular-nums leading-none">
+                        {item.num}
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff5500]">
+                        {item.tagline}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-base sm:text-lg text-slate-800 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  {/* Right: Full Structured Points */}
+                  <div className="lg:col-span-6">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {item.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-start gap-2.5 text-sm sm:text-base text-slate-800 bg-white/90 border border-black/8 rounded-xl px-4 py-2.5"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ff5500] flex-shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <span className="font-display font-bold text-4xl text-black/15 tabular-nums leading-none">
-                  {item.num}
-                </span>
               </div>
-              <p className="text-base text-slate-700 leading-relaxed">{item.desc}</p>
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/10">
-                {item.bullets.map((b) => (
-                  <span
-                    key={b}
-                    className="rounded-md bg-[#f3f1eb] px-2.5 py-1 text-xs font-medium text-slate-800"
-                  >
-                    {b}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+            ))}
           </div>
         </div>
 

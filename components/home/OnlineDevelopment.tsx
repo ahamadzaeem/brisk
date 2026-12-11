@@ -22,6 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface OnlineDevelopmentProps {
   onOpenEnquiry: () => void;
+  afterIntroSlot?: React.ReactNode;
 }
 
 const STAGE_ONE_HELPS = [
@@ -259,7 +260,7 @@ const WHY_PRO_REASONS = [
   },
 ];
 
-export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
+export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevelopmentProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeOutcome, setActiveOutcome] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
@@ -422,12 +423,12 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
         <div className="space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[#ff5500] font-black text-2xl leading-none">//</span>
-                <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base px-4 py-1.5 rounded-md tracking-wider shadow-[0_0_20px_rgba(255,85,0,0.4)]">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <span className="text-[#ff5500] font-black text-3xl leading-none">//</span>
+                <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-xl px-5 py-2 rounded-md tracking-wider shadow-[0_0_24px_rgba(255,85,0,0.45)]">
                   STAGE 01
                 </span>
-                <span className="font-display font-bold tracking-[0.2em] text-sm sm:text-base uppercase text-[#ccff00]">
+                <span className="font-display font-bold tracking-[0.2em] text-lg sm:text-xl uppercase text-[#ccff00]">
                   BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
                 </span>
               </div>
@@ -487,7 +488,7 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
           <div className="relative rounded-3xl bg-gradient-to-br from-[#0e1620]/90 via-[#080d14]/95 to-[#000000] border border-white/15 p-6 sm:p-8 lg:p-10 space-y-7 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff5500]">
+                <p className="text-base sm:text-lg font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                   // TRAINING WITH PURPOSE
                 </p>
                 <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white leading-tight">
@@ -499,141 +500,10 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
               </div>
             </div>
 
-            <div className="space-y-4">
-              {/* Top Connected Milestone Track (Desktop) */}
-              <div className="hidden lg:grid grid-cols-6 gap-3.5 items-center relative px-4">
-                <div
-                  className="absolute left-12 right-12 top-1/2 -translate-y-1/2 h-[3px] bg-white/15 rounded-full"
-                  aria-hidden="true"
-                >
-                  <div className="h-full w-full bg-gradient-to-r from-[#ff5500] via-[#ccff00] to-[#ff5500] opacity-75 rounded-full" />
-                </div>
-                {CORE_CYCLE.map((step, i) => (
-                  <div key={`${step}-node`} className="relative z-10 flex flex-col items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-[#ccff00] text-black font-display font-bold text-lg flex items-center justify-center ring-4 ring-[#080d14] shadow-[0_0_22px_rgba(204,255,0,0.55)]">
-                      0{i + 1}
-                    </span>
-                    <span className="w-[2px] h-4 bg-gradient-to-b from-[#ccff00] to-transparent" aria-hidden="true" />
-                  </div>
-                ))}
-              </div>
-
-              {/* 6 Step Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                {CORE_CYCLE.map((step, i) => (
-                  <div
-                    key={step}
-                    className="group relative rounded-2xl bg-gradient-to-b from-[#111923] to-[#070a0e] border border-white/15 hover:border-[#ccff00] p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-2.5 transition-all duration-300 hover:-translate-y-1 shadow-lg overflow-hidden"
-                  >
-                    <div
-                      className="absolute inset-x-0 top-0 h-[2px] bg-[#ff5500] opacity-60 group-hover:bg-[#ccff00] group-hover:opacity-100 transition-all"
-                      aria-hidden="true"
-                    />
-                    <div className="flex items-center justify-between lg:justify-center">
-                      <span className="lg:hidden w-8 h-8 rounded-full bg-[#ccff00] text-black font-display font-bold text-sm flex items-center justify-center">
-                        0{i + 1}
-                      </span>
-                      <span className="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ff5500]">
-                        PHASE 0{i + 1}
-                      </span>
-                    </div>
-                    <p className="font-display font-bold uppercase text-lg sm:text-xl lg:text-[22px] text-white group-hover:text-[#ccff00] transition-colors leading-tight lg:text-center">
-                      {step}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
-          {/* "Stage 1 Helps Players" — Balanced 2-Column Compact Playbook with Animated Background */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#05070a] p-6 sm:p-10 space-y-8">
-            {/* Animated Background Layer */}
-            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              {/* Soft drifting lime & orange ambient glows */}
-              <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/10 blur-[110px] animate-pulse" />
-              <div
-                className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/12 blur-[110px] animate-pulse"
-                style={{ animationDelay: '1.5s', animationDuration: '5s' }}
-              />
-              {/* Subtle tactical pitch grid */}
-              <div
-                className="absolute inset-0 opacity-[0.07]"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(204,255,0,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(204,255,0,0.4) 1px, transparent 1px)',
-                  backgroundSize: '48px 48px',
-                }}
-              />
-              {/* Rotating tactical radar rings */}
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full border border-dashed border-[#ccff00]/15 animate-spin"
-                style={{ animationDuration: '45s' }}
-              />
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] rounded-full border border-[#ff5500]/15 animate-spin"
-                style={{ animationDuration: '30s', animationDirection: 'reverse' }}
-              />
-            </div>
+          {afterIntroSlot}
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff5500] mb-1.5">
-                  // 7 KEY OUTCOMES
-                </p>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">
-                  HOW STAGE 1{' '}
-                  <span className="text-[#ccff00]">TRANSFORMS YOUR FOUNDATION</span>
-                </h3>
-              </div>
-              <p className="text-base text-slate-300 max-w-md">
-                Every player gains clarity, structure, and measurable progression from day one.
-              </p>
-            </div>
-
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {STAGE_ONE_HELPS.map((item, idx) => {
-                const isActive = activeOutcome === idx;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onMouseEnter={() => setActiveOutcome(idx)}
-                    onClick={() => setActiveOutcome(idx)}
-                    className={`w-full text-left group flex items-center gap-5 rounded-2xl px-6 py-5 border transition-all duration-300 cursor-pointer ${
-                      idx === 6 ? 'md:col-span-2' : ''
-                    } ${
-                      isActive
-                        ? 'bg-[#ccff00]/10 border-[#ccff00]/70 -translate-y-0.5 shadow-[0_12px_30px_rgba(204,255,0,0.12)]'
-                        : 'bg-white/[0.025] border-white/12 hover:border-white/30'
-                    }`}
-                  >
-                    <span
-                      className={`font-display font-bold text-3xl sm:text-4xl tabular-nums w-11 flex-shrink-0 transition-colors ${
-                        isActive ? 'text-[#ccff00]' : 'text-[#ff5500]/75 group-hover:text-[#ccff00]'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <p
-                      className={`text-base sm:text-lg font-medium leading-snug flex-1 transition-colors ${
-                        isActive ? 'text-white' : 'text-slate-200 group-hover:text-white'
-                      }`}
-                    >
-                      {item}
-                    </p>
-                    <ArrowRight
-                      className={`w-5 h-5 flex-shrink-0 transition-all ${
-                        isActive
-                          ? 'text-[#ccff00] translate-x-0.5 opacity-100'
-                          : 'text-[#ff5500] opacity-40 group-hover:opacity-100'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
 
         {/* ================================================================= */}
@@ -693,109 +563,6 @@ export function OnlineDevelopment({ onOpenEnquiry }: OnlineDevelopmentProps) {
               );
             })}
           </div>
-        </div>
-
-          {/* Finale Statement Banner (placed before Pro Advantage) */}
-          <div className="relative rounded-3xl bg-gradient-to-r from-[#111922] via-[#0a0f14] to-[#000000] border border-white/15 p-8 sm:p-10 lg:p-14 overflow-hidden shadow-2xl">
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-[0.98] text-white">
-                  NOT JUST A DRILL VIDEO.{' '}
-                  <span className="block text-[#ccff00] mt-1">
-                    A PROFESSIONAL EXAMPLE TO LEARN FROM.
-                  </span>
-                </h3>
-                <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                  At Brisk, we want young players to see what professional-level execution looks
-                  like from the very beginning of their development.
-                </p>
-                <p className="text-base sm:text-lg text-white font-semibold border-l-4 border-[#ff5500] pl-4">
-                  Because when you are learning the game, it matters who you learn from.
-                </p>
-              </div>
-
-              <div className="lg:col-span-5 flex flex-col justify-center lg:items-start text-left space-y-2 border-t lg:border-t-0 lg:border-l border-white/12 pt-6 lg:pt-0 lg:pl-8">
-                <span className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-[42px] leading-[0.98] text-white whitespace-nowrap">
-                  REAL PLAYERS.
-                </span>
-                <span className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-[42px] leading-[0.98] text-[#ff5500] whitespace-nowrap">
-                  REAL DEMONSTRATIONS.
-                </span>
-                <span className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-[42px] leading-[0.98] text-[#ccff00] whitespace-nowrap">
-                  REAL FOOTBALL.
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* 6 Reasons: WHY LEARN FROM REAL PROFESSIONAL PLAYERS? */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#05070a] p-6 sm:p-10 space-y-8">
-            {/* Alive Tactical Passing-Network Canvas Background */}
-            <ProAdvantageCanvasBg />
-
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="inline-block w-6 h-[2px] bg-[#ff5500]" />
-                <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#ff5500]">
-                  THE PRO ADVANTAGE
-                </p>
-              </div>
-              <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-5xl text-white">
-                WHY LEARN FROM <span className="text-[#ccff00]">REAL PROFESSIONAL PLAYERS?</span>
-              </h3>
-            </div>
-
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {WHY_PRO_REASONS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.num}
-                    className="group relative rounded-2xl p-6 sm:p-7 border border-white/12 bg-white/[0.025] hover:border-[#ccff00]/60 hover:bg-white/[0.05] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-                  >
-                    <div className="flex items-center justify-between mb-5">
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center border"
-                        style={{
-                          borderColor: `${item.accent}55`,
-                          backgroundColor: `${item.accent}14`,
-                          color: item.accent,
-                        }}
-                      >
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="font-display font-bold text-4xl sm:text-5xl text-white/15 group-hover:text-[#ccff00]/45 transition-colors tabular-nums leading-none">
-                        {item.num}
-                      </span>
-                    </div>
-
-                    <h4 className="font-display font-bold uppercase text-xl sm:text-2xl text-white group-hover:text-[#ccff00] transition-colors mb-2.5 leading-snug">
-                      {item.title}
-                    </h4>
-                    <p className="text-base text-slate-200 leading-relaxed">{item.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-        <div className="rounded-3xl bg-gradient-to-r from-[#0e1620] via-[#090e14] to-[#000000] border border-white/15 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff5500]">
-              // 12-STEP ONLINE DEVELOPMENT MODEL
-            </p>
-            <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-              EXPLORE THE COMPLETE{' '}
-              <span className="text-[#ccff00]">STAGE 1 BLUEPRINT &amp; BRISK APP.</span>
-            </h3>
-          </div>
-          <Link
-            href="/stages#stage-1"
-            className="inline-flex items-center gap-2 bg-[#ccff00] hover:bg-[#d9ff3d] text-black font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-all shadow-[0_0_24px_rgba(204,255,0,0.3)] flex-shrink-0"
-          >
-            <span>Explore Full Stage 1</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
         </div>
       </div>
     </section>
