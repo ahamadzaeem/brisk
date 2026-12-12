@@ -546,6 +546,36 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           },
         }
       );
+      const scurve = el.querySelector<SVGPathElement>('.s2-scurve-path');
+      if (scurve) {
+        const len = scurve.getTotalLength();
+        gsap.set(scurve, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(scurve, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: scurve,
+            start: 'top 75%',
+            end: 'bottom 55%',
+            scrub: 0.7,
+          },
+        });
+      }
+
+      gsap.utils.toArray<HTMLElement>('.s2-pillar-card').forEach((card, i) => {
+        gsap.from(card, {
+          x: i % 2 === 0 ? -36 : 36,
+          y: 20,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
     }, el);
 
     return () => ctx.revert();
@@ -720,9 +750,30 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </h3>
           </div>
 
-          <div className="relative rounded-3xl overflow-hidden p-2 sm:p-4">
-            <ResidentialPillarsCanvasBg />
-            <div className="relative z-10 space-y-8">
+          <div className="relative py-8">
+            {/* Scroll-Drawn Winding S-Curve SVG Path (Desktop) */}
+            <svg
+              className="hidden lg:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-40 h-full"
+              viewBox="0 0 160 1800"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 80 0 C 145 50, 145 100, 80 150 C 15 200, 15 250, 80 300 C 145 350, 145 400, 80 450 C 15 500, 15 550, 80 600 C 145 650, 145 700, 80 750 C 15 800, 15 850, 80 900 C 145 950, 145 1000, 80 1050 C 15 1100, 15 1150, 80 1200 C 145 1250, 145 1300, 80 1350 C 15 1400, 15 1450, 80 1500 C 145 1550, 145 1600, 80 1650 C 15 1700, 15 1750, 80 1800"
+                stroke="rgba(255, 85, 0, 0.18)"
+                strokeWidth="3"
+              />
+              <path
+                className="s2-scurve-path"
+                d="M 80 0 C 145 50, 145 100, 80 150 C 15 200, 15 250, 80 300 C 145 350, 145 400, 80 450 C 15 500, 15 550, 80 600 C 145 650, 145 700, 80 750 C 15 800, 15 850, 80 900 C 145 950, 145 1000, 80 1050 C 15 1100, 15 1150, 80 1200 C 145 1250, 145 1300, 80 1350 C 15 1400, 15 1450, 80 1500 C 145 1550, 145 1600, 80 1650 C 15 1700, 15 1750, 80 1800"
+                stroke="#ff5500"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <div className="relative z-10 space-y-10 lg:space-y-12">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
               const imgMap: Record<string, string> = {
@@ -750,12 +801,28 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               return (
                 <div
                   key={item.num}
-                  className={`group relative overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-14 border transition-all ${
-                    isDark
-                      ? 'bg-[#000000] text-white border-white/15'
-                      : 'bg-white text-[#000000] border-black/10 shadow-sm'
+                  className={`relative flex items-center lg:justify-between ${
+                    isDark ? 'lg:flex-row' : 'lg:flex-row-reverse'
                   }`}
                 >
+                  {/* Numbered Circular Node on S-Curve */}
+                  <div
+                    className={`hidden lg:flex absolute left-1/2 -translate-x-1/2 z-20 w-12 h-12 rounded-full items-center justify-center font-display font-bold text-base tabular-nums ring-4 ring-[#f3f1eb] shadow-lg ${
+                      isDark
+                        ? 'bg-[#000000] text-[#ccff00] border border-[#ccff00]/60'
+                        : 'bg-[#ff5500] text-white'
+                    }`}
+                  >
+                    {item.num}
+                  </div>
+
+                  <div
+                    className={`s2-pillar-card w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 border transition-all backdrop-blur-sm ${
+                      isDark
+                        ? 'bg-[#000000]/90 text-white border-white/15'
+                        : 'bg-white/95 text-[#000000] border-black/10 shadow-sm'
+                    }`}
+                  >
                   {/* Premium Atmospheric Background Image + Scrim + Live Motion */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     <Image
@@ -845,6 +912,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       ))}
                     </div>
                   </div>
+                  </div>
+                  <div className="hidden lg:block lg:w-[calc(50%-3.5rem)]" />
                 </div>
               );
             })}
