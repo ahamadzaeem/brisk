@@ -616,50 +616,66 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </h3>
           </div>
 
-          <div className="divide-y divide-black/10 border-t border-b border-black/10">
-            {RESIDENTIAL_18_ITEMS.map((item, idx) => (
-              <div
-                key={item.num}
-                className={`py-10 sm:py-12 px-4 sm:px-8 rounded-2xl transition-colors ${
-                  idx % 2 === 0 ? 'bg-white/80' : 'bg-[#f3f1eb]'
-                }`}
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left: Number, Tagline, Title & Full Description */}
-                  <div className="lg:col-span-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span className="font-display font-bold text-3xl sm:text-4xl text-[#ff5500] tabular-nums leading-none">
-                        {item.num}
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff5500]">
+          <div className="space-y-8">
+            {RESIDENTIAL_18_ITEMS.map((item, idx) => {
+              const isDark = idx % 2 === 0;
+              return (
+                <div
+                  key={item.num}
+                  className={`relative overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-14 border transition-all ${
+                    isDark
+                      ? 'bg-[#000000] text-white border-white/15'
+                      : 'bg-white text-[#000000] border-black/10 shadow-sm'
+                  }`}
+                >
+                  <div className="space-y-8">
+                    <div className="max-w-4xl space-y-3">
+                      <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+                        // PILLAR {item.num}
+                      </p>
+                      <h3 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl">
+                        {item.title}
+                      </h3>
+                      <p
+                        className={`font-display font-bold uppercase text-lg sm:text-xl leading-snug ${
+                          isDark ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                        }`}
+                      >
                         {item.tagline}
-                      </span>
+                      </p>
                     </div>
-                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-base sm:text-lg text-slate-800 leading-relaxed">
+
+                    <p
+                      className={`text-base sm:text-lg leading-relaxed max-w-4xl ${
+                        isDark ? 'text-slate-300' : 'text-slate-800'
+                      }`}
+                    >
                       {item.desc}
                     </p>
-                  </div>
 
-                  {/* Right: Full Structured Points */}
-                  <div className="lg:col-span-6">
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
                       {item.bullets.map((b) => (
-                        <li
+                        <div
                           key={b}
-                          className="flex items-start gap-2.5 text-sm sm:text-base text-slate-800 bg-white/90 border border-black/8 rounded-xl px-4 py-2.5"
+                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 ${
+                            isDark
+                              ? 'bg-[#0d1117] border-white/15 text-slate-200'
+                              : 'bg-[#f3f1eb] border-black/10 text-slate-800'
+                          }`}
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ff5500] flex-shrink-0" />
+                          <span
+                            className={`mt-1.5 h-2 w-2 rounded-full flex-shrink-0 ${
+                              isDark ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                            }`}
+                          />
                           <span>{b}</span>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
