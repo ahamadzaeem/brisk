@@ -619,6 +619,28 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           <div className="space-y-8">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
+              const imgMap: Record<string, string> = {
+                '01': '/images/pillars/pillar-01.jpg',
+                '02': '/images/pillars/pillar-02.jpg',
+                '03': '/images/pillars/pillar-03.jpg',
+                '04': '/images/pillars/pillar-04.jpg',
+                '05': '/images/pillars/pillar-05.jpg',
+                '06': '/images/pillars/pillar-06.jpg',
+                '07': '/images/pillars/pillar-07.jpg',
+                '08': '/images/pillars/pillar-08.jpg',
+                '09': '/images/pillars/pillar-09.jpg',
+                '10': '/images/pillars/pillar-10.jpg',
+                '11': '/images/pillars/pillar-11.jpg',
+                '12': '/images/pillars/pillar-12.jpg',
+                '13': '/images/pillars/pillar-13.jpg',
+                '14': '/images/pillars/pillar-09.jpg',
+                '15': '/images/pillars/pillar-04.jpg',
+                '16': '/images/pillars/pillar-12.jpg',
+                '17': '/images/pillars/pillar-11.jpg',
+                '18': '/images/pillars/pillar-13.jpg',
+              };
+              const bgImg = imgMap[item.num] || '/images/pillars/pillar-05.jpg';
+
               return (
                 <div
                   key={item.num}
@@ -628,7 +650,27 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       : 'bg-white text-[#000000] border-black/10 shadow-sm'
                   }`}
                 >
-                  <div className="space-y-8">
+                  {/* Premium Atmospheric Background Image + Scrim */}
+                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                    <Image
+                      src={bgImg}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 1440px"
+                      className={`object-cover object-center ${
+                        isDark ? 'opacity-25' : 'opacity-15'
+                      }`}
+                    />
+                    <div
+                      className={`absolute inset-0 ${
+                        isDark
+                          ? 'bg-gradient-to-r from-[#000000]/95 via-[#000000]/80 to-[#000000]/70'
+                          : 'bg-gradient-to-r from-white/95 via-white/85 to-white/75'
+                      }`}
+                    />
+                  </div>
+
+                  <div className="relative z-10 space-y-8">
                     <div className="max-w-4xl space-y-3">
                       <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
                         // PILLAR {item.num}
