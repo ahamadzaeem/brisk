@@ -562,6 +562,21 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         });
       }
 
+      gsap.fromTo(
+        '.s2-scroll-ball-wrap',
+        { autoAlpha: 0 },
+        {
+          autoAlpha: 1,
+          duration: 0.3,
+          scrollTrigger: {
+            trigger: '.s2-pillars-wrap',
+            start: 'top 65%',
+            end: 'bottom 35%',
+            toggleActions: 'play reverse play reverse',
+          },
+        }
+      );
+
       gsap.to('.s2-scroll-ball', {
         rotation: 720,
         ease: 'none',
@@ -762,9 +777,9 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           </div>
 
           <div className="s2-pillars-wrap relative py-8">
-            {/* Sticky Scroll-Spinning Wireframe Football in Background */}
+            {/* Fixed Screen-Centered Scroll-Spinning Wireframe Football */}
             <div
-              className="pointer-events-none sticky top-1/2 -translate-y-1/2 flex justify-center items-center h-0 z-0 overflow-visible"
+              className="s2-scroll-ball-wrap pointer-events-none fixed inset-0 flex justify-center items-center z-0 opacity-0"
               aria-hidden="true"
             >
               <svg
