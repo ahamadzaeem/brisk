@@ -699,10 +699,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       {item.bullets.map((b) => (
                         <div
                           key={b}
-                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 ${
+                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 backdrop-blur-md ${
                             isDark
-                              ? 'bg-[#0d1117] border-white/15 text-slate-200'
-                              : 'bg-[#f3f1eb] border-black/10 text-slate-800'
+                              ? 'bg-[#0d1117]/75 border-white/15 text-slate-200'
+                              : 'bg-white/75 border-black/10 text-slate-900'
                           }`}
                         >
                           <span
