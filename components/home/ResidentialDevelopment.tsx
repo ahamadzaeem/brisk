@@ -668,17 +668,29 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                           : 'bg-gradient-to-r from-white/90 via-white/70 to-white/55'
                       }`}
                     />
-                    {/* Animated Ambient Glows & Rotating Tactical Ring */}
+                    {/* Animated Ambient Glows & Rotating Tactical Rings */}
                     <div
-                      className={`absolute -top-20 -right-20 h-72 w-72 rounded-full blur-[90px] animate-pulse ${
-                        isDark ? 'bg-[#ccff00]/15' : 'bg-[#ff5500]/12'
+                      className={`absolute -top-20 -right-20 h-80 w-80 rounded-full blur-[80px] animate-pulse ${
+                        isDark ? 'bg-[#ccff00]/25' : 'bg-[#ff5500]/20'
                       }`}
                     />
                     <div
-                      className={`absolute -right-24 -bottom-24 h-80 w-80 rounded-full border border-dashed animate-spin ${
-                        isDark ? 'border-[#ccff00]/20' : 'border-[#ff5500]/20'
+                      className={`absolute -left-20 -bottom-20 h-72 w-72 rounded-full blur-[80px] animate-pulse ${
+                        isDark ? 'bg-[#ff5500]/20' : 'bg-[#ccff00]/25'
                       }`}
-                      style={{ animationDuration: '40s' }}
+                      style={{ animationDelay: '1.5s' }}
+                    />
+                    <div
+                      className={`absolute -right-20 -bottom-20 h-96 w-96 rounded-full border-2 border-dashed animate-spin ${
+                        isDark ? 'border-[#ccff00]/30' : 'border-[#ff5500]/30'
+                      }`}
+                      style={{ animationDuration: '24s' }}
+                    />
+                    <div
+                      className={`absolute -right-10 -bottom-10 h-64 w-64 rounded-full border animate-spin ${
+                        isDark ? 'border-[#ff5500]/25' : 'border-[#000000]/15'
+                      }`}
+                      style={{ animationDuration: '16s', animationDirection: 'reverse' }}
                     />
                   </div>
 
