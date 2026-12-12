@@ -658,14 +658,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       fill
                       sizes="(max-width: 1024px) 100vw, 1440px"
                       className={`object-cover object-center ${
-                        isDark ? 'opacity-25' : 'opacity-15'
+                        isDark ? 'opacity-55' : 'opacity-35'
                       }`}
                     />
                     <div
                       className={`absolute inset-0 ${
                         isDark
-                          ? 'bg-gradient-to-r from-[#000000]/95 via-[#000000]/80 to-[#000000]/70'
-                          : 'bg-gradient-to-r from-white/95 via-white/85 to-white/75'
+                          ? 'bg-gradient-to-r from-[#000000]/85 via-[#000000]/55 to-[#000000]/40'
+                          : 'bg-gradient-to-r from-white/90 via-white/70 to-white/55'
                       }`}
                     />
                   </div>
