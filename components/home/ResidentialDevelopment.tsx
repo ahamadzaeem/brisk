@@ -644,20 +644,20 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               return (
                 <div
                   key={item.num}
-                  className={`relative overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-14 border transition-all ${
+                  className={`group relative overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-14 border transition-all ${
                     isDark
                       ? 'bg-[#000000] text-white border-white/15'
                       : 'bg-white text-[#000000] border-black/10 shadow-sm'
                   }`}
                 >
-                  {/* Premium Atmospheric Background Image + Scrim */}
-                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                  {/* Premium Atmospheric Background Image + Scrim + Live Motion */}
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     <Image
                       src={bgImg}
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 1440px"
-                      className={`object-cover object-center ${
+                      className={`object-cover object-center transition-transform duration-[3500ms] ease-out group-hover:scale-105 ${
                         isDark ? 'opacity-55' : 'opacity-35'
                       }`}
                     />
@@ -667,6 +667,18 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                           ? 'bg-gradient-to-r from-[#000000]/85 via-[#000000]/55 to-[#000000]/40'
                           : 'bg-gradient-to-r from-white/90 via-white/70 to-white/55'
                       }`}
+                    />
+                    {/* Animated Ambient Glows & Rotating Tactical Ring */}
+                    <div
+                      className={`absolute -top-20 -right-20 h-72 w-72 rounded-full blur-[90px] animate-pulse ${
+                        isDark ? 'bg-[#ccff00]/15' : 'bg-[#ff5500]/12'
+                      }`}
+                    />
+                    <div
+                      className={`absolute -right-24 -bottom-24 h-80 w-80 rounded-full border border-dashed animate-spin ${
+                        isDark ? 'border-[#ccff00]/20' : 'border-[#ff5500]/20'
+                      }`}
+                      style={{ animationDuration: '40s' }}
                     />
                   </div>
 
@@ -699,10 +711,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       {item.bullets.map((b) => (
                         <div
                           key={b}
-                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 backdrop-blur-md ${
+                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 ${
                             isDark
-                              ? 'bg-[#0d1117]/75 border-white/15 text-slate-200'
-                              : 'bg-white/75 border-black/10 text-slate-900'
+                              ? 'bg-[#0d1117] border-white/15 text-slate-200'
+                              : 'bg-[#f3f1eb] border-black/10 text-slate-800'
                           }`}
                         >
                           <span
