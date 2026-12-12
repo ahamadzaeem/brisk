@@ -405,6 +405,110 @@ function buildPillarCardTexture(index: number, title: string, items: string[]): 
   return canvas.toDataURL('image/png');
 }
 
+export function ResidentialPillarsCanvasBg() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId = 0;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const nodes = Array.from({ length: 24 }, (_, i) => ({
+      x: Math.random() * (canvas.width || 1200),
+      y: Math.random() * (canvas.height || 1200),
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: (Math.random() - 0.5) * 0.9,
+      phase: i * 0.6,
+    }));
+
+    const draw = (time: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle repeating tactical pitch rings down the background
+      ctx.strokeStyle = 'rgba(255, 85, 0, 0.10)';
+      ctx.lineWidth = 1.5;
+      for (let y = 300; y < h; y += 650) {
+        ctx.beginPath();
+        ctx.arc(w / 2, y, 160, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(40, y);
+        ctx.lineTo(w - 40, y);
+        ctx.stroke();
+      }
+
+      // Moving player nodes & passing lanes
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 20 || a.x > w - 20) a.vx *= -1;
+        if (a.y < 20 || a.y > h - 20) a.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 260) {
+            const alpha = (1 - dist / 260) * 0.25;
+            ctx.strokeStyle = `rgba(255, 85, 0, ${alpha})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 85, 0, 0.45)' : 'rgba(0, 0, 0, 0.25)';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Glowing animated footballs travelling across the pitch
+      const ballX = ((Math.sin(time * 0.0006) + 1) / 2) * (w - 100) + 50;
+      const ballY = ((Math.cos(time * 0.0004) + 1) / 2) * (h - 100) + 50;
+      ctx.fillStyle = '#ff5500';
+      ctx.shadowColor = '#ff5500';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(ballX, ballY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden="true"
+    />
+  );
+}
+
 export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopmentProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('academics');
@@ -616,7 +720,9 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </h3>
           </div>
 
-          <div className="space-y-8">
+          <div className="relative rounded-3xl overflow-hidden p-2 sm:p-4">
+            <ResidentialPillarsCanvasBg />
+            <div className="relative z-10 space-y-8">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
               const imgMap: Record<string, string> = {
@@ -742,6 +848,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
 
