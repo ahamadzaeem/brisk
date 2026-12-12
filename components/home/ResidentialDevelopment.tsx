@@ -562,6 +562,17 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         });
       }
 
+      gsap.to('.s2-scroll-ball', {
+        rotation: 720,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.s2-pillars-wrap',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
       gsap.utils.toArray<HTMLElement>('.s2-pillar-card').forEach((card, i) => {
         gsap.from(card, {
           x: i % 2 === 0 ? -36 : 36,
@@ -750,7 +761,41 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </h3>
           </div>
 
-          <div className="relative py-8">
+          <div className="s2-pillars-wrap relative py-8">
+            {/* Sticky Scroll-Spinning Wireframe Football in Background */}
+            <div
+              className="pointer-events-none sticky top-1/2 -translate-y-1/2 flex justify-center items-center h-0 z-0 overflow-visible"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 200 200"
+                fill="none"
+                className="s2-scroll-ball w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] text-[#ff5500]/15"
+              >
+                <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="2.5" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="82"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeDasharray="6 6"
+                />
+                <polygon
+                  points="100,56 142,86 126,136 74,136 58,86"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  fill="currentColor"
+                  fillOpacity="0.06"
+                />
+                <line x1="100" y1="56" x2="100" y2="6" stroke="currentColor" strokeWidth="2" />
+                <line x1="142" y1="86" x2="190" y2="70" stroke="currentColor" strokeWidth="2" />
+                <line x1="126" y1="136" x2="156" y2="178" stroke="currentColor" strokeWidth="2" />
+                <line x1="74" y1="136" x2="44" y2="178" stroke="currentColor" strokeWidth="2" />
+                <line x1="58" y1="86" x2="10" y2="70" stroke="currentColor" strokeWidth="2" />
+              </svg>
+            </div>
+
             {/* Scroll-Drawn Winding S-Curve SVG Path (Desktop) */}
             <svg
               className="hidden lg:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-40 h-full"
