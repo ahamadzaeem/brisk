@@ -773,7 +773,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               />
             </svg>
 
-            <div className="relative z-10 space-y-10 lg:space-y-12">
+            <div className="relative z-10 space-y-8 lg:space-y-0">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
               const imgMap: Record<string, string> = {
@@ -803,7 +803,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   key={item.num}
                   className={`relative flex items-center lg:justify-between ${
                     isDark ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  }`}
+                  } ${idx > 0 ? 'lg:-mt-28' : ''}`}
                 >
                   {/* Numbered Circular Node on S-Curve */}
                   <div
