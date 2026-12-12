@@ -803,7 +803,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   key={item.num}
                   className={`relative flex items-center lg:justify-between ${
                     isDark ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  } ${idx > 0 ? 'lg:-mt-28' : ''}`}
+                  } ${idx > 0 ? 'lg:-mt-56' : ''}`}
                 >
                   {/* Numbered Circular Node on S-Curve */}
                   <div
