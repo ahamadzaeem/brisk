@@ -491,7 +491,7 @@ export function Stage1FullModel() {
           <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
           </p>
-          <h2 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white">
+          <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
             THE BRISK ONLINE PLAYER{' '}
             <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
           </h2>
