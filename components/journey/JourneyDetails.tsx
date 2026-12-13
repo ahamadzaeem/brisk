@@ -483,10 +483,10 @@ export function Stage1FullModel() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#000000] text-white py-14 sm:py-20 border-t border-white/10 min-h-screen flex flex-col justify-center"
+      className="relative overflow-hidden bg-[#000000] text-white pt-20 pb-8 border-t border-white/10 h-screen flex flex-col justify-center"
     >
       <FootballTacticalCanvasBg />
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-5 w-full">
         <div className="space-y-3">
           <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
@@ -557,7 +557,7 @@ export function Stage1FullModel() {
                 </div>
 
                 {/* Bottom Image Strip */}
-                <div className="relative h-40 sm:h-44 w-full overflow-hidden border-t border-white/10">
+                <div className="relative h-32 sm:h-36 w-full overflow-hidden border-t border-white/10">
                   <Image
                     src={cardImg}
                     alt={st.title}
