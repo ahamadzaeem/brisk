@@ -658,7 +658,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
             <div className="lg:col-span-5 space-y-4">
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
-                <span className="font-bold text-[#ff5500]">Stage 1</span> is designed to build the
+                <span className="font-bold text-[#16a34a]">Stage 1</span> is designed to build the
                 player’s foundation through{' '}
                 <strong className="text-[#000000]">
                   personalized, structured and professionally supervised development.
