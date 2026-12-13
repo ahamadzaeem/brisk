@@ -378,9 +378,9 @@ export function StageOneToTwoBridge() {
                 alt="Brisk Residential Development Center Campus"
                 fill
                 sizes="(max-width: 1024px) 100vw, 1440px"
-                className="object-cover object-center opacity-45"
+                className="object-cover object-center opacity-65"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#070b0f]/80 via-[#070b0f]/65 to-[#070b0f]/85" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#070b0f]/70 via-[#070b0f]/45 to-[#070b0f]/75" />
             </div>
 
             <div
@@ -400,7 +400,7 @@ export function StageOneToTwoBridge() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-2 text-left">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-2 text-left">
               {[
                 {
                   num: '01',
@@ -433,7 +433,7 @@ export function StageOneToTwoBridge() {
               ))}
             </div>
 
-            <div className="pt-2 flex justify-center">
+            <div className="relative z-10 pt-2 flex justify-center">
               <a
                 href="#residential-development"
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] hover:bg-[#ff6a1f] text-white font-display font-bold uppercase text-sm tracking-wider px-7 py-3.5 transition-all shadow-[0_0_28px_rgba(255,85,0,0.45)]"
