@@ -202,9 +202,18 @@ export function TwoStagesOverview() {
       {/* Animated Top-Down Football Tactical Pitch Blueprint, Floating Footballs, Trails & Marquee */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 pitch-grid opacity-25" />
-        <div className="absolute -top-20 -left-24 w-[480px] h-[480px] rounded-full bg-[#ccff00]/[0.09] blur-[140px] animate-float-slow" />
-        <div className="absolute -bottom-24 -right-24 w-[520px] h-[520px] rounded-full bg-[#ff5500]/[0.10] blur-[150px] animate-float-reverse" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[360px] rounded-full bg-[#ccff00]/[0.05] blur-[160px] animate-float-slow" />
+        <div
+          className="absolute -top-20 -left-24 w-[520px] h-[520px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.11) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -bottom-24 -right-24 w-[560px] h-[560px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[400px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.06) 0%, transparent 70%)' }}
+        />
 
         {/* Rotating Concentric Tactical Rings */}
         <svg viewBox="0 0 800 800" className="two-stages-ring-cw absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] opacity-[0.09]">

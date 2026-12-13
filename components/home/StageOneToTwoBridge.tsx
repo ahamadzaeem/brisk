@@ -202,14 +202,14 @@ export function StageOneToTwoBridge() {
           <line x1="500" y1="40" x2="500" y2="960" stroke="#ffffff" strokeWidth="1" strokeDasharray="8 8" />
         </svg>
 
-        {/* Stadium Floodlight Cones */}
+        {/* Stadium Floodlight Cones (Zero GPU Blur Filter — Pure Radial Gradients) */}
         <div
-          className="absolute top-0 left-1/4 w-[520px] h-[520px] rounded-full blur-[160px] opacity-25"
-          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.4) 0%, transparent 70%)' }}
+          className="absolute top-0 left-1/4 w-[620px] h-[620px] rounded-full opacity-30"
+          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.35) 0%, transparent 70%)' }}
         />
         <div
-          className="absolute bottom-32 right-1/4 w-[580px] h-[580px] rounded-full blur-[160px] opacity-25"
-          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.45) 0%, transparent 70%)' }}
+          className="absolute bottom-32 right-1/4 w-[660px] h-[660px] rounded-full opacity-30"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.38) 0%, transparent 70%)' }}
         />
       </div>
 
@@ -246,7 +246,7 @@ export function StageOneToTwoBridge() {
             </h2>
           </div>
 
-          <div className="lg:col-span-5 bridge-reveal space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed bg-white/[0.03] border border-white/12 rounded-3xl p-7 sm:p-8 backdrop-blur-md">
+          <div className="lg:col-span-5 bridge-reveal space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed bg-[#090e15] border border-white/12 rounded-3xl p-7 sm:p-8">
             <p className="text-white font-semibold">
               At Brisk, we believe the starting point is never the destination.
             </p>

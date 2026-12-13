@@ -302,23 +302,26 @@ export const RESIDENTIAL_18_ITEMS = [
 ];
 
 function FootballTacticalCanvasBg() {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!wrap || !canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let animId = 0;
+    let isVisible = false;
+
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      canvas.width = parent.clientWidth;
-      canvas.height = parent.clientHeight;
+      // Cap canvas buffer to viewport size (never 6000px tall!)
+      canvas.width = Math.min(wrap.clientWidth || 1280, 1440);
+      canvas.height = Math.min(window.innerHeight || 800, 900);
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     // 4-3-3 tactical formation normalized coordinates (0..1)
     const formation = [
@@ -343,6 +346,7 @@ function FootballTacticalCanvasBg() {
     let progress = 0;
 
     const draw = (time: number) => {
+      if (!isVisible) return;
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -360,12 +364,12 @@ function FootballTacticalCanvasBg() {
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.12, 0, Math.PI * 2);
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.14, 0, Math.PI * 2);
       ctx.stroke();
 
       // Penalty boxes
-      const boxW = Math.min(160, w * 0.14);
-      const boxH = Math.min(320, h * 0.4);
+      const boxW = Math.min(150, w * 0.13);
+      const boxH = Math.min(280, h * 0.4);
       ctx.strokeRect(pad, h / 2 - boxH / 2, boxW, boxH);
       ctx.strokeRect(w - pad - boxW, h / 2 - boxH / 2, boxW, boxH);
 
@@ -375,18 +379,19 @@ function FootballTacticalCanvasBg() {
         y: p.y * h + Math.cos(time * 0.0012 + p.phase) * 12,
       }));
 
-      pts.forEach((pt, idx) => {
+      for (let idx = 0; idx < pts.length; idx++) {
+        const pt = pts[idx];
         ctx.fillStyle = idx === 0 ? 'rgba(255, 85, 0, 0.35)' : 'rgba(204, 255, 0, 0.25)';
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = idx === 0 ? 'rgba(255, 85, 0, 0.5)' : 'rgba(204, 255, 0, 0.4)';
+        ctx.strokeStyle = idx === 0 ? 'rgba(255, 85, 0, 0.5)' : 'rgba(204, 255, 0, 0.38)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
         ctx.stroke();
-      });
+      }
 
       // Animate ball passing along sequence
       progress += 0.015;
@@ -399,7 +404,6 @@ function FootballTacticalCanvasBg() {
       const toPt = pts[passSequence[(passIdx + 1) % passSequence.length]];
 
       // Dashed pass line
-      ctx.save();
       ctx.setLineDash([6, 6]);
       ctx.strokeStyle = 'rgba(255, 85, 0, 0.35)';
       ctx.lineWidth = 1.5;
@@ -407,36 +411,56 @@ function FootballTacticalCanvasBg() {
       ctx.moveTo(fromPt.x, fromPt.y);
       ctx.lineTo(toPt.x, toPt.y);
       ctx.stroke();
-      ctx.restore();
+      ctx.setLineDash([]);
 
-      // Moving football
+      // Moving football (fast 2-circle halo instead of slow software shadowBlur)
       const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
       const by = fromPt.y + (toPt.y - fromPt.y) * progress;
 
+      ctx.fillStyle = 'rgba(204, 255, 0, 0.22)';
+      ctx.beginPath();
+      ctx.arc(bx, by, 12, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = '#ccff00';
-      ctx.shadowColor = '#ccff00';
-      ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(bx, by, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowBlur = 0;
 
       animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nowVisible = entry.isIntersecting;
+        if (nowVisible && !isVisible) {
+          isVisible = true;
+          cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(draw);
+        } else if (!nowVisible && isVisible) {
+          isVisible = false;
+          cancelAnimationFrame(animId);
+        }
+      },
+      { rootMargin: '150px 0px' }
+    );
+    observer.observe(wrap);
+
     return () => {
+      isVisible = false;
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
-      aria-hidden="true"
-    />
+    <div ref={wrapRef} className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <canvas
+        ref={canvasRef}
+        className="sticky top-0 h-screen w-full opacity-75"
+      />
+    </div>
   );
 }
 
@@ -696,33 +720,21 @@ export function Stage1FullModel() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // 3D Card-Stacking Scale-Down + Solid Darkening Scrim (Zero Transparency Bleed!)
+      // Single GPU-composited scale + dimmer scrub per card (no conflicting entrance transform!)
       const cards = gsap.utils.toArray<HTMLElement>('.s1-stack-card');
       cards.forEach((card, i) => {
-        // Crisp entrance slide-up without making card transparent
-        gsap.from(card, {
-          y: 48,
-          duration: 0.55,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 92%',
-            once: true,
-          },
-        });
-
-        // Scale down & darken via solid overlay (NOT card opacity!) when next card covers it
         if (i < cards.length - 1) {
           const nextCard = cards[i + 1];
           const dimmer = card.querySelector<HTMLElement>('.s1-card-dimmer');
 
           gsap.to(card, {
             scale: 0.95 - Math.min(i, 3) * 0.008,
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: nextCard,
-              start: 'top 78%',
-              end: 'top 20%',
+              start: 'top 80%',
+              end: 'top 18%',
               scrub: true,
             },
           });
@@ -733,8 +745,8 @@ export function Stage1FullModel() {
               ease: 'none',
               scrollTrigger: {
                 trigger: nextCard,
-                start: 'top 78%',
-                end: 'top 20%',
+                start: 'top 80%',
+                end: 'top 18%',
                 scrub: true,
               },
             });
@@ -810,11 +822,11 @@ export function Stage1FullModel() {
                   top: `${96 + Math.min(idx, 4) * 6}px`,
                   zIndex: idx + 1,
                 }}
-                className="s1-stack-card sticky origin-top rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#090e15] shadow-[0_-18px_55px_rgba(0,0,0,0.92)] transition-colors duration-300"
+                className="s1-stack-card sticky origin-top will-change-transform rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#090e15] shadow-2xl transition-colors duration-200"
               >
                 {/* Solid Opaque Darkening Overlay When Covered by Next Card (Prevents Ghosting!) */}
                 <div
-                  className="s1-card-dimmer pointer-events-none absolute inset-0 bg-[#000000] opacity-0 z-30"
+                  className="s1-card-dimmer pointer-events-none absolute inset-0 bg-[#000000] opacity-0 z-30 will-change-[opacity]"
                   aria-hidden="true"
                 />
                 {/* Top Stadium Accent Rim */}
@@ -827,14 +839,14 @@ export function Stage1FullModel() {
                   }}
                 />
 
-                {/* Subtle Pitch Lines & Giant Jersey Number Watermark Inside Card */}
+                {/* Subtle Pitch Lines & Giant Jersey Number Watermark Inside Card (Zero Blur Filter!) */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                   <div
-                    className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-[95px]"
+                    className="absolute -top-24 -right-24 w-80 h-80 rounded-full"
                     style={{
-                      backgroundColor: isLimeTheme
-                        ? 'rgba(204,255,0,0.12)'
-                        : 'rgba(255,85,0,0.12)',
+                      background: isLimeTheme
+                        ? 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)'
+                        : 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 70%)',
                     }}
                   />
                   {/* Center Circle Pitch Line Watermark */}
@@ -1000,11 +1012,11 @@ export function Stage1FullModel() {
                           : 'bg-gradient-to-l from-black/30 via-transparent to-[#090e15]'
                       }`}
                     />
-                    {/* Tactical Pitch Corner HUD Tag on Image */}
+                    {/* Tactical Pitch Corner HUD Tag on Image (No Expensive backdrop-blur) */}
                     <div
                       className={`absolute bottom-4 ${
                         imgLeft ? 'left-4' : 'right-4'
-                      } rounded-2xl bg-black/80 backdrop-blur-md border border-white/15 px-3.5 py-2 flex items-center gap-2.5 shadow-xl`}
+                      } rounded-2xl bg-[#05080c]/95 border border-white/15 px-3.5 py-2 flex items-center gap-2.5 shadow-xl`}
                     >
                       <SpinningFootballMotionSvg className="w-7 h-7" accent={accentHex} />
                       <div className="leading-tight">
@@ -1460,16 +1472,23 @@ export function Stage3FullPathway() {
     >
       <FootballTacticalCanvasBg />
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/10 blur-[110px] animate-pulse" />
         <div
-          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/12 blur-[110px] animate-pulse"
-          style={{ animationDelay: '1.5s', animationDuration: '5s' }}
+          className="absolute -top-24 -left-24 h-96 w-96 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(204,255,0,0.14) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 70%)',
+          }}
         />
       </div>
       <div className="relative z-10 container mx-auto px-4 max-w-7xl space-y-12">
         <div className="max-w-3xl space-y-4">
-          <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
-            THE BRISK PROFESSIONAL PATHWAY · ALL 8 PILLARS
+          <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-sm sm:text-base px-4 py-1.5 rounded-full">
+            THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS
           </span>
           <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl text-white">
             THE BRISK{' '}
@@ -1487,7 +1506,7 @@ export function Stage3FullPathway() {
           {STAGE_3_FULL_PILLARS.map((pillar) => (
             <div
               key={pillar.num}
-              className="s3-pillar-card group relative rounded-2xl bg-[#0d1117]/90 backdrop-blur-sm border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-4 hover:border-[#ccff00]/70 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(204,255,0,0.12)] transition-all duration-300"
+              className="s3-pillar-card group relative will-change-transform rounded-2xl bg-[#0d1117] border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-4 hover:border-[#ccff00]/70 transition-colors duration-200"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">

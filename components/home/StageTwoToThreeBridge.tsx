@@ -51,10 +51,16 @@ export function StageTwoToThreeBridge() {
       className="relative bg-gradient-to-b from-[#f3f1eb] via-[#121820] to-[#000000] text-white py-20 sm:py-24 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#ff5500]/20 blur-[95px] animate-pulse" />
         <div
-          className="absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#ccff00]/20 blur-[95px] animate-pulse"
-          style={{ animationDelay: '1.2s' }}
+          className="absolute -top-24 left-1/4 h-80 w-80 rounded-full animate-pulse"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.24) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -bottom-24 right-1/4 h-80 w-80 rounded-full animate-pulse"
+          style={{
+            background: 'radial-gradient(circle, rgba(204,255,0,0.24) 0%, transparent 70%)',
+            animationDelay: '1.2s',
+          }}
         />
         <svg viewBox="0 0 600 600" className="s2-s3-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-30">
           <circle cx="300" cy="300" r="250" fill="none" stroke="#ff5500" strokeWidth="2" strokeDasharray="12 12" />
@@ -74,7 +80,7 @@ export function StageTwoToThreeBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="rounded-[28px] bg-black/85 backdrop-blur-md border border-[#ff5500]/50 p-8 sm:p-12 text-center space-y-5 shadow-2xl">
+        <div className="rounded-[28px] bg-[#06090e]/95 border border-[#ff5500]/50 p-8 sm:p-12 text-center space-y-5 shadow-2xl">
           <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-7 py-3 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
             <Trophy className="w-5 h-5" />
             <span>STAGE 02 → STAGE 03 · THE FINAL STEP</span>

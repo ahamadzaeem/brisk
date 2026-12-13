@@ -226,8 +226,14 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
       {/* Heavy Kinetic Football Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 pitch-grid opacity-25" />
-        <div className="absolute -top-28 right-0 w-[560px] h-[560px] rounded-full bg-[#ff5500]/12 blur-[150px] animate-float-slow" />
-        <div className="absolute bottom-0 -left-28 w-[560px] h-[560px] rounded-full bg-[#ccff00]/10 blur-[150px] animate-float-reverse" />
+        <div
+          className="absolute -top-28 right-0 w-[600px] h-[600px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-0 -left-28 w-[600px] h-[600px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 70%)' }}
+        />
 
         {/* Rotating Concentric Tactical Rings */}
         <svg viewBox="0 0 800 800" className="s3-ring-cw absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[800px] opacity-[0.08]">

@@ -368,9 +368,18 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
       {/* Animated Football Geometry, Rings, Light Trails & Pitch Atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 pitch-grid opacity-30" />
-        <div className="absolute -right-24 top-20 w-[520px] h-[520px] rounded-full bg-[#ff5500]/12 blur-[140px] animate-float-slow" />
-        <div className="absolute -left-24 top-1/2 w-[540px] h-[540px] rounded-full bg-[#ccff00]/10 blur-[150px] animate-float-reverse" />
-        <div className="absolute bottom-24 right-1/3 w-[480px] h-[480px] rounded-full bg-[#ff5500]/08 blur-[150px] animate-float-slow" />
+        <div
+          className="absolute -right-24 top-20 w-[560px] h-[560px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -left-24 top-1/2 w-[560px] h-[560px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-24 right-1/3 w-[500px] h-[500px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.10) 0%, transparent 70%)' }}
+        />
 
         {/* Rotating Concentric Tactical Rings */}
         <svg viewBox="0 0 800 800" className="s1-ring-cw absolute top-24 left-1/2 -translate-x-1/2 w-[820px] h-[820px] opacity-[0.08]">

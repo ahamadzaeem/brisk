@@ -1,6 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EnquiryModal } from '@/components/shared/EnquiryModal';
@@ -13,8 +16,34 @@ import { StageTwoToThreeBridge } from '@/components/home/StageTwoToThreeBridge';
 import { ProfessionalPathway } from '@/components/home/ProfessionalPathway';
 import { Stage1FullModel, Stage3FullPathway } from '@/components/journey/JourneyDetails';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function JourneyPage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#000000] text-white relative">

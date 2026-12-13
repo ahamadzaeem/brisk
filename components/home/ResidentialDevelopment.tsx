@@ -511,19 +511,6 @@ export function ResidentialPillarsCanvasBg() {
 
 export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopmentProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>('academics');
-  const [galleryItems, setGalleryItems] = useState<
-    Array<{ image: string; text: string; description: string }>
-  >([]);
-
-  useEffect(() => {
-    const built = STAGE_TWO_CONTENT.pillars.map((pillar, idx) => ({
-      image: buildPillarCardTexture(idx, pillar.title, pillar.items),
-      text: pillar.title,
-      description: pillar.items.join(' • '),
-    }));
-    setGalleryItems(built);
-  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -785,6 +772,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
               const isFeatured = item.num === '09' || item.num === '10';
+              const useDarkSurface = isDark || isFeatured;
               const imgMap: Record<string, string> = {
                 '01': '/images/pillars/pillar-01.jpg',
                 '02': '/images/pillars/pillar-02.jpg',
@@ -828,57 +816,47 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   </div>
 
                   <div
-                    className={`s2-pillar-card w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 transition-all backdrop-blur-sm ${
+                    className={`s2-pillar-card will-change-transform w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 transition-colors duration-200 ${
                       isFeatured
                         ? item.num === '09'
-                          ? 'bg-gradient-to-br from-[#142006]/95 via-[#070b0f]/95 to-[#000000] text-white border-2 border-[#ccff00] shadow-[0_0_65px_rgba(204,255,0,0.3)]'
-                          : 'bg-gradient-to-br from-[#260e03]/95 via-[#0d0705]/95 to-[#000000] text-white border-2 border-[#ff5500] shadow-[0_0_65px_rgba(255,85,0,0.32)]'
+                          ? 'bg-gradient-to-br from-[#142006] via-[#070b0f] to-[#000000] text-white border-2 border-[#ccff00] shadow-[0_16px_48px_rgba(204,255,0,0.22)]'
+                          : 'bg-gradient-to-br from-[#260e03] via-[#0d0705] to-[#000000] text-white border-2 border-[#ff5500] shadow-[0_16px_48px_rgba(255,85,0,0.24)]'
                         : isDark
-                        ? 'bg-[#000000]/90 text-white border border-white/15'
-                        : 'bg-white/95 text-[#000000] border border-black/10 shadow-sm'
+                        ? 'bg-[#05080c] text-white border border-white/15'
+                        : 'bg-white text-[#000000] border border-black/10 shadow-sm'
                     }`}
                   >
-                  {/* Premium Atmospheric Background Image + Scrim + Live Motion */}
+                  {/* Premium Atmospheric Background Image + Scrim + Lightweight Radial Glows */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     <Image
                       src={bgImg}
                       alt=""
                       fill
-                      sizes="(max-width: 1024px) 100vw, 1440px"
-                      className={`object-cover object-center transition-transform duration-[3500ms] ease-out group-hover:scale-105 ${
-                        isDark ? 'opacity-55' : 'opacity-35'
+                      sizes="(max-width: 1024px) 100vw, 680px"
+                      className={`object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 ${
+                        useDarkSurface ? 'opacity-50' : 'opacity-32'
                       }`}
                     />
                     <div
                       className={`absolute inset-0 ${
-                        isDark
-                          ? 'bg-gradient-to-r from-[#000000]/85 via-[#000000]/55 to-[#000000]/40'
-                          : 'bg-gradient-to-r from-white/90 via-white/70 to-white/55'
+                        useDarkSurface
+                          ? 'bg-gradient-to-r from-[#000000]/88 via-[#000000]/60 to-[#000000]/45'
+                          : 'bg-gradient-to-r from-white/92 via-white/75 to-white/60'
                       }`}
                     />
-                    {/* Animated Ambient Glows & Rotating Tactical Rings */}
+                    {/* Zero-Filter Radial Ambient Glows & Tactical Corner Ring */}
                     <div
-                      className={`absolute -top-20 -right-20 h-80 w-80 rounded-full blur-[80px] animate-pulse ${
-                        isDark ? 'bg-[#ccff00]/25' : 'bg-[#ff5500]/20'
-                      }`}
+                      className="absolute -top-24 -right-24 h-80 w-80 rounded-full"
+                      style={{
+                        background: useDarkSurface
+                          ? 'radial-gradient(circle, rgba(204,255,0,0.18) 0%, transparent 70%)'
+                          : 'radial-gradient(circle, rgba(255,85,0,0.15) 0%, transparent 70%)',
+                      }}
                     />
                     <div
-                      className={`absolute -left-20 -bottom-20 h-72 w-72 rounded-full blur-[80px] animate-pulse ${
-                        isDark ? 'bg-[#ff5500]/20' : 'bg-[#ccff00]/25'
+                      className={`absolute -right-20 -bottom-20 h-72 w-72 rounded-full border border-dashed ${
+                        useDarkSurface ? 'border-[#ccff00]/22' : 'border-[#ff5500]/22'
                       }`}
-                      style={{ animationDelay: '1.5s' }}
-                    />
-                    <div
-                      className={`absolute -right-20 -bottom-20 h-96 w-96 rounded-full border-2 border-dashed animate-spin ${
-                        isDark ? 'border-[#ccff00]/30' : 'border-[#ff5500]/30'
-                      }`}
-                      style={{ animationDuration: '24s' }}
-                    />
-                    <div
-                      className={`absolute -right-10 -bottom-10 h-64 w-64 rounded-full border animate-spin ${
-                        isDark ? 'border-[#ff5500]/25' : 'border-[#000000]/15'
-                      }`}
-                      style={{ animationDuration: '16s', animationDirection: 'reverse' }}
                     />
                   </div>
 
