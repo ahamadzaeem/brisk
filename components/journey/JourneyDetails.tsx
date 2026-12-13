@@ -529,26 +529,26 @@ export function Stage1FullModel() {
                 }`}
               >
                 <div className="p-6 sm:p-7 space-y-3 flex-1">
-                  <span className="block font-display font-bold text-3xl text-[#ff5500] tabular-nums leading-none">
+                  <span className="block font-display font-bold text-4xl text-[#ff5500] tabular-nums leading-none">
                     {st.num}
                   </span>
                   <div>
-                    <h3 className="font-display font-bold uppercase text-2xl text-white leading-tight">
+                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white leading-tight">
                       {st.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-1">
+                    <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-1">
                       {st.subtitle}
                     </p>
                   </div>
-                  <p className="text-sm text-slate-300 leading-relaxed">{st.desc}</p>
+                  <p className="text-base sm:text-[17px] text-slate-100 leading-relaxed">{st.desc}</p>
                   {st.bullets && (
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {st.bullets.map((b) => (
                         <span
                           key={b}
-                          className="inline-flex items-center gap-1 rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-[11px] text-slate-200"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs sm:text-sm text-white"
                         >
-                          <CheckCircle2 className="w-3 h-3 text-[#ccff00]" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#ccff00]" />
                           {b}
                         </span>
                       ))}
