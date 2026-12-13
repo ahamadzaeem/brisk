@@ -522,7 +522,7 @@ export function Stage1FullModel() {
                 key={st.num}
                 onMouseEnter={() => setActiveStep(idx)}
                 onClick={() => setActiveStep(idx)}
-                className={`group relative w-[84vw] sm:w-[390px] lg:w-[410px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
+                className={`group relative w-[86vw] sm:w-[420px] lg:w-[430px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? 'bg-gradient-to-b from-[#131d29] to-[#080d14] border-[#ccff00] scale-100 shadow-[0_20px_50px_rgba(204,255,0,0.16)]'
                     : 'bg-gradient-to-b from-[#0d141d] to-[#070a0f] border-white/15 hover:border-[#ccff00]/60 scale-[0.97] opacity-85 hover:opacity-100'
@@ -556,16 +556,16 @@ export function Stage1FullModel() {
                   )}
                 </div>
 
-                {/* Bottom Image Strip */}
-                <div className="relative h-24 sm:h-28 w-full overflow-hidden border-t border-white/10">
+                {/* Bottom Image Strip with Seamless Top Fade */}
+                <div className="relative h-32 sm:h-36 w-full overflow-hidden">
                   <Image
                     src={cardImg}
                     alt={st.title}
                     fill
-                    sizes="440px"
+                    sizes="430px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#080d14] via-transparent to-black/30" />
                 </div>
               </div>
             );
