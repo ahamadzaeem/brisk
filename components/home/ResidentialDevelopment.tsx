@@ -742,28 +742,6 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         </div>
 
 
-        {/* ================================================================= */}
-        {/* 4. CTA TO FULL 18-PART STAGE 2 DETAILS ON /stages                 */}
-        {/* ================================================================= */}
-        <div className="rounded-3xl bg-white border border-black/12 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
-          <div className="space-y-1.5">
-            <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-              // 18-PART RESIDENTIAL CURRICULUM &amp; TRIALS
-            </p>
-            <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000]">
-              EXPLORE THE COMPLETE{' '}
-              <span className="text-[#ff5500]">STAGE 2 RESIDENTIAL SYSTEM.</span>
-            </h3>
-          </div>
-          <a
-            href="/stages#stage-2"
-            className="inline-flex items-center gap-2 bg-[#000000] hover:bg-[#ff5500] text-[#ccff00] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-all flex-shrink-0"
-          >
-            <span>Explore Full Stage 2</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-
         {/* 18-Part Residential Curriculum Grid */}
         <div className="space-y-8 pt-2">
           <div className="max-w-3xl space-y-3">
