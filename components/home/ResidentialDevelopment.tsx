@@ -645,7 +645,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-xs px-3 py-1 rounded">
                   STAGE 02
                 </span>
-                <span className="font-display font-bold tracking-[0.2em] text-xs sm:text-sm uppercase text-[#000000]">
+                <span className="font-display font-bold tracking-[0.2em] text-lg sm:text-xl uppercase text-[#000000]">
                   BRISK RESIDENTIAL DEVELOPMENT CENTER
                 </span>
               </div>
@@ -700,10 +700,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
-              <span className="bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#ccff00]">
+              <span className="bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider text-[#ccff00]">
                 THE BRISK COMPLETE PLAYER DEVELOPMENT MODEL
               </span>
-              <span className="bg-[#ff5500] text-white rounded-full px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider">
+              <span className="bg-[#ff5500] text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider">
                 FOOTBALL + EDUCATION + PERFORMANCE + LIFE
               </span>
             </div>

@@ -330,7 +330,7 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
                       'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.92) 100%)',
                   }}
                 />
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/80 backdrop-blur-md border border-[#ccff00]/40 px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#ccff00]">
+                <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/80 backdrop-blur-md border border-[#ccff00]/40 px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider text-[#ccff00]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>LAUNCH &amp; ADVANCE</span>
                 </div>
@@ -353,7 +353,7 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
             className="s3-chain-beam origin-left absolute top-0 left-0 right-0 h-1 bg-[#ccff00]"
             aria-hidden="true"
           />
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ff5500] mb-5">
+          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500] mb-5">
             // THE STAGE 3 TRAJECTORY
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
@@ -377,7 +377,7 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
         <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ccff00] mb-1.5">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ccff00] mb-1.5">
                 // THE BRISK PROFESSIONAL PATHWAY (01–08)
               </p>
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white leading-none">
@@ -503,7 +503,7 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
         {/* CTA to Full 8-Pillar Stage 3 Details on /stages */}
         <div className="rounded-3xl bg-gradient-to-r from-[#0e1620] via-[#090e14] to-[#000000] border border-white/15 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ccff00]">
+            <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ccff00]">
               // COMPLETE 8-PART PRO SYSTEM
             </p>
             <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">

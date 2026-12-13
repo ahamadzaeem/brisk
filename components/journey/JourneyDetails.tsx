@@ -496,40 +496,8 @@ export function Stage1FullModel() {
           </h2>
         </div>
 
-        {/* Interactive 12-Step Flow Progress Bar */}
-        <div className="relative rounded-2xl bg-[#0a1017]/90 border border-white/15 p-4 sm:p-5 overflow-x-auto">
-          <div className="flex items-center justify-between gap-2 min-w-[640px]">
-            {TWELVE_STEPS.map((st, idx) => {
-              const isSelected = activeStep === idx;
-              return (
-                <React.Fragment key={st.num}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#ccff00] text-[#000000] shadow-[0_0_18px_rgba(204,255,0,0.5)] scale-105'
-                        : idx < activeStep
-                        ? 'bg-[#ff5500]/20 text-[#ff5500] border border-[#ff5500]/40'
-                        : 'bg-white/5 text-slate-400 hover:text-white border border-white/10'
-                    }`}
-                  >
-                    <span>{st.num}</span>
-                  </button>
-                  {idx < TWELVE_STEPS.length - 1 && (
-                    <div
-                      className={`h-[2px] flex-1 rounded-full transition-colors ${
-                        idx < activeStep ? 'bg-[#ccff00]' : 'bg-white/10'
-                      }`}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        <div ref={trackRef} className="flex items-stretch gap-6 will-change-transform">
+        {/* Pinned Horizontal Card Track (Centered in Screen) */}
+        <div ref={trackRef} className="flex items-center gap-6 will-change-transform py-4">
           {TWELVE_STEPS.map((st, idx) => {
             const isSelected = activeStep === idx;
             return (
@@ -537,10 +505,10 @@ export function Stage1FullModel() {
                 key={st.num}
                 onMouseEnter={() => setActiveStep(idx)}
                 onClick={() => setActiveStep(idx)}
-                className={`group relative w-[86vw] sm:w-[460px] lg:w-[500px] flex-shrink-0 rounded-2xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
+                className={`group relative w-[86vw] sm:w-[460px] lg:w-[500px] flex-shrink-0 rounded-3xl p-7 sm:p-8 border transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0e1722] border-[#ccff00] -translate-y-1 shadow-[0_16px_40px_rgba(204,255,0,0.16)]'
-                    : 'bg-[#0a1017]/90 border-white/15 hover:border-[#ccff00]/60 opacity-85 hover:opacity-100'
+                    ? 'bg-gradient-to-b from-[#131d29] to-[#080d14] border-[#ccff00] scale-100 shadow-[0_20px_50px_rgba(204,255,0,0.16)]'
+                    : 'bg-gradient-to-b from-[#0d141d] to-[#070a0f] border-white/15 hover:border-[#ccff00]/60 scale-[0.97] opacity-85 hover:opacity-100'
                 }`}
               >
                 <div
@@ -550,7 +518,7 @@ export function Stage1FullModel() {
                 />
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff5500]">
+                  <span className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.2em] text-[#ff5500]">
                     STEP {st.num} · {st.subtitle}
                   </span>
                   <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white mt-0.5">
@@ -592,7 +560,7 @@ export function Stage1FullModel() {
                         key={key}
                         type="button"
                         onClick={() => setAppTab(key)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-display font-bold uppercase tracking-wider cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider cursor-pointer ${
                           appTab === key
                             ? 'bg-[#ccff00] text-black'
                             : 'bg-white/[0.06] text-slate-200 hover:bg-white/15'
@@ -644,7 +612,7 @@ export function Stage2FullCurriculum() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                  <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ff5500]">
                     {item.tagline}
                   </p>
                   <h3 className="font-display font-bold uppercase text-2xl text-[#000000]">
@@ -861,7 +829,7 @@ export function Stage3FullPathway() {
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                    <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ff5500]">
                       {pillar.tagline}
                     </p>
                     <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
@@ -898,7 +866,7 @@ export function Stage3FullPathway() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
                     {pillar.subGroups.map((sg) => (
                       <div key={sg.label} className="space-y-2">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#ccff00]">
+                        <p className="text-sm sm:text-base font-display font-bold uppercase tracking-wider text-[#ccff00]">
                           {sg.label}
                         </p>
                         <ul className="space-y-1">
