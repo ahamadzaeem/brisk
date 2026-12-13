@@ -692,7 +692,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           {/* Full-Width Academy Campus Visual */}
           <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[280px] sm:min-h-[380px] rounded-3xl overflow-hidden border border-[#000000]/15 bg-[#000000] shadow-2xl">
             <Image
-              src={STAGE_TWO_CONTENT.image}
+              src="/images/stage-2-residential.jpg"
               alt={STAGE_TWO_CONTENT.imageAlt}
               fill
               sizes="100vw"
