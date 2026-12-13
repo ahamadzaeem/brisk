@@ -363,7 +363,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
     <section
       ref={sectionRef}
       id="online-development"
-      className="relative bg-[#000000] text-white py-20 sm:py-28 overflow-hidden"
+      className="relative bg-[#000000] text-white py-20 sm:py-28 overflow-x-clip"
     >
       {/* Animated Football Geometry, Rings, Light Trails & Pitch Atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

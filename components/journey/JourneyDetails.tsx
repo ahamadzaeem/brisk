@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Smartphone,
   RefreshCw,
-  Trophy,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -441,150 +440,590 @@ function FootballTacticalCanvasBg() {
   );
 }
 
+/* ========================================================================= */
+/* CUSTOM ANIMATED FOOTBALL MOTION GRAPHICS (BALL, PITCH, KICK, CUP)         */
+/* ========================================================================= */
+
+function SpinningFootballMotionSvg({
+  className = 'w-16 h-16',
+  accent = '#ccff00',
+}: {
+  className?: string;
+  accent?: string;
+}) {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+      {/* Outer counter-rotating orbital ring */}
+      <circle
+        cx="60"
+        cy="60"
+        r="54"
+        stroke={accent}
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+        strokeDasharray="8 8"
+        className="origin-center animate-[spin_14s_linear_infinite_reverse]"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="46"
+        stroke="#ff5500"
+        strokeOpacity="0.4"
+        strokeWidth="1.2"
+        strokeDasharray="16 10"
+        className="origin-center animate-[spin_10s_linear_infinite]"
+      />
+      {/* Spinning football body */}
+      <g className="origin-center animate-[spin_7s_linear_infinite]">
+        <circle
+          cx="60"
+          cy="60"
+          r="34"
+          fill="#070b10"
+          stroke={accent}
+          strokeWidth="2.4"
+        />
+        {/* Central pentagon */}
+        <polygon
+          points="60,43 76,54 70,73 50,73 44,54"
+          fill={accent}
+          fillOpacity="0.24"
+          stroke={accent}
+          strokeWidth="2"
+        />
+        {/* Seam lines to outer panels */}
+        <line x1="60" y1="43" x2="60" y2="26" stroke={accent} strokeWidth="1.8" />
+        <line x1="76" y1="54" x2="92" y2="48" stroke={accent} strokeWidth="1.8" />
+        <line x1="70" y1="73" x2="82" y2="87" stroke={accent} strokeWidth="1.8" />
+        <line x1="50" y1="73" x2="38" y2="87" stroke={accent} strokeWidth="1.8" />
+        <line x1="44" y1="54" x2="28" y2="48" stroke={accent} strokeWidth="1.8" />
+      </g>
+    </svg>
+  );
+}
+
+function KickingBallMotionSvg({ className = 'w-28 h-16' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 110" fill="none" className={className} aria-hidden="true">
+      {/* Dynamic Kicking Player Boot / Leg Silhouette */}
+      <g stroke="#ff5500" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        {/* Striker dynamic leg swing */}
+        <path d="M 26 30 L 38 58 L 22 82" strokeOpacity="0.85" />
+        {/* Boot striking pose */}
+        <path
+          d="M 18 82 L 36 86 L 42 80 L 25 76 Z"
+          fill="#ff5500"
+          fillOpacity="0.35"
+          stroke="#ff5500"
+        />
+        {/* Kick impact burst rays */}
+        <line x1="48" y1="72" x2="56" y2="65" stroke="#ccff00" strokeWidth="2" className="animate-ping origin-center" />
+        <line x1="50" y1="80" x2="60" y2="80" stroke="#ccff00" strokeWidth="2" />
+        <line x1="47" y1="88" x2="55" y2="94" stroke="#ff5500" strokeWidth="2" />
+      </g>
+
+      {/* Goalpost & Net on the Right */}
+      <g stroke="rgba(255,255,255,0.55)" strokeWidth="2">
+        <path d="M 182 88 L 182 32 L 210 32 L 210 88" />
+        <line x1="182" y1="46" x2="210" y2="46" strokeOpacity="0.25" strokeWidth="1" />
+        <line x1="182" y1="60" x2="210" y2="60" strokeOpacity="0.25" strokeWidth="1" />
+        <line x1="182" y1="74" x2="210" y2="74" strokeOpacity="0.25" strokeWidth="1" />
+        <line x1="192" y1="32" x2="192" y2="88" strokeOpacity="0.25" strokeWidth="1" />
+        <line x1="201" y1="32" x2="201" y2="88" strokeOpacity="0.25" strokeWidth="1" />
+      </g>
+
+      {/* Parabolic Shot Trajectory Arc */}
+      <path
+        id="kickArcPath"
+        d="M 48 80 Q 115 10 194 44"
+        stroke="url(#kickGrad)"
+        strokeWidth="2.4"
+        strokeDasharray="6 6"
+      />
+      <defs>
+        <linearGradient id="kickGrad" x1="48" y1="80" x2="194" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ff5500" />
+          <stop offset="100%" stopColor="#ccff00" />
+        </linearGradient>
+      </defs>
+
+      {/* Animated Football Flying Along the Kick Arc */}
+      <circle r="6" fill="#ccff00">
+        <animateMotion dur="2.1s" repeatCount="indefinite" path="M 48 80 Q 115 10 194 44" />
+      </circle>
+      <circle r="11" fill="#ccff00" fillOpacity="0.25">
+        <animateMotion dur="2.1s" repeatCount="indefinite" path="M 48 80 Q 115 10 194 44" />
+      </circle>
+    </svg>
+  );
+}
+
+function TacticalPitchMotionSvg({ className = 'w-28 h-16' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 120" fill="none" className={className} aria-hidden="true">
+      {/* Outer Pitch */}
+      <rect
+        x="10"
+        y="10"
+        width="180"
+        height="100"
+        rx="8"
+        fill="#07110b"
+        stroke="#ccff00"
+        strokeOpacity="0.45"
+        strokeWidth="2"
+      />
+      {/* Halfway line & Center Circle */}
+      <line x1="100" y1="10" x2="100" y2="110" stroke="#ccff00" strokeOpacity="0.35" strokeWidth="1.5" />
+      <circle cx="100" cy="60" r="18" stroke="#ccff00" strokeOpacity="0.4" strokeWidth="1.5" />
+      <circle cx="100" cy="60" r="2.5" fill="#ccff00" />
+      {/* Left & Right Penalty Boxes */}
+      <rect x="10" y="34" width="28" height="52" stroke="#ccff00" strokeOpacity="0.35" strokeWidth="1.5" />
+      <rect x="162" y="34" width="28" height="52" stroke="#ccff00" strokeOpacity="0.35" strokeWidth="1.5" />
+
+      {/* Tactical Passing Path */}
+      <path
+        d="M 38 60 L 82 34 L 126 78 L 172 52"
+        stroke="#ff5500"
+        strokeWidth="2"
+        strokeDasharray="5 5"
+      />
+      {/* Player Nodes */}
+      <circle cx="38" cy="60" r="4.5" fill="#ff5500" />
+      <circle cx="82" cy="34" r="4.5" fill="#ccff00" />
+      <circle cx="126" cy="78" r="4.5" fill="#ccff00" />
+      <circle cx="172" cy="52" r="5" fill="#ff5500" className="animate-pulse" />
+
+      {/* Animated Ball Passing Between Tactical Nodes */}
+      <circle r="4.5" fill="#ffffff">
+        <animateMotion dur="2.8s" repeatCount="indefinite" path="M 38 60 L 82 34 L 126 78 L 172 52" />
+      </circle>
+    </svg>
+  );
+}
+
+function ChampionshipCupMotionSvg({ className = 'w-16 h-16' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+      {/* Pulsing Aura Behind Cup */}
+      <circle
+        cx="60"
+        cy="54"
+        r="38"
+        fill="#ccff00"
+        fillOpacity="0.12"
+        className="animate-pulse"
+      />
+      {/* Rotating Victory Rays */}
+      <circle
+        cx="60"
+        cy="54"
+        r="46"
+        stroke="#ccff00"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+        strokeDasharray="6 10"
+        className="origin-center animate-[spin_16s_linear_infinite]"
+      />
+      {/* Trophy Handles */}
+      <path
+        d="M 38 34 C 22 34, 22 56, 40 58"
+        stroke="#ff5500"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 82 34 C 98 34, 98 56, 80 58"
+        stroke="#ff5500"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      {/* Trophy Cup Bowl */}
+      <path
+        d="M 36 26 H 84 V 48 C 84 64, 73 72, 60 72 C 47 72, 36 64, 36 48 V 26 Z"
+        fill="#ccff00"
+        fillOpacity="0.18"
+        stroke="#ccff00"
+        strokeWidth="2.6"
+      />
+      {/* Stem & Pedestal Base */}
+      <line x1="60" y1="72" x2="60" y2="88" stroke="#ccff00" strokeWidth="3.5" />
+      <rect
+        x="42"
+        y="88"
+        width="36"
+        height="10"
+        rx="3"
+        fill="#ff5500"
+        fillOpacity="0.35"
+        stroke="#ccff00"
+        strokeWidth="2.2"
+      />
+      {/* Center Star on Cup */}
+      <polygon
+        points="60,37 63,44 71,44 65,49 67,56 60,52 53,56 55,49 49,44 57,44"
+        fill="#ccff00"
+        className="animate-pulse"
+      />
+    </svg>
+  );
+}
+
+const STEP_MOTION_BADGES = [
+  { label: 'KICKOFF SHOT', type: 'kick' as const },
+  { label: 'PITCH SCOUTING', type: 'pitch' as const },
+  { label: 'TACTICAL BLUEPRINT', type: 'ball' as const },
+  { label: 'PRO SQUAD', type: 'cup' as const },
+  { label: 'GAME PLAN', type: 'pitch' as const },
+  { label: 'PRO STRIKE DEMO', type: 'kick' as const },
+  { label: 'TRAINING HUB', type: 'ball' as const },
+  { label: 'COACH FEEDBACK LOOP', type: 'pitch' as const },
+  { label: 'LEVEL UP', type: 'kick' as const },
+  { label: 'PRO MENTORSHIP', type: 'cup' as const },
+  { label: 'FOOTBALL IQ', type: 'pitch' as const },
+  { label: 'CHAMPIONSHIP CYCLE', type: 'cup' as const },
+];
+
 export function Stage1FullModel() {
+  const [appTab, setAppTab] = useState<AppTabKey>('football');
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    const sec = sectionRef.current;
+    if (!sec) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.s1-stack-card').forEach((card) => {
+      // Scroll-scrubbed football traveling across the top trajectory bar
+      gsap.fromTo(
+        '.s1-progress-ball',
+        { left: '0%' },
+        {
+          left: '96%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 70%',
+            end: 'bottom 80%',
+            scrub: 0.5,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '.s1-progress-fill',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 70%',
+            end: 'bottom 80%',
+            scrub: 0.5,
+          },
+        }
+      );
+
+      // 3D Card-Stacking Scale-Down Depth Effect as Next Card Covers Current Card
+      const cards = gsap.utils.toArray<HTMLElement>('.s1-stack-card');
+      cards.forEach((card, i) => {
+        // Entrance pop-up when card enters viewport
         gsap.from(card, {
-          scale: 0.94,
-          y: 32,
-          duration: 0.65,
+          y: 60,
+          opacity: 0.35,
+          duration: 0.6,
           ease: 'power3.out',
-          clearProps: 'transform',
           scrollTrigger: {
             trigger: card,
-            start: 'top 88%',
+            start: 'top 92%',
             once: true,
           },
         });
-      });
 
-      gsap.to('.s1-float-trophy', {
-        y: -14,
-        rotation: 8,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
+        // Scale down & dim slightly when the next card slides on top of it
+        if (i < cards.length - 1) {
+          const nextCard = cards[i + 1];
+          gsap.to(card, {
+            scale: 0.93 - Math.min(i, 3) * 0.005,
+            opacity: 0.5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: nextCard,
+              start: 'top 75%',
+              end: 'top 22%',
+              scrub: true,
+            },
+          });
+        }
       });
-    }, el);
+    }, sec);
 
     return () => ctx.revert();
   }, []);
 
+  // 100% Football-Focused Imagery (Pitch, Strikers, Coaches, Rondo, Stadium, Gym, Video Lab)
+  const stepImages = [
+    '/images/pillars/pillar-05.jpg',
+    '/images/pillars/pillar-11.jpg',
+    '/images/pillars/pillar-13.jpg',
+    '/images/pillars/pillar-09.jpg',
+    '/images/stage-2-residential.jpg',
+    '/images/pillars/pillar-10.jpg',
+    '/images/pillars/pillar-04.jpg',
+    '/images/pillars/pillar-12.jpg',
+    '/images/pillars/pillar-06.jpg',
+    '/images/pillars/pillar-10.jpg',
+    '/images/pillars/pillar-13.jpg',
+    '/images/brisk-residential-campus.jpg',
+  ];
+
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10 overflow-x-clip"
     >
       <FootballTacticalCanvasBg />
-      {/* Floating Football Motion Elements (Spinning Ball, Trophy Cup, Stadium Glows) */}
+
+      {/* Floating Football Motion Decor Elements in Section Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute top-24 right-10 w-36 h-36 opacity-20 text-[#ccff00] animate-spin" style={{ animationDuration: '24s' }}>
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full">
-            <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
-            <polygon points="50,28 69,42 62,64 38,64 31,42" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.18" />
-            <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
-            <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
-            <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
-            <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
-            <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
-          </svg>
+        <div className="absolute top-24 right-8 opacity-30 hidden xl:block">
+          <ChampionshipCupMotionSvg className="w-24 h-24" />
         </div>
-        <div className="s1-float-trophy absolute bottom-32 left-8 text-[#ff5500]/25">
-          <Trophy className="w-28 h-28" />
+        <div className="absolute top-[35%] -left-8 opacity-25 hidden xl:block">
+          <SpinningFootballMotionSvg className="w-32 h-32" accent="#ccff00" />
+        </div>
+        <div className="absolute top-[68%] -right-6 opacity-25 hidden xl:block">
+          <SpinningFootballMotionSvg className="w-28 h-28" accent="#ff5500" />
         </div>
       </div>
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-        <div className="space-y-3">
-          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-            // COMPLETE STAGE 1 BREAKDOWN
-          </p>
-          <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
-            THE BRISK ONLINE PLAYER{' '}
-            <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
-          </h2>
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        {/* Header + Live Kicking-Ball to Championship-Cup Trajectory Bar */}
+        <div className="space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                // COMPLETE STAGE 1 BREAKDOWN
+              </p>
+              <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
+                THE BRISK ONLINE PLAYER{' '}
+                <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
+              </h2>
+            </div>
+
+            {/* Mini Football Motion Trio Showcase Pill */}
+            <div className="inline-flex items-center gap-4 rounded-2xl bg-[#0b121b]/90 border border-white/15 px-4 py-2.5 self-start lg:self-end">
+              <KickingBallMotionSvg className="w-24 h-12" />
+              <div className="h-8 w-px bg-white/15" />
+              <TacticalPitchMotionSvg className="w-20 h-12" />
+              <div className="h-8 w-px bg-white/15 hidden sm:block" />
+              <ChampionshipCupMotionSvg className="w-11 h-11 hidden sm:block" />
+            </div>
+          </div>
+
+          {/* Live Scroll-Scrubbed Pitch Kick-to-Cup Progress Track */}
+          <div className="rounded-2xl bg-[#080d14]/90 border border-white/12 px-5 py-3.5 flex items-center gap-4">
+            <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ff5500] whitespace-nowrap">
+              01 · KICKOFF
+            </span>
+            <div className="relative flex-1 h-2 rounded-full bg-white/10">
+              <div className="s1-progress-fill origin-left absolute inset-0 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ccff00] to-[#ccff00]" />
+              <div className="s1-progress-ball absolute top-1/2 -translate-y-1/2 -ml-3.5 w-7 h-7">
+                <SpinningFootballMotionSvg className="w-7 h-7" accent="#ccff00" />
+              </div>
+            </div>
+            <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ccff00] whitespace-nowrap flex items-center gap-1.5">
+              <span>12 · MASTERY</span>
+            </span>
+          </div>
         </div>
 
-        {/* Sticky Vertical Card-Stacking Flow (01 -> 12) */}
-        <div className="space-y-8 pb-12">
+        {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
+        <div className="space-y-12 sm:space-y-16 pb-16">
           {TWELVE_STEPS.map((st, idx) => {
-            const stepImages = [
-              '/images/pillars/pillar-01.jpg',
-              '/images/pillars/pillar-03.jpg',
-              '/images/pillars/pillar-13.jpg',
-              '/images/pillars/pillar-09.jpg',
-              '/images/pillars/pillar-02.jpg',
-              '/images/pillars/pillar-10.jpg',
-              '/images/pillars/pillar-08.jpg',
-              '/images/pillars/pillar-05.jpg',
-              '/images/pillars/pillar-06.jpg',
-              '/images/pillars/pillar-11.jpg',
-              '/images/pillars/pillar-12.jpg',
-              '/images/pillars/pillar-04.jpg',
-            ];
             const cardImg = stepImages[idx % stepImages.length];
             const imgLeft = idx % 2 === 1;
+            const isLimeTheme = idx % 2 === 0;
+            const accentHex = isLimeTheme ? '#ccff00' : '#ff5500';
+            const badgeMeta = STEP_MOTION_BADGES[idx % STEP_MOTION_BADGES.length];
 
             return (
               <div
                 key={st.num}
-                style={{ top: `${92 + Math.min(idx, 5) * 10}px` }}
-                className="s1-stack-card sticky rounded-3xl overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#0a1017] shadow-[0_-12px_40px_rgba(0,0,0,0.75)] transition-colors"
+                style={{
+                  top: `${88 + Math.min(idx, 6) * 12}px`,
+                  zIndex: idx + 1,
+                }}
+                className="s1-stack-card sticky origin-top rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-gradient-to-br from-[#0e1622] via-[#090e15] to-[#05080c] shadow-[0_-18px_55px_rgba(0,0,0,0.88)] transition-colors duration-300"
               >
+                {/* Top Stadium Accent Rim */}
                 <div
-                  className={`grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[380px] sm:min-h-[420px] ${
-                    imgLeft ? '' : ''
-                  }`}
-                >
+                  className="h-1.5 w-full"
+                  style={{
+                    background: isLimeTheme
+                      ? 'linear-gradient(90deg, #ccff00 0%, #ff5500 100%)'
+                      : 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
+                  }}
+                />
+
+                {/* Subtle Pitch Lines & Giant Jersey Number Watermark Inside Card */}
+                <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                  <div
+                    className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-[95px]"
+                    style={{
+                      backgroundColor: isLimeTheme
+                        ? 'rgba(204,255,0,0.12)'
+                        : 'rgba(255,85,0,0.12)',
+                    }}
+                  />
+                  {/* Center Circle Pitch Line Watermark */}
+                  <svg
+                    viewBox="0 0 300 300"
+                    className={`absolute -bottom-24 ${
+                      imgLeft ? '-right-16' : '-left-16'
+                    } w-72 h-72 opacity-[0.08]`}
+                  >
+                    <circle cx="150" cy="150" r="120" fill="none" stroke={accentHex} strokeWidth="2" />
+                    <circle
+                      cx="150"
+                      cy="150"
+                      r="85"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      strokeDasharray="8 8"
+                    />
+                    <line x1="150" y1="0" x2="150" y2="300" stroke={accentHex} strokeWidth="1.5" />
+                  </svg>
+                  {/* Giant Translucent Jersey Number */}
+                  <span
+                    className={`font-display font-bold text-[150px] sm:text-[190px] leading-none select-none absolute -bottom-8 ${
+                      imgLeft ? 'right-6' : 'left-6'
+                    } text-white/[0.04]`}
+                  >
+                    {st.num}
+                  </span>
+                </div>
+
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[390px] sm:min-h-[430px]">
                   {/* Content Side */}
                   <div
                     className={`lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 ${
                       imgLeft ? 'lg:order-2' : 'lg:order-1'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="font-display font-bold text-3xl sm:text-4xl text-[#ff5500] tabular-nums leading-none">
-                        {st.num}
-                      </span>
-                      <span className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ccff00]">
-                        {st.subtitle}
-                      </span>
+                    {/* Step Pill + Live Football Motion Graphic */}
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className="inline-flex items-center justify-center rounded-xl px-3.5 py-1.5 font-display font-bold text-xl sm:text-2xl tabular-nums text-black shadow-lg"
+                          style={{ backgroundColor: accentHex }}
+                        >
+                          STEP {st.num}
+                        </span>
+                        <span
+                          className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em]"
+                          style={{ color: isLimeTheme ? '#ff5500' : '#ccff00' }}
+                        >
+                          {st.subtitle}
+                        </span>
+                      </div>
+
+                      {/* Inline Animated Football Motion Element */}
+                      <div className="hidden sm:flex items-center gap-2 rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-1.5">
+                        {badgeMeta.type === 'kick' && <KickingBallMotionSvg className="w-20 h-10" />}
+                        {badgeMeta.type === 'pitch' && <TacticalPitchMotionSvg className="w-18 h-10" />}
+                        {badgeMeta.type === 'ball' && (
+                          <SpinningFootballMotionSvg className="w-10 h-10" accent={accentHex} />
+                        )}
+                        {badgeMeta.type === 'cup' && <ChampionshipCupMotionSvg className="w-10 h-10" />}
+                        <span className="text-[11px] font-display font-bold uppercase tracking-widest text-slate-300">
+                          {badgeMeta.label}
+                        </span>
+                      </div>
                     </div>
 
-                    <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-5xl text-white leading-[0.96]">
+                    <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[44px] text-white leading-[0.95]">
                       {st.title}
                     </h3>
 
-                    <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                    <p className="text-base sm:text-[17px] text-slate-200 leading-relaxed max-w-2xl">
                       {st.desc}
                     </p>
 
+                    {/* Bullet Chips */}
                     {st.bullets && (
-                      <div className="flex flex-wrap gap-2 pt-2">
+                      <div className="flex flex-wrap gap-2 pt-1.5">
                         {st.bullets.map((b) => (
                           <span
                             key={b}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm text-white"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm text-white transition-colors"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#ccff00]" />
-                            {b}
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#ccff00] flex-shrink-0" />
+                            <span>{b}</span>
                           </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Step 07: Interactive Brisk App Modules */}
+                    {st.isAppStep && (
+                      <div className="pt-2 space-y-3">
+                        <div className="flex flex-wrap gap-2">
+                          {(Object.keys(APP_MODULES) as AppTabKey[]).map((k) => (
+                            <button
+                              key={k}
+                              type="button"
+                              onClick={() => setAppTab(k)}
+                              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                appTab === k
+                                  ? 'bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.45)]'
+                                  : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                              }`}
+                            >
+                              <Smartphone className="w-3.5 h-3.5" />
+                              <span>{APP_MODULES[k].label}</span>
+                            </button>
+                          ))}
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {APP_MODULES[appTab].items.map((item) => (
+                            <div
+                              key={item}
+                              className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2 text-xs sm:text-sm text-white flex items-center gap-2"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 08: Continuous Development Loop Pill Chain */}
+                    {st.loopBadge && (
+                      <div className="flex flex-wrap items-center gap-2 pt-2">
+                        {['TRAIN', 'SUBMIT', 'ANALYSE', 'CORRECT', 'IMPROVE'].map((word, wIdx) => (
+                          <React.Fragment key={word}>
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ccff00] text-black px-3 py-1.5 text-xs sm:text-sm font-display font-bold tracking-wider">
+                              <RefreshCw className="w-3.5 h-3.5 animate-[spin_6s_linear_infinite]" />
+                              <span>{word}</span>
+                            </span>
+                            {wIdx < 4 && (
+                              <span className="text-[#ff5500] font-display font-bold text-lg">→</span>
+                            )}
+                          </React.Fragment>
                         ))}
                       </div>
                     )}
                   </div>
 
-                  {/* Image Side (Alternating Left / Right) */}
+                  {/* Image Side (Alternating Left / Right) with Tactical HUD Overlay */}
                   <div
-                    className={`lg:col-span-5 relative min-h-[240px] lg:min-h-full overflow-hidden ${
+                    className={`lg:col-span-5 relative min-h-[250px] lg:min-h-full overflow-hidden group ${
                       imgLeft ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
@@ -593,22 +1032,40 @@ export function Stage1FullModel() {
                       alt={st.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-cover object-center"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
+                    {/* Seamless directional blend into card body */}
                     <div
                       className={`absolute inset-0 ${
                         imgLeft
-                          ? 'bg-gradient-to-r from-transparent via-transparent to-[#0a1017]/80'
-                          : 'bg-gradient-to-l from-transparent via-transparent to-[#0a1017]/80'
+                          ? 'bg-gradient-to-r from-black/30 via-transparent to-[#090e15]'
+                          : 'bg-gradient-to-l from-black/30 via-transparent to-[#090e15]'
                       }`}
                     />
+                    {/* Tactical Pitch Corner HUD Tag on Image */}
+                    <div
+                      className={`absolute bottom-4 ${
+                        imgLeft ? 'left-4' : 'right-4'
+                      } rounded-2xl bg-black/80 backdrop-blur-md border border-white/15 px-3.5 py-2 flex items-center gap-2.5 shadow-xl`}
+                    >
+                      <SpinningFootballMotionSvg className="w-7 h-7" accent={accentHex} />
+                      <div className="leading-tight">
+                        <p className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-slate-400">
+                          BRISK PRO PATHWAY
+                        </p>
+                        <p
+                          className="text-xs font-display font-bold uppercase tracking-wider"
+                          style={{ color: accentHex }}
+                        >
+                          PHASE {st.num} / 12
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
-              <div className="flex items-start justify-between gap-4 mb-3">
         </div>
       </div>
     </section>
