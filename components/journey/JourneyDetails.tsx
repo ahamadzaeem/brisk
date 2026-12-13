@@ -981,18 +981,20 @@ export function Stage3FullPathway() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.s3-pillar-card', {
-        y: 26,
-        scale: 0.97,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.s3-pillars-grid',
-          start: 'top 86%',
-          once: true,
-        },
+      gsap.utils.toArray<HTMLElement>('.s3-pillar-card').forEach((card, i) => {
+        gsap.from(card, {
+          y: 36,
+          x: i % 2 === 0 ? -18 : 18,
+          scale: 0.95,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            once: true,
+          },
+        });
       });
     }, el);
 
