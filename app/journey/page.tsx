@@ -66,9 +66,11 @@ export default function JourneyPage() {
         {/* Stage 2 -> Stage 3 Transition */}
         <StageTwoToThreeBridge />
 
-        {/* Stage 3 Complete 8-Pillar Professional Pathway */}
-        <ProfessionalPathway onOpenEnquiry={() => setEnquiryOpen(true)} />
-        <Stage3FullPathway />
+        {/* Stage 3 Complete 18-Pillar Professional Pathway */}
+        <ProfessionalPathway
+          onOpenEnquiry={() => setEnquiryOpen(true)}
+          afterIntroSlot={<Stage3FullPathway />}
+        />
 
         {/* The Brisk Difference */}
         <BriskDifference />

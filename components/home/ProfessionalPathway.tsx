@@ -25,6 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ProfessionalPathwayProps {
   onOpenEnquiry: () => void;
+  afterIntroSlot?: React.ReactNode;
 }
 
 const PRO_CHAIN = [
@@ -145,7 +146,7 @@ const ALL_STAGE_3_PILLARS = [
   ...STAGE_3_GROUPS.support.items,
 ];
 
-export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps) {
+export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: ProfessionalPathwayProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -372,6 +373,8 @@ export function ProfessionalPathway({ onOpenEnquiry }: ProfessionalPathwayProps)
             ))}
           </div>
         </div>
+
+        {afterIntroSlot}
 
         {/* BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
         <div className="rounded-3xl bg-[#0a1017] border border-white/15 p-7 sm:p-10 space-y-6 shadow-2xl">
