@@ -441,52 +441,15 @@ function FootballTacticalCanvasBg() {
 }
 
 export function Stage1FullModel() {
-  const [appTab, setAppTab] = useState<AppTabKey>('football');
-  const [activeStep, setActiveStep] = useState<number>(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const sec = sectionRef.current;
-    const track = trackRef.current;
-    if (!sec || !track) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      const getScrollDist = () => Math.max(0, track.scrollWidth - sec.clientWidth + 80);
-
-      gsap.to(track, {
-        x: () => -getScrollDist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top top',
-          end: () => `+=${getScrollDist() + 400}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              TWELVE_STEPS.length - 1,
-              Math.floor(self.progress * TWELVE_STEPS.length)
-            );
-            setActiveStep(idx);
-          },
-        },
-      });
-    }, sec);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#000000] text-white pt-16 pb-6 border-t border-white/10 h-screen flex flex-col justify-center"
+      className="relative bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10"
     >
       <FootballTacticalCanvasBg />
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-4 w-full">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
         <div className="space-y-3">
           <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
@@ -497,10 +460,9 @@ export function Stage1FullModel() {
           </h2>
         </div>
 
-        {/* Pinned Horizontal Card Track (Centered in Screen) */}
-        <div ref={trackRef} className="flex items-stretch gap-6 will-change-transform py-4">
+        {/* Sticky Vertical Card-Stacking Flow (01 -> 12) */}
+        <div className="space-y-8 pb-12">
           {TWELVE_STEPS.map((st, idx) => {
-            const isSelected = activeStep === idx;
             const stepImages = [
               '/images/pillars/pillar-01.jpg',
               '/images/pillars/pillar-03.jpg',
@@ -516,56 +478,78 @@ export function Stage1FullModel() {
               '/images/pillars/pillar-04.jpg',
             ];
             const cardImg = stepImages[idx % stepImages.length];
+            const imgLeft = idx % 2 === 1;
 
             return (
               <div
                 key={st.num}
-                onMouseEnter={() => setActiveStep(idx)}
-                onClick={() => setActiveStep(idx)}
-                className={`group relative w-[86vw] sm:w-[420px] lg:w-[430px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
-                  isSelected
-                    ? 'bg-gradient-to-b from-[#131d29] to-[#080d14] border-[#ccff00] scale-100 shadow-[0_20px_50px_rgba(204,255,0,0.16)]'
-                    : 'bg-gradient-to-b from-[#0d141d] to-[#070a0f] border-white/15 hover:border-[#ccff00]/60 scale-[0.97] opacity-85 hover:opacity-100'
-                }`}
+                style={{ top: `${92 + Math.min(idx, 5) * 10}px` }}
+                className="sticky rounded-3xl overflow-hidden border border-white/15 bg-[#0a1017] shadow-[0_-12px_40px_rgba(0,0,0,0.75)]"
               >
-                <div className="p-5 sm:p-6 space-y-2 flex-1">
-                  <span className="block font-display font-bold text-3xl text-[#ff5500] tabular-nums leading-none">
-                    {st.num}
-                  </span>
-                  <div>
-                    <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
+                <div
+                  className={`grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[380px] sm:min-h-[420px] ${
+                    imgLeft ? '' : ''
+                  }`}
+                >
+                  {/* Content Side */}
+                  <div
+                    className={`lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 ${
+                      imgLeft ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="font-display font-bold text-3xl sm:text-4xl text-[#ff5500] tabular-nums leading-none">
+                        {st.num}
+                      </span>
+                      <span className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ccff00]">
+                        {st.subtitle}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-5xl text-white leading-[0.96]">
                       {st.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-0.5">
-                      {st.subtitle}
-                    </p>
-                  </div>
-                  <p className="text-sm sm:text-[15px] text-slate-100 leading-snug">{st.desc}</p>
-                  {st.bullets && (
-                    <div className="flex flex-wrap gap-1.5 pt-1.5">
-                      {st.bullets.map((b) => (
-                        <span
-                          key={b}
-                          className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs text-white"
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-[#ccff00]" />
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
 
-                {/* Bottom Image Strip with Seamless Top Fade */}
-                <div className="relative h-32 sm:h-36 w-full overflow-hidden">
-                  <Image
-                    src={cardImg}
-                    alt={st.title}
-                    fill
-                    sizes="430px"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#080d14] via-transparent to-black/30" />
+                    <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                      {st.desc}
+                    </p>
+
+                    {st.bullets && (
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {st.bullets.map((b) => (
+                          <span
+                            key={b}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm text-white"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#ccff00]" />
+                            {b}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Image Side (Alternating Left / Right) */}
+                  <div
+                    className={`lg:col-span-5 relative min-h-[240px] lg:min-h-full overflow-hidden ${
+                      imgLeft ? 'lg:order-1' : 'lg:order-2'
+                    }`}
+                  >
+                    <Image
+                      src={cardImg}
+                      alt={st.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover object-center"
+                    />
+                    <div
+                      className={`absolute inset-0 ${
+                        imgLeft
+                          ? 'bg-gradient-to-r from-transparent via-transparent to-[#0a1017]/80'
+                          : 'bg-gradient-to-l from-transparent via-transparent to-[#0a1017]/80'
+                      }`}
+                    />
+                  </div>
                 </div>
               </div>
             );
