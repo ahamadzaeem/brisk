@@ -709,36 +709,6 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             </div>
           </div>
 
-          {/* 10 Interconnected Pillars — Architectural Bento Grid (No Numbering) */}
-          <div className="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div className="space-y-1">
-                <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-                  // THE COMPLETE RESIDENTIAL ECOSYSTEM
-                </p>
-                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
-                  THE RESIDENTIAL PROGRAMME IS BUILT AROUND{' '}
-                  <span className="text-[#ff5500]">INTERCONNECTED PILLARS.</span>
-                </h3>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {TEN_MODEL_PILLARS.map((p) => (
-                <div
-                  key={p}
-                  className="group relative rounded-2xl bg-[#f3f1eb] hover:bg-[#000000] border border-black/8 hover:border-[#ccff00]/60 p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[96px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="h-1.5 w-6 rounded-full bg-[#ff5500] group-hover:bg-[#ccff00] transition-colors" />
-                    <span className="h-2 w-2 rounded-full bg-black/15 group-hover:bg-[#ccff00] transition-colors" />
-                  </div>
-                  <span className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug text-[#000000] group-hover:text-white transition-colors">
-                    {p}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
 
@@ -983,6 +953,36 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
         {/* ================================================================= */}
         {/* ================================================================= */}
+          {/* 10 Interconnected Pillars — Architectural Bento Grid (No Numbering) */}
+          <div className="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                  // THE COMPLETE RESIDENTIAL ECOSYSTEM
+                </p>
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
+                  THE RESIDENTIAL PROGRAMME IS BUILT AROUND{' '}
+                  <span className="text-[#ff5500]">INTERCONNECTED PILLARS.</span>
+                </h3>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+              {TEN_MODEL_PILLARS.map((p) => (
+                <div
+                  key={p}
+                  className="group relative rounded-2xl bg-[#f3f1eb] hover:bg-[#000000] border border-black/8 hover:border-[#ccff00]/60 p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[96px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="h-1.5 w-6 rounded-full bg-[#ff5500] group-hover:bg-[#ccff00] transition-colors" />
+                    <span className="h-2 w-2 rounded-full bg-black/15 group-hover:bg-[#ccff00] transition-colors" />
+                  </div>
+                  <span className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug text-[#000000] group-hover:text-white transition-colors">
+                    {p}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         {/* 5. THE BRISK PROMISE FINALE BANNER                                */}
         {/* ================================================================= */}
         <div className="rounded-[32px] bg-[#000000] text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-black">
