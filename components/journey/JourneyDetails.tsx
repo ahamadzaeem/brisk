@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -497,93 +498,80 @@ export function Stage1FullModel() {
         </div>
 
         {/* Pinned Horizontal Card Track (Centered in Screen) */}
-        <div ref={trackRef} className="flex items-center gap-6 will-change-transform py-4">
+        <div ref={trackRef} className="flex items-stretch gap-6 will-change-transform py-4">
           {TWELVE_STEPS.map((st, idx) => {
             const isSelected = activeStep === idx;
+            const stepImages = [
+              '/images/pillars/pillar-01.jpg',
+              '/images/pillars/pillar-03.jpg',
+              '/images/pillars/pillar-13.jpg',
+              '/images/pillars/pillar-09.jpg',
+              '/images/pillars/pillar-02.jpg',
+              '/images/pillars/pillar-10.jpg',
+              '/images/pillars/pillar-08.jpg',
+              '/images/pillars/pillar-05.jpg',
+              '/images/pillars/pillar-06.jpg',
+              '/images/pillars/pillar-11.jpg',
+              '/images/pillars/pillar-12.jpg',
+              '/images/pillars/pillar-04.jpg',
+            ];
+            const cardImg = stepImages[idx % stepImages.length];
+
             return (
               <div
                 key={st.num}
                 onMouseEnter={() => setActiveStep(idx)}
                 onClick={() => setActiveStep(idx)}
-                className={`group relative w-[86vw] sm:w-[460px] lg:w-[500px] flex-shrink-0 rounded-3xl p-7 sm:p-8 border transition-all duration-300 cursor-pointer ${
+                className={`group relative w-[86vw] sm:w-[420px] lg:w-[440px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? 'bg-gradient-to-b from-[#131d29] to-[#080d14] border-[#ccff00] scale-100 shadow-[0_20px_50px_rgba(204,255,0,0.16)]'
                     : 'bg-gradient-to-b from-[#0d141d] to-[#070a0f] border-white/15 hover:border-[#ccff00]/60 scale-[0.97] opacity-85 hover:opacity-100'
                 }`}
               >
-                <div
-                  className={`absolute inset-x-6 top-0 h-[2px] transition-all ${
-                    isSelected ? 'bg-[#ccff00] opacity-100' : 'bg-[#ff5500] opacity-40 group-hover:opacity-100'
-                  }`}
-                />
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <div>
-                  <span className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.2em] text-[#ff5500]">
-                    STEP {st.num} · {st.subtitle}
+                <div className="p-6 sm:p-7 space-y-3 flex-1">
+                  <span className="block font-display font-bold text-3xl text-[#ff5500] tabular-nums leading-none">
+                    {st.num}
                   </span>
-                  <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white mt-0.5">
-                    {st.title}
-                  </h3>
-                </div>
-                <span className="font-display font-bold text-4xl text-[#ccff00]/80 tabular-nums leading-none">
-                  {st.num}
-                </span>
-              </div>
-              <p className="text-base text-slate-200 leading-relaxed">{st.desc}</p>
-
-              {st.bullets && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {st.bullets.map((b) => (
-                    <span
-                      key={b}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] border border-white/12 px-3 py-1 text-xs sm:text-sm text-slate-100"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
-                      <span>{b}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              {st.loopBadge && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#ccff00]/12 border border-[#ccff00]/40 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00]">
-                  <RefreshCw className="w-4 h-4" />
-                  <span>{st.loopBadge}</span>
-                </div>
-              )}
-
-              {st.isAppStep && (
-                <div className="mt-5 rounded-xl bg-black/75 border border-white/15 p-4 space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    {(Object.keys(APP_MODULES) as AppTabKey[]).map((key) => (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setAppTab(key)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider cursor-pointer ${
-                          appTab === key
-                            ? 'bg-[#ccff00] text-black'
-                            : 'bg-white/[0.06] text-slate-200 hover:bg-white/15'
-                        }`}
-                      >
-                        <Smartphone className="w-3.5 h-3.5" />
-                        <span>{APP_MODULES[key].label}</span>
-                      </button>
-                    ))}
+                  <div>
+                    <h3 className="font-display font-bold uppercase text-2xl text-white leading-tight">
+                      {st.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-1">
+                      {st.subtitle}
+                    </p>
                   </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {APP_MODULES[appTab].items.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 text-[#ccff00] flex-shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-sm text-slate-300 leading-relaxed">{st.desc}</p>
+                  {st.bullets && (
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {st.bullets.map((b) => (
+                        <span
+                          key={b}
+                          className="inline-flex items-center gap-1 rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-[11px] text-slate-200"
+                        >
+                          <CheckCircle2 className="w-3 h-3 text-[#ccff00]" />
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
+
+                {/* Bottom Image Strip */}
+                <div className="relative h-40 sm:h-44 w-full overflow-hidden border-t border-white/10">
+                  <Image
+                    src={cardImg}
+                    alt={st.title}
+                    fill
+                    sizes="440px"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                </div>
               </div>
             );
           })}
+        </div>
+              <div className="flex items-start justify-between gap-4 mb-3">
         </div>
       </div>
     </section>
