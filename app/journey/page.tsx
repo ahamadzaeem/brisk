@@ -11,7 +11,6 @@ import { StageOneToTwoBridge } from '@/components/home/StageOneToTwoBridge';
 import { ResidentialDevelopment } from '@/components/home/ResidentialDevelopment';
 import { StageTwoToThreeBridge } from '@/components/home/StageTwoToThreeBridge';
 import { ProfessionalPathway } from '@/components/home/ProfessionalPathway';
-import { BriskDifference } from '@/components/home/BriskDifference';
 import { Stage1FullModel, Stage3FullPathway } from '@/components/journey/JourneyDetails';
 
 export default function JourneyPage() {
@@ -72,8 +71,6 @@ export default function JourneyPage() {
           afterIntroSlot={<Stage3FullPathway />}
         />
 
-        {/* The Brisk Difference */}
-        <BriskDifference />
       </main>
 
       <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
