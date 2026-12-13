@@ -376,7 +376,7 @@ export default function PeoplePage() {
           <PeoplePitchCanvas theme="dark" />
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
             <div className="max-w-3xl space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                 // THE PRO ADVANTAGE
               </p>
               <h2 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white">

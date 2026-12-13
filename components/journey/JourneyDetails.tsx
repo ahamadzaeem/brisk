@@ -437,13 +437,14 @@ function FootballTacticalCanvasBg() {
 
 export function Stage1FullModel() {
   const [appTab, setAppTab] = useState<AppTabKey>('football');
+  const [activeStep, setActiveStep] = useState<number>(0);
 
   return (
     <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10">
       <FootballTacticalCanvasBg />
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
         <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#ff5500]">
+          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
           </p>
           <h2 className="font-display font-bold uppercase text-3xl sm:text-5xl text-white">
@@ -452,12 +453,58 @@ export function Stage1FullModel() {
           </h2>
         </div>
 
+        {/* Interactive 12-Step Flow Progress Bar */}
+        <div className="relative rounded-2xl bg-[#0a1017]/90 border border-white/15 p-4 sm:p-5 overflow-x-auto">
+          <div className="flex items-center justify-between gap-2 min-w-[640px]">
+            {TWELVE_STEPS.map((st, idx) => {
+              const isSelected = activeStep === idx;
+              return (
+                <React.Fragment key={st.num}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#ccff00] text-[#000000] shadow-[0_0_18px_rgba(204,255,0,0.5)] scale-105'
+                        : idx < activeStep
+                        ? 'bg-[#ff5500]/20 text-[#ff5500] border border-[#ff5500]/40'
+                        : 'bg-white/5 text-slate-400 hover:text-white border border-white/10'
+                    }`}
+                  >
+                    <span>{st.num}</span>
+                  </button>
+                  {idx < TWELVE_STEPS.length - 1 && (
+                    <div
+                      className={`h-[2px] flex-1 rounded-full transition-colors ${
+                        idx < activeStep ? 'bg-[#ccff00]' : 'bg-white/10'
+                      }`}
+                    />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {TWELVE_STEPS.map((st) => (
-            <div
-              key={st.num}
-              className="rounded-2xl bg-[#0a1017] border border-white/15 hover:border-[#ccff00]/60 p-6 sm:p-7 transition-all"
-            >
+          {TWELVE_STEPS.map((st, idx) => {
+            const isSelected = activeStep === idx;
+            return (
+              <div
+                key={st.num}
+                onMouseEnter={() => setActiveStep(idx)}
+                onClick={() => setActiveStep(idx)}
+                className={`group relative rounded-2xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#0e1722] border-[#ccff00] -translate-y-1 shadow-[0_16px_40px_rgba(204,255,0,0.12)]'
+                    : 'bg-[#0a1017]/90 border-white/15 hover:border-[#ccff00]/60'
+                }`}
+              >
+                <div
+                  className={`absolute inset-x-6 top-0 h-[2px] transition-all ${
+                    isSelected ? 'bg-[#ccff00] opacity-100' : 'bg-[#ff5500] opacity-40 group-hover:opacity-100'
+                  }`}
+                />
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff5500]">
@@ -523,8 +570,9 @@ export function Stage1FullModel() {
                   </ul>
                 </div>
               )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

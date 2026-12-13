@@ -39,7 +39,7 @@ export default function JourneyPage() {
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
             <div className="rounded-3xl bg-[#0b1118] border border-white/15 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                   // START STAGE 1 TODAY
                 </p>
                 <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">

@@ -713,7 +713,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           <div className="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                   // THE COMPLETE RESIDENTIAL ECOSYSTEM
                 </p>
                 <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000] leading-tight">
@@ -747,7 +747,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         {/* ================================================================= */}
         <div className="rounded-3xl bg-white border border-black/12 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+            <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
               // 18-PART RESIDENTIAL CURRICULUM &amp; TRIALS
             </p>
             <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#000000]">
@@ -929,7 +929,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
                   <div className="relative z-10 space-y-8">
                     <div className="max-w-4xl space-y-3">
-                      <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+                      <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                         // PILLAR {item.num}
                       </p>
                       <h3 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl">
@@ -982,108 +982,13 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         </div>
 
         {/* ================================================================= */}
-        {/* 5. THE BRISK PERFORMANCE REVIEW (FULL-WIDTH RADAR SHOWCASE)       */}
-        {/* ================================================================= */}
-        <div className="rounded-3xl bg-white border border-black/12 p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-lg">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-              // CONTINUOUS MONITORING
-            </p>
-            <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl text-[#000000] leading-[0.95]">
-              THE BRISK{' '}
-              <span className="text-[#ff5500]">PERFORMANCE REVIEW</span>
-            </h3>
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Throughout the residential programme, every player’s progress is continuously
-              evaluated across 7 interconnected dimensions to determine readiness and next steps:
-            </p>
-            <div className="grid grid-cols-1 gap-2.5 pt-3 border-t border-black/10 text-base text-slate-800 font-medium">
-              <span>• Evaluates achievements &amp; priority areas for improvement</span>
-              <span>• Determines readiness for club trials &amp; higher levels</span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            {/* 7-Dimension Pro Football Radar Graphic */}
-            <div className="relative rounded-2xl bg-[#000000] p-6 sm:p-8 flex items-center justify-center shadow-xl">
-              <svg viewBox="0 0 360 270" className="w-full max-w-[420px] h-auto" aria-label="7-dimension player evaluation radar">
-                {/* Concentric 7-sided radar rings */}
-                {[95, 70, 45].map((r) => {
-                  const pts = Array.from({ length: 7 }, (_, i) => {
-                    const a = (Math.PI * 2 * i) / 7 - Math.PI / 2;
-                    return `${180 + r * Math.cos(a)},${138 + r * Math.sin(a)}`;
-                  }).join(' ');
-                  return (
-                    <polygon
-                      key={r}
-                      points={pts}
-                      fill="none"
-                      stroke="rgba(255,255,255,0.14)"
-                      strokeWidth="1"
-                    />
-                  );
-                })}
-                {/* Axis spokes */}
-                {Array.from({ length: 7 }, (_, i) => {
-                  const a = (Math.PI * 2 * i) / 7 - Math.PI / 2;
-                  return (
-                    <line
-                      key={i}
-                      x1="180"
-                      y1="138"
-                      x2={180 + 95 * Math.cos(a)}
-                      y2={138 + 95 * Math.sin(a)}
-                      stroke="rgba(255,255,255,0.12)"
-                      strokeWidth="1"
-                    />
-                  );
-                })}
-                {/* Glowing Athlete Evaluation Polygon */}
-                <polygon
-                  points={Array.from({ length: 7 }, (_, i) => {
-                    const radii = [86, 80, 88, 78, 75, 84, 90];
-                    const a = (Math.PI * 2 * i) / 7 - Math.PI / 2;
-                    return `${180 + radii[i] * Math.cos(a)},${138 + radii[i] * Math.sin(a)}`;
-                  }).join(' ')}
-                  fill="rgba(204,255,0,0.18)"
-                  stroke="#ccff00"
-                  strokeWidth="2.2"
-                />
-                {/* Axis Labels */}
-                {[
-                  { label: 'TECHNICAL', x: 180, y: 24, anchor: 'middle' },
-                  { label: 'TACTICAL', x: 282, y: 74, anchor: 'start' },
-                  { label: 'PHYSICAL', x: 292, y: 168, anchor: 'start' },
-                  { label: 'MENTAL', x: 236, y: 242, anchor: 'start' },
-                  { label: 'NUTRITIONAL', x: 124, y: 242, anchor: 'end' },
-                  { label: 'MATCH PLAY', x: 68, y: 168, anchor: 'end' },
-                  { label: 'PRO DEV', x: 78, y: 74, anchor: 'end' },
-                ].map((lbl) => (
-                  <text
-                    key={lbl.label}
-                    x={lbl.x}
-                    y={lbl.y}
-                    textAnchor={lbl.anchor as 'middle' | 'start' | 'end'}
-                    fill="#ffffff"
-                    fontSize="10"
-                    fontWeight="700"
-                    letterSpacing="0.08em"
-                  >
-                    {lbl.label}
-                  </text>
-                ))}
-              </svg>
-            </div>
-          </div>
-        </div>
-
         {/* ================================================================= */}
         {/* 5. THE BRISK PROMISE FINALE BANNER                                */}
         {/* ================================================================= */}
         <div className="rounded-[32px] bg-[#000000] text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-black">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#ff5500]">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                 // THE BRISK PROMISE
               </p>
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">

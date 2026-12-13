@@ -336,7 +336,7 @@ export default function AboutPage() {
           <AboutPitchCanvas theme="light" />
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
             <div className="max-w-4xl space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                 // 2.1 OUR CORE BELIEF
               </p>
               <h2 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-[#000000]">
@@ -411,7 +411,7 @@ export default function AboutPage() {
           <AboutPitchCanvas />
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
             <div className="max-w-4xl space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                 // 2.2 OUR STORY
               </p>
               <h2 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-white">
@@ -503,7 +503,7 @@ export default function AboutPage() {
           <AboutPitchCanvas theme="light" />
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
             <div className="max-w-4xl space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ff5500]">
+              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                 // 2.3 WHAT WE DO
               </p>
               <h2 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-[#000000]">

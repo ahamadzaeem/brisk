@@ -484,7 +484,9 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
             </div>
           </div>
 
-          {/* Core Development Loop — 6-Node Tactical Progression Track */}
+          {afterIntroSlot}
+
+          {/* Core Development Loop — Training With Purpose Banner */}
           <div className="relative rounded-3xl bg-gradient-to-br from-[#0e1620]/90 via-[#080d14]/95 to-[#000000] border border-white/15 p-6 sm:p-8 lg:p-10 space-y-7 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
@@ -499,10 +501,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
                 </h3>
               </div>
             </div>
-
           </div>
-
-          {afterIntroSlot}
 
         </div>
 

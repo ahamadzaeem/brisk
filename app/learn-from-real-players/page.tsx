@@ -188,7 +188,7 @@ export default function LearnFromRealPlayersPage() {
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="inline-block w-6 h-[2px] bg-[#ff5500]" />
-                  <p className="text-xs font-semibold tracking-[0.24em] uppercase text-[#ff5500]">
+                  <p className="text-sm sm:text-base font-display font-bold tracking-[0.22em] uppercase text-[#ff5500]">
                     THE PRO ADVANTAGE
                   </p>
                 </div>
