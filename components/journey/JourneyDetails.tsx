@@ -696,45 +696,13 @@ export function Stage1FullModel() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Scroll-scrubbed football traveling across the top trajectory bar
-      gsap.fromTo(
-        '.s1-progress-ball',
-        { left: '0%' },
-        {
-          left: '96%',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 70%',
-            end: 'bottom 80%',
-            scrub: 0.5,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        '.s1-progress-fill',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 70%',
-            end: 'bottom 80%',
-            scrub: 0.5,
-          },
-        }
-      );
-
-      // 3D Card-Stacking Scale-Down Depth Effect as Next Card Covers Current Card
+      // 3D Card-Stacking Scale-Down + Solid Darkening Scrim (Zero Transparency Bleed!)
       const cards = gsap.utils.toArray<HTMLElement>('.s1-stack-card');
       cards.forEach((card, i) => {
-        // Entrance pop-up when card enters viewport
+        // Crisp entrance slide-up without making card transparent
         gsap.from(card, {
-          y: 60,
-          opacity: 0.35,
-          duration: 0.6,
+          y: 48,
+          duration: 0.55,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: card,
@@ -743,20 +711,34 @@ export function Stage1FullModel() {
           },
         });
 
-        // Scale down & dim slightly when the next card slides on top of it
+        // Scale down & darken via solid overlay (NOT card opacity!) when next card covers it
         if (i < cards.length - 1) {
           const nextCard = cards[i + 1];
+          const dimmer = card.querySelector<HTMLElement>('.s1-card-dimmer');
+
           gsap.to(card, {
-            scale: 0.93 - Math.min(i, 3) * 0.005,
-            opacity: 0.5,
+            scale: 0.95 - Math.min(i, 3) * 0.008,
             ease: 'none',
             scrollTrigger: {
               trigger: nextCard,
-              start: 'top 75%',
-              end: 'top 22%',
+              start: 'top 78%',
+              end: 'top 20%',
               scrub: true,
             },
           });
+
+          if (dimmer) {
+            gsap.to(dimmer, {
+              opacity: 0.72,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top 78%',
+                end: 'top 20%',
+                scrub: true,
+              },
+            });
+          }
         }
       });
     }, sec);
@@ -800,45 +782,16 @@ export function Stage1FullModel() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
-        {/* Header + Live Kicking-Ball to Championship-Cup Trajectory Bar */}
-        <div className="space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3">
-              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-                // COMPLETE STAGE 1 BREAKDOWN
-              </p>
-              <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
-                THE BRISK ONLINE PLAYER{' '}
-                <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
-              </h2>
-            </div>
-
-            {/* Mini Football Motion Trio Showcase Pill */}
-            <div className="inline-flex items-center gap-4 rounded-2xl bg-[#0b121b]/90 border border-white/15 px-4 py-2.5 self-start lg:self-end">
-              <KickingBallMotionSvg className="w-24 h-12" />
-              <div className="h-8 w-px bg-white/15" />
-              <TacticalPitchMotionSvg className="w-20 h-12" />
-              <div className="h-8 w-px bg-white/15 hidden sm:block" />
-              <ChampionshipCupMotionSvg className="w-11 h-11 hidden sm:block" />
-            </div>
-          </div>
-
-          {/* Live Scroll-Scrubbed Pitch Kick-to-Cup Progress Track */}
-          <div className="rounded-2xl bg-[#080d14]/90 border border-white/12 px-5 py-3.5 flex items-center gap-4">
-            <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ff5500] whitespace-nowrap">
-              01 · KICKOFF
-            </span>
-            <div className="relative flex-1 h-2 rounded-full bg-white/10">
-              <div className="s1-progress-fill origin-left absolute inset-0 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ccff00] to-[#ccff00]" />
-              <div className="s1-progress-ball absolute top-1/2 -translate-y-1/2 -ml-3.5 w-7 h-7">
-                <SpinningFootballMotionSvg className="w-7 h-7" accent="#ccff00" />
-              </div>
-            </div>
-            <span className="text-xs font-display font-bold uppercase tracking-widest text-[#ccff00] whitespace-nowrap flex items-center gap-1.5">
-              <span>12 · MASTERY</span>
-            </span>
-          </div>
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+        {/* Clean Section Header */}
+        <div className="space-y-3">
+          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+            // COMPLETE STAGE 1 BREAKDOWN
+          </p>
+          <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
+            THE BRISK ONLINE PLAYER{' '}
+            <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
+          </h2>
         </div>
 
         {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
@@ -854,11 +807,16 @@ export function Stage1FullModel() {
               <div
                 key={st.num}
                 style={{
-                  top: `${88 + Math.min(idx, 6) * 12}px`,
+                  top: `${96 + Math.min(idx, 4) * 6}px`,
                   zIndex: idx + 1,
                 }}
-                className="s1-stack-card sticky origin-top rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-gradient-to-br from-[#0e1622] via-[#090e15] to-[#05080c] shadow-[0_-18px_55px_rgba(0,0,0,0.88)] transition-colors duration-300"
+                className="s1-stack-card sticky origin-top rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#090e15] shadow-[0_-18px_55px_rgba(0,0,0,0.92)] transition-colors duration-300"
               >
+                {/* Solid Opaque Darkening Overlay When Covered by Next Card (Prevents Ghosting!) */}
+                <div
+                  className="s1-card-dimmer pointer-events-none absolute inset-0 bg-[#000000] opacity-0 z-30"
+                  aria-hidden="true"
+                />
                 {/* Top Stadium Accent Rim */}
                 <div
                   className="h-1.5 w-full"
@@ -908,7 +866,7 @@ export function Stage1FullModel() {
                   </span>
                 </div>
 
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[390px] sm:min-h-[430px]">
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[450px] sm:min-h-[480px]">
                   {/* Content Side */}
                   <div
                     className={`lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 ${
