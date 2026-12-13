@@ -980,8 +980,8 @@ export function Stage3FullPathway() {
             THE BRISK PROFESSIONAL PATHWAY · ALL 8 PILLARS
           </span>
           <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl text-white">
-            FROM DEVELOPMENT TO{' '}
-            <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
+            THE BRISK{' '}
+            <span className="text-[#ccff00]">PROFESSIONAL PATHWAY</span>
           </h2>
           <p className="text-base sm:text-lg text-white/75 leading-relaxed">
             Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the beginning
