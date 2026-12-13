@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Smartphone,
   RefreshCw,
+  Trophy,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -443,12 +444,64 @@ function FootballTacticalCanvasBg() {
 export function Stage1FullModel() {
   const sectionRef = useRef<HTMLElement>(null);
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.s1-stack-card').forEach((card) => {
+        gsap.from(card, {
+          scale: 0.94,
+          y: 32,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.to('.s1-float-trophy', {
+        y: -14,
+        rotation: 8,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       className="relative bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10"
     >
       <FootballTacticalCanvasBg />
+      {/* Floating Football Motion Elements (Spinning Ball, Trophy Cup, Stadium Glows) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-24 right-10 w-36 h-36 opacity-20 text-[#ccff00] animate-spin" style={{ animationDuration: '24s' }}>
+          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full">
+            <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
+            <polygon points="50,28 69,42 62,64 38,64 31,42" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.18" />
+            <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
+            <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
+            <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
+            <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
+            <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </div>
+        <div className="s1-float-trophy absolute bottom-32 left-8 text-[#ff5500]/25">
+          <Trophy className="w-28 h-28" />
+        </div>
+      </div>
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
         <div className="space-y-3">
           <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
@@ -484,7 +537,7 @@ export function Stage1FullModel() {
               <div
                 key={st.num}
                 style={{ top: `${92 + Math.min(idx, 5) * 10}px` }}
-                className="sticky rounded-3xl overflow-hidden border border-white/15 bg-[#0a1017] shadow-[0_-12px_40px_rgba(0,0,0,0.75)]"
+                className="s1-stack-card sticky rounded-3xl overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#0a1017] shadow-[0_-12px_40px_rgba(0,0,0,0.75)] transition-colors"
               >
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[380px] sm:min-h-[420px] ${
