@@ -51,9 +51,15 @@ export function StageTwoToThreeBridge() {
       className="relative bg-gradient-to-b from-[#f3f1eb] via-[#121820] to-[#000000] text-white py-20 sm:py-24 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 600 600" className="s2-s3-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-[0.1]">
-          <circle cx="300" cy="300" r="250" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="12 12" />
-          <circle cx="300" cy="300" r="180" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="6 10" />
+        <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#ff5500]/20 blur-[95px] animate-pulse" />
+        <div
+          className="absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#ccff00]/20 blur-[95px] animate-pulse"
+          style={{ animationDelay: '1.2s' }}
+        />
+        <svg viewBox="0 0 600 600" className="s2-s3-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-30">
+          <circle cx="300" cy="300" r="250" fill="none" stroke="#ff5500" strokeWidth="2" strokeDasharray="12 12" />
+          <circle cx="300" cy="300" r="180" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="6 10" />
+          <polygon points="300,220 376,275 347,365 253,365 224,275" fill="none" stroke="#ccff00" strokeWidth="1.5" opacity="0.5" />
         </svg>
         <svg viewBox="0 0 1200 140" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
           <path
