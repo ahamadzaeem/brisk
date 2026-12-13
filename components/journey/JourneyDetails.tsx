@@ -483,10 +483,10 @@ export function Stage1FullModel() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#000000] text-white pt-20 pb-8 border-t border-white/10 h-screen flex flex-col justify-center"
+      className="relative overflow-hidden bg-[#000000] text-white pt-16 pb-6 border-t border-white/10 h-screen flex flex-col justify-center"
     >
       <FootballTacticalCanvasBg />
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-5 w-full">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-4 w-full">
         <div className="space-y-3">
           <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
@@ -522,33 +522,33 @@ export function Stage1FullModel() {
                 key={st.num}
                 onMouseEnter={() => setActiveStep(idx)}
                 onClick={() => setActiveStep(idx)}
-                className={`group relative w-[86vw] sm:w-[420px] lg:w-[440px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
+                className={`group relative w-[84vw] sm:w-[390px] lg:w-[410px] flex-shrink-0 rounded-3xl overflow-hidden border flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? 'bg-gradient-to-b from-[#131d29] to-[#080d14] border-[#ccff00] scale-100 shadow-[0_20px_50px_rgba(204,255,0,0.16)]'
                     : 'bg-gradient-to-b from-[#0d141d] to-[#070a0f] border-white/15 hover:border-[#ccff00]/60 scale-[0.97] opacity-85 hover:opacity-100'
                 }`}
               >
-                <div className="p-6 sm:p-7 space-y-3 flex-1">
-                  <span className="block font-display font-bold text-4xl text-[#ff5500] tabular-nums leading-none">
+                <div className="p-5 sm:p-6 space-y-2 flex-1">
+                  <span className="block font-display font-bold text-3xl text-[#ff5500] tabular-nums leading-none">
                     {st.num}
                   </span>
                   <div>
-                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white leading-tight">
+                    <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
                       {st.title}
                     </h3>
-                    <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-1">
+                    <p className="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.16em] text-[#ccff00] mt-0.5">
                       {st.subtitle}
                     </p>
                   </div>
-                  <p className="text-base sm:text-[17px] text-slate-100 leading-relaxed">{st.desc}</p>
+                  <p className="text-sm sm:text-[15px] text-slate-100 leading-snug">{st.desc}</p>
                   {st.bullets && (
-                    <div className="flex flex-wrap gap-1.5 pt-2">
+                    <div className="flex flex-wrap gap-1.5 pt-1.5">
                       {st.bullets.map((b) => (
                         <span
                           key={b}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs sm:text-sm text-white"
+                          className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs text-white"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#ccff00]" />
+                          <CheckCircle2 className="w-3 h-3 text-[#ccff00]" />
                           {b}
                         </span>
                       ))}
@@ -557,7 +557,7 @@ export function Stage1FullModel() {
                 </div>
 
                 {/* Bottom Image Strip */}
-                <div className="relative h-32 sm:h-36 w-full overflow-hidden border-t border-white/10">
+                <div className="relative h-24 sm:h-28 w-full overflow-hidden border-t border-white/10">
                   <Image
                     src={cardImg}
                     alt={st.title}
