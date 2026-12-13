@@ -952,19 +952,19 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       {item.desc}
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
+                    <div className="flex flex-wrap gap-2.5 pt-2">
                       {item.bullets.map((b) => (
                         <div
                           key={b}
-                          className={`rounded-2xl p-4 sm:p-5 border text-sm sm:text-base font-medium flex items-start gap-3 ${
-                            isDark
-                              ? 'bg-[#0d1117] border-white/15 text-slate-200'
-                              : 'bg-[#f3f1eb] border-black/10 text-slate-800'
+                          className={`rounded-xl px-4 py-2.5 border text-sm sm:text-[15px] font-medium inline-flex items-start gap-2.5 leading-snug ${
+                            isDark || isFeatured
+                              ? 'bg-[#0d1117]/90 border-white/15 text-slate-100'
+                              : 'bg-[#f3f1eb] border-black/10 text-slate-900'
                           }`}
                         >
                           <span
                             className={`mt-1.5 h-2 w-2 rounded-full flex-shrink-0 ${
-                              isDark ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                              isDark || isFeatured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
                             }`}
                           />
                           <span>{b}</span>
