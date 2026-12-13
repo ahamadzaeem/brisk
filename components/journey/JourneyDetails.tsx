@@ -1,11 +1,15 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   CheckCircle2,
   Smartphone,
   RefreshCw,
 } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const APP_MODULES = {
   football: {
@@ -438,9 +442,48 @@ function FootballTacticalCanvasBg() {
 export function Stage1FullModel() {
   const [appTab, setAppTab] = useState<AppTabKey>('football');
   const [activeStep, setActiveStep] = useState<number>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sec = sectionRef.current;
+    const track = trackRef.current;
+    if (!sec || !track) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const getScrollDist = () => Math.max(0, track.scrollWidth - sec.clientWidth + 80);
+
+      gsap.to(track, {
+        x: () => -getScrollDist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top top',
+          end: () => `+=${getScrollDist() + 400}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              TWELVE_STEPS.length - 1,
+              Math.floor(self.progress * TWELVE_STEPS.length)
+            );
+            setActiveStep(idx);
+          },
+        },
+      });
+    }, sec);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#000000] text-white py-14 sm:py-20 border-t border-white/10 min-h-screen flex flex-col justify-center"
+    >
       <FootballTacticalCanvasBg />
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
         <div className="space-y-3">
@@ -486,7 +529,7 @@ export function Stage1FullModel() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div ref={trackRef} className="flex items-stretch gap-6 will-change-transform">
           {TWELVE_STEPS.map((st, idx) => {
             const isSelected = activeStep === idx;
             return (
@@ -494,10 +537,10 @@ export function Stage1FullModel() {
                 key={st.num}
                 onMouseEnter={() => setActiveStep(idx)}
                 onClick={() => setActiveStep(idx)}
-                className={`group relative rounded-2xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
+                className={`group relative w-[86vw] sm:w-[460px] lg:w-[500px] flex-shrink-0 rounded-2xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0e1722] border-[#ccff00] -translate-y-1 shadow-[0_16px_40px_rgba(204,255,0,0.12)]'
-                    : 'bg-[#0a1017]/90 border-white/15 hover:border-[#ccff00]/60'
+                    ? 'bg-[#0e1722] border-[#ccff00] -translate-y-1 shadow-[0_16px_40px_rgba(204,255,0,0.16)]'
+                    : 'bg-[#0a1017]/90 border-white/15 hover:border-[#ccff00]/60 opacity-85 hover:opacity-100'
                 }`}
               >
                 <div
