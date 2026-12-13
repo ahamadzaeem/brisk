@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Compass, Flame, ShieldCheck, Sparkles } from 'lucide-react';
@@ -370,12 +371,24 @@ export function StageOneToTwoBridge() {
       <div className="relative z-20 bg-gradient-to-b from-transparent via-[#0c1116] to-[#f3f1eb] pt-6 pb-16 sm:pb-20 px-5 sm:px-8 lg:px-12">
         <div className="max-w-[1440px] mx-auto">
           <div className="rounded-[32px] bg-[#070b0f] border-2 border-[#ccff00]/50 p-8 sm:p-12 lg:p-16 text-center space-y-8 shadow-[0_30px_80px_rgba(0,0,0,0.55)] relative overflow-hidden">
+            {/* Campus Background Image + Dark Scrim */}
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <Image
+                src="/images/brisk-residential-campus.jpg"
+                alt="Brisk Residential Development Center Campus"
+                fill
+                sizes="(max-width: 1024px) 100vw, 1440px"
+                className="object-cover object-center opacity-45"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#070b0f]/80 via-[#070b0f]/65 to-[#070b0f]/85" />
+            </div>
+
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#ccff00]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#ccff00] z-10"
               aria-hidden="true"
             />
 
-            <div className="space-y-3 max-w-4xl mx-auto">
+            <div className="relative z-10 space-y-3 max-w-4xl mx-auto">
               <p className="inline-flex items-center gap-2 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-1.5">
                 <Sparkles className="w-4 h-4" />
                 <span>WELCOME TO THE NEXT STAGE</span>
