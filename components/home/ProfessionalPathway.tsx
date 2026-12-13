@@ -349,30 +349,6 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         </div>
 
         {/* 5-Phase Pro Career Progression Conveyor */}
-        <div className="s3-chain-box relative rounded-3xl bg-[#0a1017]/90 border border-white/15 p-6 sm:p-8 lg:p-10 overflow-hidden shadow-2xl">
-          <div
-            className="s3-chain-beam origin-left absolute top-0 left-0 right-0 h-1 bg-[#ccff00]"
-            aria-hidden="true"
-          />
-          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500] mb-5">
-            // THE STAGE 3 TRAJECTORY
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            {PRO_CHAIN.map((step, i) => (
-              <div
-                key={step}
-                className="rounded-2xl bg-black/80 border border-white/15 hover:border-[#ccff00] p-4 sm:p-5 text-center space-y-1.5 transition-all duration-300 hover:-translate-y-1"
-              >
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#ccff00] text-black font-display font-bold text-sm">
-                  0{i + 1}
-                </span>
-                <p className="font-display font-bold uppercase text-base sm:text-lg text-white leading-tight pt-1">
-                  {step}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {afterIntroSlot}
 
