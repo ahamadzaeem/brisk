@@ -972,9 +972,47 @@ const STAGE_3_FULL_PILLARS = [
 ];
 
 export function Stage3FullPathway() {
+  const s3Ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = s3Ref.current;
+    if (!el) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.s3-pillar-card', {
+        y: 26,
+        scale: 0.97,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.s3-pillars-grid',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="py-16 sm:py-24 bg-[#000000] text-white border-t border-white/10">
-      <div className="container mx-auto px-4 max-w-7xl space-y-12">
+    <section
+      ref={s3Ref}
+      className="relative overflow-hidden py-16 sm:py-24 bg-[#000000] text-white border-t border-white/10"
+    >
+      <FootballTacticalCanvasBg />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/10 blur-[110px] animate-pulse" />
+        <div
+          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/12 blur-[110px] animate-pulse"
+          style={{ animationDelay: '1.5s', animationDuration: '5s' }}
+        />
+      </div>
+      <div className="relative z-10 container mx-auto px-4 max-w-7xl space-y-12">
         <div className="max-w-3xl space-y-4">
           <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
             THE BRISK PROFESSIONAL PATHWAY · ALL 8 PILLARS
@@ -991,11 +1029,11 @@ export function Stage3FullPathway() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="s3-pillars-grid grid grid-cols-1 md:grid-cols-2 gap-6">
           {STAGE_3_FULL_PILLARS.map((pillar) => (
             <div
               key={pillar.num}
-              className="rounded-2xl bg-[#0d1117] border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-4 hover:border-[#ccff00]/50 transition-colors"
+              className="s3-pillar-card group relative rounded-2xl bg-[#0d1117]/90 backdrop-blur-sm border border-white/15 p-6 sm:p-8 flex flex-col justify-between gap-4 hover:border-[#ccff00]/70 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(204,255,0,0.12)] transition-all duration-300"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">
