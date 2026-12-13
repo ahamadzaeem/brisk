@@ -861,8 +861,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                     className={`s2-pillar-card w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 transition-all backdrop-blur-sm ${
                       isFeatured
                         ? item.num === '09'
-                          ? 'bg-[#05080d]/95 text-white border-2 border-[#ccff00] shadow-[0_0_55px_rgba(204,255,0,0.24)]'
-                          : 'bg-[#0b0604]/95 text-white border-2 border-[#ff5500] shadow-[0_0_55px_rgba(255,85,0,0.26)]'
+                          ? 'bg-gradient-to-br from-[#142006]/95 via-[#070b0f]/95 to-[#000000] text-white border-2 border-[#ccff00] shadow-[0_0_65px_rgba(204,255,0,0.3)]'
+                          : 'bg-gradient-to-br from-[#260e03]/95 via-[#0d0705]/95 to-[#000000] text-white border-2 border-[#ff5500] shadow-[0_0_65px_rgba(255,85,0,0.32)]'
                         : isDark
                         ? 'bg-[#000000]/90 text-white border border-white/15'
                         : 'bg-white/95 text-[#000000] border border-black/10 shadow-sm'
@@ -914,8 +914,18 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
                   <div className="relative z-10 space-y-8">
                     {isFeatured && (
-                      <div className="inline-flex items-center gap-2 rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5 shadow-[0_0_24px_rgba(204,255,0,0.5)]">
-                        <span>★ KEY DIFFERENTIATOR · PRO EXPOSURE</span>
+                      <div
+                        className={`inline-flex items-center gap-2 rounded-full font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2 ${
+                          item.num === '09'
+                            ? 'bg-[#ccff00] text-[#000000] shadow-[0_0_28px_rgba(204,255,0,0.6)]'
+                            : 'bg-[#ff5500] text-white shadow-[0_0_28px_rgba(255,85,0,0.6)]'
+                        }`}
+                      >
+                        <span>
+                          {item.num === '09'
+                            ? '★ ELITE COACHING ACCESS'
+                            : '★ DIRECT PRO MENTORSHIP'}
+                        </span>
                       </div>
                     )}
                     <div className="max-w-4xl space-y-3">
