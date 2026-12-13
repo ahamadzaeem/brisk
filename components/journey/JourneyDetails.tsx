@@ -1053,7 +1053,7 @@ export function Stage3FullPathway() {
                 </div>
 
                 {pillar.badge && (
-                  <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-[11px] px-3 py-1">
+                  <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-sm sm:text-base px-4 py-1.5">
                     {pillar.badge}
                   </span>
                 )}

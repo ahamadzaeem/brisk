@@ -355,7 +355,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         {/* BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
         <div className="rounded-3xl bg-[#0a1017] border border-white/15 p-7 sm:p-10 space-y-6 shadow-2xl">
           <div className="space-y-2.5 max-w-3xl">
-            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs tracking-widest px-3.5 py-1">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-widest px-5 py-2">
               BRISK EXCLUSIVE TRIAL PATHWAY
             </span>
             <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-white leading-tight pt-1">
