@@ -836,6 +836,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             <div className="relative z-10 space-y-8 lg:space-y-0">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
               const isDark = idx % 2 === 0;
+              const isFeatured = item.num === '09' || item.num === '10';
               const imgMap: Record<string, string> = {
                 '01': '/images/pillars/pillar-01.jpg',
                 '02': '/images/pillars/pillar-02.jpg',
@@ -868,7 +869,9 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   {/* Numbered Circular Node on S-Curve */}
                   <div
                     className={`hidden lg:flex absolute left-1/2 -translate-x-1/2 z-20 w-12 h-12 rounded-full items-center justify-center font-display font-bold text-base tabular-nums ring-4 ring-[#f3f1eb] shadow-lg ${
-                      isDark
+                      isFeatured
+                        ? 'bg-[#ccff00] text-[#000000] scale-125 shadow-[0_0_28px_rgba(204,255,0,0.75)] animate-pulse'
+                        : isDark
                         ? 'bg-[#000000] text-[#ccff00] border border-[#ccff00]/60'
                         : 'bg-[#ff5500] text-white'
                     }`}
@@ -877,10 +880,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   </div>
 
                   <div
-                    className={`s2-pillar-card w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 border transition-all backdrop-blur-sm ${
-                      isDark
-                        ? 'bg-[#000000]/90 text-white border-white/15'
-                        : 'bg-white/95 text-[#000000] border-black/10 shadow-sm'
+                    className={`s2-pillar-card w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 transition-all backdrop-blur-sm ${
+                      isFeatured
+                        ? item.num === '09'
+                          ? 'bg-[#05080d]/95 text-white border-2 border-[#ccff00] shadow-[0_0_55px_rgba(204,255,0,0.24)]'
+                          : 'bg-[#0b0604]/95 text-white border-2 border-[#ff5500] shadow-[0_0_55px_rgba(255,85,0,0.26)]'
+                        : isDark
+                        ? 'bg-[#000000]/90 text-white border border-white/15'
+                        : 'bg-white/95 text-[#000000] border border-black/10 shadow-sm'
                     }`}
                   >
                   {/* Premium Atmospheric Background Image + Scrim + Live Motion */}
@@ -928,6 +935,11 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   </div>
 
                   <div className="relative z-10 space-y-8">
+                    {isFeatured && (
+                      <div className="inline-flex items-center gap-2 rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5 shadow-[0_0_24px_rgba(204,255,0,0.5)]">
+                        <span>★ KEY DIFFERENTIATOR · PRO EXPOSURE</span>
+                      </div>
+                    )}
                     <div className="max-w-4xl space-y-3">
                       <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                         // PILLAR {item.num}
