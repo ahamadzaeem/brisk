@@ -1905,8 +1905,11 @@ export function Stage3FullPathway() {
               </div>
               <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
                 <div
-                  className="h-full bg-[#ff5500] rounded-full transition-[width] duration-300 ease-out"
-                  style={{ width: `${progressPct}%` }}
+                  className="h-full rounded-full transition-[width] duration-300 ease-out"
+                  style={{
+                    width: `${progressPct}%`,
+                    background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
+                  }}
                 />
               </div>
             </div>
@@ -2081,7 +2084,11 @@ export function Stage3FullPathway() {
 
                         {/* Corner Editorial Frame Index Pill */}
                         <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 border border-white/15 px-3 py-1 text-[11px] font-display font-bold uppercase tracking-[0.18em] text-white">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isDark ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                            }`}
+                          />
                           <span>
                             {chapter.chapterLabel} · {pillar.num}
                           </span>

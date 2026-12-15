@@ -239,6 +239,12 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
             background: 'radial-gradient(circle, rgba(255,85,0,0.09) 0%, transparent 70%)',
           }}
         />
+        <div
+          className="absolute bottom-1/4 -left-32 w-[560px] h-[560px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(204,255,0,0.05) 0%, transparent 70%)',
+          }}
+        />
 
         {/* Ultra-Subtle Rotating Monochrome Rings */}
         <svg
@@ -363,7 +369,10 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         {/* Minimal Monochrome 5-Phase Pro Career Progression Bar */}
         <div className="s3-chain-box relative rounded-[24px] bg-[#121215] text-white p-3 sm:p-4 border border-white/12 shadow-[0_16px_45px_rgba(0,0,0,0.35)] overflow-hidden">
           <div
-            className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-[#ff5500]"
+            className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left"
+            style={{
+              background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
+            }}
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
             {PRO_CHAIN.map((stage, idx) => (
@@ -424,7 +433,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
 
             <div className="rounded-[24px] bg-[#1a1a1f] border border-white/15 p-7 sm:p-8 space-y-3 text-white shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
               <div className="flex items-center gap-2.5 text-white font-display font-bold uppercase text-xl">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-[#ff5500]">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-[#ccff00]">
                   <Globe className="w-4 h-4" />
                 </span>
                 <span>BEYOND INDIA</span>
