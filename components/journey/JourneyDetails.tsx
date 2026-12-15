@@ -1455,13 +1455,11 @@ const STAGE_3_FULL_PILLARS = [
 ];
 
 type Stage3PhaseKey = 'all' | 'trials' | 'performance' | 'contracts' | 'career';
-type Stage3CardTheme = 'solid-lime' | 'solid-orange' | 'crisp-light' | 'cyber-lime' | 'cyber-orange';
+type Stage3CardSurface = 'white' | 'black';
 
 interface Stage3PillarMeta {
   phase: Exclude<Stage3PhaseKey, 'all'>;
-  spanClass: string;
-  accent: '#ccff00' | '#ff5500';
-  theme: Stage3CardTheme;
+  surface: Stage3CardSurface;
   icon: React.ComponentType<{ className?: string }>;
   image?: string;
   isStepChain?: boolean;
@@ -1469,182 +1467,145 @@ interface Stage3PillarMeta {
 
 const STAGE_3_CHAPTERS: {
   key: Exclude<Stage3PhaseKey, 'all'>;
-  chapterNum: string;
+  num: string;
+  chapterLabel: string;
   range: string;
   title: string;
   subtitle: string;
-  accent: '#ccff00' | '#ff5500';
-  motionType: 'kick' | 'pitch' | 'ball' | 'cup';
 }[] = [
   {
     key: 'trials',
-    chapterNum: 'CHAPTER 01',
-    range: 'PILLARS 01 – 04',
-    title: 'READINESS, EXCLUSIVE TRIALS & CLUB EXPOSURE',
-    subtitle: 'Evaluating readiness and creating a direct bridge to Indian & international professional clubs',
-    accent: '#ccff00',
-    motionType: 'kick',
+    num: '01',
+    chapterLabel: 'PHASE 01',
+    range: '01 — 04',
+    title: 'Readiness, Trials & Club Exposure',
+    subtitle:
+      'Comprehensive readiness evaluation and a direct bridge into top-tier Indian and international professional club environments.',
   },
   {
     key: 'performance',
-    chapterNum: 'CHAPTER 02',
-    range: 'PILLARS 05 – 08',
-    title: 'PRO TRANSITION & ELITE PERFORMANCE SUPPORT',
-    subtitle: 'Adapting to the pro club environment with ongoing S&C, nutrition, psychology & technical growth',
-    accent: '#ff5500',
-    motionType: 'pitch',
+    num: '02',
+    chapterLabel: 'PHASE 02',
+    range: '05 — 08',
+    title: 'Pro Transition & Performance Support',
+    subtitle:
+      'Structured adaptation to professional club demands with ongoing strength, nutrition, sports psychology and technical evolution.',
   },
   {
     key: 'contracts',
-    chapterNum: 'CHAPTER 03',
-    range: 'PILLARS 09 – 12',
-    title: 'CONTRACTS, REPRESENTATION & GLOBAL CAREER MOVES',
-    subtitle: 'Informed career guidance, licensed agent coordination, strategic transfers & global pathways',
-    accent: '#ccff00',
-    motionType: 'ball',
+    num: '03',
+    chapterLabel: 'PHASE 03',
+    range: '09 — 12',
+    title: 'Contracts, Representation & Transfers',
+    subtitle:
+      'Informed contractual education, licensed agent coordination, strategic club progression and global career pathways.',
   },
   {
     key: 'career',
-    chapterNum: 'CHAPTER 04',
-    range: 'PILLARS 13 – 18',
-    title: 'PRO LIFESTYLE, BRANDING, FAMILY & LONG-TERM CAREER',
-    subtitle: 'Rehabilitation, education, commercial branding, off-pitch conduct & lifelong career management',
-    accent: '#ff5500',
-    motionType: 'cup',
+    num: '04',
+    chapterLabel: 'PHASE 04',
+    range: '13 — 18',
+    title: 'Pro Life, Branding & Long-Term Career',
+    subtitle:
+      'Rehabilitation, lifelong education, commercial branding, off-pitch conduct, family guidance and multi-year career management.',
   },
 ];
 
 const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '01': {
     phase: 'trials',
-    spanClass: 'lg:col-span-5',
-    accent: '#ccff00',
-    theme: 'cyber-lime',
+    surface: 'white',
     icon: ShieldCheck,
   },
   '02': {
     phase: 'trials',
-    spanClass: 'lg:col-span-7',
-    accent: '#ccff00',
-    theme: 'solid-lime',
+    surface: 'black',
     icon: Trophy,
     image: '/images/pillars/pillar-12.jpg',
   },
   '03': {
     phase: 'trials',
-    spanClass: 'lg:col-span-6',
-    accent: '#ff5500',
-    theme: 'solid-orange',
+    surface: 'white',
     icon: Flag,
   },
   '04': {
     phase: 'trials',
-    spanClass: 'lg:col-span-6',
-    accent: '#ff5500',
-    theme: 'cyber-orange',
+    surface: 'white',
     icon: Globe2,
     image: '/images/pillars/pillar-11.jpg',
   },
   '05': {
     phase: 'performance',
-    spanClass: 'lg:col-span-5',
-    accent: '#ccff00',
-    theme: 'crisp-light',
+    surface: 'white',
     icon: Compass,
   },
   '06': {
     phase: 'performance',
-    spanClass: 'lg:col-span-7',
-    accent: '#ff5500',
-    theme: 'cyber-orange',
+    surface: 'black',
     icon: Dumbbell,
     image: '/images/pillars/pillar-06.jpg',
   },
   '07': {
     phase: 'performance',
-    spanClass: 'lg:col-span-5',
-    accent: '#ff5500',
-    theme: 'solid-orange',
+    surface: 'white',
     icon: Brain,
   },
   '08': {
     phase: 'performance',
-    spanClass: 'lg:col-span-7',
-    accent: '#ccff00',
-    theme: 'solid-lime',
+    surface: 'white',
     icon: TrendingUp,
     isStepChain: true,
   },
   '09': {
     phase: 'contracts',
-    spanClass: 'lg:col-span-6',
-    accent: '#ccff00',
-    theme: 'cyber-lime',
+    surface: 'white',
     icon: FileText,
     image: '/images/pillars/pillar-13.jpg',
   },
   '10': {
     phase: 'contracts',
-    spanClass: 'lg:col-span-6',
-    accent: '#ff5500',
-    theme: 'solid-orange',
+    surface: 'white',
     icon: Handshake,
   },
   '11': {
     phase: 'contracts',
-    spanClass: 'lg:col-span-7',
-    accent: '#ccff00',
-    theme: 'crisp-light',
+    surface: 'black',
     icon: ArrowRightLeft,
   },
   '12': {
     phase: 'contracts',
-    spanClass: 'lg:col-span-5',
-    accent: '#ccff00',
-    theme: 'solid-lime',
+    surface: 'white',
     icon: Plane,
     image: '/images/pillars/pillar-10.jpg',
   },
   '13': {
     phase: 'career',
-    spanClass: 'lg:col-span-4',
-    accent: '#ff5500',
-    theme: 'cyber-orange',
+    surface: 'white',
     icon: HeartPulse,
   },
   '14': {
     phase: 'career',
-    spanClass: 'lg:col-span-4',
-    accent: '#ccff00',
-    theme: 'solid-lime',
+    surface: 'white',
     icon: GraduationCap,
   },
   '15': {
     phase: 'career',
-    spanClass: 'lg:col-span-4',
-    accent: '#ff5500',
-    theme: 'solid-orange',
+    surface: 'white',
     icon: Sparkles,
   },
   '16': {
     phase: 'career',
-    spanClass: 'lg:col-span-6',
-    accent: '#ccff00',
-    theme: 'cyber-lime',
+    surface: 'white',
     icon: Award,
   },
   '17': {
     phase: 'career',
-    spanClass: 'lg:col-span-6',
-    accent: '#ff5500',
-    theme: 'crisp-light',
+    surface: 'white',
     icon: Users,
   },
   '18': {
     phase: 'career',
-    spanClass: 'lg:col-span-12',
-    accent: '#ccff00',
-    theme: 'cyber-lime',
+    surface: 'black',
     icon: Trophy,
     image: '/images/brisk-residential-campus.jpg',
     isStepChain: true,
@@ -1662,10 +1623,9 @@ const PILLAR_11_LADDER = [
 export function Stage3FullPathway() {
   const s3Ref = useRef<HTMLElement>(null);
   const [activePhase, setActivePhase] = useState<Stage3PhaseKey>('all');
-  const [activePillar, setActivePillar] = useState<string>('02');
+  const [activePillar, setActivePillar] = useState<string>('01');
   const [activeDevStep, setActiveDevStep] = useState<number>(0);
   const [activeCareerNode, setActiveCareerNode] = useState<number>(0);
-  const [activePerfSubGroup, setActivePerfSubGroup] = useState<string | null>(null);
 
   useEffect(() => {
     const el = s3Ref.current;
@@ -1674,35 +1634,30 @@ export function Stage3FullPathway() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.s3-chapter-banner').forEach((banner) => {
-        gsap.from(banner, {
-          y: 24,
+      gsap.utils.toArray<HTMLElement>('.s3-pillar-card').forEach((card) => {
+        const pillarId = card.dataset.pillar;
+        gsap.from(card, {
+          y: 28,
           opacity: 0,
           duration: 0.55,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: banner,
-            start: 'top 90%',
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>('.s3-pillar-card').forEach((card, i) => {
-        gsap.from(card, {
-          y: 34,
-          x: i % 2 === 0 ? -14 : 14,
-          opacity: 0,
-          duration: 0.58,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
             trigger: card,
-            start: 'top 90%',
+            start: 'top 88%',
             once: true,
           },
         });
+
+        if (pillarId) {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 52%',
+            end: 'bottom 48%',
+            onEnter: () => setActivePillar(pillarId),
+            onEnterBack: () => setActivePillar(pillarId),
+          });
+        }
       });
     }, el);
 
@@ -1716,6 +1671,14 @@ export function Stage3FullPathway() {
     };
   }, [activePhase]);
 
+  const scrollToPillar = (num: string) => {
+    setActivePillar(num);
+    const target = document.getElementById(`s3-pillar-${num}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   const visibleChapters =
     activePhase === 'all'
       ? STAGE_3_CHAPTERS
@@ -1724,125 +1687,94 @@ export function Stage3FullPathway() {
   return (
     <section
       ref={s3Ref}
-      className="relative overflow-hidden rounded-3xl py-14 sm:py-20 px-4 sm:px-8 lg:px-10 bg-gradient-to-b from-[#172804] via-[#091108] to-[#260e03] text-white border-2 border-[#ccff00]/65 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+      className="relative rounded-[32px] py-14 sm:py-20 px-5 sm:px-9 lg:px-12 bg-[#f6f6f4] text-[#09090b] border border-black/[0.08]"
     >
-      {/* Top Dual Brand Color Ribbon */}
+      {/* Subtle Architectural Hairline Grid */}
       <div
-        className="absolute inset-x-0 top-0 h-2"
+        className="pointer-events-none absolute inset-0 rounded-[32px] opacity-50"
         style={{
-          background: 'linear-gradient(90deg, #ccff00 0%, #ff5500 50%, #ccff00 100%)',
+          backgroundImage:
+            'linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
         }}
         aria-hidden="true"
       />
 
-      <FootballTacticalCanvasBg />
-
-      {/* High-Energy Vibrant Floodlight Atmosphere (Zero Gaussian Blur Filter) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-24 -left-20 h-[520px] w-[520px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(204,255,0,0.28) 0%, transparent 68%)',
-          }}
-        />
-        <div
-          className="absolute top-1/4 -right-24 h-[560px] w-[560px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(255,85,0,0.3) 0%, transparent 68%)',
-          }}
-        />
-        <div
-          className="absolute top-2/3 -left-24 h-[520px] w-[520px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(204,255,0,0.24) 0%, transparent 68%)',
-          }}
-        />
-        <div
-          className="absolute -bottom-24 right-1/4 h-[520px] w-[520px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(255,85,0,0.28) 0%, transparent 68%)',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto space-y-12 sm:space-y-16">
-        {/* Vibrant Top Command Header + Interactive Phase Filter */}
-        <div className="space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
+        {/* Clean Editorial Header + Minimal Segmented Phase Switcher */}
+        <div className="space-y-8 border-b border-black/[0.08] pb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <span className="inline-flex items-center gap-2 bg-[#ff5500] text-white font-display font-bold uppercase tracking-widest text-sm sm:text-base px-5 py-2 rounded-full shadow-[0_0_25px_rgba(255,85,0,0.45)]">
-                <Layers className="w-4 h-4 text-[#ccff00]" />
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#09090b] text-white px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em]">
+                <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
                 <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
-              </span>
-              <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white">
-                THE BRISK{' '}
-                <span className="text-[#ccff00]">PROFESSIONAL</span>{' '}
-                <span className="text-[#ff5500]">PATHWAY</span>
+              </div>
+
+              <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-[#09090b] tracking-tight">
+                THE BRISK PROFESSIONAL PATHWAY<span className="text-[#ff5500]">.</span>
               </h2>
-              <p className="text-base sm:text-lg text-white/95 leading-relaxed font-medium">
-                Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the beginning
-                of the next chapter. And Brisk’s relationship with the player doesn’t have to end when
-                the player signs — we aim to continue supporting our athletes as they progress through
-                professional football.
+
+              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
+                beginning of the next chapter. And Brisk’s relationship with the player doesn’t
+                have to end when the player signs — we aim to continue supporting our athletes as
+                they progress through professional football.
               </p>
             </div>
 
-            {/* Vibrant Brand Telemetry Badge */}
-            <div className="self-start lg:self-end rounded-2xl border-2 border-[#ccff00] bg-gradient-to-r from-[#1f3305] to-[#2e1204] px-5 py-3.5 flex items-center gap-4 shadow-[0_12px_32px_rgba(204,255,0,0.18)]">
-              <SpinningFootballMotionSvg className="w-12 h-12 shrink-0" accent="#ccff00" />
+            {/* Minimal Monochrome Counter Pod */}
+            <div className="self-start lg:self-end rounded-2xl bg-white border border-black/[0.08] px-5 py-4 flex items-center gap-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
               <div>
-                <p className="font-display font-bold uppercase tracking-widest text-sm text-[#ff5500]">
-                  INTERACTIVE CAREER MATRIX
-                </p>
-                <p className="font-display font-bold uppercase text-lg sm:text-xl text-white">
-                  4 CHAPTERS · <span className="text-[#ccff00]">18 PRO PILLARS</span>
-                </p>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                  ACTIVE FOCUS
+                </span>
+                <span className="font-display font-bold text-2xl sm:text-3xl text-[#09090b] tabular-nums">
+                  {activePillar} <span className="text-zinc-300">/</span>{' '}
+                  <span className="text-zinc-400">18</span>
+                </span>
+              </div>
+              <div className="h-9 w-px bg-black/[0.08]" />
+              <div>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                  ARCHITECTURE
+                </span>
+                <span className="font-display font-bold uppercase text-base sm:text-lg text-[#09090b]">
+                  4 CAREER PHASES
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Vibrant Interactive 4-Chapter Filter Tabs */}
-          <div className="rounded-2xl border-2 border-[#ccff00]/45 bg-[#0a1208]/95 p-2.5 sm:p-3 flex flex-wrap items-center gap-2.5">
+          {/* Modern Segmented Pill Filter */}
+          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-1.5 border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
             <button
               type="button"
               onClick={() => setActivePhase('all')}
-              className={`cursor-pointer rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-colors duration-200 ${
+              className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                 activePhase === 'all'
-                  ? 'bg-[#ccff00] text-black shadow-[0_0_24px_rgba(204,255,0,0.45)]'
-                  : 'bg-[#1a2907] text-[#ccff00] border border-[#ccff00]/40 hover:bg-[#ccff00] hover:text-black'
+                  ? 'bg-[#09090b] text-white'
+                  : 'text-zinc-600 hover:text-[#09090b] hover:bg-zinc-100'
               }`}
             >
-              ALL 18 PILLARS
+              {activePhase === 'all' && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
+              <span>All 18 Pillars</span>
             </button>
             {STAGE_3_CHAPTERS.map((ch) => {
               const isSelected = activePhase === ch.key;
-              const isChLime = ch.accent === '#ccff00';
               return (
                 <button
                   key={ch.key}
                   type="button"
                   onClick={() => setActivePhase(ch.key)}
-                  className={`cursor-pointer rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-colors duration-200 flex items-center gap-2 ${
+                  className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                     isSelected
-                      ? isChLime
-                        ? 'bg-[#ccff00] text-black shadow-[0_0_24px_rgba(204,255,0,0.45)]'
-                        : 'bg-[#ff5500] text-white shadow-[0_0_24px_rgba(255,85,0,0.5)]'
-                      : isChLime
-                        ? 'bg-[#1a2907] text-white border border-[#ccff00]/40 hover:bg-[#ccff00] hover:text-black'
-                        : 'bg-[#2e1204] text-white border border-[#ff5500]/45 hover:bg-[#ff5500] hover:text-white'
+                      ? 'bg-[#09090b] text-white'
+                      : 'text-zinc-600 hover:text-[#09090b] hover:bg-zinc-100'
                   }`}
                 >
-                  <span
-                    className={`inline-block w-2.5 h-2.5 rounded-full ${
-                      isSelected
-                        ? 'bg-current'
-                        : isChLime
-                          ? 'bg-[#ccff00]'
-                          : 'bg-[#ff5500]'
-                    }`}
-                  />
+                  {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
                   <span>
-                    {ch.range.replace('PILLARS ', '')} · {ch.chapterNum}
+                    {ch.range} · {ch.chapterLabel}
                   </span>
                 </button>
               );
@@ -1850,584 +1782,291 @@ export function Stage3FullPathway() {
           </div>
         </div>
 
-        {/* 4 Sequential Career Chapters -> Vibrant Color-Blocked Architectural Bento Flow */}
-        <div className="space-y-16 sm:space-y-20">
+        {/* 4 Editorial Chapters: Sticky Left Index Rail + Right Architectural Card Stream */}
+        <div className="space-y-20 sm:space-y-28">
           {visibleChapters.map((chapter) => {
             const chapterPillars = STAGE_3_FULL_PILLARS.filter(
               (p) => STAGE_3_PILLAR_META[p.num]?.phase === chapter.key
             );
-            const isChapterLime = chapter.accent === '#ccff00';
 
             return (
-              <div key={chapter.key} className="space-y-6 sm:space-y-8">
-                {/* Full-Color Brand Chapter Command Header */}
-                <div
-                  className={`s3-chapter-banner will-change-transform relative rounded-2xl p-5 sm:p-7 overflow-hidden border-2 ${
-                    isChapterLime
-                      ? 'bg-gradient-to-r from-[#ccff00] via-[#d8ff33] to-[#b2e600] text-black border-white/40 shadow-[0_16px_45px_rgba(204,255,0,0.22)]'
-                      : 'bg-gradient-to-r from-[#ff5500] via-[#ff6a1f] to-[#d94100] text-white border-[#ccff00]/60 shadow-[0_16px_45px_rgba(255,85,0,0.28)]'
-                  }`}
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          className={`rounded-lg px-3.5 py-1 font-display font-bold uppercase tracking-wider text-sm sm:text-base ${
-                            isChapterLime
-                              ? 'bg-black text-[#ccff00]'
-                              : 'bg-black text-[#ccff00]'
-                          }`}
-                        >
-                          {chapter.chapterNum}
-                        </span>
-                        <span
-                          className={`rounded-lg px-3 py-1 font-display font-bold uppercase tracking-[0.16em] text-sm sm:text-base ${
-                            isChapterLime
-                              ? 'bg-[#ff5500] text-white'
-                              : 'bg-[#ccff00] text-black'
-                          }`}
-                        >
-                          {chapter.range}
-                        </span>
-                      </div>
-                      <h3
-                        className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl leading-tight ${
-                          isChapterLime ? 'text-black' : 'text-white'
-                        }`}
-                      >
+              <div
+                key={chapter.key}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              >
+                {/* Sticky Left Editorial Chapter Masthead & Live Directory */}
+                <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between border-b border-black/[0.1] pb-3">
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                        <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+                        <span>{chapter.chapterLabel}</span>
+                      </span>
+                      <span className="font-display font-bold text-sm uppercase tracking-widest text-zinc-400">
+                        PILLARS {chapter.range}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline gap-3 pt-1">
+                      <span className="font-display font-bold text-5xl sm:text-6xl leading-none text-black/[0.12] select-none">
+                        {chapter.num}
+                      </span>
+                      <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.02] text-[#09090b]">
                         {chapter.title}
                       </h3>
-                      <p
-                        className={`text-sm sm:text-base font-semibold ${
-                          isChapterLime ? 'text-black/80' : 'text-white/95'
-                        }`}
-                      >
-                        {chapter.subtitle}
-                      </p>
                     </div>
 
-                    {/* Dark High-Contrast Pod for Animated Football Motion */}
-                    <div className="shrink-0 self-start md:self-center rounded-xl border-2 border-black/30 bg-[#070b10] px-4 py-2.5 flex items-center gap-3 shadow-lg">
-                      {chapter.motionType === 'kick' && (
-                        <KickingBallMotionSvg className="w-24 h-12" />
-                      )}
-                      {chapter.motionType === 'pitch' && (
-                        <TacticalPitchMotionSvg className="w-24 h-12" />
-                      )}
-                      {chapter.motionType === 'ball' && (
-                        <SpinningFootballMotionSvg className="w-12 h-12" accent="#ccff00" />
-                      )}
-                      {chapter.motionType === 'cup' && (
-                        <ChampionshipCupMotionSvg className="w-12 h-12" />
-                      )}
-                      <div className="hidden sm:block text-right">
-                        <span className="block font-display font-bold uppercase text-sm tracking-wider text-[#ccff00]">
-                          {chapterPillars.length} PILLARS
-                        </span>
-                        <span className="block text-xs uppercase tracking-widest text-[#ff5500] font-bold">
-                          INTERACTIVE FLOW
-                        </span>
-                      </div>
-                    </div>
+                    <p className="text-sm text-zinc-500 leading-relaxed">{chapter.subtitle}</p>
                   </div>
-                </div>
 
-                {/* Chapter Asymmetric 12-Col Vibrant Bento Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                  {/* Interactive Pillar Quick-Jump Directory */}
+                  <nav
+                    aria-label={`${chapter.title} pillars`}
+                    className="hidden lg:flex flex-col rounded-2xl bg-white border border-black/[0.08] p-2 shadow-[0_4px_20px_rgba(0,0,0,0.02)]"
+                  >
+                    {chapterPillars.map((p) => {
+                      const isCurrent = activePillar === p.num;
+                      return (
+                        <button
+                          key={p.num}
+                          type="button"
+                          onClick={() => scrollToPillar(p.num)}
+                          className={`cursor-pointer group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors duration-150 ${
+                            isCurrent
+                              ? 'bg-[#09090b] text-white'
+                              : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#09090b]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`font-display font-bold text-sm tabular-nums ${
+                                isCurrent ? 'text-[#ff5500]' : 'text-zinc-400'
+                              }`}
+                            >
+                              {p.num}
+                            </span>
+                            <span className="text-xs font-semibold uppercase tracking-wider truncate">
+                              {p.title}
+                            </span>
+                          </span>
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 transition-opacity ${
+                              isCurrent ? 'bg-[#ff5500] opacity-100' : 'opacity-0'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </aside>
+
+                {/* Right Modern Architectural Cards Stream */}
+                <div className="lg:col-span-8 space-y-6">
                   {chapterPillars.map((pillar) => {
                     const meta = STAGE_3_PILLAR_META[pillar.num];
                     const IconComp = meta.icon;
+                    const isDark = meta.surface === 'black';
                     const isActive = activePillar === pillar.num;
                     const isFlagship18 = pillar.num === '18';
-                    const theme = meta.theme;
 
-                    /* Special Vibrant Dual-Brand Flagship Finale for Pillar 18 */
-                    if (isFlagship18) {
-                      const ongoingItems = pillar.closing
+                    const ongoingItems =
+                      isFlagship18 && pillar.closing
                         ? pillar.closing.split(' • ').map((s) => s.trim())
                         : [];
 
-                      return (
-                        <div
-                          key={pillar.num}
-                          onClick={() => setActivePillar(pillar.num)}
-                          onMouseEnter={() => setActivePillar(pillar.num)}
-                          className={`s3-pillar-card will-change-transform ${meta.spanClass}`}
-                        >
-                          <div
-                            className={`s3-card-inner group relative h-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#233b05] via-[#101a05] to-[#381403] border-2 p-6 sm:p-9 lg:p-10 transition-[transform,border-color] duration-250 hover:-translate-y-1 cursor-pointer ${
-                              isActive
-                                ? 'border-[#ccff00] shadow-[0_20px_60px_rgba(204,255,0,0.24)]'
-                                : 'border-[#ccff00]/80 hover:border-[#ccff00]'
-                            }`}
-                          >
-                            {/* Top Bold Dual-Color Brand Ribbon */}
-                            <div
-                              className="absolute inset-x-0 top-0 h-2"
-                              style={{
-                                background:
-                                  'linear-gradient(90deg, #ccff00 0%, #ff5500 50%, #ccff00 100%)',
-                              }}
-                            />
-
-                            {/* Vibrant Floodlights */}
-                            <div
-                              className="pointer-events-none absolute -top-24 -right-20 w-96 h-96 rounded-full"
-                              style={{
-                                background:
-                                  'radial-gradient(circle, rgba(204,255,0,0.28) 0%, transparent 68%)',
-                              }}
-                              aria-hidden="true"
-                            />
-                            <div
-                              className="pointer-events-none absolute -bottom-24 -left-20 w-96 h-96 rounded-full"
-                              style={{
-                                background:
-                                  'radial-gradient(circle, rgba(255,85,0,0.28) 0%, transparent 68%)',
-                              }}
-                              aria-hidden="true"
-                            />
-
-                            <div className="relative z-10 space-y-8">
-                              {/* Top Split: Title + Framed Campus Visual Banner */}
-                              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                                <div className="lg:col-span-7 space-y-4">
-                                  <div className="flex flex-wrap items-center gap-3">
-                                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.4)]">
-                                      <IconComp className="w-6 h-6" />
-                                    </span>
-                                    <span className="rounded-lg bg-[#ff5500] px-4 py-1.5 font-display font-bold uppercase tracking-widest text-sm sm:text-base text-white">
-                                      PILLAR {pillar.num} / 18 · FLAGSHIP PROGRAMME
-                                    </span>
-                                  </div>
-
-                                  <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ccff00]">
-                                    {pillar.tagline}
-                                  </p>
-
-                                  <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-[0.95] text-white">
-                                    {pillar.title}
-                                  </h3>
-
-                                  {pillar.badge && (
-                                    <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-sm sm:text-base px-5 py-2 shadow-[0_0_28px_rgba(204,255,0,0.45)]">
-                                      {pillar.badge}
-                                    </span>
-                                  )}
-
-                                  <p className="text-base sm:text-lg text-white/95 leading-relaxed font-medium">
-                                    {pillar.intro}
-                                  </p>
-                                </div>
-
-                                <div className="lg:col-span-5">
-                                  <div className="p-[2px] rounded-2xl bg-gradient-to-br from-[#ccff00] via-[#ff5500] to-[#ccff00]">
-                                    <div className="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-[#06090e]">
-                                      {meta.image && (
-                                        <Image
-                                          src={meta.image}
-                                          alt={pillar.title}
-                                          fill
-                                          sizes="(max-width: 1024px) 100vw, 40vw"
-                                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                      )}
-                                      <div
-                                        className="absolute inset-0"
-                                        style={{
-                                          background:
-                                            'linear-gradient(180deg, rgba(6,9,14,0.08) 0%, rgba(6,9,14,0.88) 100%)',
-                                        }}
-                                      />
-                                      <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
-                                        <div>
-                                          <span className="inline-block rounded bg-[#ff5500] px-2.5 py-0.5 font-display font-bold uppercase text-xs sm:text-sm tracking-widest text-white mb-1">
-                                            LONG-TERM PRO PATHWAY
-                                          </span>
-                                          <span className="block font-display font-bold uppercase text-lg text-[#ccff00]">
-                                            BEYOND THE FIRST CONTRACT
-                                          </span>
-                                        </div>
-                                        <ChampionshipCupMotionSvg className="w-14 h-14 shrink-0" />
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-
-                              {/* Vibrant Interactive 8-Node Career Escalation Pipeline */}
-                              {pillar.bullets && (
-                                <div className="rounded-2xl border-2 border-[#ccff00]/55 bg-[#091205]/90 p-5 sm:p-6 space-y-4">
-                                  <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ccff00]">
-                                      // LONG-TERM CAREER ESCALATION TRACK (CLICK OR HOVER ANY STAGE)
-                                    </span>
-                                    <span className="rounded-full bg-[#ff5500] text-white px-3.5 py-1 font-display font-bold uppercase text-sm">
-                                      STAGE 0{activeCareerNode + 1} / 0{pillar.bullets.length}
-                                    </span>
-                                  </div>
-
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                                    {pillar.bullets.map((step, idx) => {
-                                      const isReached = idx <= activeCareerNode;
-                                      const isCurrent = idx === activeCareerNode;
-                                      return (
-                                        <button
-                                          key={step}
-                                          type="button"
-                                          onMouseEnter={() => setActiveCareerNode(idx)}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            setActiveCareerNode(idx);
-                                          }}
-                                          className={`cursor-pointer text-left rounded-xl border-2 p-3.5 transition-colors duration-200 flex items-center justify-between gap-2 ${
-                                            isCurrent
-                                              ? 'bg-[#ccff00] border-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.4)]'
-                                              : isReached
-                                                ? 'bg-[#ff5500] border-[#ff7733] text-white'
-                                                : 'bg-[#142206] border-[#ccff00]/35 text-white hover:border-[#ccff00]'
-                                          }`}
-                                        >
-                                          <div className="flex items-center gap-2.5 min-w-0">
-                                            <span
-                                              className={`shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-lg font-display font-bold text-sm ${
-                                                isCurrent
-                                                  ? 'bg-black text-[#ccff00]'
-                                                  : isReached
-                                                    ? 'bg-black text-[#ccff00]'
-                                                    : 'bg-[#ccff00] text-black'
-                                              }`}
-                                            >
-                                              0{idx + 1}
-                                            </span>
-                                            <span className="font-display font-bold uppercase text-sm sm:text-base leading-tight">
-                                              {step}
-                                            </span>
-                                          </div>
-                                          {idx < (pillar.bullets?.length ?? 0) - 1 && (
-                                            <ArrowRight
-                                              className={`w-4 h-4 shrink-0 ${
-                                                isCurrent
-                                                  ? 'text-black'
-                                                  : isReached
-                                                    ? 'text-[#ccff00]'
-                                                    : 'text-[#ff5500]'
-                                              }`}
-                                            />
-                                          )}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* All 9 Ongoing Support Ecosystem Badges + Full Verbatim Closing */}
-                              {pillar.closing && (
-                                <div className="space-y-3.5 pt-3 border-t border-[#ccff00]/30">
-                                  <p className="font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ccff00]">
-                                    // THROUGHOUT THE ENTIRE JOURNEY
-                                  </p>
-                                  <div className="flex flex-wrap gap-2">
-                                    {ongoingItems.map((item, i) => (
-                                      <span
-                                        key={item}
-                                        className={`rounded-lg px-3.5 py-1.5 text-sm font-bold ${
-                                          i % 2 === 0
-                                            ? 'bg-[#ccff00] text-black'
-                                            : 'bg-[#ff5500] text-white'
-                                        }`}
-                                      >
-                                        {item}
-                                      </span>
-                                    ))}
-                                  </div>
-                                  <p className="text-sm sm:text-base font-semibold text-[#ccff00]">
-                                    {pillar.closing}
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    }
-
-                    /* Theme Style Tokens for Pillars 01 – 17 */
-                    const cardSurfaceClass =
-                      theme === 'solid-lime'
-                        ? 'bg-gradient-to-br from-[#dcff38] via-[#ccff00] to-[#b2e600] text-black border-2 border-[#e6ff66] shadow-[0_18px_45px_rgba(204,255,0,0.18)]'
-                        : theme === 'solid-orange'
-                          ? 'bg-gradient-to-br from-[#ff6a1f] via-[#ff5500] to-[#d43d00] text-white border-2 border-[#ff884d] shadow-[0_18px_45px_rgba(255,85,0,0.22)]'
-                          : theme === 'crisp-light'
-                            ? 'bg-gradient-to-br from-[#ffffff] via-[#f6f9ee] to-[#e9f2d0] text-black border-2 border-[#ccff00] shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
-                            : theme === 'cyber-lime'
-                              ? 'bg-gradient-to-br from-[#233b05] via-[#122004] to-[#080f05] text-white border-2 border-[#ccff00]/80 shadow-[0_18px_45px_rgba(204,255,0,0.12)]'
-                              : 'bg-gradient-to-br from-[#3d1604] via-[#210c03] to-[#0b090e] text-white border-2 border-[#ff5500]/80 shadow-[0_18px_45px_rgba(255,85,0,0.15)]';
-
-                    const isLightText =
-                      theme === 'solid-orange' ||
-                      theme === 'cyber-lime' ||
-                      theme === 'cyber-orange';
-
-                    const iconBoxClass =
-                      theme === 'solid-lime'
-                        ? 'bg-black text-[#ccff00] border-black'
-                        : theme === 'solid-orange'
-                          ? 'bg-black text-[#ccff00] border-black/40'
-                          : theme === 'crisp-light'
-                            ? 'bg-[#ff5500] text-white border-[#ff5500]'
-                            : theme === 'cyber-lime'
-                              ? 'bg-[#ccff00] text-black border-[#ccff00]'
-                              : 'bg-[#ff5500] text-white border-[#ff5500]';
-
-                    const pillarLabelClass =
-                      theme === 'solid-lime'
-                        ? 'bg-black/15 text-black'
-                        : theme === 'solid-orange'
-                          ? 'bg-black/30 text-white'
-                          : theme === 'crisp-light'
-                            ? 'bg-black text-[#ccff00]'
-                            : theme === 'cyber-lime'
-                              ? 'bg-[#ccff00]/20 text-[#ccff00]'
-                              : 'bg-[#ff5500]/25 text-[#ccff00]';
-
-                    const taglineClass =
-                      theme === 'solid-lime'
-                        ? 'inline-block rounded-md bg-[#ff5500] text-white px-2.5 py-0.5'
-                        : theme === 'solid-orange'
-                          ? 'inline-block rounded-md bg-black/85 text-[#ccff00] px-2.5 py-0.5'
-                          : theme === 'crisp-light'
-                            ? 'text-[#d94100]'
-                            : 'text-[#ccff00]';
-
-                    const titleClass = isLightText ? 'text-white' : 'text-black';
-
-                    const introClass =
-                      theme === 'solid-lime'
-                        ? 'text-black/90 font-medium'
-                        : theme === 'solid-orange'
-                          ? 'text-white font-medium'
-                          : theme === 'crisp-light'
-                            ? 'text-slate-900 font-medium'
-                            : 'text-white/90';
-
-                    const bigNumClass =
-                      theme === 'solid-lime'
-                        ? 'text-black/25 group-hover:text-black/55'
-                        : theme === 'solid-orange'
-                          ? 'text-black/35 group-hover:text-[#ccff00]'
-                          : theme === 'crisp-light'
-                            ? 'text-[#ff5500]/35 group-hover:text-[#ff5500]'
-                            : theme === 'cyber-lime'
-                              ? 'text-[#ccff00]/40 group-hover:text-[#ccff00]'
-                              : 'text-[#ff5500]/45 group-hover:text-[#ccff00]';
-
-                    const bulletChipClass =
-                      theme === 'solid-lime'
-                        ? 'bg-black text-white border-black'
-                        : theme === 'solid-orange'
-                          ? 'bg-black/85 text-white border-black/50'
-                          : theme === 'crisp-light'
-                            ? 'bg-[#0e141b] text-white border-black/15'
-                            : theme === 'cyber-lime'
-                              ? 'bg-[#ccff00]/16 text-white border-[#ccff00]/50'
-                              : 'bg-[#ff5500]/22 text-white border-[#ff5500]/55';
-
-                    const bulletDotClass =
-                      theme === 'cyber-lime' ? 'bg-[#ff5500]' : 'bg-[#ccff00]';
-
-                    const closingBoxClass =
-                      theme === 'solid-lime'
-                        ? 'rounded-xl bg-black text-[#ccff00] px-4 py-3'
-                        : theme === 'solid-orange'
-                          ? 'rounded-xl bg-black/90 text-[#ccff00] px-4 py-3'
-                          : theme === 'crisp-light'
-                            ? 'rounded-xl bg-[#0e141b] text-[#ccff00] px-4 py-3'
-                            : theme === 'cyber-lime'
-                              ? 'rounded-xl bg-[#ccff00] text-black px-4 py-3'
-                              : 'rounded-xl bg-[#ff5500] text-white px-4 py-3';
-
-                    /* Vibrant Asymmetric Bento Cards (Pillars 01 – 17) */
                     return (
-                      <div
+                      <article
                         key={pillar.num}
-                        onClick={() => setActivePillar(pillar.num)}
+                        id={`s3-pillar-${pillar.num}`}
+                        data-pillar={pillar.num}
                         onMouseEnter={() => setActivePillar(pillar.num)}
-                        className={`s3-pillar-card will-change-transform ${meta.spanClass}`}
+                        onClick={() => setActivePillar(pillar.num)}
+                        className="s3-pillar-card will-change-transform"
                       >
                         <div
-                          className={`s3-card-inner group relative h-full rounded-2xl overflow-hidden p-6 sm:p-7 flex flex-col justify-between gap-5 transition-[transform,border-color] duration-250 hover:-translate-y-1.5 cursor-pointer ${cardSurfaceClass} ${
-                            isActive ? 'ring-2 ring-white' : ''
+                          className={`group relative rounded-[28px] overflow-hidden p-7 sm:p-9 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 ${
+                            isDark
+                              ? `bg-[#0a0a0c] text-white border ${
+                                  isActive
+                                    ? 'border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.22)]'
+                                    : 'border-white/10 shadow-[0_18px_45px_rgba(0,0,0,0.16)] hover:border-white/25'
+                                }`
+                              : `bg-white text-[#09090b] border ${
+                                  isActive
+                                    ? 'border-black/25 shadow-[0_20px_50px_rgba(0,0,0,0.08)]'
+                                    : 'border-black/[0.08] shadow-[0_6px_28px_rgba(0,0,0,0.03)] hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.07)]'
+                                }`
                           }`}
                         >
-                          {/* Top High-Contrast Brand Accent Strip */}
+                          {/* Minimal Left Active Hairline Accent */}
                           <div
-                            className={`absolute inset-x-0 top-0 h-1.5 origin-left transition-transform duration-300 ${
-                              isActive ? 'scale-x-100' : 'scale-x-75 group-hover:scale-x-100'
+                            className={`absolute left-0 top-8 bottom-8 w-[3px] rounded-r-full transition-opacity duration-200 bg-[#ff5500] ${
+                              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-75'
                             }`}
-                            style={{
-                              background:
-                                theme === 'solid-lime'
-                                  ? 'linear-gradient(90deg, #000000 0%, #ff5500 100%)'
-                                  : theme === 'solid-orange'
-                                    ? 'linear-gradient(90deg, #ccff00 0%, #000000 100%)'
-                                    : 'linear-gradient(90deg, #ccff00 0%, #ff5500 100%)',
-                            }}
+                            aria-hidden="true"
                           />
 
-                          {/* Decorative Pitch Corner Rings */}
-                          <svg
-                            viewBox="0 0 120 120"
-                            fill="none"
-                            className="pointer-events-none absolute bottom-0 right-0 w-32 h-32 opacity-20"
-                            aria-hidden="true"
-                          >
-                            <circle
-                              cx="120"
-                              cy="120"
-                              r="86"
-                              stroke={
-                                theme === 'solid-lime' || theme === 'crisp-light'
-                                  ? '#000000'
-                                  : '#ccff00'
-                              }
-                              strokeWidth="2.5"
-                            />
-                            <circle
-                              cx="120"
-                              cy="120"
-                              r="46"
-                              stroke={
-                                theme === 'solid-lime' || theme === 'crisp-light'
-                                  ? '#ff5500'
-                                  : '#ffffff'
-                              }
-                              strokeWidth="2"
-                              strokeDasharray="6 6"
-                            />
-                          </svg>
+                          <div className="space-y-6">
+                            {/* Top Metadata Row */}
+                            <div className="flex items-center justify-between gap-4">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span
+                                  className={`inline-flex items-center justify-center rounded-full px-3 py-1 font-display font-bold text-sm tabular-nums ${
+                                    isDark
+                                      ? 'bg-white/10 text-white'
+                                      : 'bg-zinc-100 text-[#09090b]'
+                                  }`}
+                                >
+                                  {pillar.num}
+                                </span>
+                                <span className="text-[#ff5500] font-bold text-sm">/</span>
+                                <p
+                                  className={`text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] truncate ${
+                                    isDark ? 'text-zinc-400' : 'text-zinc-500'
+                                  }`}
+                                >
+                                  {pillar.tagline}
+                                </p>
+                              </div>
 
-                          <div className="relative z-10 space-y-4">
-                            {/* Featured Photography Banner on Milestone Cards */}
+                              <span
+                                className={`shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ${
+                                  isDark
+                                    ? 'bg-white/[0.07] text-white group-hover:bg-[#ff5500] group-hover:text-white'
+                                    : 'bg-zinc-100 text-[#09090b] group-hover:bg-[#09090b] group-hover:text-white'
+                                }`}
+                              >
+                                <IconComp className="w-4 h-4" />
+                              </span>
+                            </div>
+
+                            {/* Optional Clean Editorial Photography Frame */}
                             {meta.image && (
-                              <div className="relative -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-4 h-48 sm:h-52 overflow-hidden border-b-2 border-black/20">
+                              <div
+                                className={`relative rounded-2xl overflow-hidden aspect-[21/9] border ${
+                                  isDark ? 'border-white/10 bg-zinc-900' : 'border-black/[0.07] bg-zinc-100'
+                                }`}
+                              >
                                 <Image
                                   src={meta.image}
                                   alt={pillar.title}
                                   fill
-                                  sizes="(max-width: 1024px) 100vw, 50vw"
-                                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                  sizes="(max-width: 1024px) 100vw, 760px"
+                                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                                 />
                                 <div
                                   className="absolute inset-0"
                                   style={{
-                                    background:
-                                      'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.55) 100%)',
+                                    background: isDark
+                                      ? 'linear-gradient(180deg, rgba(10,10,12,0.05) 0%, rgba(10,10,12,0.45) 100%)'
+                                      : 'linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.22) 100%)',
                                   }}
                                 />
-                                <div className="absolute top-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-2 rounded-lg bg-black text-[#ccff00] border border-[#ccff00]/50 px-3.5 py-1 font-display font-bold uppercase tracking-wider text-sm">
-                                    <IconComp className="w-4 h-4" />
-                                    <span>PILLAR {pillar.num} / 18</span>
-                                  </span>
-                                  {pillar.badge && (
-                                    <span className="rounded-full bg-[#ff5500] text-white font-display font-bold uppercase tracking-wider text-sm px-4 py-1 shadow-md">
-                                      {pillar.badge}
-                                    </span>
-                                  )}
-                                </div>
                               </div>
                             )}
 
-                            {/* Card Top Header Row */}
-                            <div className="flex items-start justify-between gap-4">
-                              <div className="space-y-2">
-                                {!meta.image && (
-                                  <div className="flex items-center gap-2.5 pb-0.5">
-                                    <span
-                                      className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border ${iconBoxClass}`}
-                                    >
-                                      <IconComp className="w-4 h-4" />
-                                    </span>
-                                    <span
-                                      className={`rounded-md px-2.5 py-1 font-display font-bold uppercase tracking-widest text-sm ${pillarLabelClass}`}
-                                    >
-                                      PILLAR {pillar.num} / 18
-                                    </span>
-                                  </div>
-                                )}
-                                <div>
-                                  <p
-                                    className={`text-sm sm:text-base font-display font-bold uppercase tracking-[0.14em] ${taglineClass}`}
-                                  >
-                                    {pillar.tagline}
-                                  </p>
-                                </div>
-                                <h3
-                                  className={`font-display font-bold uppercase text-2xl sm:text-3xl leading-[0.98] ${titleClass}`}
+                            {/* Title, Exclusive Badge & Intro */}
+                            <div className="space-y-3.5">
+                              <div className="flex flex-wrap items-center gap-3">
+                                <h4
+                                  className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[34px] leading-[1.0] tracking-tight ${
+                                    isDark ? 'text-white' : 'text-[#09090b]'
+                                  }`}
                                 >
                                   {pillar.title}
-                                </h3>
+                                </h4>
                               </div>
 
-                              <span
-                                className={`font-display font-bold text-4xl sm:text-5xl tabular-nums leading-none select-none transition-colors duration-200 ${bigNumClass}`}
+                              {pillar.badge && (
+                                <div
+                                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider ${
+                                    isDark
+                                      ? 'bg-white text-[#09090b]'
+                                      : 'bg-[#09090b] text-white'
+                                  }`}
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                                  <span>{pillar.badge}</span>
+                                </div>
+                              )}
+
+                              <p
+                                className={`text-[15px] sm:text-base leading-relaxed ${
+                                  isDark ? 'text-zinc-300' : 'text-zinc-600'
+                                }`}
                               >
-                                {pillar.num}
-                              </span>
+                                {pillar.intro}
+                              </p>
                             </div>
 
-                            {!meta.image && pillar.badge && (
-                              <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-4 py-1.5 shadow-md">
-                                {pillar.badge}
-                              </span>
-                            )}
-
-                            <p className={`text-sm sm:text-base leading-relaxed ${introClass}`}>
-                              {pillar.intro}
-                            </p>
-
-                            {/* Interactive Connected Progression Chain for Pillar 08 (Solid Lime Card) */}
+                            {/* Interactive Step Progression (Pillar 08 & Flagship Pillar 18) */}
                             {pillar.bullets && meta.isStepChain ? (
-                              <div className="pt-3 border-t border-black/20 space-y-2.5">
-                                <span className="inline-block rounded bg-black text-[#ccff00] px-3 py-1 font-display font-bold uppercase tracking-wider text-sm">
-                                  // CONTINUOUS PRO DEVELOPMENT LOOP (TAP OR HOVER STEP)
-                                </span>
+                              <div
+                                className={`pt-5 border-t space-y-3.5 ${
+                                  isDark ? 'border-white/10' : 'border-black/[0.08]'
+                                }`}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span
+                                    className={`text-xs font-semibold uppercase tracking-[0.18em] ${
+                                      isDark ? 'text-zinc-400' : 'text-zinc-500'
+                                    }`}
+                                  >
+                                    {isFlagship18
+                                      ? 'Long-Term Career Progression'
+                                      : 'Continuous Development Sequence'}
+                                  </span>
+                                  <span className="text-xs font-semibold uppercase tracking-widest text-[#ff5500]">
+                                    Interactive Steps
+                                  </span>
+                                </div>
+
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                  {pillar.bullets.map((b, idx) => {
-                                    const isStepActive = activeDevStep === idx;
+                                  {pillar.bullets.map((step, idx) => {
+                                    const currentIdx = isFlagship18
+                                      ? activeCareerNode
+                                      : activeDevStep;
+                                    const isSelected = currentIdx === idx;
+
                                     return (
                                       <button
-                                        key={b}
+                                        key={step}
                                         type="button"
-                                        onMouseEnter={() => setActiveDevStep(idx)}
+                                        onMouseEnter={() =>
+                                          isFlagship18
+                                            ? setActiveCareerNode(idx)
+                                            : setActiveDevStep(idx)
+                                        }
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          setActiveDevStep(idx);
+                                          if (isFlagship18) {
+                                            setActiveCareerNode(idx);
+                                          } else {
+                                            setActiveDevStep(idx);
+                                          }
                                         }}
-                                        className={`cursor-pointer text-left rounded-xl border-2 px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-200 ${
-                                          isStepActive
-                                            ? 'bg-[#ff5500] border-black text-white shadow-md'
-                                            : 'bg-black border-black text-white hover:bg-[#161f29]'
+                                        className={`cursor-pointer text-left rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                          isDark
+                                            ? isSelected
+                                              ? 'bg-white border-white text-[#09090b]'
+                                              : 'bg-white/[0.04] border-white/10 text-zinc-200 hover:border-white/25'
+                                            : isSelected
+                                              ? 'bg-[#09090b] border-[#09090b] text-white'
+                                              : 'bg-[#f8f8f7] border-black/[0.07] text-[#09090b] hover:border-black/20'
                                         }`}
                                       >
-                                        <span className="flex items-center gap-2 text-sm font-bold">
-                                          <span
-                                            className={`font-display font-bold text-sm px-1.5 py-0.5 rounded ${
-                                              isStepActive
-                                                ? 'bg-black text-[#ccff00]'
-                                                : 'bg-[#ccff00] text-black'
-                                            }`}
-                                          >
+                                        <span className="flex items-center gap-3 min-w-0">
+                                          <span className="font-display font-bold text-xs tabular-nums text-[#ff5500]">
                                             0{idx + 1}
                                           </span>
-                                          <span>{b}</span>
+                                          <span className="text-sm font-semibold truncate">
+                                            {step}
+                                          </span>
                                         </span>
                                         {idx < (pillar.bullets?.length ?? 0) - 1 && (
                                           <ArrowRight
-                                            className={`w-4 h-4 shrink-0 ${
-                                              isStepActive ? 'text-white' : 'text-[#ccff00]'
+                                            className={`w-3.5 h-3.5 shrink-0 ${
+                                              isSelected ? 'text-[#ff5500]' : 'opacity-40'
                                             }`}
                                           />
                                         )}
@@ -2437,123 +2076,139 @@ export function Stage3FullPathway() {
                                 </div>
                               </div>
                             ) : (
-                              /* High-Contrast Brand Bullet Chips */
+                              /* Clean 2-Column Editorial Specification List */
                               pillar.bullets && (
                                 <div
-                                  className={`flex flex-wrap gap-2 pt-3 border-t ${
-                                    isLightText ? 'border-white/20' : 'border-black/15'
+                                  className={`pt-5 border-t ${
+                                    isDark ? 'border-white/10' : 'border-black/[0.07]'
                                   }`}
                                 >
-                                  {pillar.bullets.map((b) => (
-                                    <span
-                                      key={b}
-                                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-semibold ${bulletChipClass}`}
-                                    >
-                                      <span
-                                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${bulletDotClass}`}
-                                      />
-                                      <span>{b}</span>
-                                    </span>
-                                  ))}
+                                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                                    {pillar.bullets.map((b) => (
+                                      <li
+                                        key={b}
+                                        className={`flex items-start gap-2.5 text-sm sm:text-[15px] leading-snug ${
+                                          isDark ? 'text-zinc-200' : 'text-zinc-800'
+                                        }`}
+                                      >
+                                        <span
+                                          className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
+                                            isDark
+                                              ? 'bg-[#ff5500]'
+                                              : 'bg-zinc-400 group-hover:bg-[#ff5500]'
+                                          }`}
+                                        />
+                                        <span>{b}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
                                 </div>
                               )
                             )}
 
-                            {/* Vibrant Dual Performance Sub-Panels for Pillar 06 */}
+                            {/* Clean Dual Architectural Sub-Panels (Pillar 06: S&C + Nutrition) */}
                             {pillar.subGroups && (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/20">
-                                {pillar.subGroups.map((sg, sgIdx) => {
-                                  const isSgFocused = activePerfSubGroup === sg.label;
-                                  return (
-                                    <div
-                                      key={sg.label}
-                                      onMouseEnter={() => setActivePerfSubGroup(sg.label)}
-                                      onMouseLeave={() => setActivePerfSubGroup(null)}
-                                      className={`rounded-xl border-2 p-4 space-y-2.5 transition-colors duration-200 ${
-                                        sgIdx === 0
-                                          ? isSgFocused
-                                            ? 'bg-[#ccff00] border-[#ccff00] text-black'
-                                            : 'bg-[#1b2e05] border-[#ccff00]/75 text-white'
-                                          : isSgFocused
-                                            ? 'bg-[#ff5500] border-white text-white'
-                                            : 'bg-[#361404] border-[#ff5500]/80 text-white'
-                                      }`}
-                                    >
+                              <div
+                                className={`grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t ${
+                                  isDark ? 'border-white/10' : 'border-black/[0.07]'
+                                }`}
+                              >
+                                {pillar.subGroups.map((sg) => (
+                                  <div
+                                    key={sg.label}
+                                    className={`rounded-2xl border p-5 space-y-3 ${
+                                      isDark
+                                        ? 'bg-white/[0.04] border-white/10'
+                                        : 'bg-[#f8f8f7] border-black/[0.07]'
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
                                       <p
-                                        className={`text-sm sm:text-base font-display font-bold uppercase tracking-wider ${
-                                          sgIdx === 0
-                                            ? isSgFocused
-                                              ? 'text-black'
-                                              : 'text-[#ccff00]'
-                                            : 'text-[#ccff00]'
+                                        className={`font-display font-bold uppercase tracking-wider text-base ${
+                                          isDark ? 'text-white' : 'text-[#09090b]'
                                         }`}
                                       >
                                         {sg.label}
                                       </p>
-                                      <ul className="space-y-1.5">
-                                        {sg.items.map((item) => (
-                                          <li
-                                            key={item}
-                                            className={`text-xs sm:text-sm font-medium flex items-start gap-2 ${
-                                              sgIdx === 0 && isSgFocused
-                                                ? 'text-black'
-                                                : 'text-white'
-                                            }`}
-                                          >
-                                            <CheckCircle2
-                                              className={`w-4 h-4 mt-0.5 shrink-0 ${
-                                                sgIdx === 0 && isSgFocused
-                                                  ? 'text-[#ff5500]'
-                                                  : 'text-[#ccff00]'
-                                              }`}
-                                            />
-                                            <span>{item}</span>
-                                          </li>
-                                        ))}
-                                      </ul>
                                     </div>
-                                  );
-                                })}
+                                    <ul className="space-y-2">
+                                      {sg.items.map((item) => (
+                                        <li
+                                          key={item}
+                                          className={`text-sm flex items-start gap-2.5 ${
+                                            isDark ? 'text-zinc-300' : 'text-zinc-700'
+                                          }`}
+                                        >
+                                          <span className="mt-2 w-1 h-1 rounded-full bg-zinc-500 shrink-0" />
+                                          <span>{item}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
                               </div>
                             )}
 
-                            {/* Vibrant Connected Club Ladder on Pillar 11 (Crisp-Light Card) */}
+                            {/* Minimal Monochrome Progression Strip on Pillar 11 */}
                             {pillar.num === '11' && (
-                              <div className="rounded-xl bg-[#0e141b] border-2 border-[#ff5500] p-4 space-y-2.5">
-                                <span className="block font-display font-bold uppercase tracking-wider text-xs sm:text-sm text-[#ff5500]">
-                                  // STRATEGIC PROGRESSION LADDER
+                              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5">
+                                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                                  Club Progression Architecture
                                 </span>
-                                <div className="flex flex-wrap items-center gap-1.5">
+                                <div className="flex flex-wrap items-center gap-2">
                                   {PILLAR_11_LADDER.map((rung, idx) => (
                                     <React.Fragment key={rung}>
-                                      <span
-                                        className={`rounded-md px-2.5 py-1 font-display font-bold uppercase text-xs sm:text-sm ${
-                                          idx % 2 === 0
-                                            ? 'bg-[#ccff00] text-black'
-                                            : 'bg-[#ff5500] text-white'
-                                        }`}
-                                      >
+                                      <span className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-white">
                                         {rung}
                                       </span>
                                       {idx < PILLAR_11_LADDER.length - 1 && (
-                                        <ArrowRight className="w-3.5 h-3.5 text-[#ccff00] shrink-0" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#ff5500] shrink-0" />
                                       )}
                                     </React.Fragment>
                                   ))}
                                 </div>
                               </div>
                             )}
-                          </div>
 
-                          {pillar.closing && (
-                            <div className={`relative z-10 ${closingBoxClass}`}>
-                              <p className="text-sm sm:text-base font-bold leading-snug">
-                                {pillar.closing}
-                              </p>
-                            </div>
-                          )}
+                            {/* Flagship Pillar 18 Ongoing Ecosystem Strip */}
+                            {isFlagship18 && ongoingItems.length > 0 && (
+                              <div className="pt-4 border-t border-white/10 space-y-3">
+                                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                                  Ongoing Athlete Support Ecosystem
+                                </span>
+                                <div className="flex flex-wrap gap-2">
+                                  {ongoingItems.map((item) => (
+                                    <span
+                                      key={item}
+                                      className="rounded-full bg-white/[0.07] border border-white/12 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white"
+                                    >
+                                      {item}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Clean Editorial Closing Statement */}
+                            {pillar.closing && (
+                              <div
+                                className={`pt-4 border-t ${
+                                  isDark ? 'border-white/10' : 'border-black/[0.07]'
+                                }`}
+                              >
+                                <p
+                                  className={`border-l-2 border-[#ff5500] pl-3.5 text-sm sm:text-[15px] font-medium leading-relaxed ${
+                                    isDark ? 'text-zinc-200' : 'text-zinc-800'
+                                  }`}
+                                >
+                                  {pillar.closing}
+                                </p>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </div>
+                      </article>
                     );
                   })}
                 </div>

@@ -221,89 +221,83 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
     <section
       ref={sectionRef}
       id="professional-pathway"
-      className="relative bg-gradient-to-b from-[#142204] via-[#090f07] to-[#210c03] text-white py-24 sm:py-28 lg:py-32 overflow-hidden border-t-4 border-[#ccff00]"
+      className="relative bg-white text-[#09090b] py-24 sm:py-28 lg:py-32 overflow-x-clip border-t border-black/[0.08]"
     >
-      {/* Vibrant Kinetic Stadium Floodlight Background */}
+      {/* Subtle Modern Monochrome Architectural Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 pitch-grid opacity-35" />
         <div
-          className="absolute -top-24 right-0 w-[680px] h-[680px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.32) 0%, transparent 68%)' }}
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
         />
         <div
-          className="absolute top-1/3 -left-24 w-[680px] h-[680px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.28) 0%, transparent 68%)' }}
-        />
-        <div
-          className="absolute -bottom-24 right-1/4 w-[640px] h-[640px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.26) 0%, transparent 68%)' }}
+          className="absolute -top-32 right-0 w-[640px] h-[640px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,85,0,0.06) 0%, transparent 70%)',
+          }}
         />
 
-        {/* Rotating Concentric Tactical Rings */}
-        <svg viewBox="0 0 800 800" className="s3-ring-cw absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[800px] opacity-20">
-          <circle cx="400" cy="400" r="360" fill="none" stroke="#ccff00" strokeWidth="2" strokeDasharray="10 14" />
-          <circle cx="400" cy="400" r="270" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="4 10" />
-        </svg>
-        <svg viewBox="0 0 800 800" className="s3-ring-ccw absolute bottom-10 left-1/2 -translate-x-1/2 w-[660px] h-[660px] opacity-20">
-          <circle cx="400" cy="400" r="300" fill="none" stroke="#ff5500" strokeWidth="2" strokeDasharray="14 12" />
-        </svg>
-
-        {/* Sweeping Diagonal Light Trails */}
-        <svg viewBox="0 0 1440 1000" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path
-            className="s3-trail"
-            d="M -120 260 C 360 140, 960 360, 1560 120"
+        {/* Ultra-Subtle Rotating Monochrome Rings */}
+        <svg
+          viewBox="0 0 800 800"
+          className="s3-ring-cw absolute top-16 left-1/2 -translate-x-1/2 w-[800px] h-[800px] opacity-[0.06]"
+        >
+          <circle
+            cx="400"
+            cy="400"
+            r="360"
+            fill="none"
+            stroke="#09090b"
+            strokeWidth="1.5"
+            strokeDasharray="10 14"
+          />
+          <circle
+            cx="400"
+            cy="400"
+            r="270"
             fill="none"
             stroke="#ff5500"
-            strokeOpacity="0.48"
-            strokeWidth="2.5"
-            strokeDasharray="180 260"
-          />
-          <path
-            className="s3-trail"
-            d="M -100 760 C 420 600, 980 820, 1540 540"
-            fill="none"
-            stroke="#ccff00"
-            strokeOpacity="0.42"
-            strokeWidth="2.2"
-            strokeDasharray="160 280"
+            strokeWidth="1.2"
+            strokeDasharray="4 12"
           />
         </svg>
 
-        {/* Kinetic Brand Watermark Marquee */}
-        <div className="absolute top-28 left-0 w-[200%] flex whitespace-nowrap opacity-[0.14] select-none">
-          <div className="s3-marquee-track flex items-center gap-12 font-display font-bold uppercase text-[80px] sm:text-[115px] leading-none tracking-tight text-[#ccff00]">
+        {/* Minimal Editorial Watermark Marquee */}
+        <div className="absolute top-24 left-0 w-[200%] flex whitespace-nowrap opacity-[0.035] select-none">
+          <div className="s3-marquee-track flex items-center gap-12 font-display font-bold uppercase text-[80px] sm:text-[115px] leading-none tracking-tight text-[#09090b]">
             <span>STAGE 03 · LAUNCH &amp; ADVANCE · BRISK ATHLETES ONLY · PRO PATHWAY ·</span>
-            <span className="text-[#ff5500]">STAGE 03 · LAUNCH &amp; ADVANCE · BRISK ATHLETES ONLY · PRO PATHWAY ·</span>
+            <span>STAGE 03 · LAUNCH &amp; ADVANCE · BRISK ATHLETES ONLY · PRO PATHWAY ·</span>
           </div>
         </div>
-
-        <FootballSvg className="absolute top-24 right-[5%] w-36 h-36 text-[#ccff00]/25 animate-football-drift" />
-        <FootballSvg className="absolute bottom-24 left-[4%] w-40 h-40 text-[#ff5500]/25 animate-football-drift-reverse" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-20">
-        {/* Top Split Header + Vibrant Dual-Framed Stadium Visual */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
+        {/* Top Editorial Split Header + Clean Architectural Stadium Visual */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[#ff5500] font-black text-2xl leading-none">//</span>
-              <span className="bg-[#ccff00] text-black font-display font-bold uppercase text-sm sm:text-base px-4 py-1.5 rounded-md tracking-wider shadow-[0_0_24px_rgba(204,255,0,0.45)]">
-                STAGE 03
+              <span className="inline-flex items-center gap-2 bg-[#09090b] text-white font-display font-bold uppercase text-xs sm:text-sm px-4 py-1.5 rounded-full tracking-[0.18em]">
+                <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+                <span>STAGE 03</span>
               </span>
-              <span className="rounded-md bg-[#ff5500] text-white px-3.5 py-1.5 font-display font-bold tracking-[0.16em] text-sm sm:text-base uppercase shadow-[0_0_20px_rgba(255,85,0,0.4)]">
+              <span className="font-display font-bold tracking-[0.2em] text-xs sm:text-sm uppercase text-zinc-500">
                 BRISK PROFESSIONAL PATHWAY
               </span>
             </div>
 
-            <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white">
+            <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-[#09090b] tracking-tight">
               FROM DEVELOPMENT TO{' '}
-              <span className="text-[#ccff00]">THE PROFESSIONAL</span>{' '}
-              <span className="text-[#ff5500]">GAME.</span>
+              <span className="text-zinc-400">THE PROFESSIONAL</span>{' '}
+              <span className="text-[#09090b]">
+                GAME<span className="text-[#ff5500]">.</span>
+              </span>
             </h2>
 
-            <div className="space-y-3.5 text-base sm:text-[17px] text-white/95 leading-relaxed">
-              <p className="rounded-xl bg-[#ccff00] text-black font-bold px-4 py-3">
+            <div className="space-y-4 text-base sm:text-[17px] text-zinc-600 leading-relaxed">
+              <p className="text-[#09090b] font-semibold">
                 Completing Stage 1 and Stage 2 is not the end of the Brisk journey — it is the
                 beginning of the next chapter.
               </p>
@@ -312,109 +306,102 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
                 physical readiness, mentality and professional discipline become eligible to enter
                 the Brisk Professional Pathway.
               </p>
-              <p className="rounded-xl bg-[#ff5500]/20 border-l-4 border-[#ff5500] px-4 py-3 text-white font-medium">
+              <p className="border-l-2 border-[#ff5500] pl-4 text-[#09090b] font-medium">
                 And Brisk’s relationship doesn’t end when a player signs — we continue supporting
                 our athletes as they progress through professional football.
               </p>
             </div>
 
-            <div className="pt-2">
-              <BriskButton variant="lime" onClick={onOpenEnquiry}>
-                {STAGE_THREE_CONTENT.cta}
-              </BriskButton>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={onOpenEnquiry}
+                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-[#09090b] hover:bg-[#18181b] text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 transition-all duration-200 shadow-[0_12px_30px_rgba(0,0,0,0.14)]"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+                <span>{STAGE_THREE_CONTENT.cta}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="p-[3px] rounded-3xl bg-gradient-to-br from-[#ccff00] via-[#ff5500] to-[#ccff00] shadow-[0_25px_70px_rgba(204,255,0,0.22)] group">
-              <div className="relative rounded-[21px] overflow-hidden bg-[#0a1017]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src={STAGE_THREE_CONTENT.image}
-                    alt={STAGE_THREE_CONTENT.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0.9) 100%)',
-                    }}
-                  />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#ccff00] text-black px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider shadow-lg">
-                    <Sparkles className="w-4 h-4 text-[#ff5500]" />
-                    <span>LAUNCH &amp; ADVANCE</span>
-                  </div>
-                  <div className="absolute bottom-5 inset-x-5">
-                    <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white">
-                      YOUR DEVELOPMENT MAY BEGIN IN INDIA.{' '}
-                      <span className="text-[#ccff00]">
-                        YOUR OPPORTUNITIES DON’T HAVE TO END THERE.
-                      </span>
-                    </p>
-                  </div>
+            <div className="relative rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#0a0a0c] shadow-[0_24px_60px_rgba(0,0,0,0.12)] group">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src={STAGE_THREE_CONTENT.image}
+                  alt={STAGE_THREE_CONTENT.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.88) 100%)',
+                  }}
+                />
+                <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-[#09090b]/90 border border-white/15 px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em] text-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                  <span>LAUNCH &amp; ADVANCE</span>
+                </div>
+                <div className="absolute bottom-6 inset-x-6">
+                  <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
+                    YOUR DEVELOPMENT MAY BEGIN IN INDIA.{' '}
+                    <span className="text-zinc-300">
+                      YOUR OPPORTUNITIES DON’T HAVE TO END THERE
+                      <span className="text-[#ff5500]">.</span>
+                    </span>
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Vibrant 5-Phase Pro Career Progression Strip */}
-        <div className="s3-chain-box relative rounded-2xl border-2 border-[#ccff00]/65 bg-gradient-to-r from-[#1c3005] via-[#101a08] to-[#301203] p-5 sm:p-6 overflow-hidden">
+        {/* Minimal Monochrome 5-Phase Pro Career Progression Bar */}
+        <div className="s3-chain-box relative rounded-[24px] bg-[#0a0a0c] text-white p-3 sm:p-4 border border-black/10 shadow-[0_16px_45px_rgba(0,0,0,0.08)] overflow-hidden">
           <div
-            className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-1.5 origin-left"
-            style={{
-              background: 'linear-gradient(90deg, #ccff00 0%, #ff5500 50%, #ccff00 100%)',
-            }}
+            className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-[#ff5500]"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {PRO_CHAIN.map((stage, idx) => {
-              const isEven = idx % 2 === 0;
-              return (
-                <div
-                  key={stage}
-                  className={`rounded-xl px-4 py-3.5 flex items-center justify-between gap-2 font-display font-bold uppercase text-base sm:text-lg ${
-                    isEven
-                      ? 'bg-[#ccff00] text-black shadow-[0_8px_24px_rgba(204,255,0,0.22)]'
-                      : 'bg-[#ff5500] text-white shadow-[0_8px_24px_rgba(255,85,0,0.25)]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs ${
-                        isEven ? 'bg-black text-[#ccff00]' : 'bg-black text-[#ccff00]'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span>{stage}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
+            {PRO_CHAIN.map((stage, idx) => (
+              <div
+                key={stage}
+                className="px-4 py-3.5 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="font-display font-bold text-xs tabular-nums text-[#ff5500]">
+                    0{idx + 1}
                   </span>
-                  {idx < PRO_CHAIN.length - 1 && (
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 ${isEven ? 'text-black' : 'text-[#ccff00]'}`}
-                    />
-                  )}
+                  <span className="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white truncate">
+                    {stage}
+                  </span>
                 </div>
-              );
-            })}
+                {idx < PRO_CHAIN.length - 1 && (
+                  <ArrowRight className="w-3.5 h-3.5 text-zinc-500 shrink-0 hidden lg:block" />
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
         {afterIntroSlot}
 
-        {/* VIBRANT BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#203605] via-[#0d1607] to-[#331203] border-2 border-[#ccff00]/75 p-7 sm:p-10 space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-          <div className="space-y-2.5 max-w-3xl">
-            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-widest px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.45)]">
-              BRISK EXCLUSIVE TRIAL PATHWAY
-            </span>
-            <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-white leading-tight pt-1">
+        {/* MODERN MONOCHROME BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
+        <div className="rounded-[32px] bg-[#f6f6f4] border border-black/[0.08] p-7 sm:p-11 space-y-8">
+          <div className="space-y-3 max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#09090b] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+              <span>BRISK EXCLUSIVE TRIAL PATHWAY</span>
+            </div>
+            <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-[#09090b] leading-tight pt-1">
               YOUR NEXT OPPORTUNITY COULD BE{' '}
-              <span className="text-[#ccff00]">CLOSER THAN YOU THINK.</span>
+              <span className="text-zinc-400">CLOSER THAN YOU THINK</span>
+              <span className="text-[#ff5500]">.</span>
             </h3>
-            <p className="text-base text-white/90 font-medium leading-relaxed">
+            <p className="text-base text-zinc-600 leading-relaxed">
               At the appropriate stage of development, Brisk works to provide eligible students
               with exclusive trial opportunities created specifically through Brisk’s football
               network and partnerships.
@@ -422,31 +409,35 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-gradient-to-br from-[#ff661a] via-[#ff5500] to-[#d43d00] border-2 border-[#ff884d] p-6 sm:p-7 space-y-2.5 text-white shadow-[0_16px_40px_rgba(255,85,0,0.28)]">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-black text-[#ccff00] px-3.5 py-1.5 font-display font-bold uppercase text-lg">
-                <Flag className="w-5 h-5" />
+            <div className="rounded-[24px] bg-white border border-black/[0.08] p-7 sm:p-8 space-y-3 shadow-[0_6px_28px_rgba(0,0,0,0.03)]">
+              <div className="flex items-center gap-2.5 text-[#09090b] font-display font-bold uppercase text-xl">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-100 text-[#ff5500]">
+                  <Flag className="w-4 h-4" />
+                </span>
                 <span>INDIA</span>
               </div>
-              <p className="text-sm sm:text-base text-white font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
                 Trials and assessment opportunities with selected professional and high-level
                 football clubs and development environments across India.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-gradient-to-br from-[#dcff38] via-[#ccff00] to-[#b2e600] border-2 border-[#e6ff66] p-6 sm:p-7 space-y-2.5 text-black shadow-[0_16px_40px_rgba(204,255,0,0.24)]">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-black text-[#ccff00] px-3.5 py-1.5 font-display font-bold uppercase text-lg">
-                <Globe className="w-5 h-5" />
+            <div className="rounded-[24px] bg-[#0a0a0c] border border-white/10 p-7 sm:p-8 space-y-3 text-white shadow-[0_18px_45px_rgba(0,0,0,0.14)]">
+              <div className="flex items-center gap-2.5 text-white font-display font-bold uppercase text-xl">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-[#ff5500]">
+                  <Globe className="w-4 h-4" />
+                </span>
                 <span>BEYOND INDIA</span>
               </div>
-              <p className="text-sm sm:text-base text-black font-semibold leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 Where suitable opportunities and partnerships exist, eligible Brisk players may
                 also be considered for club environments outside India.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 text-xs sm:text-sm text-white/85 pt-3 border-t border-[#ccff00]/30">
-            <Info className="w-4 h-4 text-[#ccff00] flex-shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-500 pt-4 border-t border-black/[0.08]">
+            <Info className="w-4 h-4 text-[#ff5500] flex-shrink-0 mt-0.5" />
             <p>
               Trial opportunities are subject to player performance, age eligibility, club
               requirements, availability and selection. Brisk does not guarantee professional
@@ -455,20 +446,22 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
           </div>
         </div>
 
-        {/* Vibrant CTA Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#ff5500] via-[#e64800] to-[#233b05] border-2 border-[#ccff00] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-[0_20px_50px_rgba(255,85,0,0.25)]">
-          <div className="space-y-1.5">
-            <p className="inline-block rounded bg-black px-3 py-1 text-sm sm:text-base font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
-              // COMPLETE PRO SYSTEM
-            </p>
+        {/* Sleek Obsidian Black CTA Banner */}
+        <div className="rounded-[28px] bg-[#0a0a0c] border border-black/10 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+              <span>COMPLETE PRO SYSTEM</span>
+            </div>
             <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-              EXPLORE THE FULL POWER OF{' '}
-              <span className="text-[#ccff00]">THE BRISK PROFESSIONAL PATHWAY.</span>
+              EXPLORE ALL PILLARS OF{' '}
+              <span className="text-zinc-400">THE BRISK PROFESSIONAL PATHWAY</span>
+              <span className="text-[#ff5500]">.</span>
             </h3>
           </div>
           <Link
             href="/stages#stage-3"
-            className="inline-flex items-center gap-2 bg-[#ccff00] hover:bg-[#e1ff5c] text-black font-display font-bold uppercase text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors shadow-[0_0_28px_rgba(204,255,0,0.45)] flex-shrink-0"
+            className="inline-flex items-center gap-2.5 bg-white hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-colors duration-200 flex-shrink-0"
           >
             <span>Explore Full Stage 3</span>
             <ArrowRight className="w-4 h-4" />
@@ -476,8 +469,8 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         </div>
 
         {/* Eligibility Disclaimer */}
-        <div className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 border-t border-[#ccff00]/30 pt-5">
-          <Info className="w-4 h-4 text-[#ccff00] flex-shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-500 border-t border-black/[0.08] pt-5">
+          <Info className="w-4 h-4 text-[#ff5500] flex-shrink-0 mt-0.5" />
           <p>{STAGE_THREE_CONTENT.disclaimer}</p>
         </div>
       </div>
