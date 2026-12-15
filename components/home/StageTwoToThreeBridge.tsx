@@ -48,19 +48,19 @@ export function StageTwoToThreeBridge() {
     <section
       ref={ref}
       aria-label="Transition from Stage 2 Residential to Stage 3 Professional Pathway"
-      className="relative bg-gradient-to-b from-[#f3f1eb] via-[#f8f8f6] to-[#ffffff] text-[#09090b] py-20 sm:py-24 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#f3f1eb] via-[#1c1c20] to-[#09090b] text-white py-20 sm:py-24 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg
           viewBox="0 0 600 600"
-          className="s2-s3-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-[0.07]"
+          className="s2-s3-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-[0.1]"
         >
           <circle
             cx="300"
             cy="300"
             r="250"
             fill="none"
-            stroke="#09090b"
+            stroke="#ffffff"
             strokeWidth="1.5"
             strokeDasharray="12 12"
           />
@@ -85,13 +85,13 @@ export function StageTwoToThreeBridge() {
             fill="none"
             stroke="#ff5500"
             strokeWidth="2"
-            strokeOpacity="0.35"
+            strokeOpacity="0.45"
           />
         </svg>
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="rounded-[32px] bg-[#0a0a0c] border border-black/10 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.12)]">
+        <div className="rounded-[32px] bg-[#121215] border border-white/12 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
           <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/15 text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2">
             <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
             <Trophy className="w-4 h-4 text-[#ff5500]" />

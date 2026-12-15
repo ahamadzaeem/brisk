@@ -1537,7 +1537,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   },
   '04': {
     phase: 'trials',
-    surface: 'white',
+    surface: 'black',
     layout: 'panoramic',
     icon: Globe2,
     image: '/images/pillars/pillar-11.jpg',
@@ -1565,7 +1565,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   },
   '08': {
     phase: 'performance',
-    surface: 'white',
+    surface: 'black',
     layout: 'split-right',
     icon: TrendingUp,
     image: '/images/pillars/pillar-05.jpg',
@@ -1580,21 +1580,21 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   },
   '10': {
     phase: 'contracts',
-    surface: 'white',
+    surface: 'black',
     layout: 'split-left',
     icon: Handshake,
     image: '/images/stage3/s3-10-representation.jpg',
   },
   '11': {
     phase: 'contracts',
-    surface: 'black',
+    surface: 'white',
     layout: 'panoramic',
     icon: ArrowRightLeft,
     image: '/images/stage3/s3-11-transfers.jpg',
   },
   '12': {
     phase: 'contracts',
-    surface: 'white',
+    surface: 'black',
     layout: 'panoramic',
     icon: Plane,
     image: '/images/ambition/ultimate-ambition.png',
@@ -1608,7 +1608,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   },
   '14': {
     phase: 'career',
-    surface: 'white',
+    surface: 'black',
     layout: 'split-left',
     icon: GraduationCap,
     image: '/images/pillars/pillar-03.jpg',
@@ -1622,7 +1622,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   },
   '16': {
     phase: 'career',
-    surface: 'white',
+    surface: 'black',
     layout: 'split-left',
     icon: Award,
     image: '/images/stage3/s3-16-lifeskills.jpg',
@@ -1846,14 +1846,14 @@ export function Stage3FullPathway() {
   return (
     <section
       ref={s3Ref}
-      className="relative rounded-[32px] py-14 sm:py-20 px-5 sm:px-9 lg:px-12 bg-[#f6f6f4] text-[#09090b] border border-black/[0.08]"
+      className="relative rounded-[32px] py-14 sm:py-20 px-5 sm:px-9 lg:px-12 bg-[#0c0c0f] text-white border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
     >
       {/* Subtle Architectural Hairline Grid */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-[32px] opacity-50"
+        className="pointer-events-none absolute inset-0 rounded-[32px] opacity-65"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }}
         aria-hidden="true"
@@ -1861,19 +1861,19 @@ export function Stage3FullPathway() {
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Clean Editorial Header + Minimal Segmented Phase Switcher */}
-        <div className="space-y-8 border-b border-black/[0.08] pb-10">
+        <div className="space-y-8 border-b border-white/10 pb-10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#09090b] text-white px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em]">
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-white text-[#09090b] px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em]">
                 <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse" />
                 <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
               </div>
 
-              <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-[#09090b] tracking-tight">
+              <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
                 THE BRISK PROFESSIONAL PATHWAY<span className="text-[#ff5500]">.</span>
               </h2>
 
-              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
                 Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
                 beginning of the next chapter. And Brisk’s relationship with the player doesn’t
                 have to end when the player signs — we aim to continue supporting our athletes as
@@ -1882,28 +1882,28 @@ export function Stage3FullPathway() {
             </div>
 
             {/* Minimal Monochrome Counter Pod with Live Animated Progress Bar */}
-            <div className="self-start lg:self-end rounded-2xl bg-white border border-black/[0.08] px-5 py-4 space-y-3 shadow-[0_4px_20px_rgba(0,0,0,0.03)] min-w-[260px]">
+            <div className="self-start lg:self-end rounded-2xl bg-[#141418] border border-white/12 px-5 py-4 space-y-3 shadow-[0_8px_24px_rgba(0,0,0,0.3)] min-w-[260px]">
               <div className="flex items-center justify-between gap-5">
                 <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
                     ACTIVE FOCUS
                   </span>
-                  <span className="font-display font-bold text-2xl sm:text-3xl text-[#09090b] tabular-nums">
-                    {activePillar} <span className="text-zinc-300">/</span>{' '}
+                  <span className="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums">
+                    {activePillar} <span className="text-zinc-600">/</span>{' '}
                     <span className="text-zinc-400">18</span>
                   </span>
                 </div>
-                <div className="h-9 w-px bg-black/[0.08]" />
+                <div className="h-9 w-px bg-white/10" />
                 <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
                     ARCHITECTURE
                   </span>
-                  <span className="font-display font-bold uppercase text-base sm:text-lg text-[#09090b]">
+                  <span className="font-display font-bold uppercase text-base sm:text-lg text-white">
                     4 CAREER PHASES
                   </span>
                 </div>
               </div>
-              <div className="h-[3px] w-full rounded-full bg-zinc-100 overflow-hidden">
+              <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
                 <div
                   className="h-full bg-[#ff5500] rounded-full transition-[width] duration-300 ease-out"
                   style={{ width: `${progressPct}%` }}
@@ -1913,14 +1913,14 @@ export function Stage3FullPathway() {
           </div>
 
           {/* Modern Segmented Pill Filter */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-1.5 border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#141418] p-1.5 border border-white/12">
             <button
               type="button"
               onClick={() => setActivePhase('all')}
               className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                 activePhase === 'all'
-                  ? 'bg-[#09090b] text-white'
-                  : 'text-zinc-600 hover:text-[#09090b] hover:bg-zinc-100'
+                  ? 'bg-white text-[#09090b]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
               {activePhase === 'all' && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
@@ -1935,8 +1935,8 @@ export function Stage3FullPathway() {
                   onClick={() => setActivePhase(ch.key)}
                   className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                     isSelected
-                      ? 'bg-[#09090b] text-white'
-                      : 'text-zinc-600 hover:text-[#09090b] hover:bg-zinc-100'
+                      ? 'bg-white text-[#09090b]'
+                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
                   }`}
                 >
                   {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
@@ -1966,38 +1966,38 @@ export function Stage3FullPathway() {
                   <div className="relative pl-4 space-y-3">
                     {/* Vertical GSAP Scroll-Scrubbed Progress Spine */}
                     <div
-                      className="pointer-events-none absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-black/[0.08] overflow-hidden"
+                      className="pointer-events-none absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-white/10 overflow-hidden"
                       aria-hidden="true"
                     >
                       <div className="s3-phase-rail-fill w-full h-full bg-[#ff5500] origin-top" />
                     </div>
 
-                    <div className="flex items-center justify-between border-b border-black/[0.1] pb-3">
-                      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
                         <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
                         <span>{chapter.chapterLabel}</span>
                       </span>
-                      <span className="font-display font-bold text-sm uppercase tracking-widest text-zinc-400">
+                      <span className="font-display font-bold text-sm uppercase tracking-widest text-zinc-500">
                         PILLARS {chapter.range}
                       </span>
                     </div>
 
                     <div className="flex items-baseline gap-3 pt-1">
-                      <span className="font-display font-bold text-5xl sm:text-6xl leading-none text-black/[0.12] select-none">
+                      <span className="font-display font-bold text-5xl sm:text-6xl leading-none text-white/[0.14] select-none">
                         {chapter.num}
                       </span>
-                      <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.02] text-[#09090b]">
+                      <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.02] text-white">
                         {chapter.title}
                       </h3>
                     </div>
 
-                    <p className="text-sm text-zinc-500 leading-relaxed">{chapter.subtitle}</p>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{chapter.subtitle}</p>
                   </div>
 
                   {/* Interactive Pillar Quick-Jump Directory */}
                   <nav
                     aria-label={`${chapter.title} pillars`}
-                    className="hidden lg:flex flex-col rounded-2xl bg-white border border-black/[0.08] p-2 shadow-[0_4px_20px_rgba(0,0,0,0.02)]"
+                    className="hidden lg:flex flex-col rounded-2xl bg-[#141418] border border-white/12 p-2 shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
                   >
                     {chapterPillars.map((p) => {
                       const isCurrent = activePillar === p.num;
@@ -2008,14 +2008,14 @@ export function Stage3FullPathway() {
                           onClick={() => scrollToPillar(p.num)}
                           className={`cursor-pointer group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors duration-150 ${
                             isCurrent
-                              ? 'bg-[#09090b] text-white'
-                              : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#09090b]'
+                              ? 'bg-white text-[#09090b]'
+                              : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
                           }`}
                         >
                           <span className="flex items-center gap-3 min-w-0">
                             <span
                               className={`font-display font-bold text-sm tabular-nums ${
-                                isCurrent ? 'text-[#ff5500]' : 'text-zinc-400'
+                                isCurrent ? 'text-[#ff5500]' : 'text-zinc-500'
                               }`}
                             >
                               {p.num}
@@ -2090,7 +2090,7 @@ export function Stage3FullPathway() {
                         {/* GSAP Shutter Curtain Overlay (wipes open on scroll entrance) */}
                         <div
                           className={`s3-media-shutter pointer-events-none absolute inset-0 z-10 ${
-                            isDark ? 'bg-[#16161a]' : 'bg-[#09090b]'
+                            isDark ? 'bg-[#222228]' : 'bg-[#121215]'
                           }`}
                           style={{ transform: 'scaleX(0)' }}
                           aria-hidden="true"
@@ -2116,15 +2116,15 @@ export function Stage3FullPathway() {
                           }}
                           className={`group relative rounded-[28px] overflow-hidden p-7 sm:p-9 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform ${
                             isDark
-                              ? `bg-[#0a0a0c] text-white border ${
+                              ? `bg-[#141418] text-white border ${
                                   isActive
-                                    ? 'border-white/25 shadow-[0_26px_65px_rgba(0,0,0,0.24)]'
-                                    : 'border-white/10 shadow-[0_18px_45px_rgba(0,0,0,0.16)] hover:border-white/25'
+                                    ? 'border-white/30 shadow-[0_26px_65px_rgba(0,0,0,0.55)]'
+                                    : 'border-white/12 shadow-[0_18px_45px_rgba(0,0,0,0.4)] hover:border-white/25'
                                 }`
                               : `bg-white text-[#09090b] border ${
                                   isActive
-                                    ? 'border-black/25 shadow-[0_22px_55px_rgba(0,0,0,0.09)]'
-                                    : 'border-black/[0.08] shadow-[0_6px_28px_rgba(0,0,0,0.03)] hover:border-black/20 hover:shadow-[0_22px_55px_rgba(0,0,0,0.08)]'
+                                    ? 'border-white shadow-[0_24px_60px_rgba(0,0,0,0.35)]'
+                                    : 'border-white/80 shadow-[0_12px_36px_rgba(0,0,0,0.28)] hover:border-white'
                                 }`
                           }`}
                         >
