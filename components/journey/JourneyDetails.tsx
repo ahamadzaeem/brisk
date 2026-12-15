@@ -1455,11 +1455,13 @@ const STAGE_3_FULL_PILLARS = [
 ];
 
 type Stage3PhaseKey = 'all' | 'trials' | 'performance' | 'contracts' | 'career';
+type Stage3CardTheme = 'solid-lime' | 'solid-orange' | 'crisp-light' | 'cyber-lime' | 'cyber-orange';
 
 interface Stage3PillarMeta {
   phase: Exclude<Stage3PhaseKey, 'all'>;
   spanClass: string;
   accent: '#ccff00' | '#ff5500';
+  theme: Stage3CardTheme;
   icon: React.ComponentType<{ className?: string }>;
   image?: string;
   isStepChain?: boolean;
@@ -1517,25 +1519,29 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'trials',
     spanClass: 'lg:col-span-5',
     accent: '#ccff00',
+    theme: 'cyber-lime',
     icon: ShieldCheck,
   },
   '02': {
     phase: 'trials',
     spanClass: 'lg:col-span-7',
-    accent: '#ff5500',
+    accent: '#ccff00',
+    theme: 'solid-lime',
     icon: Trophy,
     image: '/images/pillars/pillar-12.jpg',
   },
   '03': {
     phase: 'trials',
     spanClass: 'lg:col-span-6',
-    accent: '#ccff00',
+    accent: '#ff5500',
+    theme: 'solid-orange',
     icon: Flag,
   },
   '04': {
     phase: 'trials',
     spanClass: 'lg:col-span-6',
     accent: '#ff5500',
+    theme: 'cyber-orange',
     icon: Globe2,
     image: '/images/pillars/pillar-11.jpg',
   },
@@ -1543,12 +1549,14 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'performance',
     spanClass: 'lg:col-span-5',
     accent: '#ccff00',
+    theme: 'crisp-light',
     icon: Compass,
   },
   '06': {
     phase: 'performance',
     spanClass: 'lg:col-span-7',
     accent: '#ff5500',
+    theme: 'cyber-orange',
     icon: Dumbbell,
     image: '/images/pillars/pillar-06.jpg',
   },
@@ -1556,12 +1564,14 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'performance',
     spanClass: 'lg:col-span-5',
     accent: '#ff5500',
+    theme: 'solid-orange',
     icon: Brain,
   },
   '08': {
     phase: 'performance',
     spanClass: 'lg:col-span-7',
     accent: '#ccff00',
+    theme: 'solid-lime',
     icon: TrendingUp,
     isStepChain: true,
   },
@@ -1569,6 +1579,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'contracts',
     spanClass: 'lg:col-span-6',
     accent: '#ccff00',
+    theme: 'cyber-lime',
     icon: FileText,
     image: '/images/pillars/pillar-13.jpg',
   },
@@ -1576,18 +1587,21 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'contracts',
     spanClass: 'lg:col-span-6',
     accent: '#ff5500',
+    theme: 'solid-orange',
     icon: Handshake,
   },
   '11': {
     phase: 'contracts',
     spanClass: 'lg:col-span-7',
     accent: '#ccff00',
+    theme: 'crisp-light',
     icon: ArrowRightLeft,
   },
   '12': {
     phase: 'contracts',
     spanClass: 'lg:col-span-5',
-    accent: '#ff5500',
+    accent: '#ccff00',
+    theme: 'solid-lime',
     icon: Plane,
     image: '/images/pillars/pillar-10.jpg',
   },
@@ -1595,36 +1609,42 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     phase: 'career',
     spanClass: 'lg:col-span-4',
     accent: '#ff5500',
+    theme: 'cyber-orange',
     icon: HeartPulse,
   },
   '14': {
     phase: 'career',
     spanClass: 'lg:col-span-4',
     accent: '#ccff00',
+    theme: 'solid-lime',
     icon: GraduationCap,
   },
   '15': {
     phase: 'career',
     spanClass: 'lg:col-span-4',
     accent: '#ff5500',
+    theme: 'solid-orange',
     icon: Sparkles,
   },
   '16': {
     phase: 'career',
     spanClass: 'lg:col-span-6',
     accent: '#ccff00',
+    theme: 'cyber-lime',
     icon: Award,
   },
   '17': {
     phase: 'career',
     spanClass: 'lg:col-span-6',
     accent: '#ff5500',
+    theme: 'crisp-light',
     icon: Users,
   },
   '18': {
     phase: 'career',
     spanClass: 'lg:col-span-12',
     accent: '#ccff00',
+    theme: 'cyber-lime',
     icon: Trophy,
     image: '/images/brisk-residential-campus.jpg',
     isStepChain: true,
@@ -1704,46 +1724,62 @@ export function Stage3FullPathway() {
   return (
     <section
       ref={s3Ref}
-      className="relative overflow-hidden rounded-3xl py-14 sm:py-20 px-4 sm:px-8 lg:px-10 bg-[#03060b] text-white border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+      className="relative overflow-hidden rounded-3xl py-14 sm:py-20 px-4 sm:px-8 lg:px-10 bg-gradient-to-b from-[#172804] via-[#091108] to-[#260e03] text-white border-2 border-[#ccff00]/65 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
     >
+      {/* Top Dual Brand Color Ribbon */}
+      <div
+        className="absolute inset-x-0 top-0 h-2"
+        style={{
+          background: 'linear-gradient(90deg, #ccff00 0%, #ff5500 50%, #ccff00 100%)',
+        }}
+        aria-hidden="true"
+      />
+
       <FootballTacticalCanvasBg />
 
-      {/* Zero-blur lightweight radial atmosphere */}
+      {/* High-Energy Vibrant Floodlight Atmosphere (Zero Gaussian Blur Filter) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full"
+          className="absolute -top-24 -left-20 h-[520px] w-[520px] rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(204,255,0,0.13) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(204,255,0,0.28) 0%, transparent 68%)',
           }}
         />
         <div
-          className="absolute top-1/3 -right-28 h-[460px] w-[460px] rounded-full"
+          className="absolute top-1/4 -right-24 h-[560px] w-[560px] rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255,85,0,0.13) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255,85,0,0.3) 0%, transparent 68%)',
           }}
         />
         <div
-          className="absolute -bottom-28 left-1/3 h-[440px] w-[440px] rounded-full"
+          className="absolute top-2/3 -left-24 h-[520px] w-[520px] rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(204,255,0,0.11) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(204,255,0,0.24) 0%, transparent 68%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-24 right-1/4 h-[520px] w-[520px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,85,0,0.28) 0%, transparent 68%)',
           }}
         />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-12 sm:space-y-16">
-        {/* Top Command Header + Interactive Phase Filter */}
+        {/* Vibrant Top Command Header + Interactive Phase Filter */}
         <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-3xl space-y-4">
-              <span className="inline-flex items-center gap-2 bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-sm sm:text-base px-4 py-1.5 rounded-full">
-                <Layers className="w-4 h-4" />
+              <span className="inline-flex items-center gap-2 bg-[#ff5500] text-white font-display font-bold uppercase tracking-widest text-sm sm:text-base px-5 py-2 rounded-full shadow-[0_0_25px_rgba(255,85,0,0.45)]">
+                <Layers className="w-4 h-4 text-[#ccff00]" />
                 <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
               </span>
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white">
                 THE BRISK{' '}
-                <span className="text-[#ccff00]">PROFESSIONAL PATHWAY</span>
+                <span className="text-[#ccff00]">PROFESSIONAL</span>{' '}
+                <span className="text-[#ff5500]">PATHWAY</span>
               </h2>
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+              <p className="text-base sm:text-lg text-white/95 leading-relaxed font-medium">
                 Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the beginning
                 of the next chapter. And Brisk’s relationship with the player doesn’t have to end when
                 the player signs — we aim to continue supporting our athletes as they progress through
@@ -1751,8 +1787,8 @@ export function Stage3FullPathway() {
               </p>
             </div>
 
-            {/* Live Interactive Telemetry Badge */}
-            <div className="self-start lg:self-end rounded-2xl border border-white/15 bg-[#0a0f17] px-5 py-3.5 flex items-center gap-4">
+            {/* Vibrant Brand Telemetry Badge */}
+            <div className="self-start lg:self-end rounded-2xl border-2 border-[#ccff00] bg-gradient-to-r from-[#1f3305] to-[#2e1204] px-5 py-3.5 flex items-center gap-4 shadow-[0_12px_32px_rgba(204,255,0,0.18)]">
               <SpinningFootballMotionSvg className="w-12 h-12 shrink-0" accent="#ccff00" />
               <div>
                 <p className="font-display font-bold uppercase tracking-widest text-sm text-[#ff5500]">
@@ -1765,21 +1801,22 @@ export function Stage3FullPathway() {
             </div>
           </div>
 
-          {/* Interactive 4-Chapter Filter Tabs */}
-          <div className="rounded-2xl border border-white/15 bg-[#090d14] p-2.5 sm:p-3 flex flex-wrap items-center gap-2">
+          {/* Vibrant Interactive 4-Chapter Filter Tabs */}
+          <div className="rounded-2xl border-2 border-[#ccff00]/45 bg-[#0a1208]/95 p-2.5 sm:p-3 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setActivePhase('all')}
               className={`cursor-pointer rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-colors duration-200 ${
                 activePhase === 'all'
-                  ? 'bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.3)]'
-                  : 'bg-white/[0.04] text-white/80 hover:bg-white/10 hover:text-white'
+                  ? 'bg-[#ccff00] text-black shadow-[0_0_24px_rgba(204,255,0,0.45)]'
+                  : 'bg-[#1a2907] text-[#ccff00] border border-[#ccff00]/40 hover:bg-[#ccff00] hover:text-black'
               }`}
             >
               ALL 18 PILLARS
             </button>
             {STAGE_3_CHAPTERS.map((ch) => {
               const isSelected = activePhase === ch.key;
+              const isChLime = ch.accent === '#ccff00';
               return (
                 <button
                   key={ch.key}
@@ -1787,17 +1824,19 @@ export function Stage3FullPathway() {
                   onClick={() => setActivePhase(ch.key)}
                   className={`cursor-pointer rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-colors duration-200 flex items-center gap-2 ${
                     isSelected
-                      ? ch.accent === '#ccff00'
-                        ? 'bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.3)]'
-                        : 'bg-[#ff5500] text-white shadow-[0_0_20px_rgba(255,85,0,0.35)]'
-                      : 'bg-white/[0.04] text-white/80 hover:bg-white/10 hover:text-white'
+                      ? isChLime
+                        ? 'bg-[#ccff00] text-black shadow-[0_0_24px_rgba(204,255,0,0.45)]'
+                        : 'bg-[#ff5500] text-white shadow-[0_0_24px_rgba(255,85,0,0.5)]'
+                      : isChLime
+                        ? 'bg-[#1a2907] text-white border border-[#ccff00]/40 hover:bg-[#ccff00] hover:text-black'
+                        : 'bg-[#2e1204] text-white border border-[#ff5500]/45 hover:bg-[#ff5500] hover:text-white'
                   }`}
                 >
                   <span
-                    className={`inline-block w-2 h-2 rounded-full ${
+                    className={`inline-block w-2.5 h-2.5 rounded-full ${
                       isSelected
                         ? 'bg-current'
-                        : ch.accent === '#ccff00'
+                        : isChLime
                           ? 'bg-[#ccff00]'
                           : 'bg-[#ff5500]'
                     }`}
@@ -1811,50 +1850,64 @@ export function Stage3FullPathway() {
           </div>
         </div>
 
-        {/* 4 Sequential Career Chapters -> Asymmetric Architectural Bento Flow */}
+        {/* 4 Sequential Career Chapters -> Vibrant Color-Blocked Architectural Bento Flow */}
         <div className="space-y-16 sm:space-y-20">
           {visibleChapters.map((chapter) => {
             const chapterPillars = STAGE_3_FULL_PILLARS.filter(
               (p) => STAGE_3_PILLAR_META[p.num]?.phase === chapter.key
             );
+            const isChapterLime = chapter.accent === '#ccff00';
 
             return (
               <div key={chapter.key} className="space-y-6 sm:space-y-8">
-                {/* Chapter Command Rail Header */}
-                <div className="s3-chapter-banner will-change-transform relative rounded-2xl border border-white/15 bg-[#090e16] p-5 sm:p-6 overflow-hidden">
-                  <div
-                    className="absolute inset-x-0 top-0 h-1"
-                    style={{
-                      background:
-                        chapter.accent === '#ccff00'
-                          ? 'linear-gradient(90deg, #ccff00 0%, #ff5500 60%, transparent 100%)'
-                          : 'linear-gradient(90deg, #ff5500 0%, #ccff00 60%, transparent 100%)',
-                    }}
-                  />
+                {/* Full-Color Brand Chapter Command Header */}
+                <div
+                  className={`s3-chapter-banner will-change-transform relative rounded-2xl p-5 sm:p-7 overflow-hidden border-2 ${
+                    isChapterLime
+                      ? 'bg-gradient-to-r from-[#ccff00] via-[#d8ff33] to-[#b2e600] text-black border-white/40 shadow-[0_16px_45px_rgba(204,255,0,0.22)]'
+                      : 'bg-gradient-to-r from-[#ff5500] via-[#ff6a1f] to-[#d94100] text-white border-[#ccff00]/60 shadow-[0_16px_45px_rgba(255,85,0,0.28)]'
+                  }`}
+                >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span
-                          className={`rounded-md px-3 py-1 font-display font-bold uppercase tracking-wider text-sm sm:text-base ${
-                            chapter.accent === '#ccff00'
-                              ? 'bg-[#ccff00] text-black'
-                              : 'bg-[#ff5500] text-white'
+                          className={`rounded-lg px-3.5 py-1 font-display font-bold uppercase tracking-wider text-sm sm:text-base ${
+                            isChapterLime
+                              ? 'bg-black text-[#ccff00]'
+                              : 'bg-black text-[#ccff00]'
                           }`}
                         >
                           {chapter.chapterNum}
                         </span>
-                        <span className="font-display font-bold uppercase tracking-[0.18em] text-sm sm:text-base text-white/75">
-                          // {chapter.range}
+                        <span
+                          className={`rounded-lg px-3 py-1 font-display font-bold uppercase tracking-[0.16em] text-sm sm:text-base ${
+                            isChapterLime
+                              ? 'bg-[#ff5500] text-white'
+                              : 'bg-[#ccff00] text-black'
+                          }`}
+                        >
+                          {chapter.range}
                         </span>
                       </div>
-                      <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
+                      <h3
+                        className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl leading-tight ${
+                          isChapterLime ? 'text-black' : 'text-white'
+                        }`}
+                      >
                         {chapter.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-white/70">{chapter.subtitle}</p>
+                      <p
+                        className={`text-sm sm:text-base font-semibold ${
+                          isChapterLime ? 'text-black/80' : 'text-white/95'
+                        }`}
+                      >
+                        {chapter.subtitle}
+                      </p>
                     </div>
 
-                    {/* Chapter Animated Football Motion Element */}
-                    <div className="shrink-0 self-start md:self-center rounded-xl border border-white/10 bg-[#05080d] px-4 py-2.5 flex items-center gap-3">
+                    {/* Dark High-Contrast Pod for Animated Football Motion */}
+                    <div className="shrink-0 self-start md:self-center rounded-xl border-2 border-black/30 bg-[#070b10] px-4 py-2.5 flex items-center gap-3 shadow-lg">
                       {chapter.motionType === 'kick' && (
                         <KickingBallMotionSvg className="w-24 h-12" />
                       )}
@@ -1871,24 +1924,24 @@ export function Stage3FullPathway() {
                         <span className="block font-display font-bold uppercase text-sm tracking-wider text-[#ccff00]">
                           {chapterPillars.length} PILLARS
                         </span>
-                        <span className="block text-xs uppercase tracking-widest text-white/55">
-                          CLICK ANY CARD TO SPOTLIGHT
+                        <span className="block text-xs uppercase tracking-widest text-[#ff5500] font-bold">
+                          INTERACTIVE FLOW
                         </span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Chapter Asymmetric 12-Col Bento Grid */}
+                {/* Chapter Asymmetric 12-Col Vibrant Bento Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                   {chapterPillars.map((pillar) => {
                     const meta = STAGE_3_PILLAR_META[pillar.num];
                     const IconComp = meta.icon;
                     const isActive = activePillar === pillar.num;
                     const isFlagship18 = pillar.num === '18';
-                    const isLime = meta.accent === '#ccff00';
+                    const theme = meta.theme;
 
-                    /* Special Flagship Grand-Finale Layout for Pillar 18 */
+                    /* Special Vibrant Dual-Brand Flagship Finale for Pillar 18 */
                     if (isFlagship18) {
                       const ongoingItems = pillar.closing
                         ? pillar.closing.split(' • ').map((s) => s.trim())
@@ -1902,45 +1955,53 @@ export function Stage3FullPathway() {
                           className={`s3-pillar-card will-change-transform ${meta.spanClass}`}
                         >
                           <div
-                            className={`s3-card-inner group relative h-full rounded-3xl overflow-hidden bg-[#0a1018] border-2 p-6 sm:p-9 lg:p-10 transition-[transform,border-color] duration-250 hover:-translate-y-1 cursor-pointer ${
+                            className={`s3-card-inner group relative h-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#233b05] via-[#101a05] to-[#381403] border-2 p-6 sm:p-9 lg:p-10 transition-[transform,border-color] duration-250 hover:-translate-y-1 cursor-pointer ${
                               isActive
-                                ? 'border-[#ccff00] shadow-[0_20px_60px_rgba(204,255,0,0.14)]'
-                                : 'border-[#ccff00]/45 hover:border-[#ccff00]'
+                                ? 'border-[#ccff00] shadow-[0_20px_60px_rgba(204,255,0,0.24)]'
+                                : 'border-[#ccff00]/80 hover:border-[#ccff00]'
                             }`}
                           >
-                            {/* Top Energy Rail */}
+                            {/* Top Bold Dual-Color Brand Ribbon */}
                             <div
-                              className="absolute inset-x-0 top-0 h-1.5"
+                              className="absolute inset-x-0 top-0 h-2"
                               style={{
                                 background:
                                   'linear-gradient(90deg, #ccff00 0%, #ff5500 50%, #ccff00 100%)',
                               }}
                             />
 
-                            {/* Zero-blur ambient glow */}
+                            {/* Vibrant Floodlights */}
                             <div
-                              className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full"
+                              className="pointer-events-none absolute -top-24 -right-20 w-96 h-96 rounded-full"
                               style={{
                                 background:
-                                  'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)',
+                                  'radial-gradient(circle, rgba(204,255,0,0.28) 0%, transparent 68%)',
+                              }}
+                              aria-hidden="true"
+                            />
+                            <div
+                              className="pointer-events-none absolute -bottom-24 -left-20 w-96 h-96 rounded-full"
+                              style={{
+                                background:
+                                  'radial-gradient(circle, rgba(255,85,0,0.28) 0%, transparent 68%)',
                               }}
                               aria-hidden="true"
                             />
 
                             <div className="relative z-10 space-y-8">
-                              {/* Top Split: Title + Campus Visual Banner */}
+                              {/* Top Split: Title + Framed Campus Visual Banner */}
                               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                                 <div className="lg:col-span-7 space-y-4">
                                   <div className="flex flex-wrap items-center gap-3">
-                                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#ccff00] text-black">
+                                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.4)]">
                                       <IconComp className="w-6 h-6" />
                                     </span>
-                                    <span className="rounded-lg bg-white/10 border border-white/15 px-3.5 py-1 font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ccff00]">
+                                    <span className="rounded-lg bg-[#ff5500] px-4 py-1.5 font-display font-bold uppercase tracking-widest text-sm sm:text-base text-white">
                                       PILLAR {pillar.num} / 18 · FLAGSHIP PROGRAMME
                                     </span>
                                   </div>
 
-                                  <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ff5500]">
+                                  <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.18em] text-[#ccff00]">
                                     {pillar.tagline}
                                   </p>
 
@@ -1949,57 +2010,59 @@ export function Stage3FullPathway() {
                                   </h3>
 
                                   {pillar.badge && (
-                                    <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-sm sm:text-base px-5 py-2 shadow-[0_0_24px_rgba(204,255,0,0.3)]">
+                                    <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-sm sm:text-base px-5 py-2 shadow-[0_0_28px_rgba(204,255,0,0.45)]">
                                       {pillar.badge}
                                     </span>
                                   )}
 
-                                  <p className="text-base sm:text-lg text-white/85 leading-relaxed">
+                                  <p className="text-base sm:text-lg text-white/95 leading-relaxed font-medium">
                                     {pillar.intro}
                                   </p>
                                 </div>
 
                                 <div className="lg:col-span-5">
-                                  <div className="relative rounded-2xl overflow-hidden border border-white/15 aspect-[16/10] bg-[#06090e]">
-                                    {meta.image && (
-                                      <Image
-                                        src={meta.image}
-                                        alt={pillar.title}
-                                        fill
-                                        sizes="(max-width: 1024px) 100vw, 40vw"
-                                        className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                  <div className="p-[2px] rounded-2xl bg-gradient-to-br from-[#ccff00] via-[#ff5500] to-[#ccff00]">
+                                    <div className="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-[#06090e]">
+                                      {meta.image && (
+                                        <Image
+                                          src={meta.image}
+                                          alt={pillar.title}
+                                          fill
+                                          sizes="(max-width: 1024px) 100vw, 40vw"
+                                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                      )}
+                                      <div
+                                        className="absolute inset-0"
+                                        style={{
+                                          background:
+                                            'linear-gradient(180deg, rgba(6,9,14,0.08) 0%, rgba(6,9,14,0.88) 100%)',
+                                        }}
                                       />
-                                    )}
-                                    <div
-                                      className="absolute inset-0"
-                                      style={{
-                                        background:
-                                          'linear-gradient(180deg, rgba(6,9,14,0.15) 0%, rgba(6,9,14,0.88) 100%)',
-                                      }}
-                                    />
-                                    <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
-                                      <div>
-                                        <span className="block font-display font-bold uppercase text-sm tracking-widest text-[#ccff00]">
-                                          LONG-TERM PRO PATHWAY
-                                        </span>
-                                        <span className="block font-display font-bold uppercase text-lg text-white">
-                                          BEYOND THE FIRST CONTRACT
-                                        </span>
+                                      <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
+                                        <div>
+                                          <span className="inline-block rounded bg-[#ff5500] px-2.5 py-0.5 font-display font-bold uppercase text-xs sm:text-sm tracking-widest text-white mb-1">
+                                            LONG-TERM PRO PATHWAY
+                                          </span>
+                                          <span className="block font-display font-bold uppercase text-lg text-[#ccff00]">
+                                            BEYOND THE FIRST CONTRACT
+                                          </span>
+                                        </div>
+                                        <ChampionshipCupMotionSvg className="w-14 h-14 shrink-0" />
                                       </div>
-                                      <ChampionshipCupMotionSvg className="w-14 h-14 shrink-0" />
                                     </div>
                                   </div>
                                 </div>
                               </div>
 
-                              {/* Interactive 8-Node Career Escalation Pipeline */}
+                              {/* Vibrant Interactive 8-Node Career Escalation Pipeline */}
                               {pillar.bullets && (
-                                <div className="rounded-2xl border border-white/15 bg-[#060a10] p-5 sm:p-6 space-y-4">
+                                <div className="rounded-2xl border-2 border-[#ccff00]/55 bg-[#091205]/90 p-5 sm:p-6 space-y-4">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ccff00]">
                                       // LONG-TERM CAREER ESCALATION TRACK (CLICK OR HOVER ANY STAGE)
                                     </span>
-                                    <span className="font-display font-bold uppercase text-sm text-[#ff5500]">
+                                    <span className="rounded-full bg-[#ff5500] text-white px-3.5 py-1 font-display font-bold uppercase text-sm">
                                       STAGE 0{activeCareerNode + 1} / 0{pillar.bullets.length}
                                     </span>
                                   </div>
@@ -2017,12 +2080,12 @@ export function Stage3FullPathway() {
                                             e.stopPropagation();
                                             setActiveCareerNode(idx);
                                           }}
-                                          className={`cursor-pointer text-left rounded-xl border p-3.5 transition-colors duration-200 flex items-center justify-between gap-2 ${
+                                          className={`cursor-pointer text-left rounded-xl border-2 p-3.5 transition-colors duration-200 flex items-center justify-between gap-2 ${
                                             isCurrent
-                                              ? 'bg-[#ccff00] border-[#ccff00] text-black'
+                                              ? 'bg-[#ccff00] border-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.4)]'
                                               : isReached
-                                                ? 'bg-[#ccff00]/12 border-[#ccff00]/50 text-white'
-                                                : 'bg-white/[0.03] border-white/12 text-white/85 hover:border-white/35'
+                                                ? 'bg-[#ff5500] border-[#ff7733] text-white'
+                                                : 'bg-[#142206] border-[#ccff00]/35 text-white hover:border-[#ccff00]'
                                           }`}
                                         >
                                           <div className="flex items-center gap-2.5 min-w-0">
@@ -2031,8 +2094,8 @@ export function Stage3FullPathway() {
                                                 isCurrent
                                                   ? 'bg-black text-[#ccff00]'
                                                   : isReached
-                                                    ? 'bg-[#ccff00] text-black'
-                                                    : 'bg-white/10 text-[#ccff00]'
+                                                    ? 'bg-black text-[#ccff00]'
+                                                    : 'bg-[#ccff00] text-black'
                                               }`}
                                             >
                                               0{idx + 1}
@@ -2044,7 +2107,11 @@ export function Stage3FullPathway() {
                                           {idx < (pillar.bullets?.length ?? 0) - 1 && (
                                             <ArrowRight
                                               className={`w-4 h-4 shrink-0 ${
-                                                isCurrent ? 'text-black' : 'text-[#ff5500]'
+                                                isCurrent
+                                                  ? 'text-black'
+                                                  : isReached
+                                                    ? 'text-[#ccff00]'
+                                                    : 'text-[#ff5500]'
                                               }`}
                                             />
                                           )}
@@ -2057,15 +2124,19 @@ export function Stage3FullPathway() {
 
                               {/* All 9 Ongoing Support Ecosystem Badges + Full Verbatim Closing */}
                               {pillar.closing && (
-                                <div className="space-y-3 pt-2 border-t border-white/15">
-                                  <p className="font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ff5500]">
+                                <div className="space-y-3.5 pt-3 border-t border-[#ccff00]/30">
+                                  <p className="font-display font-bold uppercase tracking-widest text-sm sm:text-base text-[#ccff00]">
                                     // THROUGHOUT THE ENTIRE JOURNEY
                                   </p>
                                   <div className="flex flex-wrap gap-2">
-                                    {ongoingItems.map((item) => (
+                                    {ongoingItems.map((item, i) => (
                                       <span
                                         key={item}
-                                        className="rounded-lg bg-white/[0.07] border border-[#ccff00]/35 px-3.5 py-1.5 text-sm font-semibold text-white"
+                                        className={`rounded-lg px-3.5 py-1.5 text-sm font-bold ${
+                                          i % 2 === 0
+                                            ? 'bg-[#ccff00] text-black'
+                                            : 'bg-[#ff5500] text-white'
+                                        }`}
                                       >
                                         {item}
                                       </span>
@@ -2082,7 +2153,102 @@ export function Stage3FullPathway() {
                       );
                     }
 
-                    /* Standard & Featured Asymmetric Bento Cards (Pillars 01 – 17) */
+                    /* Theme Style Tokens for Pillars 01 – 17 */
+                    const cardSurfaceClass =
+                      theme === 'solid-lime'
+                        ? 'bg-gradient-to-br from-[#dcff38] via-[#ccff00] to-[#b2e600] text-black border-2 border-[#e6ff66] shadow-[0_18px_45px_rgba(204,255,0,0.18)]'
+                        : theme === 'solid-orange'
+                          ? 'bg-gradient-to-br from-[#ff6a1f] via-[#ff5500] to-[#d43d00] text-white border-2 border-[#ff884d] shadow-[0_18px_45px_rgba(255,85,0,0.22)]'
+                          : theme === 'crisp-light'
+                            ? 'bg-gradient-to-br from-[#ffffff] via-[#f6f9ee] to-[#e9f2d0] text-black border-2 border-[#ccff00] shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
+                            : theme === 'cyber-lime'
+                              ? 'bg-gradient-to-br from-[#233b05] via-[#122004] to-[#080f05] text-white border-2 border-[#ccff00]/80 shadow-[0_18px_45px_rgba(204,255,0,0.12)]'
+                              : 'bg-gradient-to-br from-[#3d1604] via-[#210c03] to-[#0b090e] text-white border-2 border-[#ff5500]/80 shadow-[0_18px_45px_rgba(255,85,0,0.15)]';
+
+                    const isLightText =
+                      theme === 'solid-orange' ||
+                      theme === 'cyber-lime' ||
+                      theme === 'cyber-orange';
+
+                    const iconBoxClass =
+                      theme === 'solid-lime'
+                        ? 'bg-black text-[#ccff00] border-black'
+                        : theme === 'solid-orange'
+                          ? 'bg-black text-[#ccff00] border-black/40'
+                          : theme === 'crisp-light'
+                            ? 'bg-[#ff5500] text-white border-[#ff5500]'
+                            : theme === 'cyber-lime'
+                              ? 'bg-[#ccff00] text-black border-[#ccff00]'
+                              : 'bg-[#ff5500] text-white border-[#ff5500]';
+
+                    const pillarLabelClass =
+                      theme === 'solid-lime'
+                        ? 'bg-black/15 text-black'
+                        : theme === 'solid-orange'
+                          ? 'bg-black/30 text-white'
+                          : theme === 'crisp-light'
+                            ? 'bg-black text-[#ccff00]'
+                            : theme === 'cyber-lime'
+                              ? 'bg-[#ccff00]/20 text-[#ccff00]'
+                              : 'bg-[#ff5500]/25 text-[#ccff00]';
+
+                    const taglineClass =
+                      theme === 'solid-lime'
+                        ? 'inline-block rounded-md bg-[#ff5500] text-white px-2.5 py-0.5'
+                        : theme === 'solid-orange'
+                          ? 'inline-block rounded-md bg-black/85 text-[#ccff00] px-2.5 py-0.5'
+                          : theme === 'crisp-light'
+                            ? 'text-[#d94100]'
+                            : 'text-[#ccff00]';
+
+                    const titleClass = isLightText ? 'text-white' : 'text-black';
+
+                    const introClass =
+                      theme === 'solid-lime'
+                        ? 'text-black/90 font-medium'
+                        : theme === 'solid-orange'
+                          ? 'text-white font-medium'
+                          : theme === 'crisp-light'
+                            ? 'text-slate-900 font-medium'
+                            : 'text-white/90';
+
+                    const bigNumClass =
+                      theme === 'solid-lime'
+                        ? 'text-black/25 group-hover:text-black/55'
+                        : theme === 'solid-orange'
+                          ? 'text-black/35 group-hover:text-[#ccff00]'
+                          : theme === 'crisp-light'
+                            ? 'text-[#ff5500]/35 group-hover:text-[#ff5500]'
+                            : theme === 'cyber-lime'
+                              ? 'text-[#ccff00]/40 group-hover:text-[#ccff00]'
+                              : 'text-[#ff5500]/45 group-hover:text-[#ccff00]';
+
+                    const bulletChipClass =
+                      theme === 'solid-lime'
+                        ? 'bg-black text-white border-black'
+                        : theme === 'solid-orange'
+                          ? 'bg-black/85 text-white border-black/50'
+                          : theme === 'crisp-light'
+                            ? 'bg-[#0e141b] text-white border-black/15'
+                            : theme === 'cyber-lime'
+                              ? 'bg-[#ccff00]/16 text-white border-[#ccff00]/50'
+                              : 'bg-[#ff5500]/22 text-white border-[#ff5500]/55';
+
+                    const bulletDotClass =
+                      theme === 'cyber-lime' ? 'bg-[#ff5500]' : 'bg-[#ccff00]';
+
+                    const closingBoxClass =
+                      theme === 'solid-lime'
+                        ? 'rounded-xl bg-black text-[#ccff00] px-4 py-3'
+                        : theme === 'solid-orange'
+                          ? 'rounded-xl bg-black/90 text-[#ccff00] px-4 py-3'
+                          : theme === 'crisp-light'
+                            ? 'rounded-xl bg-[#0e141b] text-[#ccff00] px-4 py-3'
+                            : theme === 'cyber-lime'
+                              ? 'rounded-xl bg-[#ccff00] text-black px-4 py-3'
+                              : 'rounded-xl bg-[#ff5500] text-white px-4 py-3';
+
+                    /* Vibrant Asymmetric Bento Cards (Pillars 01 – 17) */
                     return (
                       <div
                         key={pillar.num}
@@ -2091,54 +2257,61 @@ export function Stage3FullPathway() {
                         className={`s3-pillar-card will-change-transform ${meta.spanClass}`}
                       >
                         <div
-                          className={`s3-card-inner group relative h-full rounded-2xl overflow-hidden bg-[#0b1018] border p-6 sm:p-7 flex flex-col justify-between gap-5 transition-[transform,border-color] duration-250 hover:-translate-y-1 cursor-pointer ${
-                            isActive
-                              ? isLime
-                                ? 'border-[#ccff00]/90'
-                                : 'border-[#ff5500]/90'
-                              : 'border-white/15 hover:border-[#ccff00]/65'
+                          className={`s3-card-inner group relative h-full rounded-2xl overflow-hidden p-6 sm:p-7 flex flex-col justify-between gap-5 transition-[transform,border-color] duration-250 hover:-translate-y-1.5 cursor-pointer ${cardSurfaceClass} ${
+                            isActive ? 'ring-2 ring-white' : ''
                           }`}
                         >
-                          {/* Top Interactive Energy Bar */}
+                          {/* Top High-Contrast Brand Accent Strip */}
                           <div
-                            className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-300 ${
-                              isActive ? 'scale-x-100' : 'scale-x-50 group-hover:scale-x-100'
+                            className={`absolute inset-x-0 top-0 h-1.5 origin-left transition-transform duration-300 ${
+                              isActive ? 'scale-x-100' : 'scale-x-75 group-hover:scale-x-100'
                             }`}
                             style={{
-                              background: isLime
-                                ? 'linear-gradient(90deg, #ccff00 0%, #ff5500 100%)'
-                                : 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
+                              background:
+                                theme === 'solid-lime'
+                                  ? 'linear-gradient(90deg, #000000 0%, #ff5500 100%)'
+                                  : theme === 'solid-orange'
+                                    ? 'linear-gradient(90deg, #ccff00 0%, #000000 100%)'
+                                    : 'linear-gradient(90deg, #ccff00 0%, #ff5500 100%)',
                             }}
                           />
 
-                          {/* Subtle Pitch Corner Geometry Watermark */}
+                          {/* Decorative Pitch Corner Rings */}
                           <svg
                             viewBox="0 0 120 120"
                             fill="none"
-                            className="pointer-events-none absolute bottom-0 right-0 w-28 h-28 opacity-[0.07]"
+                            className="pointer-events-none absolute bottom-0 right-0 w-32 h-32 opacity-20"
                             aria-hidden="true"
                           >
                             <circle
                               cx="120"
                               cy="120"
                               r="86"
-                              stroke={meta.accent}
-                              strokeWidth="2"
+                              stroke={
+                                theme === 'solid-lime' || theme === 'crisp-light'
+                                  ? '#000000'
+                                  : '#ccff00'
+                              }
+                              strokeWidth="2.5"
                             />
                             <circle
                               cx="120"
                               cy="120"
                               r="46"
-                              stroke="#ffffff"
-                              strokeWidth="1.5"
+                              stroke={
+                                theme === 'solid-lime' || theme === 'crisp-light'
+                                  ? '#ff5500'
+                                  : '#ffffff'
+                              }
+                              strokeWidth="2"
                               strokeDasharray="6 6"
                             />
                           </svg>
 
                           <div className="relative z-10 space-y-4">
-                            {/* Optional Featured Visual Banner on Key Milestone Cards */}
+                            {/* Featured Photography Banner on Milestone Cards */}
                             {meta.image && (
-                              <div className="relative -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-4 h-44 sm:h-48 overflow-hidden border-b border-white/10">
+                              <div className="relative -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-4 h-48 sm:h-52 overflow-hidden border-b-2 border-black/20">
                                 <Image
                                   src={meta.image}
                                   alt={pillar.title}
@@ -2150,22 +2323,16 @@ export function Stage3FullPathway() {
                                   className="absolute inset-0"
                                   style={{
                                     background:
-                                      'linear-gradient(180deg, rgba(11,16,24,0.18) 0%, rgba(11,16,24,0.65) 65%, rgba(11,16,24,0.98) 100%)',
+                                      'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.55) 100%)',
                                   }}
                                 />
-                                <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
-                                  <span
-                                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-1 font-display font-bold uppercase tracking-wider text-sm ${
-                                      isLime
-                                        ? 'bg-[#ccff00] text-black'
-                                        : 'bg-[#ff5500] text-white'
-                                    }`}
-                                  >
+                                <div className="absolute top-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                                  <span className="inline-flex items-center gap-2 rounded-lg bg-black text-[#ccff00] border border-[#ccff00]/50 px-3.5 py-1 font-display font-bold uppercase tracking-wider text-sm">
                                     <IconComp className="w-4 h-4" />
-                                    <span>PILLAR {pillar.num}</span>
+                                    <span>PILLAR {pillar.num} / 18</span>
                                   </span>
                                   {pillar.badge && (
-                                    <span className="rounded-full bg-[#ccff00] text-black font-display font-bold uppercase tracking-wider text-sm px-3.5 py-1">
+                                    <span className="rounded-full bg-[#ff5500] text-white font-display font-bold uppercase tracking-wider text-sm px-4 py-1 shadow-md">
                                       {pillar.badge}
                                     </span>
                                   )}
@@ -2175,61 +2342,59 @@ export function Stage3FullPathway() {
 
                             {/* Card Top Header Row */}
                             <div className="flex items-start justify-between gap-4">
-                              <div className="space-y-1.5">
+                              <div className="space-y-2">
                                 {!meta.image && (
-                                  <div className="flex items-center gap-2.5 pb-1">
+                                  <div className="flex items-center gap-2.5 pb-0.5">
                                     <span
-                                      className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border ${
-                                        isLime
-                                          ? 'bg-[#ccff00]/15 border-[#ccff00]/40 text-[#ccff00]'
-                                          : 'bg-[#ff5500]/15 border-[#ff5500]/40 text-[#ff5500]'
-                                      }`}
+                                      className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border ${iconBoxClass}`}
                                     >
                                       <IconComp className="w-4 h-4" />
                                     </span>
-                                    <span className="font-display font-bold uppercase tracking-widest text-sm text-white/60">
+                                    <span
+                                      className={`rounded-md px-2.5 py-1 font-display font-bold uppercase tracking-widest text-sm ${pillarLabelClass}`}
+                                    >
                                       PILLAR {pillar.num} / 18
                                     </span>
                                   </div>
                                 )}
-                                <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.16em] text-[#ff5500]">
-                                  {pillar.tagline}
-                                </p>
-                                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[0.98] text-white">
+                                <div>
+                                  <p
+                                    className={`text-sm sm:text-base font-display font-bold uppercase tracking-[0.14em] ${taglineClass}`}
+                                  >
+                                    {pillar.tagline}
+                                  </p>
+                                </div>
+                                <h3
+                                  className={`font-display font-bold uppercase text-2xl sm:text-3xl leading-[0.98] ${titleClass}`}
+                                >
                                   {pillar.title}
                                 </h3>
                               </div>
 
                               <span
-                                className={`font-display font-bold text-4xl sm:text-5xl tabular-nums leading-none select-none transition-colors duration-200 ${
-                                  isActive
-                                    ? isLime
-                                      ? 'text-[#ccff00]'
-                                      : 'text-[#ff5500]'
-                                    : 'text-white/20 group-hover:text-[#ccff00]/60'
-                                }`}
+                                className={`font-display font-bold text-4xl sm:text-5xl tabular-nums leading-none select-none transition-colors duration-200 ${bigNumClass}`}
                               >
                                 {pillar.num}
                               </span>
                             </div>
 
                             {!meta.image && pillar.badge && (
-                              <span className="inline-block rounded-full bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-wider text-sm sm:text-base px-4 py-1.5">
+                              <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-4 py-1.5 shadow-md">
                                 {pillar.badge}
                               </span>
                             )}
 
-                            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                            <p className={`text-sm sm:text-base leading-relaxed ${introClass}`}>
                               {pillar.intro}
                             </p>
 
-                            {/* Interactive Connected Progression Chain for Pillar 08 */}
+                            {/* Interactive Connected Progression Chain for Pillar 08 (Solid Lime Card) */}
                             {pillar.bullets && meta.isStepChain ? (
-                              <div className="pt-3 border-t border-white/10 space-y-2.5">
-                                <span className="block font-display font-bold uppercase tracking-wider text-sm text-[#ccff00]">
-                                  // CONTINUOUS PRO DEVELOPMENT LOOP (HOVER OR TAP STEP)
+                              <div className="pt-3 border-t border-black/20 space-y-2.5">
+                                <span className="inline-block rounded bg-black text-[#ccff00] px-3 py-1 font-display font-bold uppercase tracking-wider text-sm">
+                                  // CONTINUOUS PRO DEVELOPMENT LOOP (TAP OR HOVER STEP)
                                 </span>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                   {pillar.bullets.map((b, idx) => {
                                     const isStepActive = activeDevStep === idx;
                                     return (
@@ -2241,18 +2406,18 @@ export function Stage3FullPathway() {
                                           e.stopPropagation();
                                           setActiveDevStep(idx);
                                         }}
-                                        className={`cursor-pointer text-left rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 transition-colors duration-200 ${
+                                        className={`cursor-pointer text-left rounded-xl border-2 px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-200 ${
                                           isStepActive
-                                            ? 'bg-[#ccff00] border-[#ccff00] text-black'
-                                            : 'bg-white/[0.05] border-white/12 text-white/90 hover:border-[#ccff00]/50'
+                                            ? 'bg-[#ff5500] border-black text-white shadow-md'
+                                            : 'bg-black border-black text-white hover:bg-[#161f29]'
                                         }`}
                                       >
-                                        <span className="flex items-center gap-2 text-sm font-semibold">
+                                        <span className="flex items-center gap-2 text-sm font-bold">
                                           <span
                                             className={`font-display font-bold text-sm px-1.5 py-0.5 rounded ${
                                               isStepActive
                                                 ? 'bg-black text-[#ccff00]'
-                                                : 'bg-[#ccff00]/15 text-[#ccff00]'
+                                                : 'bg-[#ccff00] text-black'
                                             }`}
                                           >
                                             0{idx + 1}
@@ -2262,7 +2427,7 @@ export function Stage3FullPathway() {
                                         {idx < (pillar.bullets?.length ?? 0) - 1 && (
                                           <ArrowRight
                                             className={`w-4 h-4 shrink-0 ${
-                                              isStepActive ? 'text-black' : 'text-[#ff5500]'
+                                              isStepActive ? 'text-white' : 'text-[#ccff00]'
                                             }`}
                                           />
                                         )}
@@ -2272,18 +2437,20 @@ export function Stage3FullPathway() {
                                 </div>
                               </div>
                             ) : (
-                              /* Tactile Bullet Chips for Standard Pillars */
+                              /* High-Contrast Brand Bullet Chips */
                               pillar.bullets && (
-                                <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+                                <div
+                                  className={`flex flex-wrap gap-2 pt-3 border-t ${
+                                    isLightText ? 'border-white/20' : 'border-black/15'
+                                  }`}
+                                >
                                   {pillar.bullets.map((b) => (
                                     <span
                                       key={b}
-                                      className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.06] border border-white/10 group-hover:border-white/20 px-3 py-1.5 text-xs sm:text-sm font-medium text-white/90"
+                                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-semibold ${bulletChipClass}`}
                                     >
                                       <span
-                                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                                          isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
-                                        }`}
+                                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${bulletDotClass}`}
                                       />
                                       <span>{b}</span>
                                     </span>
@@ -2292,9 +2459,9 @@ export function Stage3FullPathway() {
                               )
                             )}
 
-                            {/* Interactive Dual Performance Systems for Pillar 06 */}
+                            {/* Vibrant Dual Performance Sub-Panels for Pillar 06 */}
                             {pillar.subGroups && (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/20">
                                 {pillar.subGroups.map((sg, sgIdx) => {
                                   const isSgFocused = activePerfSubGroup === sg.label;
                                   return (
@@ -2302,17 +2469,23 @@ export function Stage3FullPathway() {
                                       key={sg.label}
                                       onMouseEnter={() => setActivePerfSubGroup(sg.label)}
                                       onMouseLeave={() => setActivePerfSubGroup(null)}
-                                      className={`rounded-xl border p-4 space-y-2.5 transition-colors duration-200 ${
-                                        isSgFocused
-                                          ? sgIdx === 0
-                                            ? 'bg-[#ccff00]/[0.08] border-[#ccff00]/65'
-                                            : 'bg-[#ff5500]/[0.08] border-[#ff5500]/65'
-                                          : 'bg-[#070b11] border-white/12'
+                                      className={`rounded-xl border-2 p-4 space-y-2.5 transition-colors duration-200 ${
+                                        sgIdx === 0
+                                          ? isSgFocused
+                                            ? 'bg-[#ccff00] border-[#ccff00] text-black'
+                                            : 'bg-[#1b2e05] border-[#ccff00]/75 text-white'
+                                          : isSgFocused
+                                            ? 'bg-[#ff5500] border-white text-white'
+                                            : 'bg-[#361404] border-[#ff5500]/80 text-white'
                                       }`}
                                     >
                                       <p
                                         className={`text-sm sm:text-base font-display font-bold uppercase tracking-wider ${
-                                          sgIdx === 0 ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                                          sgIdx === 0
+                                            ? isSgFocused
+                                              ? 'text-black'
+                                              : 'text-[#ccff00]'
+                                            : 'text-[#ccff00]'
                                         }`}
                                       >
                                         {sg.label}
@@ -2321,11 +2494,17 @@ export function Stage3FullPathway() {
                                         {sg.items.map((item) => (
                                           <li
                                             key={item}
-                                            className="text-xs sm:text-sm text-white/85 flex items-start gap-2"
+                                            className={`text-xs sm:text-sm font-medium flex items-start gap-2 ${
+                                              sgIdx === 0 && isSgFocused
+                                                ? 'text-black'
+                                                : 'text-white'
+                                            }`}
                                           >
                                             <CheckCircle2
-                                              className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
-                                                sgIdx === 0 ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                                              className={`w-4 h-4 mt-0.5 shrink-0 ${
+                                                sgIdx === 0 && isSgFocused
+                                                  ? 'text-[#ff5500]'
+                                                  : 'text-[#ccff00]'
                                               }`}
                                             />
                                             <span>{item}</span>
@@ -2338,20 +2517,26 @@ export function Stage3FullPathway() {
                               </div>
                             )}
 
-                            {/* Visual Connected Club Ladder on Pillar 11 */}
+                            {/* Vibrant Connected Club Ladder on Pillar 11 (Crisp-Light Card) */}
                             {pillar.num === '11' && (
-                              <div className="rounded-xl bg-[#070b11] border border-white/12 p-3.5 space-y-2">
+                              <div className="rounded-xl bg-[#0e141b] border-2 border-[#ff5500] p-4 space-y-2.5">
                                 <span className="block font-display font-bold uppercase tracking-wider text-xs sm:text-sm text-[#ff5500]">
                                   // STRATEGIC PROGRESSION LADDER
                                 </span>
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   {PILLAR_11_LADDER.map((rung, idx) => (
                                     <React.Fragment key={rung}>
-                                      <span className="rounded-md bg-[#ccff00]/15 border border-[#ccff00]/35 px-2.5 py-1 font-display font-bold uppercase text-xs sm:text-sm text-[#ccff00]">
+                                      <span
+                                        className={`rounded-md px-2.5 py-1 font-display font-bold uppercase text-xs sm:text-sm ${
+                                          idx % 2 === 0
+                                            ? 'bg-[#ccff00] text-black'
+                                            : 'bg-[#ff5500] text-white'
+                                        }`}
+                                      >
                                         {rung}
                                       </span>
                                       {idx < PILLAR_11_LADDER.length - 1 && (
-                                        <ArrowRight className="w-3.5 h-3.5 text-[#ff5500] shrink-0" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#ccff00] shrink-0" />
                                       )}
                                     </React.Fragment>
                                   ))}
@@ -2361,8 +2546,8 @@ export function Stage3FullPathway() {
                           </div>
 
                           {pillar.closing && (
-                            <div className="relative z-10 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
-                              <p className="text-sm sm:text-base font-semibold text-[#ccff00] leading-snug">
+                            <div className={`relative z-10 ${closingBoxClass}`}>
+                              <p className="text-sm sm:text-base font-bold leading-snug">
                                 {pillar.closing}
                               </p>
                             </div>
