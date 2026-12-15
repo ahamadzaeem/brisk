@@ -1456,12 +1456,14 @@ const STAGE_3_FULL_PILLARS = [
 
 type Stage3PhaseKey = 'all' | 'trials' | 'performance' | 'contracts' | 'career';
 type Stage3CardSurface = 'white' | 'black';
+type Stage3MediaLayout = 'panoramic' | 'split-right' | 'split-left';
 
 interface Stage3PillarMeta {
   phase: Exclude<Stage3PhaseKey, 'all'>;
   surface: Stage3CardSurface;
+  layout: Stage3MediaLayout;
   icon: React.ComponentType<{ className?: string }>;
-  image?: string;
+  image: string;
   isStepChain?: boolean;
 }
 
@@ -1515,99 +1517,129 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '01': {
     phase: 'trials',
     surface: 'white',
+    layout: 'split-right',
     icon: ShieldCheck,
+    image: '/images/people/people-ecosystem.jpg',
   },
   '02': {
     phase: 'trials',
     surface: 'black',
+    layout: 'panoramic',
     icon: Trophy,
-    image: '/images/pillars/pillar-12.jpg',
+    image: '/images/people/people-huddle.png',
   },
   '03': {
     phase: 'trials',
     surface: 'white',
+    layout: 'split-left',
     icon: Flag,
+    image: '/images/pillars/pillar-12.jpg',
   },
   '04': {
     phase: 'trials',
     surface: 'white',
+    layout: 'panoramic',
     icon: Globe2,
     image: '/images/pillars/pillar-11.jpg',
   },
   '05': {
     phase: 'performance',
     surface: 'white',
+    layout: 'split-right',
     icon: Compass,
+    image: '/images/pillars/pillar-09.jpg',
   },
   '06': {
     phase: 'performance',
     surface: 'black',
+    layout: 'panoramic',
     icon: Dumbbell,
     image: '/images/pillars/pillar-06.jpg',
   },
   '07': {
     phase: 'performance',
     surface: 'white',
+    layout: 'split-left',
     icon: Brain,
+    image: '/images/stage3/s3-07-psychology.jpg',
   },
   '08': {
     phase: 'performance',
     surface: 'white',
+    layout: 'split-right',
     icon: TrendingUp,
+    image: '/images/pillars/pillar-05.jpg',
     isStepChain: true,
   },
   '09': {
     phase: 'contracts',
     surface: 'white',
+    layout: 'split-right',
     icon: FileText,
-    image: '/images/pillars/pillar-13.jpg',
+    image: '/images/stage3/s3-09-contracts.jpg',
   },
   '10': {
     phase: 'contracts',
     surface: 'white',
+    layout: 'split-left',
     icon: Handshake,
+    image: '/images/stage3/s3-10-representation.jpg',
   },
   '11': {
     phase: 'contracts',
     surface: 'black',
+    layout: 'panoramic',
     icon: ArrowRightLeft,
+    image: '/images/stage3/s3-11-transfers.jpg',
   },
   '12': {
     phase: 'contracts',
     surface: 'white',
+    layout: 'panoramic',
     icon: Plane,
-    image: '/images/pillars/pillar-10.jpg',
+    image: '/images/ambition/ultimate-ambition.png',
   },
   '13': {
     phase: 'career',
     surface: 'white',
+    layout: 'split-right',
     icon: HeartPulse,
+    image: '/images/pillars/pillar-07.jpg',
   },
   '14': {
     phase: 'career',
     surface: 'white',
+    layout: 'split-left',
     icon: GraduationCap,
+    image: '/images/pillars/pillar-03.jpg',
   },
   '15': {
     phase: 'career',
     surface: 'white',
+    layout: 'split-right',
     icon: Sparkles,
+    image: '/images/stage3/s3-15-branding.jpg',
   },
   '16': {
     phase: 'career',
     surface: 'white',
+    layout: 'split-left',
     icon: Award,
+    image: '/images/stage3/s3-16-lifeskills.jpg',
   },
   '17': {
     phase: 'career',
     surface: 'white',
+    layout: 'split-right',
     icon: Users,
+    image: '/images/stage3/s3-17-family.jpg',
   },
   '18': {
     phase: 'career',
     surface: 'black',
+    layout: 'panoramic',
     icon: Trophy,
-    image: '/images/brisk-residential-campus.jpg',
+    image: '/images/stage3/s3-18-career.jpg',
     isStepChain: true,
   },
 };
@@ -1634,21 +1666,125 @@ export function Stage3FullPathway() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
+      /* 1. Phase Scroll-Scrubbed Progress Spines */
+      gsap.utils.toArray<HTMLElement>('.s3-chapter-row').forEach((row) => {
+        const fill = row.querySelector<HTMLElement>('.s3-phase-rail-fill');
+        if (fill) {
+          gsap.fromTo(
+            fill,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 65%',
+                end: 'bottom 55%',
+                scrub: 0.35,
+              },
+            }
+          );
+        }
+      });
+
+      /* 2. Multi-Layer GSAP Choreography per Pillar Card */
       gsap.utils.toArray<HTMLElement>('.s3-pillar-card').forEach((card) => {
         const pillarId = card.dataset.pillar;
-        gsap.from(card, {
-          y: 28,
-          opacity: 0,
-          duration: 0.55,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
+        const shutter = card.querySelector<HTMLElement>('.s3-media-shutter');
+        const parallaxWrap = card.querySelector<HTMLElement>('.s3-parallax-img');
+        const rules = card.querySelectorAll<HTMLElement>('.s3-rule-line');
+        const specs = card.querySelectorAll<HTMLElement>('.s3-spec-item');
+
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 88%',
+            start: 'top 87%',
             once: true,
           },
         });
 
+        /* Card 3D perspective entrance */
+        tl.from(
+          card,
+          {
+            y: 44,
+            rotateX: 4,
+            scale: 0.97,
+            opacity: 0,
+            transformPerspective: 1200,
+            duration: 0.72,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0
+        );
+
+        /* Editorial photo shutter wipe + gentle zoom settle */
+        if (shutter) {
+          tl.fromTo(
+            shutter,
+            { scaleX: 1 },
+            {
+              scaleX: 0,
+              transformOrigin: 'right center',
+              duration: 0.82,
+              ease: 'expo.inOut',
+            },
+            0.08
+          );
+        }
+
+        /* Hairline rule draw from left */
+        if (rules.length > 0) {
+          tl.fromTo(
+            rules,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              transformOrigin: 'left center',
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'expo.out',
+            },
+            0.22
+          );
+        }
+
+        /* Staggered specification bullets cascade */
+        if (specs.length > 0) {
+          tl.from(
+            specs,
+            {
+              y: 12,
+              opacity: 0,
+              duration: 0.38,
+              stagger: 0.022,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            },
+            0.26
+          );
+        }
+
+        /* Continuous GPU-accelerated vertical window parallax on card image */
+        if (parallaxWrap) {
+          gsap.fromTo(
+            parallaxWrap,
+            { yPercent: -7 },
+            {
+              yPercent: 7,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        /* Active pillar tracking for sticky directory & counter */
         if (pillarId) {
           ScrollTrigger.create({
             trigger: card,
@@ -1671,6 +1807,27 @@ export function Stage3FullPathway() {
     };
   }, [activePhase]);
 
+  /* Zero-rerender 120fps pointer spotlight & subtle 3D magnetic tilt */
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const target = e.currentTarget;
+    const rect = target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const nx = x / rect.width - 0.5;
+    const ny = y / rect.height - 0.5;
+
+    target.style.setProperty('--mx', `${x}px`);
+    target.style.setProperty('--my', `${y}px`);
+    target.style.setProperty('--rx', `${(-ny * 3.2).toFixed(2)}deg`);
+    target.style.setProperty('--ry', `${(nx * 3.2).toFixed(2)}deg`);
+  };
+
+  const handleCardPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    const target = e.currentTarget;
+    target.style.setProperty('--rx', '0deg');
+    target.style.setProperty('--ry', '0deg');
+  };
+
   const scrollToPillar = (num: string) => {
     setActivePillar(num);
     const target = document.getElementById(`s3-pillar-${num}`);
@@ -1683,6 +1840,8 @@ export function Stage3FullPathway() {
     activePhase === 'all'
       ? STAGE_3_CHAPTERS
       : STAGE_3_CHAPTERS.filter((ch) => ch.key === activePhase);
+
+  const progressPct = Math.min(100, Math.max(6, (Number(activePillar) / 18) * 100));
 
   return (
     <section
@@ -1706,7 +1865,7 @@ export function Stage3FullPathway() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2.5 rounded-full bg-[#09090b] text-white px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em]">
-                <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+                <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse" />
                 <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
               </div>
 
@@ -1722,25 +1881,33 @@ export function Stage3FullPathway() {
               </p>
             </div>
 
-            {/* Minimal Monochrome Counter Pod */}
-            <div className="self-start lg:self-end rounded-2xl bg-white border border-black/[0.08] px-5 py-4 flex items-center gap-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-              <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
-                  ACTIVE FOCUS
-                </span>
-                <span className="font-display font-bold text-2xl sm:text-3xl text-[#09090b] tabular-nums">
-                  {activePillar} <span className="text-zinc-300">/</span>{' '}
-                  <span className="text-zinc-400">18</span>
-                </span>
+            {/* Minimal Monochrome Counter Pod with Live Animated Progress Bar */}
+            <div className="self-start lg:self-end rounded-2xl bg-white border border-black/[0.08] px-5 py-4 space-y-3 shadow-[0_4px_20px_rgba(0,0,0,0.03)] min-w-[260px]">
+              <div className="flex items-center justify-between gap-5">
+                <div>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                    ACTIVE FOCUS
+                  </span>
+                  <span className="font-display font-bold text-2xl sm:text-3xl text-[#09090b] tabular-nums">
+                    {activePillar} <span className="text-zinc-300">/</span>{' '}
+                    <span className="text-zinc-400">18</span>
+                  </span>
+                </div>
+                <div className="h-9 w-px bg-black/[0.08]" />
+                <div>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                    ARCHITECTURE
+                  </span>
+                  <span className="font-display font-bold uppercase text-base sm:text-lg text-[#09090b]">
+                    4 CAREER PHASES
+                  </span>
+                </div>
               </div>
-              <div className="h-9 w-px bg-black/[0.08]" />
-              <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
-                  ARCHITECTURE
-                </span>
-                <span className="font-display font-bold uppercase text-base sm:text-lg text-[#09090b]">
-                  4 CAREER PHASES
-                </span>
+              <div className="h-[3px] w-full rounded-full bg-zinc-100 overflow-hidden">
+                <div
+                  className="h-full bg-[#ff5500] rounded-full transition-[width] duration-300 ease-out"
+                  style={{ width: `${progressPct}%` }}
+                />
               </div>
             </div>
           </div>
@@ -1792,11 +1959,19 @@ export function Stage3FullPathway() {
             return (
               <div
                 key={chapter.key}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+                className="s3-chapter-row grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
               >
-                {/* Sticky Left Editorial Chapter Masthead & Live Directory */}
+                {/* Sticky Left Editorial Chapter Masthead & Live GSAP Scrubbed Directory */}
                 <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-                  <div className="space-y-3">
+                  <div className="relative pl-4 space-y-3">
+                    {/* Vertical GSAP Scroll-Scrubbed Progress Spine */}
+                    <div
+                      className="pointer-events-none absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-black/[0.08] overflow-hidden"
+                      aria-hidden="true"
+                    >
+                      <div className="s3-phase-rail-fill w-full h-full bg-[#ff5500] origin-top" />
+                    </div>
+
                     <div className="flex items-center justify-between border-b border-black/[0.1] pb-3">
                       <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
                         <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
@@ -1860,19 +2035,68 @@ export function Stage3FullPathway() {
                   </nav>
                 </aside>
 
-                {/* Right Modern Architectural Cards Stream */}
-                <div className="lg:col-span-8 space-y-6">
+                {/* Right Modern Architectural Cards Stream with GSAP + 3D Spotlight Tilt */}
+                <div className="lg:col-span-8 space-y-7">
                   {chapterPillars.map((pillar) => {
                     const meta = STAGE_3_PILLAR_META[pillar.num];
                     const IconComp = meta.icon;
                     const isDark = meta.surface === 'black';
                     const isActive = activePillar === pillar.num;
                     const isFlagship18 = pillar.num === '18';
+                    const isSplit = meta.layout === 'split-right' || meta.layout === 'split-left';
 
                     const ongoingItems =
                       isFlagship18 && pillar.closing
                         ? pillar.closing.split(' • ').map((s) => s.trim())
                         : [];
+
+                    /* Reusable Editorial Photo Block with GSAP Shutter Reveal + Scroll Parallax */
+                    const mediaWindow = (aspectClass: string) => (
+                      <div
+                        className={`relative rounded-2xl overflow-hidden ${aspectClass} border ${
+                          isDark
+                            ? 'border-white/12 bg-zinc-900'
+                            : 'border-black/[0.08] bg-zinc-100'
+                        }`}
+                      >
+                        <div className="s3-parallax-img absolute -inset-y-5 inset-x-0 will-change-transform">
+                          <Image
+                            src={meta.image}
+                            alt={pillar.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 760px"
+                            className="object-cover object-center scale-[1.04] grayscale-[18%] group-hover:grayscale-0 group-hover:scale-[1.09] transition-[transform,filter] duration-700 ease-out"
+                          />
+                        </div>
+
+                        {/* Subtle Editorial Gradient Vignette */}
+                        <div
+                          className="pointer-events-none absolute inset-0"
+                          style={{
+                            background: isDark
+                              ? 'linear-gradient(180deg, rgba(10,10,12,0.04) 0%, rgba(10,10,12,0.52) 100%)'
+                              : 'linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.28) 100%)',
+                          }}
+                        />
+
+                        {/* Corner Editorial Frame Index Pill */}
+                        <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 border border-white/15 px-3 py-1 text-[11px] font-display font-bold uppercase tracking-[0.18em] text-white">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                          <span>
+                            {chapter.chapterLabel} · {pillar.num}
+                          </span>
+                        </div>
+
+                        {/* GSAP Shutter Curtain Overlay (wipes open on scroll entrance) */}
+                        <div
+                          className={`s3-media-shutter pointer-events-none absolute inset-0 z-10 ${
+                            isDark ? 'bg-[#16161a]' : 'bg-[#09090b]'
+                          }`}
+                          style={{ transform: 'scaleX(0)' }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    );
 
                     return (
                       <article
@@ -1884,44 +2108,73 @@ export function Stage3FullPathway() {
                         className="s3-pillar-card will-change-transform"
                       >
                         <div
-                          className={`group relative rounded-[28px] overflow-hidden p-7 sm:p-9 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 ${
+                          onPointerMove={handleCardPointerMove}
+                          onPointerLeave={handleCardPointerLeave}
+                          style={{
+                            transform:
+                              'perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
+                          }}
+                          className={`group relative rounded-[28px] overflow-hidden p-7 sm:p-9 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform ${
                             isDark
                               ? `bg-[#0a0a0c] text-white border ${
                                   isActive
-                                    ? 'border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.22)]'
+                                    ? 'border-white/25 shadow-[0_26px_65px_rgba(0,0,0,0.24)]'
                                     : 'border-white/10 shadow-[0_18px_45px_rgba(0,0,0,0.16)] hover:border-white/25'
                                 }`
                               : `bg-white text-[#09090b] border ${
                                   isActive
-                                    ? 'border-black/25 shadow-[0_20px_50px_rgba(0,0,0,0.08)]'
-                                    : 'border-black/[0.08] shadow-[0_6px_28px_rgba(0,0,0,0.03)] hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.07)]'
+                                    ? 'border-black/25 shadow-[0_22px_55px_rgba(0,0,0,0.09)]'
+                                    : 'border-black/[0.08] shadow-[0_6px_28px_rgba(0,0,0,0.03)] hover:border-black/20 hover:shadow-[0_22px_55px_rgba(0,0,0,0.08)]'
                                 }`
                           }`}
                         >
+                          {/* Interactive Cursor-Following Radial Sheen */}
+                          <div
+                            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            style={{
+                              background: isDark
+                                ? 'radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255,85,0,0.13), transparent 68%)'
+                                : 'radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255,85,0,0.07), transparent 68%)',
+                            }}
+                            aria-hidden="true"
+                          />
+
                           {/* Minimal Left Active Hairline Accent */}
                           <div
-                            className={`absolute left-0 top-8 bottom-8 w-[3px] rounded-r-full transition-opacity duration-200 bg-[#ff5500] ${
-                              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-75'
+                            className={`absolute left-0 top-8 bottom-8 w-[3px] rounded-r-full transition-all duration-300 bg-[#ff5500] ${
+                              isActive
+                                ? 'opacity-100 scale-y-100'
+                                : 'opacity-0 scale-y-50 group-hover:opacity-80 group-hover:scale-y-100'
                             }`}
                             aria-hidden="true"
                           />
 
-                          <div className="space-y-6">
-                            {/* Top Metadata Row */}
-                            <div className="flex items-center justify-between gap-4">
-                              <div className="flex items-center gap-3 min-w-0">
+                          {/* Subtle Oversized Watermark Numeral in Background Corner */}
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none select-none absolute -bottom-6 right-5 font-display font-bold text-[110px] leading-none tabular-nums transition-transform duration-500 group-hover:-translate-y-2 ${
+                              isDark ? 'text-white/[0.03]' : 'text-black/[0.03]'
+                            }`}
+                          >
+                            {pillar.num}
+                          </span>
+
+                          <div className="relative z-10 space-y-6">
+                            {/* Top Metadata Row (No Truncation on Tagline) */}
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex items-start gap-3 min-w-0">
                                 <span
-                                  className={`inline-flex items-center justify-center rounded-full px-3 py-1 font-display font-bold text-sm tabular-nums ${
+                                  className={`shrink-0 inline-flex items-center justify-center rounded-full px-3 py-1 font-display font-bold text-sm tabular-nums transition-colors duration-200 ${
                                     isDark
-                                      ? 'bg-white/10 text-white'
-                                      : 'bg-zinc-100 text-[#09090b]'
+                                      ? 'bg-white/10 text-white group-hover:bg-[#ff5500]'
+                                      : 'bg-zinc-100 text-[#09090b] group-hover:bg-[#09090b] group-hover:text-white'
                                   }`}
                                 >
                                   {pillar.num}
                                 </span>
-                                <span className="text-[#ff5500] font-bold text-sm">/</span>
+                                <span className="text-[#ff5500] font-bold text-sm pt-1">/</span>
                                 <p
-                                  className={`text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] truncate ${
+                                  className={`pt-1 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] leading-snug ${
                                     isDark ? 'text-zinc-400' : 'text-zinc-500'
                                   }`}
                                 >
@@ -1930,7 +2183,7 @@ export function Stage3FullPathway() {
                               </div>
 
                               <span
-                                className={`shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-200 ${
+                                className={`shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 group-hover:scale-105 ${
                                   isDark
                                     ? 'bg-white/[0.07] text-white group-hover:bg-[#ff5500] group-hover:text-white'
                                     : 'bg-zinc-100 text-[#09090b] group-hover:bg-[#09090b] group-hover:text-white'
@@ -1940,73 +2193,98 @@ export function Stage3FullPathway() {
                               </span>
                             </div>
 
-                            {/* Optional Clean Editorial Photography Frame */}
-                            {meta.image && (
-                              <div
-                                className={`relative rounded-2xl overflow-hidden aspect-[21/9] border ${
-                                  isDark ? 'border-white/10 bg-zinc-900' : 'border-black/[0.07] bg-zinc-100'
-                                }`}
-                              >
-                                <Image
-                                  src={meta.image}
-                                  alt={pillar.title}
-                                  fill
-                                  sizes="(max-width: 1024px) 100vw, 760px"
-                                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                                />
-                                <div
-                                  className="absolute inset-0"
-                                  style={{
-                                    background: isDark
-                                      ? 'linear-gradient(180deg, rgba(10,10,12,0.05) 0%, rgba(10,10,12,0.45) 100%)'
-                                      : 'linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.22) 100%)',
-                                  }}
-                                />
-                              </div>
-                            )}
+                            {/* Panoramic vs Alternating Editorial Split Media + Title & Intro */}
+                            {isSplit ? (
+                              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                {meta.layout === 'split-left' && (
+                                  <div className="md:col-span-5">{mediaWindow('aspect-[4/3]')}</div>
+                                )}
 
-                            {/* Title, Exclusive Badge & Intro */}
-                            <div className="space-y-3.5">
-                              <div className="flex flex-wrap items-center gap-3">
-                                <h4
-                                  className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[34px] leading-[1.0] tracking-tight ${
-                                    isDark ? 'text-white' : 'text-[#09090b]'
+                                <div
+                                  className={`md:col-span-7 space-y-3.5 ${
+                                    meta.layout === 'split-left' ? 'md:pl-1' : 'md:pr-1'
                                   }`}
                                 >
-                                  {pillar.title}
-                                </h4>
-                              </div>
+                                  <h4
+                                    className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[34px] leading-[1.0] tracking-tight ${
+                                      isDark ? 'text-white' : 'text-[#09090b]'
+                                    }`}
+                                  >
+                                    {pillar.title}
+                                  </h4>
 
-                              {pillar.badge && (
-                                <div
-                                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider ${
-                                    isDark
-                                      ? 'bg-white text-[#09090b]'
-                                      : 'bg-[#09090b] text-white'
-                                  }`}
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
-                                  <span>{pillar.badge}</span>
+                                  {pillar.badge && (
+                                    <div
+                                      className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider ${
+                                        isDark
+                                          ? 'bg-white text-[#09090b]'
+                                          : 'bg-[#09090b] text-white'
+                                      }`}
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                                      <span>{pillar.badge}</span>
+                                    </div>
+                                  )}
+
+                                  <p
+                                    className={`text-[15px] sm:text-base leading-relaxed ${
+                                      isDark ? 'text-zinc-300' : 'text-zinc-600'
+                                    }`}
+                                  >
+                                    {pillar.intro}
+                                  </p>
                                 </div>
-                              )}
 
-                              <p
-                                className={`text-[15px] sm:text-base leading-relaxed ${
-                                  isDark ? 'text-zinc-300' : 'text-zinc-600'
-                                }`}
-                              >
-                                {pillar.intro}
-                              </p>
-                            </div>
+                                {meta.layout === 'split-right' && (
+                                  <div className="md:col-span-5">{mediaWindow('aspect-[4/3]')}</div>
+                                )}
+                              </div>
+                            ) : (
+                              <>
+                                {mediaWindow('aspect-[21/9]')}
+
+                                <div className="space-y-3.5">
+                                  <h4
+                                    className={`font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[36px] leading-[1.0] tracking-tight ${
+                                      isDark ? 'text-white' : 'text-[#09090b]'
+                                    }`}
+                                  >
+                                    {pillar.title}
+                                  </h4>
+
+                                  {pillar.badge && (
+                                    <div
+                                      className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider ${
+                                        isDark
+                                          ? 'bg-white text-[#09090b]'
+                                          : 'bg-[#09090b] text-white'
+                                      }`}
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                                      <span>{pillar.badge}</span>
+                                    </div>
+                                  )}
+
+                                  <p
+                                    className={`text-[15px] sm:text-base leading-relaxed ${
+                                      isDark ? 'text-zinc-300' : 'text-zinc-600'
+                                    }`}
+                                  >
+                                    {pillar.intro}
+                                  </p>
+                                </div>
+                              </>
+                            )}
 
                             {/* Interactive Step Progression (Pillar 08 & Flagship Pillar 18) */}
                             {pillar.bullets && meta.isStepChain ? (
-                              <div
-                                className={`pt-5 border-t space-y-3.5 ${
-                                  isDark ? 'border-white/10' : 'border-black/[0.08]'
-                                }`}
-                              >
-                                <div className="flex items-center justify-between">
+                              <div className="space-y-3.5">
+                                <div
+                                  className={`s3-rule-line h-px w-full ${
+                                    isDark ? 'bg-white/10' : 'bg-black/[0.08]'
+                                  }`}
+                                />
+                                <div className="pt-2 flex items-center justify-between">
                                   <span
                                     className={`text-xs font-semibold uppercase tracking-[0.18em] ${
                                       isDark ? 'text-zinc-400' : 'text-zinc-500'
@@ -2045,13 +2323,13 @@ export function Stage3FullPathway() {
                                             setActiveDevStep(idx);
                                           }
                                         }}
-                                        className={`cursor-pointer text-left rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                        className={`s3-spec-item cursor-pointer text-left rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all duration-200 ${
                                           isDark
                                             ? isSelected
-                                              ? 'bg-white border-white text-[#09090b]'
+                                              ? 'bg-white border-white text-[#09090b] shadow-[0_8px_24px_rgba(255,255,255,0.12)]'
                                               : 'bg-white/[0.04] border-white/10 text-zinc-200 hover:border-white/25'
                                             : isSelected
-                                              ? 'bg-[#09090b] border-[#09090b] text-white'
+                                              ? 'bg-[#09090b] border-[#09090b] text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]'
                                               : 'bg-[#f8f8f7] border-black/[0.07] text-[#09090b] hover:border-black/20'
                                         }`}
                                       >
@@ -2065,8 +2343,10 @@ export function Stage3FullPathway() {
                                         </span>
                                         {idx < (pillar.bullets?.length ?? 0) - 1 && (
                                           <ArrowRight
-                                            className={`w-3.5 h-3.5 shrink-0 ${
-                                              isSelected ? 'text-[#ff5500]' : 'opacity-40'
+                                            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                                              isSelected
+                                                ? 'text-[#ff5500] translate-x-0.5'
+                                                : 'opacity-40'
                                             }`}
                                           />
                                         )}
@@ -2076,18 +2356,19 @@ export function Stage3FullPathway() {
                                 </div>
                               </div>
                             ) : (
-                              /* Clean 2-Column Editorial Specification List */
+                              /* Clean 2-Column Editorial Specification List with GSAP Stagger */
                               pillar.bullets && (
-                                <div
-                                  className={`pt-5 border-t ${
-                                    isDark ? 'border-white/10' : 'border-black/[0.07]'
-                                  }`}
-                                >
-                                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                                <div className="space-y-4">
+                                  <div
+                                    className={`s3-rule-line h-px w-full ${
+                                      isDark ? 'bg-white/10' : 'bg-black/[0.07]'
+                                    }`}
+                                  />
+                                  <ul className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
                                     {pillar.bullets.map((b) => (
                                       <li
                                         key={b}
-                                        className={`flex items-start gap-2.5 text-sm sm:text-[15px] leading-snug ${
+                                        className={`s3-spec-item flex items-start gap-2.5 text-sm sm:text-[15px] leading-snug transition-transform duration-200 hover:translate-x-1 ${
                                           isDark ? 'text-zinc-200' : 'text-zinc-800'
                                         }`}
                                       >
@@ -2108,45 +2389,48 @@ export function Stage3FullPathway() {
 
                             {/* Clean Dual Architectural Sub-Panels (Pillar 06: S&C + Nutrition) */}
                             {pillar.subGroups && (
-                              <div
-                                className={`grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t ${
-                                  isDark ? 'border-white/10' : 'border-black/[0.07]'
-                                }`}
-                              >
-                                {pillar.subGroups.map((sg) => (
-                                  <div
-                                    key={sg.label}
-                                    className={`rounded-2xl border p-5 space-y-3 ${
-                                      isDark
-                                        ? 'bg-white/[0.04] border-white/10'
-                                        : 'bg-[#f8f8f7] border-black/[0.07]'
-                                    }`}
-                                  >
-                                    <div className="flex items-center gap-2">
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
-                                      <p
-                                        className={`font-display font-bold uppercase tracking-wider text-base ${
-                                          isDark ? 'text-white' : 'text-[#09090b]'
-                                        }`}
-                                      >
-                                        {sg.label}
-                                      </p>
-                                    </div>
-                                    <ul className="space-y-2">
-                                      {sg.items.map((item) => (
-                                        <li
-                                          key={item}
-                                          className={`text-sm flex items-start gap-2.5 ${
-                                            isDark ? 'text-zinc-300' : 'text-zinc-700'
+                              <div className="space-y-4">
+                                <div
+                                  className={`s3-rule-line h-px w-full ${
+                                    isDark ? 'bg-white/10' : 'bg-black/[0.07]'
+                                  }`}
+                                />
+                                <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                  {pillar.subGroups.map((sg) => (
+                                    <div
+                                      key={sg.label}
+                                      className={`rounded-2xl border p-5 space-y-3 transition-colors duration-200 ${
+                                        isDark
+                                          ? 'bg-white/[0.04] border-white/10 hover:border-white/25'
+                                          : 'bg-[#f8f8f7] border-black/[0.07] hover:border-black/20'
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-2">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+                                        <p
+                                          className={`font-display font-bold uppercase tracking-wider text-base ${
+                                            isDark ? 'text-white' : 'text-[#09090b]'
                                           }`}
                                         >
-                                          <span className="mt-2 w-1 h-1 rounded-full bg-zinc-500 shrink-0" />
-                                          <span>{item}</span>
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                ))}
+                                          {sg.label}
+                                        </p>
+                                      </div>
+                                      <ul className="space-y-2">
+                                        {sg.items.map((item) => (
+                                          <li
+                                            key={item}
+                                            className={`s3-spec-item text-sm flex items-start gap-2.5 ${
+                                              isDark ? 'text-zinc-300' : 'text-zinc-700'
+                                            }`}
+                                          >
+                                            <span className="mt-2 w-1 h-1 rounded-full bg-[#ff5500]/70 shrink-0" />
+                                            <span>{item}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ))}
+                                </div>
                               </div>
                             )}
 
@@ -2159,7 +2443,7 @@ export function Stage3FullPathway() {
                                 <div className="flex flex-wrap items-center gap-2">
                                   {PILLAR_11_LADDER.map((rung, idx) => (
                                     <React.Fragment key={rung}>
-                                      <span className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-white">
+                                      <span className="s3-spec-item rounded-lg bg-white/10 hover:bg-white hover:text-[#09090b] transition-colors duration-200 px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-white">
                                         {rung}
                                       </span>
                                       {idx < PILLAR_11_LADDER.length - 1 && (
@@ -2173,15 +2457,16 @@ export function Stage3FullPathway() {
 
                             {/* Flagship Pillar 18 Ongoing Ecosystem Strip */}
                             {isFlagship18 && ongoingItems.length > 0 && (
-                              <div className="pt-4 border-t border-white/10 space-y-3">
-                                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                              <div className="space-y-3">
+                                <div className="s3-rule-line h-px w-full bg-white/10" />
+                                <span className="pt-1 block text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
                                   Ongoing Athlete Support Ecosystem
                                 </span>
                                 <div className="flex flex-wrap gap-2">
                                   {ongoingItems.map((item) => (
                                     <span
                                       key={item}
-                                      className="rounded-full bg-white/[0.07] border border-white/12 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white"
+                                      className="s3-spec-item rounded-full bg-white/[0.07] hover:bg-white hover:text-[#09090b] transition-colors duration-200 border border-white/12 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white"
                                     >
                                       {item}
                                     </span>
@@ -2192,11 +2477,12 @@ export function Stage3FullPathway() {
 
                             {/* Clean Editorial Closing Statement */}
                             {pillar.closing && (
-                              <div
-                                className={`pt-4 border-t ${
-                                  isDark ? 'border-white/10' : 'border-black/[0.07]'
-                                }`}
-                              >
+                              <div className="space-y-4">
+                                <div
+                                  className={`s3-rule-line h-px w-full ${
+                                    isDark ? 'bg-white/10' : 'bg-black/[0.07]'
+                                  }`}
+                                />
                                 <p
                                   className={`border-l-2 border-[#ff5500] pl-3.5 text-sm sm:text-[15px] font-medium leading-relaxed ${
                                     isDark ? 'text-zinc-200' : 'text-zinc-800'
