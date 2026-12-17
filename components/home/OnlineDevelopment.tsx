@@ -439,7 +439,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
                 </span>
               </div>
 
-              <p className="font-display font-bold uppercase leading-[0.93] text-4xl sm:text-5xl lg:text-[64px] text-[#ccff00]">
+              <p className="font-display font-bold uppercase leading-[0.93] text-4xl sm:text-5xl lg:text-[64px] text-[#ff5500]">
                 BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
               </p>
 

@@ -392,7 +392,7 @@ export function TwoStagesOverview() {
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
         {/* Centered Big Display Eyebrow: THE THREE-STAGE PATHWAY */}
         <div className="text-center">
-          <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-[64px] leading-[0.94] tracking-tight text-[#ccff00]">
+          <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-[64px] leading-[0.94] tracking-tight text-[#ff5500]">
             THE THREE-STAGE PATHWAY
           </h1>
         </div>

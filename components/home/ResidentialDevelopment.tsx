@@ -589,6 +589,21 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           },
         });
       });
+      gsap.fromTo(
+        '.s2-fixed-scroll-cue',
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.25,
+          scrollTrigger: {
+            trigger: '.s2-pillars-wrap',
+            start: 'top 75%',
+            end: 'bottom 85%',
+            toggleActions: 'play reverse play reverse',
+          },
+        }
+      );
     }, el);
 
     return () => ctx.revert();
@@ -767,6 +782,19 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 strokeLinecap="round"
               />
             </svg>
+
+            {/* Fixed Bottom Scroll-Down Mouse Cue (Visible only while scrolling Stage 2 cards) */}
+            <div
+              className="s2-fixed-scroll-cue opacity-0 invisible fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center gap-2.5 rounded-full bg-[#000000]/90 border border-[#ff5500]/60 px-4 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              aria-hidden="true"
+            >
+              <div className="w-5 h-8 rounded-full border-2 border-[#ff5500] flex items-start justify-center p-1">
+                <span className="w-1 h-2 rounded-full bg-[#ff5500] animate-bounce" />
+              </div>
+              <span className="text-xs font-display font-bold uppercase tracking-[0.2em] text-white">
+                SCROLL DOWN
+              </span>
+            </div>
 
             <div className="relative z-10 space-y-8 lg:space-y-0">
             {RESIDENTIAL_18_ITEMS.map((item, idx) => {
