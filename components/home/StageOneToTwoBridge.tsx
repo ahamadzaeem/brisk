@@ -231,12 +231,9 @@ export function StageOneToTwoBridge() {
         {/* ================================================================= */}
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div className="space-y-5">
-            <div className="bridge-reveal inline-flex items-center gap-3.5 rounded-full bg-[#ff5500] text-white px-8 sm:px-10 py-4 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
-              <Compass className="w-7 h-7 sm:w-9 sm:h-9 text-white shrink-0" />
-              <span className="text-3xl sm:text-5xl lg:text-[56px] leading-none font-display font-bold tracking-[0.08em] uppercase text-white">
-                THE FOUNDATION OF THE JOURNEY
-              </span>
-            </div>
+            <p className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] tracking-tight text-[#ff5500]">
+              THE FOUNDATION OF THE JOURNEY
+            </p>
 
             <h2 className="bridge-reveal font-display font-bold uppercase text-4xl sm:text-6xl lg:text-[68px] leading-[0.93] tracking-tight text-white">
               POTENTIAL IS ONLY THE BEGINNING.
