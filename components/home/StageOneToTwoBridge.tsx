@@ -275,11 +275,14 @@ export function StageOneToTwoBridge() {
               FROM <span className="text-[#ff5500]">TRAINING THE GAME</span> TO{' '}
               <span className="text-[#ccff00]">LIVING THE GAME.</span>
             </h3>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-              The foundation is now in place. The next step is to take that development beyond the
-              online environment and into a setting where football, education, performance and
-              professional preparation become part of everyday life.
-            </p>
+            <div className="space-y-2.5 text-base sm:text-lg leading-relaxed">
+              <p className="text-white font-semibold">The foundation is now in place.</p>
+              <p className="text-slate-200">
+                The next step is to take that development beyond the online environment and into a
+                setting where football, education, performance and professional preparation become
+                part of everyday life.
+              </p>
+            </div>
           </div>
 
           {/* Isometric Pitch Flight Diagram */}
