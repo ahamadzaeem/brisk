@@ -229,15 +229,15 @@ export function StageOneToTwoBridge() {
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}
-        <div className="max-w-4xl mx-auto text-center space-y-8">
+        <div className="max-w-6xl mx-auto text-center space-y-8">
           <div className="space-y-5">
             <p className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] tracking-tight text-[#ff5500]">
               THE FOUNDATION OF THE JOURNEY
             </p>
 
-            <h2 className="bridge-reveal font-display font-bold uppercase text-4xl sm:text-6xl lg:text-[68px] leading-[0.93] tracking-tight text-white">
-              POTENTIAL IS ONLY THE BEGINNING.
-              <span className="block text-[#ccff00] mt-1">
+            <h2 className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] tracking-tight text-white">
+              <span className="block sm:whitespace-nowrap">POTENTIAL IS ONLY THE BEGINNING.</span>
+              <span className="block sm:whitespace-nowrap text-[#ccff00] mt-1.5">
                 DEVELOPMENT IS WHAT GIVES IT DIRECTION.
               </span>
             </h2>
