@@ -432,15 +432,16 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
         <div className="space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex items-center gap-3.5">
                 <span className="text-[#ff5500] font-black text-3xl leading-none">//</span>
                 <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-xl px-5 py-2 rounded-md tracking-wider shadow-[0_0_24px_rgba(255,85,0,0.45)]">
                   STAGE 01
                 </span>
-                <span className="font-display font-bold tracking-[0.2em] text-lg sm:text-xl uppercase text-[#ccff00]">
-                  BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
-                </span>
               </div>
+
+              <p className="font-display font-bold uppercase leading-[0.93] text-4xl sm:text-5xl lg:text-[64px] text-[#ccff00]">
+                BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
+              </p>
 
               <h2 className="font-display font-bold uppercase leading-[0.93] text-5xl sm:text-6xl lg:text-[74px] text-white">
                 WHERE POTENTIAL{' '}

@@ -68,9 +68,9 @@ export function JourneyToStageOneBridge() {
         </svg>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-5">
-        <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-7 py-3 shadow-[0_0_28px_rgba(204,255,0,0.45)]">
-          <Sparkles className="w-5 h-5" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-10 sm:space-y-14">
+        <div className="inline-flex items-center gap-3.5 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[48px] leading-none tracking-[0.08em] px-8 sm:px-10 py-4 shadow-[0_0_32px_rgba(204,255,0,0.45)]">
+          <Sparkles className="w-7 h-7 sm:w-9 sm:h-9 shrink-0" />
           <span>KICKOFF · STAGE 01 BEGINS</span>
         </div>
 

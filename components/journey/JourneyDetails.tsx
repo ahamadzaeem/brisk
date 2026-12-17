@@ -814,15 +814,28 @@ export function Stage1FullModel() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-        {/* Clean Section Header */}
-        <div className="space-y-3">
-          <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+        {/* Centered Section Header */}
+        <div className="text-center space-y-3 max-w-4xl mx-auto">
+          <p className="text-lg sm:text-xl font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
             // COMPLETE STAGE 1 BREAKDOWN
           </p>
           <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
             THE BRISK ONLINE PLAYER{' '}
             <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
           </h2>
+        </div>
+
+        {/* International-Standard Animated Scroll-Down Mouse Cue */}
+        <div className="flex flex-col items-center justify-center gap-2 pt-1 pb-2">
+          <div
+            className="w-7 h-11 rounded-full border-2 border-[#ccff00]/75 flex items-start justify-center p-1.5 shadow-[0_0_20px_rgba(204,255,0,0.2)]"
+            aria-hidden="true"
+          >
+            <span className="w-1.5 h-2.5 rounded-full bg-[#ccff00] animate-bounce" />
+          </div>
+          <span className="text-xs font-display font-bold uppercase tracking-[0.24em] text-zinc-400">
+            SCROLL DOWN
+          </span>
         </div>
 
         {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
