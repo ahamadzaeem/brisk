@@ -655,7 +655,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000]">
                 <span className="block">WHERE FOOTBALL DEVELOPMENT MEETS</span>
                 <span className="block text-[#ff5500] mt-1">
-                  EDUCATION, LIFE &amp; THE PRO GAME.
+                  EDUCATION, LIFE &amp; THE PROFESSIONAL GAME.
                 </span>
               </h2>
             </div>
