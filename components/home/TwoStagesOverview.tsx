@@ -390,15 +390,16 @@ export function TwoStagesOverview() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+        {/* Centered Big Display Eyebrow: THE THREE-STAGE PATHWAY */}
+        <div className="text-center">
+          <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-[64px] leading-[0.94] tracking-tight text-[#ccff00]">
+            THE THREE-STAGE PATHWAY
+          </h1>
+        </div>
+
         {/* Header: KNOW YOUR BRISK PRO FOOTBALL MASTERY JOURNEY */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center gap-3 rounded-full bg-white/[0.06] border border-white/20 px-6 py-2.5">
-              <span className="w-3 h-3 rounded-full bg-[#ccff00] animate-pulse" />
-              <span className="text-sm sm:text-base font-bold tracking-[0.22em] uppercase text-[#ccff00]">
-                THE THREE-STAGE PATHWAY
-              </span>
-            </div>
             <h2 className="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-[64px] leading-[0.94] tracking-tight text-white">
               KNOW YOUR BRISK PRO{' '}
               <span className="text-[#ccff00]">FOOTBALL MASTERY JOURNEY.</span>
@@ -469,19 +470,19 @@ export function TwoStagesOverview() {
                     <span className="font-display font-bold text-6xl text-white/15 group-hover:text-[#ccff00]/35 transition-colors absolute top-3 right-5 select-none">
                       {st.num}
                     </span>
-                    <div className="absolute bottom-3 left-5 inline-flex items-center gap-2 rounded-full bg-black/80 backdrop-blur-md border border-white/15 px-3.5 py-1">
-                      <Icon className="w-4 h-4" style={{ color: st.accent }} />
-                      <span
-                        className="font-display font-bold text-xs uppercase tracking-[0.16em]"
-                        style={{ color: st.accent }}
-                      >
-                        {st.stageTag}
-                      </span>
-                    </div>
                   </div>
 
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
+                      <div className="inline-flex items-center gap-2.5 rounded-full bg-black/80 border border-white/20 px-5 py-2">
+                        <Icon className="w-5 h-5" style={{ color: st.accent }} />
+                        <span
+                          className="font-display font-bold text-sm sm:text-base uppercase tracking-[0.16em]"
+                          style={{ color: st.accent }}
+                        >
+                          {st.stageTag}
+                        </span>
+                      </div>
                       <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white leading-tight">
                         {st.title}
                       </h3>
