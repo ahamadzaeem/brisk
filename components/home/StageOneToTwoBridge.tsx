@@ -243,7 +243,7 @@ export function StageOneToTwoBridge() {
             </h2>
           </div>
 
-          <div className="bridge-reveal max-w-3xl mx-auto space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed bg-[#090e15] border border-white/12 rounded-3xl p-7 sm:p-9 text-left">
+          <div className="bridge-reveal max-w-3xl mx-auto space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed text-center">
             <p className="text-white font-semibold">
               At Brisk, we believe the starting point is never the destination.
             </p>
@@ -251,7 +251,7 @@ export function StageOneToTwoBridge() {
               Stage 1 is where we understand the player, identify potential and build the
               foundations required for meaningful development.
             </p>
-            <p className="border-l-4 border-[#ccff00] pl-4 text-[#ccff00] font-medium">
+            <p className="text-[#ccff00] font-medium">
               It is where the player begins to understand what they can become — and what it will
               take to get there.
             </p>
