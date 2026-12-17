@@ -640,9 +640,9 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         {/* 1. HEADER + COMPLETE MODEL PILLAR BADGES                          */}
         {/* ================================================================= */}
         <div className="space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-2.5">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <span className="text-[#ff5500] font-black text-xl leading-none">//</span>
                 <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-xs px-3 py-1 rounded">
                   STAGE 02
@@ -653,12 +653,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               </div>
 
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000]">
-                WHERE FOOTBALL DEVELOPMENT MEETS{' '}
-                <span className="text-[#ff5500]">EDUCATION, LIFE & THE PRO GAME.</span>
+                <span className="block">WHERE FOOTBALL DEVELOPMENT MEETS</span>
+                <span className="block text-[#ff5500] mt-1">
+                  EDUCATION, LIFE &amp; THE PRO GAME.
+                </span>
               </h2>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
+            <div className="max-w-3xl mx-auto space-y-4">
               <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed font-medium">
                 <span className="font-bold text-[#16a34a]">Stage 1</span> is designed to build the
                 player’s foundation through{' '}
@@ -679,7 +681,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 academy. They study, train, compete, recover, learn and grow in an environment
                 designed to prepare them for both professional football and life beyond football.
               </p>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <div className="inline-flex items-center gap-2 border border-[#ff5500] bg-[#ff5500]/10 text-[#ff5500] font-display font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-full">
                   <Users className="w-4 h-4" />
                   <span>INVITATION-BASED PROGRAMME</span>
