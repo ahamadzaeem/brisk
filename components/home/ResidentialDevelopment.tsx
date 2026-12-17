@@ -1000,10 +1000,6 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 develop a well-educated, disciplined, physically prepared, tactically intelligent
                 and professionally prepared individual.
               </p>
-              <p className="text-sm sm:text-base font-semibold text-[#ccff00] pt-1">
-                Where Education Meets Football · Where Training Meets Opportunity · Where Potential
-                Meets the Professional Game.
-              </p>
             </div>
 
             <div className="lg:col-span-5 flex flex-col lg:items-end text-left lg:text-right space-y-1.5 border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
@@ -1021,6 +1017,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               </span>
             </div>
           </div>
+
+          <p className="text-center text-sm sm:text-base lg:text-lg font-display font-bold uppercase tracking-wider pt-4 border-t border-white/15 lg:whitespace-nowrap">
+            <span className="text-[#ccff00]">Where Education Meets Football</span>
+            <span className="text-zinc-500"> · </span>
+            <span className="text-white">Where Training Meets Opportunity</span>
+            <span className="text-zinc-500"> · </span>
+            <span className="text-[#ff5500]">Where Potential Meets the Professional Game.</span>
+          </p>
         </div>
       </div>
     </section>
