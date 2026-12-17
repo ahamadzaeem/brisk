@@ -983,12 +983,12 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           </div>
         {/* 5. THE BRISK PROMISE FINALE BANNER                                */}
         {/* ================================================================= */}
-        <div className="rounded-[32px] bg-[#000000] text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-black">
+        <div className="rounded-[32px] bg-[#000000] text-white py-14 sm:py-20 lg:py-24 px-8 sm:px-12 lg:px-14 space-y-10 shadow-2xl border border-black">
+          <p className="text-center font-display font-bold uppercase text-3xl sm:text-5xl leading-none tracking-tight text-[#ff5500]">
+            BRISK PROMISE
+          </p>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
-                // THE BRISK PROMISE
-              </p>
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">
                 WE DON’T ASK A YOUNG PLAYER TO CHOOSE BETWEEN EDUCATION AND FOOTBALL.{' '}
                 <span className="text-[#ccff00]">WE BUILD BOTH.</span>
