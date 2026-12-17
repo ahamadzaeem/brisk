@@ -270,7 +270,7 @@ export const RESIDENTIAL_18_ITEMS = [
     title: 'MATCH ANALYSIS & PERFORMANCE REVIEW',
     tagline: 'Every match becomes an opportunity to learn.',
     desc: 'Players receive structured feedback and their individual development plans are adjusted accordingly.',
-    bullets: ['What did you do well?', 'Where did you struggle?', 'What decisions could have been better?', 'What must you improve before the next match?'],
+    bullets: ['What did you do well ?', 'Where did you struggle ?', 'What decisions could have been better ?', 'What must you improve before the next match ?'],
   },
   {
     num: '14',

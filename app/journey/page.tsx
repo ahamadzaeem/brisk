@@ -71,7 +71,7 @@ export default function JourneyPage() {
                   // YOUR PRO JOURNEY STARTS HERE
                 </p>
                 <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-                  INTERESTED IN JOINING?{' '}
+                  INTERESTED IN JOINING ?{' '}
                   <span className="text-[#ccff00]">START YOUR BRISK PROGRAMME TODAY.</span>
                 </h3>
               </div>
