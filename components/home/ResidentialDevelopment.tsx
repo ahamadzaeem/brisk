@@ -718,11 +718,11 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
         {/* 18-Part Residential Curriculum Grid */}
         <div className="space-y-8 pt-2">
-          <div className="max-w-3xl space-y-3">
-            <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-xs px-3 py-1 rounded">
+          <div className="max-w-6xl mx-auto text-center space-y-4">
+            <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-base sm:text-xl px-5 py-2 rounded-lg">
               THE COMPLETE 18-PART RESIDENTIAL CURRICULUM
             </span>
-            <h3 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl text-[#000000]">
+            <h3 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-[#000000] sm:whitespace-nowrap">
               EVERY PILLAR OF{' '}
               <span className="text-[#ff5500]">STAGE 2 LIFE &amp; TRAINING.</span>
             </h3>
