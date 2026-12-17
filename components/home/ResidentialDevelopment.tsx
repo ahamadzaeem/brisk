@@ -990,8 +990,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">
-                WE DON’T ASK A YOUNG PLAYER TO CHOOSE BETWEEN EDUCATION AND FOOTBALL.{' '}
-                <span className="text-[#ccff00]">WE BUILD BOTH.</span>
+                WE DON’T ASK A YOUNG PLAYER TO CHOOSE BETWEEN EDUCATION AND FOOTBALL.
+                <span className="block text-[#ccff00] whitespace-nowrap mt-1">
+                  WE BUILD BOTH.
+                </span>
               </h3>
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
                 Because the objective isn’t simply to create a footballer who can play — it is to
