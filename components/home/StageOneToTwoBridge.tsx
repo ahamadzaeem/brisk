@@ -225,15 +225,15 @@ export function StageOneToTwoBridge() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-20 space-y-20">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-20 space-y-24 sm:space-y-28">
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="bridge-reveal inline-flex items-center gap-2.5 rounded-full bg-[#ff5500]/15 border border-[#ff5500]/40 px-4 py-1.5">
-              <Compass className="w-4 h-4 text-[#ff5500]" />
-              <span className="text-xs font-semibold tracking-[0.22em] uppercase text-[#ff5500]">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="space-y-5">
+            <div className="bridge-reveal inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white px-5 py-2 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
+              <Compass className="w-4 h-4 text-white" />
+              <span className="text-sm sm:text-base font-display font-bold tracking-[0.2em] uppercase text-white">
                 THE FOUNDATION OF THE JOURNEY
               </span>
             </div>
@@ -246,7 +246,7 @@ export function StageOneToTwoBridge() {
             </h2>
           </div>
 
-          <div className="lg:col-span-5 bridge-reveal space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed bg-[#090e15] border border-white/12 rounded-3xl p-7 sm:p-8">
+          <div className="bridge-reveal max-w-3xl mx-auto space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed bg-[#090e15] border border-white/12 rounded-3xl p-7 sm:p-9 text-left">
             <p className="text-white font-semibold">
               At Brisk, we believe the starting point is never the destination.
             </p>
