@@ -891,19 +891,9 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   </div>
 
                   <div className="relative z-10 space-y-8">
-                    {isFeatured && (
-                      <div
-                        className={`inline-flex items-center gap-2 rounded-full font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2 ${
-                          item.num === '09'
-                            ? 'bg-[#ccff00] text-[#000000] shadow-[0_0_28px_rgba(204,255,0,0.6)]'
-                            : 'bg-[#ff5500] text-white shadow-[0_0_28px_rgba(255,85,0,0.6)]'
-                        }`}
-                      >
-                        <span>
-                          {item.num === '09'
-                            ? '★ ELITE COACHING ACCESS'
-                            : '★ DIRECT PRO MENTORSHIP'}
-                        </span>
+                    {item.num === '09' && (
+                      <div className="inline-flex items-center gap-2 rounded-full font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2 bg-[#ccff00] text-[#000000] shadow-[0_0_28px_rgba(204,255,0,0.6)]">
+                        <span>★ ELITE COACHING ACCESS</span>
                       </div>
                     )}
                     <div className="max-w-4xl space-y-3">
