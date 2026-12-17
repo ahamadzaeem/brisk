@@ -905,7 +905,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       </h3>
                       <p
                         className={`font-display font-bold uppercase text-lg sm:text-xl leading-snug ${
-                          isDark ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                          useDarkSurface ? 'text-[#ccff00]' : 'text-[#ff5500]'
                         }`}
                       >
                         {item.tagline}
@@ -914,7 +914,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
                     <p
                       className={`text-base sm:text-lg leading-relaxed max-w-4xl ${
-                        isDark ? 'text-slate-300' : 'text-slate-800'
+                        useDarkSurface ? 'text-slate-200' : 'text-slate-800'
                       }`}
                     >
                       {item.desc}
