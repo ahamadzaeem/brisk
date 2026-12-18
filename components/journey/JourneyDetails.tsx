@@ -517,7 +517,7 @@ function SpinningFootballMotionSvg({
         strokeDasharray="16 10"
         className="origin-center animate-[spin_10s_linear_infinite]"
       />
-      {/* Spinning football body */}
+      {/* Modern Aero-Grooved Match Ball Body */}
       <g className="origin-center animate-[spin_7s_linear_infinite]">
         <circle
           cx="60"
@@ -527,20 +527,14 @@ function SpinningFootballMotionSvg({
           stroke={accent}
           strokeWidth="2.4"
         />
-        {/* Central pentagon */}
-        <polygon
-          points="60,43 76,54 70,73 50,73 44,54"
-          fill={accent}
-          fillOpacity="0.24"
-          stroke={accent}
-          strokeWidth="2"
-        />
-        {/* Seam lines to outer panels */}
-        <line x1="60" y1="43" x2="60" y2="26" stroke={accent} strokeWidth="1.8" />
-        <line x1="76" y1="54" x2="92" y2="48" stroke={accent} strokeWidth="1.8" />
-        <line x1="70" y1="73" x2="82" y2="87" stroke={accent} strokeWidth="1.8" />
-        <line x1="50" y1="73" x2="38" y2="87" stroke={accent} strokeWidth="1.8" />
-        <line x1="44" y1="54" x2="28" y2="48" stroke={accent} strokeWidth="1.8" />
+        {/* Offset Concentric Aero-Speed Rings (Modern Match Ball) */}
+        <circle cx="64" cy="56" r="24" stroke={accent} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="24 8" />
+        <circle cx="64" cy="56" r="18" stroke="#ff5500" strokeOpacity="0.65" strokeWidth="1.8" strokeDasharray="18 10" />
+        <circle cx="64" cy="56" r="11" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="2" />
+        {/* Sculpted Aerodynamic Chevron Grooves */}
+        <path d="M 32 46 L 44 52 L 38 64 L 48 72 L 40 84" stroke={accent} strokeOpacity="0.7" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 52 28 L 62 36 L 74 30" stroke={accent} strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 60 92 L 72 82 L 86 84" stroke="#ff5500" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );

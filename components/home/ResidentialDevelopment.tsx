@@ -740,26 +740,54 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 className="s2-scroll-ball w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] text-[#ff5500]/15"
               >
                 <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="2.5" />
+                {/* Modern Aero-Grooved Concentric Speed Rings */}
                 <circle
-                  cx="100"
-                  cy="100"
-                  r="82"
+                  cx="108"
+                  cy="92"
+                  r="66"
                   stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeDasharray="6 6"
+                  strokeWidth="1.6"
+                  strokeDasharray="48 16"
                 />
-                <polygon
-                  points="100,56 142,86 126,136 74,136 58,86"
+                <circle
+                  cx="108"
+                  cy="92"
+                  r="52"
                   stroke="currentColor"
-                  strokeWidth="2.5"
+                  strokeWidth="2.2"
+                  strokeDasharray="36 14"
+                />
+                <circle
+                  cx="108"
+                  cy="92"
+                  r="34"
+                  stroke="currentColor"
+                  strokeWidth="2"
                   fill="currentColor"
                   fillOpacity="0.06"
                 />
-                <line x1="100" y1="56" x2="100" y2="6" stroke="currentColor" strokeWidth="2" />
-                <line x1="142" y1="86" x2="190" y2="70" stroke="currentColor" strokeWidth="2" />
-                <line x1="126" y1="136" x2="156" y2="178" stroke="currentColor" strokeWidth="2" />
-                <line x1="74" y1="136" x2="44" y2="178" stroke="currentColor" strokeWidth="2" />
-                <line x1="58" y1="86" x2="10" y2="70" stroke="currentColor" strokeWidth="2" />
+                {/* Sculpted Aerodynamic Chevron Grooves */}
+                <path
+                  d="M 22 68 L 46 84 L 34 114 L 58 134 L 42 164"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 76 14 L 96 34 L 128 22"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 96 188 L 124 166 L 160 172"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </div>
 
