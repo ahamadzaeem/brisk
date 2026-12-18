@@ -213,15 +213,17 @@ export function StageOneToTwoBridge() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-20 space-y-24 sm:space-y-28">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-20 space-y-20 sm:space-y-24">
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}
         <div className="max-w-6xl mx-auto text-center space-y-8">
           <div className="space-y-5">
-            <p className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] tracking-tight text-[#ff5500]">
-              THE FOUNDATION OF THE JOURNEY
-            </p>
+            <div className="bridge-reveal inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white px-8 sm:px-10 py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+              <span className="text-2xl sm:text-4xl lg:text-[44px] leading-none font-display font-bold uppercase tracking-[0.06em] text-white">
+                THE FOUNDATION OF THE JOURNEY
+              </span>
+            </div>
 
             <h2 className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] tracking-tight text-white">
               <span className="block sm:whitespace-nowrap">POTENTIAL IS ONLY THE BEGINNING.</span>
@@ -251,16 +253,16 @@ export function StageOneToTwoBridge() {
         {/* ================================================================= */}
         <div className="bridge-pitch-arena relative rounded-[32px] bg-gradient-to-b from-[#0b131b]/90 via-[#070b10]/95 to-[#0d1612]/95 border border-white/15 p-6 sm:p-10 lg:p-14 overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
           {/* Top excitement header */}
-          <div className="relative z-20 text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
-            <span className="inline-flex items-center justify-center gap-3 text-3xl sm:text-5xl lg:text-6xl leading-[0.95] font-display font-bold uppercase tracking-tight text-[#ff5500]">
-              <Flame className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" />
+          <div className="relative z-20 text-center max-w-4xl mx-auto space-y-4 mb-8 sm:mb-10">
+            <span className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ff5500] text-white text-xl sm:text-3xl lg:text-4xl leading-none font-display font-bold uppercase tracking-tight px-7 sm:px-9 py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+              <Flame className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
               <span>THIS IS WHERE THE JOURNEY BECOMES MORE EXCITING</span>
             </span>
             <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl leading-[0.95] text-white">
               FROM <span className="text-[#ff5500]">TRAINING THE GAME</span> TO{' '}
               <span className="text-[#ccff00]">LIVING THE GAME.</span>
             </h3>
-            <div className="space-y-2.5 text-base sm:text-lg leading-relaxed">
+            <div className="max-w-4xl mx-auto space-y-2.5 text-base sm:text-lg leading-relaxed">
               <p className="text-white font-semibold">The foundation is now in place.</p>
               <p className="text-slate-200">
                 The next step is to take that development beyond the online environment and into a
@@ -388,39 +390,6 @@ export function StageOneToTwoBridge() {
                   BRISK RESIDENTIAL DEVELOPMENT CENTER
                 </span>
               </h3>
-            </div>
-
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-2 text-left">
-              {[
-                {
-                  num: '01',
-                  text: 'Where development becomes preparation.',
-                  accent: '#ff5500',
-                },
-                {
-                  num: '02',
-                  text: 'Where potential is transformed into performance.',
-                  accent: '#ccff00',
-                },
-                {
-                  num: '03',
-                  text: 'Where every day is designed to bring the player closer to the professional game.',
-                  accent: '#ff5500',
-                },
-              ].map((pillar) => (
-                <div
-                  key={pillar.num}
-                  className="rounded-2xl bg-white/[0.04] border border-white/12 p-6 flex items-start gap-4"
-                >
-                  <ShieldCheck
-                    className="w-6 h-6 flex-shrink-0 mt-0.5"
-                    style={{ color: pillar.accent }}
-                  />
-                  <p className="font-display font-bold uppercase text-lg sm:text-xl text-white leading-snug">
-                    {pillar.text}
-                  </p>
-                </div>
-              ))}
             </div>
 
             <div className="relative z-10 pt-2 flex justify-center">

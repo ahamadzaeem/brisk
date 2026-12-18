@@ -332,17 +332,6 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
               </p>
             </div>
           </div>
-
-          <div className="pt-1 flex justify-center">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-8 py-4 transition-all duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#ff5500] group-hover:bg-white transition-colors" />
-              <span>JOIN THE PRO PATHWAY · APPLY NOW</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
         </div>
 
         {/* Light Animated 5-Phase Pro Career Progression Bar */}
@@ -382,27 +371,6 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         </div>
 
         {afterIntroSlot}
-
-        {/* Sleek Join CTA Banner */}
-        <div className="rounded-[28px] bg-[#121215] border border-[#ccff00]/30 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#ff5500]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
-              <span>READY FOR THE NEXT LEVEL</span>
-            </div>
-            <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-              YOUR PRO FOOTBALL JOURNEY{' '}
-              <span className="text-[#ccff00]">STARTS WITH ONE DECISION.</span>
-            </h3>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2.5 bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm sm:text-base px-8 py-4 rounded-full transition-colors duration-200 flex-shrink-0 shadow-[0_0_24px_rgba(204,255,0,0.28)]"
-          >
-            <span>JOIN BRISK PRO PATHWAY</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
 
         {/* Eligibility Disclaimer */}
         <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-400 border-t border-white/10 pt-5">

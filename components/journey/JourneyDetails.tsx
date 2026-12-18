@@ -803,8 +803,8 @@ export function Stage1FullModel() {
             // COMPLETE STAGE 1 BREAKDOWN
           </p>
           <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
-            THE BRISK ONLINE PLAYER{' '}
-            <span className="text-[#ccff00]">DEVELOPMENT MODEL (12 STEPS)</span>
+            12 STEPS ·{' '}
+            <span className="text-[#ccff00]">BRISK ONLINE PLAYER DEVELOPMENT MODEL</span>
           </h2>
         </div>
 

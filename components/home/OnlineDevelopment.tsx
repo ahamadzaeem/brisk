@@ -437,7 +437,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
                 </span>
               </div>
 
-              <p className="font-display font-bold uppercase leading-[0.93] text-4xl sm:text-5xl lg:text-[64px] text-[#ff5500]">
+              <p className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase leading-none text-xl sm:text-3xl lg:text-[38px] px-7 py-3.5 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
                 BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
               </p>
 
@@ -484,11 +484,6 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
                 , players develop the qualities needed to become more complete, consistent and
                 confident footballers.
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <BriskButton variant="lime" onClick={onOpenEnquiry}>
-                  {STAGE_ONE_CONTENT.cta}
-                </BriskButton>
-              </div>
             </div>
           </div>
 

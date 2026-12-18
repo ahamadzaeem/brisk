@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Users,
+  ShieldCheck,
   Sun,
   Dumbbell,
   Apple,
@@ -681,16 +682,41 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                 academy. They study, train, compete, recover, learn and grow in an environment
                 designed to prepare them for both professional football and life beyond football.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <div className="inline-flex items-center gap-2 border border-[#ff5500] bg-[#ff5500]/10 text-[#ff5500] font-display font-bold uppercase tracking-wider text-xs px-4 py-2 rounded-full">
-                  <Users className="w-4 h-4" />
-                  <span>INVITATION-BASED PROGRAMME</span>
-                </div>
-                <BriskButton variant="lime" onClick={onOpenEnquiry}>
-                  {STAGE_TWO_CONTENT.cta}
-                </BriskButton>
-              </div>
             </div>
+          </div>
+
+          {/* 3 Stage 2 Core Promise Cards (Between Subtext and Campus Image) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            {[
+              {
+                num: '01',
+                text: 'Where development becomes preparation.',
+                accent: '#ff5500',
+              },
+              {
+                num: '02',
+                text: 'Where potential is transformed into performance.',
+                accent: '#ccff00',
+              },
+              {
+                num: '03',
+                text: 'Where every day is designed to bring the player closer to the professional game.',
+                accent: '#ff5500',
+              },
+            ].map((pillar) => (
+              <div
+                key={pillar.num}
+                className="rounded-2xl bg-[#000000] border border-black/15 p-6 flex items-start gap-4 shadow-lg"
+              >
+                <ShieldCheck
+                  className="w-6 h-6 flex-shrink-0 mt-0.5"
+                  style={{ color: pillar.accent }}
+                />
+                <p className="font-display font-bold uppercase text-lg sm:text-xl text-white leading-snug">
+                  {pillar.text}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Full-Width Academy Campus Visual */}
@@ -702,15 +728,6 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
-              <span className="bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider text-[#ccff00]">
-                THE BRISK COMPLETE PLAYER DEVELOPMENT MODEL
-              </span>
-              <span className="bg-[#ff5500] text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-display font-bold uppercase tracking-wider">
-                FOOTBALL + EDUCATION + PERFORMANCE + LIFE
-              </span>
-            </div>
           </div>
 
         </div>
@@ -718,13 +735,10 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
 
         {/* 18-Part Residential Curriculum Grid */}
         <div className="space-y-8 pt-2">
-          <div className="max-w-6xl mx-auto text-center space-y-4">
-            <span className="inline-block bg-[#000000] text-[#ccff00] font-display font-bold uppercase tracking-widest text-base sm:text-xl px-5 py-2 rounded-lg">
-              THE COMPLETE 18-PART RESIDENTIAL CURRICULUM
-            </span>
-            <h3 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-[#000000] sm:whitespace-nowrap">
-              EVERY PILLAR OF{' '}
-              <span className="text-[#ff5500]">STAGE 2 LIFE &amp; TRAINING.</span>
+          <div className="max-w-6xl mx-auto text-center space-y-2">
+            <h3 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-[#000000]">
+              <span className="block">EVERY PILLAR OF STAGE 2</span>
+              <span className="block text-[#ff5500] mt-1">LIFE &amp; TRAINING.</span>
             </h3>
           </div>
 
