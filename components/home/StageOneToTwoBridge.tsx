@@ -10,30 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 function DetailedFootballSvg({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="80" r="74" stroke="currentColor" strokeWidth="3.5" />
-      <circle cx="80" cy="80" r="66" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="6 6" />
-      {/* Center pentagon */}
-      <polygon
-        points="80,42 114,66 101,106 59,106 46,66"
-        fill="currentColor"
-        fillOpacity="0.22"
-        stroke="currentColor"
-        strokeWidth="3"
+    <div
+      className={`relative rounded-full overflow-hidden border border-white/20 ${className ?? ''}`}
+      aria-hidden="true"
+    >
+      <Image
+        src="/images/brisk-modern-ball.jpg"
+        alt=""
+        fill
+        sizes="640px"
+        className="object-cover scale-[1.12]"
       />
-      {/* Seam spokes */}
-      <line x1="80" y1="42" x2="80" y2="8" stroke="currentColor" strokeWidth="2.6" />
-      <line x1="114" y1="66" x2="148" y2="54" stroke="currentColor" strokeWidth="2.6" />
-      <line x1="101" y1="106" x2="126" y2="138" stroke="currentColor" strokeWidth="2.6" />
-      <line x1="59" y1="106" x2="34" y2="138" stroke="currentColor" strokeWidth="2.6" />
-      <line x1="46" y1="66" x2="12" y2="54" stroke="currentColor" strokeWidth="2.6" />
-      {/* Outer partial hex seams */}
-      <path d="M 56 14 L 80 18 L 104 14" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M 140 34 L 144 56 L 152 76" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M 140 124 L 122 135 L 104 149" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M 56 149 L 38 135 L 20 124" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M 8 76 L 16 56 L 20 34" stroke="currentColor" strokeWidth="2.2" />
-    </svg>
+    </div>
   );
 }
 

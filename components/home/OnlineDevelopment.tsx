@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -189,21 +190,18 @@ const TWELVE_STEPS: ModelStep[] = [
 
 function FootballBackdropSvg({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
-      <circle cx="60" cy="60" r="54" stroke="currentColor" strokeWidth="2.5" />
-      <polygon
-        points="60,32 84,49 75,78 45,78 36,49"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        fill="currentColor"
-        fillOpacity="0.14"
+    <div
+      className={`rounded-full overflow-hidden border border-white/15 opacity-25 ${className ?? ''}`}
+      aria-hidden="true"
+    >
+      <Image
+        src="/images/brisk-modern-ball.jpg"
+        alt=""
+        fill
+        sizes="192px"
+        className="object-cover scale-[1.12]"
       />
-      <line x1="60" y1="32" x2="60" y2="6" stroke="currentColor" strokeWidth="2" />
-      <line x1="84" y1="49" x2="111" y2="40" stroke="currentColor" strokeWidth="2" />
-      <line x1="75" y1="78" x2="94" y2="103" stroke="currentColor" strokeWidth="2" />
-      <line x1="45" y1="78" x2="26" y2="103" stroke="currentColor" strokeWidth="2" />
-      <line x1="36" y1="49" x2="9" y2="40" stroke="currentColor" strokeWidth="2" />
-    </svg>
+    </div>
   );
 }
 

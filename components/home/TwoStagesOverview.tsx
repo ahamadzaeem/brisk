@@ -254,34 +254,16 @@ export function TwoStagesOverview() {
           </div>
         </div>
 
-        {/* Floating & Rotating Footballs */}
-        <svg viewBox="0 0 100 100" fill="none" className="absolute bottom-12 left-[6%] w-32 h-32 text-[#ccff00]/[0.11] animate-football-drift">
-          <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
-          <polygon points="50,28 69,42 62,64 38,64 31,42" stroke="currentColor" strokeWidth="2.2" fill="currentColor" fillOpacity="0.18" />
-          <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
-          <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
-          <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
-        </svg>
-        <svg viewBox="0 0 100 100" fill="none" className="hidden md:block absolute top-1/2 right-[4%] w-40 h-40 text-[#ff5500]/[0.11] animate-football-drift-reverse">
-          <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
-          <polygon points="50,28 69,42 62,64 38,64 31,42" stroke="currentColor" strokeWidth="2.2" fill="currentColor" fillOpacity="0.18" />
-          <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
-          <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
-          <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
-        </svg>
-        <svg viewBox="0 0 100 100" fill="none" className="hidden lg:block absolute top-28 right-[26%] w-24 h-24 text-white/[0.08] animate-football-drift">
-          <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
-          <polygon points="50,28 69,42 62,64 38,64 31,42" stroke="currentColor" strokeWidth="2.2" fill="currentColor" fillOpacity="0.18" />
-          <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
-          <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
-          <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
-          <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
-        </svg>
+        {/* Floating & Rotating Modern Match Balls */}
+        <div className="absolute bottom-12 left-[6%] w-32 h-32 rounded-full overflow-hidden opacity-20 border border-[#ccff00]/30 animate-football-drift">
+          <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="128px" className="object-cover scale-[1.12]" />
+        </div>
+        <div className="hidden md:block absolute top-1/2 right-[4%] w-40 h-40 rounded-full overflow-hidden opacity-20 border border-[#ff5500]/30 animate-football-drift-reverse">
+          <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="160px" className="object-cover scale-[1.12]" />
+        </div>
+        <div className="hidden lg:block absolute top-28 right-[26%] w-24 h-24 rounded-full overflow-hidden opacity-20 border border-white/20 animate-football-drift">
+          <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="96px" className="object-cover scale-[1.12]" />
+        </div>
       </div>
       <div className="absolute top-0 left-0 right-0 h-[320px] sm:h-[360px] z-0 pointer-events-none select-none overflow-hidden">
         <svg

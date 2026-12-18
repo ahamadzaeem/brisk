@@ -38,21 +38,18 @@ const PRO_CHAIN = [
 
 function FootballSvg({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
-      <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2.5" />
-      <polygon
-        points="50,28 69,42 62,64 38,64 31,42"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        fill="currentColor"
-        fillOpacity="0.16"
+    <div
+      className={`rounded-full overflow-hidden border border-white/15 opacity-25 ${className ?? ''}`}
+      aria-hidden="true"
+    >
+      <Image
+        src="/images/brisk-modern-ball.jpg"
+        alt=""
+        fill
+        sizes="160px"
+        className="object-cover scale-[1.12]"
       />
-      <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" strokeWidth="2" />
-      <line x1="69" y1="42" x2="93" y2="34" stroke="currentColor" strokeWidth="2" />
-      <line x1="62" y1="64" x2="78" y2="86" stroke="currentColor" strokeWidth="2" />
-      <line x1="38" y1="64" x2="22" y2="86" stroke="currentColor" strokeWidth="2" />
-      <line x1="31" y1="42" x2="7" y2="34" stroke="currentColor" strokeWidth="2" />
-    </svg>
+    </div>
   );
 }
 
