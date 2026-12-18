@@ -170,8 +170,8 @@ export function StageOneToTwoBridge() {
       {/* HEAVY KINETIC FOOTBALL DESIGN BACKDROP                              */}
       {/* =================================================================== */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Giant Rotating Tactical Rings & Geometric Footballs */}
-        <div className="bridge-ring-cw absolute -top-36 -left-36 w-[560px] h-[560px] text-[#ccff00]/[0.07]">
+        {/* Giant Rotating Tactical Rings & Modern Match Balls */}
+        <div className="bridge-ring-cw absolute top-6 left-4 sm:left-10 w-[200px] h-[200px] sm:w-[270px] sm:h-[270px] opacity-25">
           <DetailedFootballSvg className="w-full h-full" />
         </div>
         <div className="bridge-ring-ccw absolute top-1/3 -right-44 w-[640px] h-[640px] text-[#ff5500]/[0.08]">

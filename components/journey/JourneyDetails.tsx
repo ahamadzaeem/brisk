@@ -779,7 +779,7 @@ export function Stage1FullModel() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#000000] text-white py-16 sm:py-24 border-t border-white/10 overflow-x-clip"
+      className="relative bg-[#000000] text-white pt-14 sm:pt-20 pb-4 border-t border-white/10 overflow-x-clip"
     >
       <FootballTacticalCanvasBg />
 
@@ -822,7 +822,7 @@ export function Stage1FullModel() {
         </div>
 
         {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
-        <div className="s1-cards-area space-y-12 sm:space-y-16 pb-16">
+        <div className="s1-cards-area space-y-12 sm:space-y-16 pb-0">
           {TWELVE_STEPS.map((st, idx) => {
             const cardImg = stepImages[idx % stepImages.length];
             const imgLeft = idx % 2 === 1;
