@@ -495,48 +495,21 @@ function SpinningFootballMotionSvg({
   accent?: string;
 }) {
   return (
-    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
-      {/* Outer counter-rotating orbital ring */}
-      <circle
-        cx="60"
-        cy="60"
-        r="54"
-        stroke={accent}
-        strokeOpacity="0.35"
-        strokeWidth="1.5"
-        strokeDasharray="8 8"
-        className="origin-center animate-[spin_14s_linear_infinite_reverse]"
+    <div className={`relative flex items-center justify-center ${className}`} aria-hidden="true">
+      <div
+        className="absolute inset-0 rounded-full border border-dashed animate-[spin_14s_linear_infinite_reverse]"
+        style={{ borderColor: accent, opacity: 0.45 }}
       />
-      <circle
-        cx="60"
-        cy="60"
-        r="46"
-        stroke="#ff5500"
-        strokeOpacity="0.4"
-        strokeWidth="1.2"
-        strokeDasharray="16 10"
-        className="origin-center animate-[spin_10s_linear_infinite]"
-      />
-      {/* Modern Aero-Grooved Match Ball Body */}
-      <g className="origin-center animate-[spin_7s_linear_infinite]">
-        <circle
-          cx="60"
-          cy="60"
-          r="34"
-          fill="#070b10"
-          stroke={accent}
-          strokeWidth="2.4"
+      <div className="relative w-[74%] h-[74%] rounded-full overflow-hidden border border-white/20 animate-[spin_7s_linear_infinite] shadow-[0_0_20px_rgba(204,255,0,0.22)]">
+        <Image
+          src="/images/brisk-modern-ball.jpg"
+          alt=""
+          fill
+          sizes="160px"
+          className="object-cover scale-[1.12]"
         />
-        {/* Offset Concentric Aero-Speed Rings (Modern Match Ball) */}
-        <circle cx="64" cy="56" r="24" stroke={accent} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="24 8" />
-        <circle cx="64" cy="56" r="18" stroke="#ff5500" strokeOpacity="0.65" strokeWidth="1.8" strokeDasharray="18 10" />
-        <circle cx="64" cy="56" r="11" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="2" />
-        {/* Sculpted Aerodynamic Chevron Grooves */}
-        <path d="M 32 46 L 44 52 L 38 64 L 48 72 L 40 84" stroke={accent} strokeOpacity="0.7" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 52 28 L 62 36 L 74 30" stroke={accent} strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 60 92 L 72 82 L 86 84" stroke="#ff5500" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    </svg>
+      </div>
+    </div>
   );
 }
 

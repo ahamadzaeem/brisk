@@ -729,66 +729,20 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           </div>
 
           <div className="s2-pillars-wrap relative py-8">
-            {/* Fixed Screen-Centered Scroll-Spinning Wireframe Football */}
+            {/* Fixed Screen-Centered Scroll-Spinning Modern Match Ball Cutout */}
             <div
               className="s2-scroll-ball-wrap pointer-events-none fixed inset-0 flex justify-center items-center z-0 opacity-0"
               aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 200 200"
-                fill="none"
-                className="s2-scroll-ball w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] text-[#ff5500]/15"
-              >
-                <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="2.5" />
-                {/* Modern Aero-Grooved Concentric Speed Rings */}
-                <circle
-                  cx="108"
-                  cy="92"
-                  r="66"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeDasharray="48 16"
+              <div className="s2-scroll-ball relative w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full overflow-hidden opacity-20 ring-2 ring-[#ff5500]/30 shadow-[0_0_50px_rgba(255,85,0,0.18)]">
+                <Image
+                  src="/images/brisk-modern-ball.jpg"
+                  alt=""
+                  fill
+                  sizes="440px"
+                  className="object-cover scale-[1.12]"
                 />
-                <circle
-                  cx="108"
-                  cy="92"
-                  r="52"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeDasharray="36 14"
-                />
-                <circle
-                  cx="108"
-                  cy="92"
-                  r="34"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  fill="currentColor"
-                  fillOpacity="0.06"
-                />
-                {/* Sculpted Aerodynamic Chevron Grooves */}
-                <path
-                  d="M 22 68 L 46 84 L 34 114 L 58 134 L 42 164"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M 76 14 L 96 34 L 128 22"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M 96 188 L 124 166 L 160 172"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              </div>
             </div>
 
             {/* Scroll-Drawn Winding S-Curve SVG Path (Desktop) */}
