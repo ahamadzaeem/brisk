@@ -282,8 +282,8 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         <div className="space-y-8">
           <div className="max-w-5xl mx-auto text-center space-y-6">
             <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
-              FROM DEVELOPMENT TO{' '}
-              <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
+              <span className="block">FROM DEVELOPMENT TO</span>
+              <span className="block text-[#ccff00] mt-1">THE PROFESSIONAL GAME.</span>
             </h2>
 
             <div className="max-w-3xl mx-auto space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
@@ -331,42 +331,6 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
                 </span>
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Light Animated 5-Phase Pro Career Progression Bar */}
-        <div className="s3-chain-box relative rounded-[24px] bg-[#121215] text-white p-3 sm:p-4 border border-white/12 shadow-[0_16px_45px_rgba(0,0,0,0.35)] overflow-hidden">
-          <div
-            className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left"
-            style={{
-              background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
-            }}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
-            {PRO_CHAIN.map((stage, idx) => (
-              <div
-                key={stage}
-                className="group rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-white/10 transition-all duration-200 hover:-translate-y-0.5"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span
-                    className={`font-display font-bold text-xs tabular-nums px-2 py-0.5 rounded ${
-                      idx % 2 === 0
-                        ? 'bg-[#ff5500]/20 text-[#ff5500]'
-                        : 'bg-[#ccff00]/20 text-[#ccff00]'
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                  <span className="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white truncate">
-                    {stage}
-                  </span>
-                </div>
-                {idx < PRO_CHAIN.length - 1 && (
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#ccff00] group-hover:translate-x-0.5 transition-all shrink-0 hidden lg:block" />
-                )}
-              </div>
-            ))}
           </div>
         </div>
 

@@ -803,7 +803,7 @@ export function Stage1FullModel() {
             // COMPLETE STAGE 1 BREAKDOWN
           </p>
           <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
-            12 STEPS ·{' '}
+            <span className="text-[#ff5500]">12 STEPS</span>{' '}
             <span className="text-[#ccff00]">BRISK ONLINE PLAYER DEVELOPMENT MODEL</span>
           </h2>
         </div>
@@ -1870,96 +1870,20 @@ export function Stage3FullPathway() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
-        {/* Clean Editorial Header + Minimal Segmented Phase Switcher */}
-        <div className="space-y-8 border-b border-white/10 pb-10">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em] shadow-[0_0_20px_rgba(255,85,0,0.35)]">
-                <span className="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse" />
-                <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
-              </div>
+        {/* Clean Editorial Header */}
+        <div className="border-b border-white/10 pb-10">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
+              THE BRISK{' '}
+              <span className="text-[#ccff00]">PROFESSIONAL PATHWAY.</span>
+            </h2>
 
-              <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
-                THE BRISK{' '}
-                <span className="text-[#ccff00]">PROFESSIONAL PATHWAY.</span>
-              </h2>
-
-              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-                Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
-                beginning of the next chapter. And Brisk’s relationship with the player doesn’t
-                have to end when the player signs — we aim to continue supporting our athletes as
-                they progress through professional football.
-              </p>
-            </div>
-
-            {/* Minimal Monochrome Counter Pod with Live Animated Progress Bar */}
-            <div className="self-start lg:self-end rounded-2xl bg-[#141418] border border-white/12 px-5 py-4 space-y-3 shadow-[0_8px_24px_rgba(0,0,0,0.3)] min-w-[260px]">
-              <div className="flex items-center justify-between gap-5">
-                <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                    ACTIVE FOCUS
-                  </span>
-                  <span className="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums">
-                    {activePillar} <span className="text-zinc-600">/</span>{' '}
-                    <span className="text-zinc-400">18</span>
-                  </span>
-                </div>
-                <div className="h-9 w-px bg-white/10" />
-                <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                    ARCHITECTURE
-                  </span>
-                  <span className="font-display font-bold uppercase text-base sm:text-lg text-white">
-                    4 CAREER PHASES
-                  </span>
-                </div>
-              </div>
-              <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-[width] duration-300 ease-out"
-                  style={{
-                    width: `${progressPct}%`,
-                    background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Modern Segmented Pill Filter */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#141418] p-1.5 border border-white/12">
-            <button
-              type="button"
-              onClick={() => setActivePhase('all')}
-              className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
-                activePhase === 'all'
-                  ? 'bg-[#ccff00] text-[#09090b]'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
-              }`}
-            >
-              {activePhase === 'all' && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
-              <span>All 18 Pillars</span>
-            </button>
-            {STAGE_3_CHAPTERS.map((ch) => {
-              const isSelected = activePhase === ch.key;
-              return (
-                <button
-                  key={ch.key}
-                  type="button"
-                  onClick={() => setActivePhase(ch.key)}
-                  className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
-                    isSelected
-                      ? 'bg-[#ccff00] text-[#09090b]'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
-                  }`}
-                >
-                  {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />}
-                  <span>
-                    {ch.range} · {ch.chapterLabel}
-                  </span>
-                </button>
-              );
-            })}
+            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+              Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
+              beginning of the next chapter. And Brisk’s relationship with the player doesn’t
+              have to end when the player signs — we aim to continue supporting our athletes as
+              they progress through professional football.
+            </p>
           </div>
         </div>
 

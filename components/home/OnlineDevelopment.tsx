@@ -437,7 +437,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
                 </span>
               </div>
 
-              <p className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase leading-none text-xl sm:text-3xl lg:text-[38px] px-7 py-3.5 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
+              <p className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase leading-none text-lg sm:text-2xl lg:text-[28px] xl:text-[32px] lg:whitespace-nowrap px-6 py-3 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
                 BRISK ONLINE PLAYER DEVELOPMENT PROGRAMME
               </p>
 

@@ -254,8 +254,8 @@ export function StageOneToTwoBridge() {
         <div className="bridge-pitch-arena relative rounded-[32px] bg-gradient-to-b from-[#0b131b]/90 via-[#070b10]/95 to-[#0d1612]/95 border border-white/15 p-6 sm:p-10 lg:p-14 overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
           {/* Top excitement header */}
           <div className="relative z-20 text-center max-w-4xl mx-auto space-y-4 mb-8 sm:mb-10">
-            <span className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ff5500] text-white text-xl sm:text-3xl lg:text-4xl leading-none font-display font-bold uppercase tracking-tight px-7 sm:px-9 py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
-              <Flame className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
+            <span className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#ff5500] text-white text-base sm:text-xl lg:text-2xl lg:whitespace-nowrap leading-none font-display font-bold uppercase tracking-tight px-6 sm:px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+              <Flame className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
               <span>THIS IS WHERE THE JOURNEY BECOMES MORE EXCITING</span>
             </span>
             <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl leading-[0.95] text-white">
