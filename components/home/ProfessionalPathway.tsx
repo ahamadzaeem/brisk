@@ -281,61 +281,37 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-20">
-        {/* Top Editorial Split Header + Clean Architectural Stadium Visual */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm px-4 py-1.5 rounded-full tracking-[0.18em] shadow-[0_0_20px_rgba(255,85,0,0.4)]">
-                <span className="w-2 h-2 rounded-full bg-[#ccff00]" />
-                <span>STAGE 03</span>
-              </span>
-              <span className="font-display font-bold tracking-[0.2em] text-xs sm:text-sm uppercase text-[#ccff00]">
-                BRISK PROFESSIONAL PATHWAY
-              </span>
-            </div>
+        {/* Centered Editorial Header + Stadium Visual + Join CTA */}
+        <div className="max-w-5xl mx-auto text-center space-y-8">
+          <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
+            FROM DEVELOPMENT TO{' '}
+            <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
+          </h2>
 
-            <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
-              FROM DEVELOPMENT TO{' '}
-              <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
-            </h2>
-
-            <div className="space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
-              <p className="text-white font-semibold">
-                Completing Stage 1 and Stage 2 is not the end of the Brisk journey — it is the
-                beginning of the next chapter.
-              </p>
-              <p>
-                Players who demonstrate the required technical ability, tactical understanding,
-                physical readiness, mentality and professional discipline become eligible to enter
-                the Brisk Professional Pathway.
-              </p>
-              <p className="border-l-2 border-[#ff5500] pl-4 text-white font-medium">
-                And Brisk’s relationship doesn’t end when a player signs — we continue supporting
-                our athletes as they progress through professional football.
-              </p>
-            </div>
-
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
-                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 transition-all duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#ff5500] group-hover:bg-white transition-colors" />
-                <span>{STAGE_THREE_CONTENT.cta}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
-            </div>
+          <div className="max-w-3xl mx-auto space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
+            <p className="text-white font-semibold">
+              Completing Stage 1 and Stage 2 is not the end of the Brisk journey — it is the
+              beginning of the next chapter.
+            </p>
+            <p>
+              Players who demonstrate the required technical ability, tactical understanding,
+              physical readiness, mentality and professional discipline become eligible to enter
+              the Brisk Professional Pathway.
+            </p>
+            <p className="text-[#ccff00] font-medium">
+              And Brisk’s relationship doesn’t end when a player signs — we continue supporting
+              our athletes as they progress through professional football.
+            </p>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="max-w-4xl mx-auto">
             <div className="relative rounded-[28px] overflow-hidden border border-white/12 bg-[#121215] shadow-[0_24px_60px_rgba(0,0,0,0.45)] group">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
                   src={STAGE_THREE_CONTENT.image}
                   alt={STAGE_THREE_CONTENT.imageAlt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 896px"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div
@@ -349,7 +325,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
                   <span>LAUNCH &amp; ADVANCE</span>
                 </div>
-                <div className="absolute bottom-6 inset-x-6">
+                <div className="absolute bottom-6 inset-x-6 text-left">
                   <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
                     YOUR DEVELOPMENT MAY BEGIN IN INDIA.{' '}
                     <span className="text-zinc-300">
@@ -361,9 +337,20 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
               </div>
             </div>
           </div>
+
+          <div className="pt-1 flex justify-center">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-8 py-4 transition-all duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#ff5500] group-hover:bg-white transition-colors" />
+              <span>JOIN THE PRO PATHWAY · APPLY NOW</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
 
-        {/* Minimal Monochrome 5-Phase Pro Career Progression Bar */}
+        {/* Light Animated 5-Phase Pro Career Progression Bar */}
         <div className="s3-chain-box relative rounded-[24px] bg-[#121215] text-white p-3 sm:p-4 border border-white/12 shadow-[0_16px_45px_rgba(0,0,0,0.35)] overflow-hidden">
           <div
             className="s3-chain-beam pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left"
@@ -371,14 +358,20 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
               background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 100%)',
             }}
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
             {PRO_CHAIN.map((stage, idx) => (
               <div
                 key={stage}
-                className="px-4 py-3.5 flex items-center justify-between gap-3"
+                className="group rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-white/10 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="font-display font-bold text-xs tabular-nums text-[#ff5500]">
+                  <span
+                    className={`font-display font-bold text-xs tabular-nums px-2 py-0.5 rounded ${
+                      idx % 2 === 0
+                        ? 'bg-[#ff5500]/20 text-[#ff5500]'
+                        : 'bg-[#ccff00]/20 text-[#ccff00]'
+                    }`}
+                  >
                     0{idx + 1}
                   </span>
                   <span className="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white truncate">
@@ -386,7 +379,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
                   </span>
                 </div>
                 {idx < PRO_CHAIN.length - 1 && (
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-500 shrink-0 hidden lg:block" />
+                  <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#ccff00] group-hover:translate-x-0.5 transition-all shrink-0 hidden lg:block" />
                 )}
               </div>
             ))}
@@ -395,80 +388,23 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
 
         {afterIntroSlot}
 
-        {/* MODERN MONOCHROME BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
-        <div className="rounded-[32px] bg-[#121215] border border-[#ccff00]/30 p-7 sm:p-11 space-y-8">
-          <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
-              <span>BRISK EXCLUSIVE TRIAL PATHWAY</span>
-            </div>
-            <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-white leading-tight pt-1">
-              YOUR NEXT OPPORTUNITY COULD BE{' '}
-              <span className="text-[#ccff00]">CLOSER THAN YOU THINK.</span>
-            </h3>
-            <p className="text-base text-zinc-300 leading-relaxed">
-              At the appropriate stage of development, Brisk works to provide eligible students
-              with exclusive trial opportunities created specifically through Brisk’s football
-              network and partnerships.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-[24px] bg-white border border-black/[0.08] p-7 sm:p-8 space-y-3 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
-              <div className="flex items-center gap-2.5 text-[#09090b] font-display font-bold uppercase text-xl">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-100 text-[#ff5500]">
-                  <Flag className="w-4 h-4" />
-                </span>
-                <span>INDIA</span>
-              </div>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                Trials and assessment opportunities with selected professional and high-level
-                football clubs and development environments across India.
-              </p>
-            </div>
-
-            <div className="rounded-[24px] bg-[#1a1a1f] border border-white/15 p-7 sm:p-8 space-y-3 text-white shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
-              <div className="flex items-center gap-2.5 text-white font-display font-bold uppercase text-xl">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-[#ccff00]">
-                  <Globe className="w-4 h-4" />
-                </span>
-                <span>BEYOND INDIA</span>
-              </div>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                Where suitable opportunities and partnerships exist, eligible Brisk players may
-                also be considered for club environments outside India.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-400 pt-4 border-t border-white/10">
-            <Info className="w-4 h-4 text-[#ff5500] flex-shrink-0 mt-0.5" />
-            <p>
-              Trial opportunities are subject to player performance, age eligibility, club
-              requirements, availability and selection. Brisk does not guarantee professional
-              contracts or selection.
-            </p>
-          </div>
-        </div>
-
-        {/* Sleek Dark Charcoal + White Accent CTA Banner */}
-        <div className="rounded-[28px] bg-[#121215] border border-white/12 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        {/* Sleek Join CTA Banner */}
+        <div className="rounded-[28px] bg-[#121215] border border-[#ccff00]/30 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
-              <span>COMPLETE PRO SYSTEM</span>
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#ff5500]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
+              <span>READY FOR THE NEXT LEVEL</span>
             </div>
             <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-              EXPLORE ALL PILLARS OF{' '}
-              <span className="text-zinc-400">THE BRISK PROFESSIONAL PATHWAY</span>
-              <span className="text-[#ff5500]">.</span>
+              YOUR PRO FOOTBALL JOURNEY{' '}
+              <span className="text-[#ccff00]">STARTS WITH ONE DECISION.</span>
             </h3>
           </div>
           <Link
-            href="/stages#stage-3"
-            className="inline-flex items-center gap-2.5 bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-colors duration-200 flex-shrink-0 shadow-[0_0_24px_rgba(204,255,0,0.28)]"
+            href="/contact"
+            className="inline-flex items-center gap-2.5 bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm sm:text-base px-8 py-4 rounded-full transition-colors duration-200 flex-shrink-0 shadow-[0_0_24px_rgba(204,255,0,0.28)]"
           >
-            <span>Explore Full Stage 3</span>
+            <span>JOIN BRISK PRO PATHWAY</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

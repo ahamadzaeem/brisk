@@ -1175,8 +1175,7 @@ const STAGE_3_FULL_PILLARS = [
       'No outside athletes participate in Brisk-exclusive trials',
       'Participating clubs & scouts evaluate a concentrated group of Brisk-developed players',
     ],
-    closing:
-      'This allows participating clubs and scouts to evaluate a concentrated group of players who have already undergone Brisk’s structured development process.',
+    closing: '',
   },
   {
     num: '03',
@@ -1373,7 +1372,7 @@ const STAGE_3_FULL_PILLARS = [
       'Foreign football academies',
       'Cross-border development opportunities',
     ],
-    closing: 'FROM INDIA TO THE WORLD.',
+    closing: '',
   },
   {
     num: '13',
@@ -1389,7 +1388,7 @@ const STAGE_3_FULL_PILLARS = [
       'Return-to-play support',
       'Recovery programmes',
     ],
-    closing: 'Support the player through the setback. Prepare them for the comeback.',
+    closing: '',
   },
   {
     num: '14',
@@ -1422,7 +1421,7 @@ const STAGE_3_FULL_PILLARS = [
       'Public image',
       'Professional communication',
     ],
-    closing: 'Build your reputation as carefully as you build your football career.',
+    closing: '',
   },
   {
     num: '16',
@@ -1442,7 +1441,7 @@ const STAGE_3_FULL_PILLARS = [
       'Discipline',
       'Personal responsibility',
     ],
-    closing: 'Become someone who can handle success—not just achieve it.',
+    closing: '',
   },
   {
     num: '17',
@@ -1459,7 +1458,7 @@ const STAGE_3_FULL_PILLARS = [
       'Communication assistance',
       'Guidance during major career decisions',
     ],
-    closing: 'The athlete may be on the pitch. The journey belongs to the whole family.',
+    closing: '',
   },
   {
     num: '18',
@@ -2540,8 +2539,41 @@ export function Stage3FullPathway() {
                               </div>
                             )}
 
-                            {/* Clean Editorial Closing Statement */}
-                            {pillar.closing && (
+                            {/* Merged Exclusive Trial Pathway (India & Beyond India) inside Pillar 02 */}
+                            {pillar.num === '02' && (
+                              <div className="space-y-4 pt-3 border-t border-white/10">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                  <div className="rounded-xl bg-white/[0.04] border border-white/12 p-4 space-y-1.5">
+                                    <p className="font-display font-bold uppercase text-base text-[#ff5500]">
+                                      INDIA
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                      Trials and assessment opportunities with selected professional
+                                      and high-level football clubs and development environments
+                                      across India.
+                                    </p>
+                                  </div>
+                                  <div className="rounded-xl bg-white/[0.04] border border-white/12 p-4 space-y-1.5">
+                                    <p className="font-display font-bold uppercase text-base text-[#ccff00]">
+                                      BEYOND INDIA
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                      Where suitable opportunities and partnerships exist, eligible
+                                      Brisk players may also be considered for club environments
+                                      outside India.
+                                    </p>
+                                  </div>
+                                </div>
+                                <p className="text-xs text-zinc-400">
+                                  Trial opportunities are subject to player performance, age
+                                  eligibility, club requirements, availability and selection. Brisk
+                                  does not guarantee professional contracts or selection.
+                                </p>
+                              </div>
+                            )}
+
+                            {/* Clean Editorial Closing Statement (Skipped on Flagship 18 to avoid repeating the 9 ecosystem pills) */}
+                            {pillar.closing && !isFlagship18 && (
                               <div className="space-y-4">
                                 <div
                                   className={`s3-rule-line h-px w-full ${

@@ -92,8 +92,8 @@ export function StageTwoToThreeBridge() {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="rounded-[32px] bg-[#121215] border border-[#ff5500]/40 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2.5 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
-            <Trophy className="w-4 h-4 text-[#ccff00]" />
+          <div className="inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl tracking-[0.18em] px-7 py-3 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
+            <Trophy className="w-5 h-5 text-[#ccff00]" />
             <span>STAGE 02 → STAGE 03 · THE FINAL STEP</span>
           </div>
 
