@@ -281,60 +281,58 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-20">
-        {/* Centered Editorial Header + Stadium Visual + Join CTA */}
-        <div className="max-w-5xl mx-auto text-center space-y-8">
-          <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
-            FROM DEVELOPMENT TO{' '}
-            <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
-          </h2>
+        {/* Centered Editorial Header + Full-Width Stadium Visual + Join CTA */}
+        <div className="space-y-8">
+          <div className="max-w-5xl mx-auto text-center space-y-6">
+            <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
+              FROM DEVELOPMENT TO{' '}
+              <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
+            </h2>
 
-          <div className="max-w-3xl mx-auto space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
-            <p className="text-white font-semibold">
-              Completing Stage 1 and Stage 2 is not the end of the Brisk journey — it is the
-              beginning of the next chapter.
-            </p>
-            <p>
-              Players who demonstrate the required technical ability, tactical understanding,
-              physical readiness, mentality and professional discipline become eligible to enter
-              the Brisk Professional Pathway.
-            </p>
-            <p className="text-[#ccff00] font-medium">
-              And Brisk’s relationship doesn’t end when a player signs — we continue supporting
-              our athletes as they progress through professional football.
-            </p>
+            <div className="max-w-3xl mx-auto space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
+              <p className="text-white font-semibold">
+                Completing Stage 1 and Stage 2 is not the end of the Brisk journey — it is the
+                beginning of the next chapter.
+              </p>
+              <p>
+                Players who demonstrate the required technical ability, tactical understanding,
+                physical readiness, mentality and professional discipline become eligible to enter
+                the Brisk Professional Pathway.
+              </p>
+              <p className="text-[#ccff00] font-medium">
+                And Brisk’s relationship doesn’t end when a player signs — we continue supporting
+                our athletes as they progress through professional football.
+              </p>
+            </div>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="relative rounded-[28px] overflow-hidden border border-white/12 bg-[#121215] shadow-[0_24px_60px_rgba(0,0,0,0.45)] group">
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={STAGE_THREE_CONTENT.image}
-                  alt={STAGE_THREE_CONTENT.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.88) 100%)',
-                  }}
-                />
-                <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-[#09090b]/90 border border-white/15 px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em] text-white">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
-                  <span>LAUNCH &amp; ADVANCE</span>
-                </div>
-                <div className="absolute bottom-6 inset-x-6 text-left">
-                  <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
-                    YOUR DEVELOPMENT MAY BEGIN IN INDIA.{' '}
-                    <span className="text-zinc-300">
-                      YOUR OPPORTUNITIES DON’T HAVE TO END THERE
-                      <span className="text-[#ff5500]">.</span>
-                    </span>
-                  </p>
-                </div>
-              </div>
+          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[280px] sm:min-h-[380px] rounded-3xl overflow-hidden border border-white/12 bg-[#121215] shadow-[0_24px_60px_rgba(0,0,0,0.45)] group">
+            <Image
+              src={STAGE_THREE_CONTENT.image}
+              alt={STAGE_THREE_CONTENT.imageAlt}
+              fill
+              sizes="100vw"
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.88) 100%)',
+              }}
+            />
+            <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-[#09090b]/90 border border-white/15 px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em] text-white">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+              <span>LAUNCH &amp; ADVANCE</span>
+            </div>
+            <div className="absolute bottom-6 inset-x-6 text-left">
+              <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
+                YOUR DEVELOPMENT MAY BEGIN IN INDIA.{' '}
+                <span className="text-zinc-300">
+                  YOUR OPPORTUNITIES DON’T HAVE TO END THERE
+                  <span className="text-[#ff5500]">.</span>
+                </span>
+              </p>
             </div>
           </div>
 
