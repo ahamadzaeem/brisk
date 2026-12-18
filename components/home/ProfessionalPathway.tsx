@@ -285,21 +285,18 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 bg-white text-[#09090b] font-display font-bold uppercase text-xs sm:text-sm px-4 py-1.5 rounded-full tracking-[0.18em]">
-                <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+              <span className="inline-flex items-center gap-2 bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm px-4 py-1.5 rounded-full tracking-[0.18em] shadow-[0_0_20px_rgba(255,85,0,0.4)]">
+                <span className="w-2 h-2 rounded-full bg-[#ccff00]" />
                 <span>STAGE 03</span>
               </span>
-              <span className="font-display font-bold tracking-[0.2em] text-xs sm:text-sm uppercase text-zinc-400">
+              <span className="font-display font-bold tracking-[0.2em] text-xs sm:text-sm uppercase text-[#ccff00]">
                 BRISK PROFESSIONAL PATHWAY
               </span>
             </div>
 
             <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
               FROM DEVELOPMENT TO{' '}
-              <span className="text-zinc-400">THE PROFESSIONAL</span>{' '}
-              <span className="text-white">
-                GAME<span className="text-[#ff5500]">.</span>
-              </span>
+              <span className="text-[#ccff00]">THE PROFESSIONAL GAME.</span>
             </h2>
 
             <div className="space-y-4 text-base sm:text-[17px] text-zinc-300 leading-relaxed">
@@ -322,7 +319,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-white hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 transition-all duration-200 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-3.5 transition-all duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
               >
                 <span className="w-2 h-2 rounded-full bg-[#ff5500] group-hover:bg-white transition-colors" />
                 <span>{STAGE_THREE_CONTENT.cta}</span>
@@ -399,16 +396,15 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         {afterIntroSlot}
 
         {/* MODERN MONOCHROME BRISK EXCLUSIVE TRIAL PATHWAY (INDIA & BEYOND INDIA) */}
-        <div className="rounded-[32px] bg-[#121215] border border-white/12 p-7 sm:p-11 space-y-8">
+        <div className="rounded-[32px] bg-[#121215] border border-[#ccff00]/30 p-7 sm:p-11 space-y-8">
           <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white text-[#09090b] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-4 py-1.5 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
               <span>BRISK EXCLUSIVE TRIAL PATHWAY</span>
             </div>
             <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl text-white leading-tight pt-1">
               YOUR NEXT OPPORTUNITY COULD BE{' '}
-              <span className="text-zinc-400">CLOSER THAN YOU THINK</span>
-              <span className="text-[#ff5500]">.</span>
+              <span className="text-[#ccff00]">CLOSER THAN YOU THINK.</span>
             </h3>
             <p className="text-base text-zinc-300 leading-relaxed">
               At the appropriate stage of development, Brisk works to provide eligible students
@@ -470,7 +466,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
           </div>
           <Link
             href="/stages#stage-3"
-            className="inline-flex items-center gap-2.5 bg-white hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-colors duration-200 flex-shrink-0"
+            className="inline-flex items-center gap-2.5 bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-sm px-7 py-3.5 rounded-full transition-colors duration-200 flex-shrink-0 shadow-[0_0_24px_rgba(204,255,0,0.28)]"
           >
             <span>Explore Full Stage 3</span>
             <ArrowRight className="w-4 h-4" />

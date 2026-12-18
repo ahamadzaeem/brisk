@@ -1908,13 +1908,14 @@ export function Stage3FullPathway() {
         <div className="space-y-8 border-b border-white/10 pb-10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-white text-[#09090b] px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em]">
-                <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse" />
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.18em] shadow-[0_0_20px_rgba(255,85,0,0.35)]">
+                <span className="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse" />
                 <span>THE BRISK PROFESSIONAL PATHWAY · ALL 18 PILLARS</span>
               </div>
 
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
-                THE BRISK PROFESSIONAL PATHWAY<span className="text-[#ff5500]">.</span>
+                THE BRISK{' '}
+                <span className="text-[#ccff00]">PROFESSIONAL PATHWAY.</span>
               </h2>
 
               <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
@@ -1966,7 +1967,7 @@ export function Stage3FullPathway() {
               onClick={() => setActivePhase('all')}
               className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                 activePhase === 'all'
-                  ? 'bg-white text-[#09090b]'
+                  ? 'bg-[#ccff00] text-[#09090b]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
@@ -1982,7 +1983,7 @@ export function Stage3FullPathway() {
                   onClick={() => setActivePhase(ch.key)}
                   className={`cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-2 ${
                     isSelected
-                      ? 'bg-white text-[#09090b]'
+                      ? 'bg-[#ccff00] text-[#09090b]'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
                   }`}
                 >
@@ -2068,7 +2069,7 @@ export function Stage3FullPathway() {
                           onClick={() => scrollToPillar(p.num)}
                           className={`cursor-pointer group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors duration-150 ${
                             isCurrent
-                              ? 'bg-white text-[#09090b]'
+                              ? 'bg-[#ccff00] text-[#09090b]'
                               : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
                           }`}
                         >

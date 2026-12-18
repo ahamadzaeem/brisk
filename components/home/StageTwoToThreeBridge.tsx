@@ -91,23 +91,23 @@ export function StageTwoToThreeBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="rounded-[32px] bg-[#121215] border border-white/12 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 border border-white/15 text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2">
-            <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
-            <Trophy className="w-4 h-4 text-[#ff5500]" />
+        <div className="rounded-[32px] bg-[#121215] border border-[#ff5500]/40 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2.5 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
+            <Trophy className="w-4 h-4 text-[#ccff00]" />
             <span>STAGE 02 → STAGE 03 · THE FINAL STEP</span>
           </div>
 
-          <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-4xl mx-auto tracking-tight">
-            PREPARED ON THE PITCH.{' '}
-            <span className="text-zinc-400">READY FOR THE PROFESSIONAL GAME</span>
-            <span className="text-[#ff5500]">.</span>
+          <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-5xl mx-auto tracking-tight">
+            <span className="block">PREPARED ON THE PITCH.</span>
+            <span className="block text-[#ccff00] mt-1.5">
+              READY FOR THE PROFESSIONAL GAME.
+            </span>
           </h3>
 
           <div className="pt-1 flex justify-center">
             <a
               href="#professional-pathway"
-              className="inline-flex items-center gap-2.5 rounded-full bg-white hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-wider px-7 py-3.5 transition-colors duration-200"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-wider px-7 py-3.5 transition-colors duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
             >
               <span>Enter Stage 03 · Professional Pathway</span>
               <ArrowDown className="w-4 h-4 animate-bounce" />
