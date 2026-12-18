@@ -201,18 +201,6 @@ export function StageOneToTwoBridge() {
         />
       </div>
 
-      {/* =================================================================== */}
-      {/* KINETIC COUNTER-SLIDING FOOTBALL RIBBON STRIPS                      */}
-      {/* =================================================================== */}
-      <div className="relative z-10 py-4 border-y border-white/10 bg-white/[0.02] overflow-hidden select-none">
-        <div className="bridge-ribbon-left flex whitespace-nowrap gap-10 font-display font-bold uppercase text-xl sm:text-2xl tracking-[0.18em] text-white/25">
-          <span>POTENTIAL IS ONLY THE BEGINNING · DEVELOPMENT GIVES IT DIRECTION ·</span>
-          <span className="text-[#ccff00]/60">STAGE 01 DEVELOP → STAGE 02 PREPARE ·</span>
-          <span>POTENTIAL IS ONLY THE BEGINNING · DEVELOPMENT GIVES IT DIRECTION ·</span>
-          <span className="text-[#ff5500]/60">STAGE 01 DEVELOP → STAGE 02 PREPARE ·</span>
-        </div>
-      </div>
-
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-20 space-y-20 sm:space-y-24">
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
@@ -245,6 +233,16 @@ export function StageOneToTwoBridge() {
               It is where the player begins to understand what they can become — and what it will
               take to get there.
             </p>
+          </div>
+        </div>
+
+        {/* KINETIC COUNTER-SLIDING FOOTBALL RIBBON STRIP (Below Foundation of the Journey) */}
+        <div className="-mx-5 sm:-mx-8 lg:-mx-12 py-4 border-y border-white/10 bg-white/[0.02] overflow-hidden select-none">
+          <div className="bridge-ribbon-left flex whitespace-nowrap gap-10 font-display font-bold uppercase text-xl sm:text-2xl tracking-[0.18em] text-white/25">
+            <span>POTENTIAL IS ONLY THE BEGINNING · DEVELOPMENT GIVES IT DIRECTION ·</span>
+            <span className="text-[#ccff00]/60">STAGE 01 DEVELOP → STAGE 02 PREPARE ·</span>
+            <span>POTENTIAL IS ONLY THE BEGINNING · DEVELOPMENT GIVES IT DIRECTION ·</span>
+            <span className="text-[#ff5500]/60">STAGE 01 DEVELOP → STAGE 02 PREPARE ·</span>
           </div>
         </div>
 

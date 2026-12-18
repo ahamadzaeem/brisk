@@ -980,9 +980,11 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         {/* 5. THE BRISK PROMISE FINALE BANNER                                */}
         {/* ================================================================= */}
         <div className="rounded-[32px] bg-[#000000] text-white py-14 sm:py-20 lg:py-24 px-8 sm:px-12 lg:px-14 space-y-10 shadow-2xl border border-black">
-          <p className="text-center font-display font-bold uppercase text-3xl sm:text-5xl leading-none tracking-tight text-[#ff5500]">
-            BRISK PROMISE
-          </p>
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-2xl sm:text-4xl leading-none tracking-tight px-8 py-3.5 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
+              BRISK PROMISE
+            </span>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">

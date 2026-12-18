@@ -281,6 +281,11 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
         {/* Centered Editorial Header + Full-Width Stadium Visual + Join CTA */}
         <div className="space-y-8">
           <div className="max-w-5xl mx-auto text-center space-y-6">
+            <div>
+              <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-6 py-2 shadow-[0_0_22px_rgba(255,85,0,0.4)]">
+                STAGE 03
+              </span>
+            </div>
             <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.93] text-white tracking-tight">
               <span className="block">FROM DEVELOPMENT TO</span>
               <span className="block text-[#ccff00] mt-1">THE PROFESSIONAL GAME.</span>
