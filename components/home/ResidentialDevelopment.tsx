@@ -968,13 +968,16 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                           ))}
                         </div>
 
-                        <p className="font-display font-bold uppercase text-base sm:text-lg tracking-wider leading-relaxed">
-                          <span className="text-[#ccff00]">Train at Brisk.</span>{' '}
-                          <span className="text-white">Develop at Brisk.</span>{' '}
-                          <span className="text-[#ff5500]">Compete at Brisk.</span>
-                          <br />
-                          <span className="text-[#ccff00]">Get exposed to the football world.</span>{' '}
-                          <span className="text-white">Earn your opportunity.</span>
+                        <p className="font-display font-bold uppercase text-xs sm:text-sm tracking-wider leading-relaxed">
+                          <span className="block sm:whitespace-nowrap">
+                            <span className="text-[#ccff00]">Train at Brisk.</span>{' '}
+                            <span className="text-white">Develop at Brisk.</span>{' '}
+                            <span className="text-[#ff5500]">Compete at Brisk.</span>
+                          </span>
+                          <span className="block sm:whitespace-nowrap">
+                            <span className="text-[#ccff00]">Get exposed to the football world.</span>{' '}
+                            <span className="text-white">Earn your opportunity.</span>
+                          </span>
                         </p>
                       </div>
                     )}
