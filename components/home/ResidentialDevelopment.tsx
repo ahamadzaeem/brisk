@@ -648,7 +648,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   STAGE 02
                 </span>
               </div>
-              <p className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#65a30d]">
+              <p className="font-display font-bold uppercase leading-tight text-xl sm:text-2xl lg:text-3xl tracking-wide sm:whitespace-nowrap text-[#65a30d]">
                 BRISK RESIDENTIAL DEVELOPMENT CENTER
               </p>
 
