@@ -1856,7 +1856,7 @@ export function Stage3FullPathway() {
   return (
     <section
       ref={s3Ref}
-      className="relative rounded-[32px] py-14 sm:py-20 px-5 sm:px-9 lg:px-12 bg-[#0c0c0f] text-white border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
+      className="relative rounded-[32px] pt-6 sm:pt-8 pb-14 sm:pb-20 px-5 sm:px-9 lg:px-12 bg-[#0c0c0f] text-white border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
     >
       {/* Subtle Architectural Hairline Grid */}
       <div
