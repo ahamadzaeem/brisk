@@ -297,7 +297,7 @@ export const RESIDENTIAL_18_ITEMS = [
     num: '17',
     title: 'EXCLUSIVE TRIAL OPPORTUNITIES',
     tagline: 'YOUR NEXT OPPORTUNITY COULD BE CLOSER THAN YOU THINK.',
-    desc: 'At the appropriate stage of development, Brisk will work to provide eligible students with exclusive trial opportunities with selected football clubs in India and internationally. Trial opportunities are subject to player performance, age eligibility, club requirements, availability and selection. Brisk does not guarantee professional contracts or selection.',
+    desc: 'At the appropriate stage of development, Brisk will work to provide eligible students with exclusive trial opportunities with selected football clubs in India and internationally.',
     bullets: [
       'INDIA: Trials and assessment opportunities with selected professional and high-level football clubs and development environments',
       'BEYOND INDIA: Consideration for trial opportunities with clubs and football environments outside India where suitable partnerships exist',

@@ -937,6 +937,18 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       </div>
                     ) : (
                       <div className="space-y-4 pt-2">
+                        <div className="flex flex-wrap gap-2.5">
+                          {item.bullets.slice(0, 2).map((b) => (
+                            <div
+                              key={b}
+                              className="rounded-xl px-4 py-2.5 border text-sm sm:text-[15px] font-medium inline-flex items-start gap-2.5 leading-snug bg-[#0d1117]/90 border-white/15 text-slate-100"
+                            >
+                              <span className="mt-1.5 h-2 w-2 rounded-full flex-shrink-0 bg-[#ccff00]" />
+                              <span>{b}</span>
+                            </div>
+                          ))}
+                        </div>
+
                         <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white/[0.05] border border-white/15 px-4 py-3">
                           {['FROM DEVELOPMENT', 'EXPOSURE', 'OPPORTUNITY'].map((step, idx) => (
                             <React.Fragment key={step}>
