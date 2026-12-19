@@ -648,7 +648,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   STAGE 02
                 </span>
               </div>
-              <p className="font-display font-bold tracking-[0.16em] text-xl sm:text-2xl uppercase text-[#16a34a]">
+              <p className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#65a30d]">
                 BRISK RESIDENTIAL DEVELOPMENT CENTER
               </p>
 
@@ -959,7 +959,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                         <p className="font-display font-bold uppercase text-base sm:text-lg tracking-wider leading-relaxed">
                           <span className="text-[#ccff00]">Train at Brisk.</span>{' '}
                           <span className="text-white">Develop at Brisk.</span>{' '}
-                          <span className="text-[#ff5500]">Compete at Brisk.</span>{' '}
+                          <span className="text-[#ff5500]">Compete at Brisk.</span>
+                          <br />
                           <span className="text-[#ccff00]">Get exposed to the football world.</span>{' '}
                           <span className="text-white">Earn your opportunity.</span>
                         </p>

@@ -1872,13 +1872,13 @@ export function Stage3FullPathway() {
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
         {/* Clean Editorial Header */}
         <div className="border-b border-white/10 pb-10">
-          <div className="max-w-3xl space-y-4">
+          <div className="max-w-4xl mx-auto text-center space-y-4">
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
               THE BRISK{' '}
               <span className="text-[#ccff00]">PROFESSIONAL PATHWAY.</span>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-3xl mx-auto">
               Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
               beginning of the next chapter. And Brisk’s relationship with the player doesn’t
               have to end when the player signs — we aim to continue supporting our athletes as
