@@ -1870,15 +1870,93 @@ export function Stage3FullPathway() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
-        {/* Clean Editorial Header */}
-        <div className="border-b border-white/10 pb-10">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
+        {/* Clean Editorial Header with Live Tactical Animation Backdrop */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090c] py-12 sm:py-16 px-6">
+          {/* Live Animated Tactical Rings, Sweeping Trails & Floodlights */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div
+              className="absolute -top-24 -left-16 h-72 w-72 rounded-full animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(204,255,0,0.14) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 70%)',
+                animationDelay: '1.2s',
+              }}
+            />
+            <svg
+              viewBox="0 0 600 600"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-25 animate-[spin_42s_linear_infinite]"
+            >
+              <circle
+                cx="300"
+                cy="300"
+                r="250"
+                fill="none"
+                stroke="#ccff00"
+                strokeWidth="1.2"
+                strokeDasharray="10 14"
+              />
+              <circle
+                cx="300"
+                cy="300"
+                r="185"
+                fill="none"
+                stroke="#ff5500"
+                strokeWidth="1.2"
+                strokeDasharray="6 10"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 1200 260"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full opacity-45"
+            >
+              <path
+                d="M -60 210 Q 320 40, 620 130 T 1260 60"
+                fill="none"
+                stroke="#ccff00"
+                strokeWidth="1.5"
+                strokeDasharray="8 12"
+              />
+              <path
+                d="M -60 70 Q 380 220, 700 120 T 1260 200"
+                fill="none"
+                stroke="#ff5500"
+                strokeWidth="1.5"
+                strokeDasharray="8 12"
+              />
+            </svg>
+            <div className="hidden md:block absolute top-6 left-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
+              <Image
+                src="/images/brisk-modern-ball.jpg"
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover scale-[1.12]"
+              />
+            </div>
+            <div className="hidden md:block absolute bottom-6 right-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ff5500]/40 animate-football-drift-reverse">
+              <Image
+                src="/images/brisk-modern-ball.jpg"
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover scale-[1.12]"
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
               THE BRISK{' '}
               <span className="text-[#ccff00]">PROFESSIONAL PATHWAY.</span>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl mx-auto">
               Completing Stage 1 and Stage 2 is not the end of the Brisk journey. It is the
               beginning of the next chapter. And Brisk’s relationship with the player doesn’t
               have to end when the player signs — we aim to continue supporting our athletes as
