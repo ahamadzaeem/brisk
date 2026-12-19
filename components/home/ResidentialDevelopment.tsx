@@ -643,15 +643,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         <div className="space-y-10">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
-                <span className="text-[#ff5500] font-black text-xl leading-none">//</span>
-                <span className="bg-[#ff5500] text-white font-display font-bold uppercase text-xs px-3 py-1 rounded">
+              <div>
+                <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-6 py-2 shadow-[0_0_22px_rgba(255,85,0,0.35)]">
                   STAGE 02
                 </span>
-                <span className="font-display font-bold tracking-[0.2em] text-lg sm:text-xl uppercase text-[#000000]">
-                  BRISK RESIDENTIAL DEVELOPMENT CENTER
-                </span>
               </div>
+              <p className="font-display font-bold tracking-[0.16em] text-xl sm:text-2xl uppercase text-[#16a34a]">
+                BRISK RESIDENTIAL DEVELOPMENT CENTER
+              </p>
 
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000]">
                 <span className="block">WHERE FOOTBALL DEVELOPMENT MEETS</span>
@@ -916,25 +915,56 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       {item.desc}
                     </p>
 
-                    <div className="flex flex-wrap gap-2.5 pt-2">
-                      {item.bullets.map((b) => (
-                        <div
-                          key={b}
-                          className={`rounded-xl px-4 py-2.5 border text-sm sm:text-[15px] font-medium inline-flex items-start gap-2.5 leading-snug ${
-                            isDark || isFeatured
-                              ? 'bg-[#0d1117]/90 border-white/15 text-slate-100'
-                              : 'bg-[#f3f1eb] border-black/10 text-slate-900'
-                          }`}
-                        >
-                          <span
-                            className={`mt-1.5 h-2 w-2 rounded-full flex-shrink-0 ${
-                              isDark || isFeatured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                    {item.num !== '17' ? (
+                      <div className="flex flex-wrap gap-2.5 pt-2">
+                        {item.bullets.map((b) => (
+                          <div
+                            key={b}
+                            className={`rounded-xl px-4 py-2.5 border text-sm sm:text-[15px] font-medium inline-flex items-start gap-2.5 leading-snug ${
+                              isDark || isFeatured
+                                ? 'bg-[#0d1117]/90 border-white/15 text-slate-100'
+                                : 'bg-[#f3f1eb] border-black/10 text-slate-900'
                             }`}
-                          />
-                          <span>{b}</span>
+                          >
+                            <span
+                              className={`mt-1.5 h-2 w-2 rounded-full flex-shrink-0 ${
+                                isDark || isFeatured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                              }`}
+                            />
+                            <span>{b}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="space-y-4 pt-2">
+                        <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white/[0.05] border border-white/15 px-4 py-3">
+                          {['FROM DEVELOPMENT', 'EXPOSURE', 'OPPORTUNITY'].map((step, idx) => (
+                            <React.Fragment key={step}>
+                              <span
+                                className={`font-display font-bold uppercase text-sm sm:text-base tracking-wider ${
+                                  idx === 0
+                                    ? 'text-[#ccff00]'
+                                    : idx === 1
+                                      ? 'text-white'
+                                      : 'text-[#ff5500]'
+                                }`}
+                              >
+                                {step}
+                              </span>
+                              {idx < 2 && <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />}
+                            </React.Fragment>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+
+                        <p className="font-display font-bold uppercase text-base sm:text-lg tracking-wider leading-relaxed">
+                          <span className="text-[#ccff00]">Train at Brisk.</span>{' '}
+                          <span className="text-white">Develop at Brisk.</span>{' '}
+                          <span className="text-[#ff5500]">Compete at Brisk.</span>{' '}
+                          <span className="text-[#ccff00]">Get exposed to the football world.</span>{' '}
+                          <span className="text-white">Earn your opportunity.</span>
+                        </p>
+                      </div>
+                    )}
                   </div>
                   </div>
                   <div className="hidden lg:block lg:w-[calc(50%-3.5rem)]" />

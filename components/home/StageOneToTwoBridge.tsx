@@ -201,7 +201,7 @@ export function StageOneToTwoBridge() {
         />
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-20 space-y-20 sm:space-y-24">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-2 sm:pt-4 pb-20 space-y-20 sm:space-y-24">
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}

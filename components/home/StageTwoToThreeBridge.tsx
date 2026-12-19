@@ -48,7 +48,7 @@ export function StageTwoToThreeBridge() {
     <section
       ref={ref}
       aria-label="Transition from Stage 2 Residential to Stage 3 Professional Pathway"
-      className="relative bg-gradient-to-b from-[#f3f1eb] via-[#1c1c20] to-[#09090b] text-white py-20 sm:py-24 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#f3f1eb] via-[#1c1c20] to-[#09090b] text-white pt-14 sm:pt-16 pb-6 sm:pb-8 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg

@@ -423,7 +423,7 @@ export function OnlineDevelopment({ onOpenEnquiry, afterIntroSlot }: OnlineDevel
         <FootballBackdropSvg className="absolute bottom-28 right-[6%] w-36 h-36 text-white/[0.08] animate-football-drift" />
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-20 sm:space-y-24">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-12 sm:space-y-16">
         {/* ================================================================= */}
         {/* PART A: STAGE 01 INTRO + 2 LEFT / CENTER IMAGE / 2 RIGHT HUB      */}
         {/* ================================================================= */}

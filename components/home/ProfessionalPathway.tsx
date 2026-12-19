@@ -218,7 +218,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
     <section
       ref={sectionRef}
       id="professional-pathway"
-      className="relative bg-[#09090b] text-white py-24 sm:py-28 lg:py-32 overflow-x-clip border-t border-white/10"
+      className="relative bg-[#09090b] text-white pt-8 sm:pt-12 pb-24 sm:pb-28 overflow-x-clip"
     >
       {/* Subtle Modern Obsidian Monochrome Architectural Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
