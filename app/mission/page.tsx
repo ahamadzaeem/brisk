@@ -18,6 +18,7 @@ import {
   TrendingUp,
   Trophy,
   Globe2,
+  Target,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -26,18 +27,29 @@ import { EnquiryModal } from '@/components/shared/EnquiryModal';
 gsap.registerPlugin(ScrollTrigger);
 
 const MISSION_BRIDGE = [
-  'Potential',
-  'Development',
-  'Professional Readiness',
-  'Opportunity',
-  'Career Progression',
+  { num: '01', label: 'Potential' },
+  { num: '02', label: 'Development' },
+  { num: '03', label: 'Professional Readiness' },
+  { num: '04', label: 'Opportunity' },
+  { num: '05', label: 'Career Progression' },
+];
+
+const MISSION_DIMENSIONS = [
+  'Individual Player Profile',
+  'Strengths & Weaknesses',
+  'Tailored Training Programme',
+  'Physical Capabilities',
+  'Tactical Intelligence',
+  'Nutrition & Recovery',
+  'Mental Strength',
+  'Pro Football Demands',
 ];
 
 const MISSION_MANIFESTO = [
-  { num: '01', text: 'IDENTIFY POTENTIAL.', accent: 'text-[#ccff00]' },
-  { num: '02', text: 'DEVELOP IT PROPERLY.', accent: 'text-white' },
-  { num: '03', text: 'CREATE THE PATHWAY.', accent: 'text-[#ff5500]' },
-  { num: '04', text: 'REACH THE WORLD.', accent: 'text-[#ccff00]' },
+  { num: '01', text: 'IDENTIFY POTENTIAL.', accent: 'text-[#ccff00]', bar: 'bg-[#ccff00]' },
+  { num: '02', text: 'DEVELOP IT PROPERLY.', accent: 'text-white', bar: 'bg-white' },
+  { num: '03', text: 'CREATE THE PATHWAY.', accent: 'text-[#ff5500]', bar: 'bg-[#ff5500]' },
+  { num: '04', text: 'REACH THE WORLD.', accent: 'text-[#ccff00]', bar: 'bg-[#ccff00]' },
 ];
 
 const VISION_JOURNEY = [
@@ -55,6 +67,7 @@ const VALUES = [
     num: '01',
     title: 'POTENTIAL',
     icon: Sparkles,
+    featured: true,
     lines: [
       'We believe potential can exist anywhere.',
       'We do not want geography, background or access to traditional football structures to be the only factors determining who gets discovered.',
@@ -89,6 +102,7 @@ const VALUES = [
     num: '05',
     title: 'FOOTBALL INTELLIGENCE',
     icon: Brain,
+    featured: true,
     lines: [
       'Great footballers don’t just execute. They understand.',
       'We develop decision-making, tactical awareness, positioning, movement, game understanding and football intelligence.',
@@ -133,6 +147,7 @@ const VALUES = [
     num: '10',
     title: 'LONG-TERM DEVELOPMENT',
     icon: TrendingUp,
+    featured: true,
     lines: [
       'We are not interested only in getting a player selected.',
       'We want to help develop careers that can continue growing for years.',
@@ -147,7 +162,7 @@ export default function MissionPage() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.mv-hero-stagger', {
-        y: 36,
+        y: 40,
         opacity: 0,
         duration: 0.85,
         stagger: 0.1,
@@ -156,20 +171,33 @@ export default function MissionPage() {
 
       gsap.utils.toArray<HTMLElement>('.mv-reveal').forEach((el) => {
         gsap.from(el, {
-          y: 32,
+          y: 36,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.8,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 84%',
+            start: 'top 85%',
             once: true,
           },
         });
       });
 
+      gsap.from('.mv-bridge-step', {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.mv-bridge-wrap',
+          start: 'top 85%',
+          once: true,
+        },
+      });
+
       gsap.from('.mv-value-card', {
-        y: 28,
+        y: 30,
         opacity: 0,
         duration: 0.65,
         stagger: 0.06,
@@ -190,10 +218,19 @@ export default function MissionPage() {
       <Header onOpenEnquiry={() => setModalOpen(true)} />
 
       {/* ================================================================= */}
-      {/* HERO: MISSION, VISION & VALUES                                    */}
+      {/* HERO: KINETIC TACTICAL PURPOSE                                    */}
       {/* ================================================================= */}
-      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#060608]">
-        {/* Animated Tactical Rings & Floodlights */}
+      <section className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#060608]">
+        {/* Architectural Pitch Grid + Animated Tactical Backdrop */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-50"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '52px 52px',
+          }}
+          aria-hidden="true"
+        />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
             className="absolute -top-24 left-1/4 h-96 w-96 rounded-full animate-pulse"
@@ -210,25 +247,39 @@ export default function MissionPage() {
           />
           <svg
             viewBox="0 0 600 600"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-20 animate-[spin_46s_linear_infinite]"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] opacity-25 animate-[spin_46s_linear_infinite]"
           >
             <circle cx="300" cy="300" r="250" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
             <circle cx="300" cy="300" r="175" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
           </svg>
+          <svg
+            viewBox="0 0 1200 300"
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full opacity-35"
+          >
+            <path d="M -60 220 Q 320 40, 620 140 T 1260 60" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="8 12" />
+            <path d="M -60 70 Q 380 240, 700 130 T 1260 210" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="8 12" />
+          </svg>
           <div className="hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
             <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="96px" className="object-cover scale-[1.12]" />
           </div>
+          <div
+            className="hidden md:block absolute bottom-20 left-12 w-20 h-20 rounded-full overflow-hidden opacity-20 border border-[#ff5500]/40 animate-football-drift"
+            style={{ animationDelay: '1.5s' }}
+          >
+            <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="80px" className="object-cover scale-[1.12]" />
+          </div>
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-6xl mx-auto text-center space-y-7">
           <div className="mv-hero-stagger">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
               <Compass className="w-4 h-4" />
               OUR PURPOSE &amp; DIRECTION
             </span>
           </div>
 
-          <h1 className="mv-hero-stagger font-display font-bold uppercase leading-[0.9] text-5xl sm:text-7xl lg:text-[92px] tracking-tight">
+          <h1 className="mv-hero-stagger font-display font-bold uppercase leading-[0.88] text-5xl sm:text-7xl lg:text-[96px] tracking-tight">
             <span className="text-white">MISSION. </span>
             <span className="text-[#ccff00]">VISION. </span>
             <span className="text-[#ff5500]">VALUES.</span>
@@ -238,13 +289,48 @@ export default function MissionPage() {
             The purpose, long-term standard, and core principles that guide every training session,
             every assessment, and every player pathway at Brisk.
           </p>
+
+          {/* Quick-Jump Section Pills */}
+          <div className="mv-hero-stagger flex flex-wrap items-center justify-center gap-3 pt-2">
+            {[
+              { href: '#mission', label: '01 · OUR MISSION' },
+              { href: '#vision', label: '02 · OUR VISION' },
+              { href: '#values', label: '03 · OUR VALUES' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-full border border-white/15 bg-white/[0.04] hover:border-[#ccff00]/60 hover:bg-[#ccff00]/10 hover:text-[#ccff00] px-5 py-2.5 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] text-slate-200 transition-all"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* Kinetic Ticker Strip */}
+      <div className="border-y border-white/10 bg-[#0b0b0f] py-3.5 overflow-hidden">
+        <div className="flex whitespace-nowrap animate-[marquee_28s_linear_infinite] gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 shrink-0">
+              <span className="text-[#ccff00]">IDENTIFY POTENTIAL</span>
+              <span className="text-[#ff5500]">•</span>
+              <span className="text-white">DEVELOP IT PROPERLY</span>
+              <span className="text-[#ff5500]">•</span>
+              <span className="text-[#ccff00]">CREATE THE PATHWAY</span>
+              <span className="text-[#ff5500]">•</span>
+              <span className="text-white">REACH THE WORLD</span>
+              <span className="text-[#ff5500]">•</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ================================================================= */}
       {/* SECTION 1: OUR MISSION                                            */}
       {/* ================================================================= */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10">
+      <section id="mission" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#09090c]">
         <div className="max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
@@ -262,24 +348,25 @@ export default function MissionPage() {
           </div>
 
           {/* 5-Step Bridge Flow */}
-          <div className="mv-reveal rounded-3xl border border-white/10 bg-[#0d1016] p-6 sm:p-8 space-y-5">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] text-[#ff5500]">
+          <div className="mv-bridge-wrap rounded-3xl border border-white/10 bg-[#0d1016] p-6 sm:p-9 space-y-6">
+            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               {MISSION_BRIDGE.map((step, idx) => (
-                <React.Fragment key={step}>
-                  <span
-                    className={`rounded-full px-4 py-2 font-display font-bold uppercase text-sm sm:text-base tracking-wider border ${
+                <React.Fragment key={step.num}>
+                  <div
+                    className={`mv-bridge-step inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 font-display font-bold uppercase text-sm sm:text-base tracking-wider border ${
                       idx === 0
-                        ? 'bg-[#ccff00]/10 border-[#ccff00]/40 text-[#ccff00]'
+                        ? 'bg-[#ccff00]/10 border-[#ccff00]/45 text-[#ccff00]'
                         : idx === MISSION_BRIDGE.length - 1
-                          ? 'bg-[#ff5500]/15 border-[#ff5500]/50 text-[#ff5500]'
+                          ? 'bg-[#ff5500]/15 border-[#ff5500]/55 text-[#ff5500]'
                           : 'bg-white/[0.04] border-white/15 text-white'
                     }`}
                   >
-                    {step}
-                  </span>
+                    <span className="text-[11px] opacity-65 tabular-nums">{step.num}</span>
+                    <span>{step.label}</span>
+                  </div>
                   {idx < MISSION_BRIDGE.length - 1 && (
                     <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />
                   )}
@@ -288,9 +375,9 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* Editorial Split */}
+          {/* Editorial Split + 8-Dimension Development Matrix */}
           <div className="mv-reveal grid lg:grid-cols-2 gap-8 items-stretch">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-9 space-y-4">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-9 space-y-6">
               <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-tight text-white">
                 We believe every talented player deserves more than simply being discovered.{' '}
                 <span className="text-[#ccff00]">They deserve to be properly developed.</span>
@@ -302,10 +389,24 @@ export default function MissionPage() {
                 recovery, strengthening their mentality and preparing them for the demands of
                 professional football.
               </p>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {MISSION_DIMENSIONS.map((dim) => (
+                  <span
+                    key={dim}
+                    className="rounded-lg bg-white/[0.05] border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-200"
+                  >
+                    {dim}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="rounded-3xl border border-[#ccff00]/25 bg-gradient-to-br from-[#0e140a] via-[#0c0c0f] to-[#140c08] p-7 sm:p-9 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
+                <span className="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.22em] text-[#ccff00]">
+                  <Target className="w-4 h-4" />
+                  COMPLETE PLAYER STANDARD
+                </span>
                 <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-tight text-white">
                   Complete, intelligent, physically prepared, mentally resilient and{' '}
                   <span className="text-[#ff5500]">professionally ready.</span>
@@ -327,9 +428,10 @@ export default function MissionPage() {
             {MISSION_MANIFESTO.map((m) => (
               <div
                 key={m.num}
-                className="rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-2 hover:border-[#ccff00]/40 transition-colors"
+                className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-3 hover:-translate-y-1 hover:border-[#ccff00]/45 transition-all duration-300"
               >
-                <span className="font-display font-bold text-xs tracking-[0.24em] text-slate-500">
+                <div className={`h-1 w-12 rounded-full ${m.bar}`} />
+                <span className="pointer-events-none absolute -bottom-3 right-3 font-display font-bold text-6xl text-white/[0.04] tabular-nums">
                   {m.num}
                 </span>
                 <p className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${m.accent}`}>
@@ -344,7 +446,7 @@ export default function MissionPage() {
       {/* ================================================================= */}
       {/* SECTION 2: OUR VISION (Warm Cream Editorial Contrast)             */}
       {/* ================================================================= */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000]">
+      <section id="vision" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.3)]">
@@ -362,14 +464,15 @@ export default function MissionPage() {
           </div>
 
           {/* 7-Stage Vision Journey */}
-          <div className="mv-reveal rounded-3xl bg-white border border-black/10 p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="mv-reveal rounded-3xl bg-white border border-black/10 p-6 sm:p-9 shadow-sm space-y-6">
             <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               {VISION_JOURNEY.map((step, idx) => (
                 <React.Fragment key={step}>
-                  <span className="rounded-full bg-[#f3f1eb] border border-black/10 px-4 py-2 font-display font-bold uppercase text-xs sm:text-sm tracking-wider text-[#000000]">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#f3f1eb] border border-black/10 px-4 py-2 font-display font-bold uppercase text-xs sm:text-sm tracking-wider text-[#000000]">
+                    <span className="text-[11px] text-[#ff5500] tabular-nums">0{idx + 1}</span>
                     {step}
                   </span>
                   {idx < VISION_JOURNEY.length - 1 && (
@@ -380,23 +483,32 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* FIFA World Cup Standard Spotlight */}
-          <div className="mv-reveal rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-14 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.22)] space-y-6 text-center">
-            <p className="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
-              Our long-term vision is to establish a globally connected football development
-              ecosystem that can identify and develop exceptional Indian talent to international
-              standards. We want to see Indian-developed footballers competing in leading leagues
-              around the world.
-            </p>
-            <div className="pt-2">
-              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[44px] leading-[1.02] text-[#ccff00] max-w-4xl mx-auto">
+          {/* FIFA World Cup Standard Spotlight with Live Tactical Backdrop */}
+          <div className="mv-reveal relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.22)] text-center">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <svg
+                viewBox="0 0 600 600"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-20 animate-[spin_40s_linear_infinite]"
+              >
+                <circle cx="300" cy="300" r="240" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+                <circle cx="300" cy="300" r="160" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
+              </svg>
+            </div>
+            <div className="relative z-10 space-y-6">
+              <p className="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
+                Our long-term vision is to establish a globally connected football development
+                ecosystem that can identify and develop exceptional Indian talent to international
+                standards. We want to see Indian-developed footballers competing in leading leagues
+                around the world.
+              </p>
+              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[46px] leading-[1.02] text-[#ccff00] max-w-4xl mx-auto">
                 WE WANT TO HELP DEVELOP PLAYERS WHO CAN WEAR THE INDIAN JERSEY AT THE FIFA WORLD CUP.
               </p>
+              <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-400">
+                That is not simply a marketing ambition. It is the long-term standard against which
+                we want to measure the quality of the pathway we build.
+              </p>
             </div>
-            <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-400">
-              That is not simply a marketing ambition. It is the long-term standard against which we
-              want to measure the quality of the pathway we build.
-            </p>
           </div>
         </div>
       </section>
@@ -404,7 +516,7 @@ export default function MissionPage() {
       {/* ================================================================= */}
       {/* SECTION 3: OUR VALUES (10 Principles Grid)                        */}
       {/* ================================================================= */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white">
+      <section id="values" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white">
         <div className="max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
@@ -422,9 +534,17 @@ export default function MissionPage() {
               return (
                 <div
                   key={val.num}
-                  className="mv-value-card group rounded-3xl border border-white/10 bg-[#0c0c10] p-7 sm:p-8 space-y-4 hover:border-[#ccff00]/45 transition-all duration-300"
+                  className={`mv-value-card group relative overflow-hidden rounded-3xl border p-7 sm:p-8 space-y-4 transition-all duration-300 hover:-translate-y-1 ${
+                    val.featured
+                      ? 'border-[#ccff00]/30 bg-gradient-to-br from-[#0e140a] via-[#0c0c10] to-[#0c0c10] hover:border-[#ccff00]/60'
+                      : 'border-white/10 bg-[#0c0c10] hover:border-[#ff5500]/50'
+                  }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <span className="pointer-events-none absolute -bottom-5 right-4 font-display font-bold text-[96px] text-white/[0.03] tabular-nums leading-none">
+                    {val.num}
+                  </span>
+
+                  <div className="relative z-10 flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ff5500]/15 border border-[#ff5500]/40 text-[#ff5500] group-hover:bg-[#ccff00]/15 group-hover:border-[#ccff00]/50 group-hover:text-[#ccff00] transition-colors">
                         <Icon className="w-5 h-5" />
@@ -438,12 +558,9 @@ export default function MissionPage() {
                         </h3>
                       </div>
                     </div>
-                    <span className="font-display font-bold text-4xl text-white/10 tabular-nums leading-none">
-                      {val.num}
-                    </span>
                   </div>
 
-                  <div className="space-y-2 pt-2 border-t border-white/10">
+                  <div className="relative z-10 space-y-2 pt-3 border-t border-white/10">
                     {val.lines.map((line) => (
                       <p key={line} className="text-slate-300 text-base leading-relaxed">
                         {line}
