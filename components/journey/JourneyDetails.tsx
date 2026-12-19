@@ -1856,22 +1856,10 @@ export function Stage3FullPathway() {
   return (
     <section
       ref={s3Ref}
-      className="relative rounded-[32px] pt-6 sm:pt-8 pb-14 sm:pb-20 px-5 sm:px-9 lg:px-12 bg-[#0c0c0f] text-white border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
+      className="relative space-y-8 sm:space-y-10"
     >
-      {/* Subtle Architectural Hairline Grid */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[32px] opacity-65"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
-        {/* Clean Editorial Header with Live Tactical Animation Backdrop */}
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090c] py-12 sm:py-16 px-6">
+      {/* Full-Width Edge-to-Edge Editorial Header with Live Tactical Animation Backdrop */}
+      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden bg-[#09090c] py-12 sm:py-16 px-6">
           {/* Live Animated Tactical Rings, Sweeping Trails & Floodlights */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div
@@ -1964,6 +1952,20 @@ export function Stage3FullPathway() {
             </p>
           </div>
         </div>
+
+      <div className="relative rounded-[32px] py-10 sm:py-14 px-5 sm:px-9 lg:px-12 bg-[#0c0c0f] text-white border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+        {/* Subtle Architectural Hairline Grid */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[32px] opacity-65"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
 
         {/* Fixed Bottom Scroll-Down Mouse Cue (Visible only while scrolling Stage 3 cards) */}
         <div
@@ -2568,6 +2570,7 @@ export function Stage3FullPathway() {
             );
           })}
         </div>
+      </div>
       </div>
     </section>
   );
