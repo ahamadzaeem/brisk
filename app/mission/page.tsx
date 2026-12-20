@@ -608,8 +608,17 @@ export default function MissionPage() {
       {/* ================================================================= */}
       {/* SECTION 3: OUR VALUES (10 Principles Grid)                        */}
       {/* ================================================================= */}
-      <section id="values" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white">
-        <div className="max-w-7xl mx-auto space-y-14">
+      <section id="values" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-35"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '52px 52px',
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR VALUES
@@ -620,41 +629,43 @@ export default function MissionPage() {
             </h2>
           </div>
 
-          <div className="mv-values-grid grid md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="mv-values-grid grid md:grid-cols-2 gap-6">
             {VALUES.map((val) => {
               const Icon = val.icon;
               return (
                 <div
                   key={val.num}
-                  className={`mv-value-card group relative overflow-hidden rounded-3xl border p-7 sm:p-8 space-y-4 transition-all duration-300 hover:-translate-y-1 ${
+                  className={`mv-value-card group relative overflow-hidden rounded-3xl border p-8 sm:p-10 text-center flex flex-col items-center space-y-5 transition-all duration-300 hover:-translate-y-1 ${
                     val.featured
-                      ? 'border-[#ccff00]/30 bg-gradient-to-br from-[#0e140a] via-[#0c0c10] to-[#0c0c10] hover:border-[#ccff00]/60'
-                      : 'border-white/10 bg-[#0c0c10] hover:border-[#ff5500]/50'
+                      ? 'border-[#ccff00]/35 bg-gradient-to-b from-[#11180c] via-[#0c0c10] to-[#0a0a0d] hover:border-[#ccff00]/65 shadow-[0_12px_40px_rgba(204,255,0,0.06)]'
+                      : 'border-white/10 bg-gradient-to-b from-[#111116] to-[#09090c] hover:border-[#ff5500]/55 shadow-[0_12px_36px_rgba(0,0,0,0.35)]'
                   }`}
                 >
-                  <span className="pointer-events-none absolute -bottom-5 right-4 font-display font-bold text-[96px] text-white/[0.03] tabular-nums leading-none">
-                    {val.num}
+                  <div
+                    className={`h-1 w-14 rounded-full ${
+                      val.featured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                    }`}
+                  />
+
+                  <span
+                    className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${
+                      val.featured
+                        ? 'bg-[#ccff00]/15 border-[#ccff00]/45 text-[#ccff00]'
+                        : 'bg-[#ff5500]/15 border-[#ff5500]/45 text-[#ff5500]'
+                    }`}
+                  >
+                    <Icon className="w-6 h-6" />
                   </span>
 
-                  <div className="relative z-10 flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ff5500]/15 border border-[#ff5500]/40 text-[#ff5500] group-hover:bg-[#ccff00]/15 group-hover:border-[#ccff00]/50 group-hover:text-[#ccff00] transition-colors">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      <div>
-                        <p className="font-display font-bold uppercase text-xs tracking-[0.22em] text-[#ff5500]">
-                          VALUE {val.num}
-                        </p>
-                        <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white">
-                          {val.title}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
+                  <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white tracking-tight">
+                    {val.title}
+                  </h3>
 
-                  <div className="relative z-10 space-y-2 pt-3 border-t border-white/10">
+                  <div className="w-16 h-px bg-white/15" />
+
+                  <div className="space-y-2.5 max-w-lg mx-auto">
                     {val.lines.map((line) => (
-                      <p key={line} className="text-slate-300 text-base leading-relaxed">
+                      <p key={line} className="text-slate-300 text-base sm:text-lg leading-relaxed">
                         {line}
                       </p>
                     ))}
