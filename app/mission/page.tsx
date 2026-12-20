@@ -171,40 +171,37 @@ export default function MissionPage() {
 
       gsap.utils.toArray<HTMLElement>('.mv-reveal').forEach((el) => {
         gsap.from(el, {
-          y: 36,
-          opacity: 0,
-          duration: 0.8,
+          y: 28,
+          duration: 0.7,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            start: 'top 92%',
             once: true,
           },
         });
       });
 
       gsap.from('.mv-bridge-step', {
-        y: 22,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
+        y: 18,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.mv-bridge-wrap',
-          start: 'top 85%',
+          start: 'top 92%',
           once: true,
         },
       });
 
       gsap.from('.mv-value-card', {
-        y: 30,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.06,
+        y: 24,
+        duration: 0.55,
+        stagger: 0.05,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.mv-values-grid',
-          start: 'top 82%',
+          start: 'top 92%',
           once: true,
         },
       });
