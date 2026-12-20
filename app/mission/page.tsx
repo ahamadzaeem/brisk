@@ -463,48 +463,38 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* 7-Stage Vision Journey */}
-          <div className="mv-reveal rounded-3xl bg-white border border-black/10 p-6 sm:p-9 shadow-sm space-y-7">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] text-[#65a30d]">
+          {/* 7-Stage Vision Journey — Kinetic Typographic Progression */}
+          <div className="mv-reveal py-4 space-y-6">
+            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
-            <div className="relative">
-              <div
-                className="hidden lg:block absolute top-5 left-8 right-8 h-[2px] bg-gradient-to-r from-[#65a30d]/40 via-[#ff5500]/50 to-[#ff5500]"
-                aria-hidden="true"
-              />
-              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
-                {VISION_JOURNEY.map((step, idx) => {
-                  const isLast = idx === VISION_JOURNEY.length - 1;
-                  return (
-                    <div
-                      key={step}
-                      className={`group flex lg:flex-col items-center lg:text-center gap-3 rounded-2xl p-3.5 border transition-all duration-300 ${
-                        isLast
-                          ? 'bg-[#09090c] text-white border-[#ff5500]/60 shadow-[0_10px_28px_rgba(255,85,0,0.18)]'
-                          : 'bg-[#f7f5ef] text-[#000000] border-black/10 hover:border-[#ff5500]/45 hover:bg-white'
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display font-bold text-xs tabular-nums ${
-                          isLast
-                            ? 'bg-[#ff5500] text-white shadow-[0_0_16px_rgba(255,85,0,0.45)]'
-                            : 'bg-white border border-black/15 text-[#ff5500]'
-                        }`}
-                      >
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6">
+              {VISION_JOURNEY.map((step, idx) => {
+                const isLast = idx === VISION_JOURNEY.length - 1;
+                return (
+                  <React.Fragment key={step}>
+                    <div className="group inline-flex items-baseline gap-1.5 cursor-default">
+                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span
-                        className={`font-display font-bold uppercase text-xs sm:text-[13px] leading-tight tracking-wide ${
-                          isLast ? 'text-[#ccff00]' : 'text-[#000000]'
+                        className={`font-display font-bold uppercase text-lg sm:text-2xl tracking-tight transition-colors duration-200 ${
+                          isLast
+                            ? 'text-[#ff5500] underline decoration-[#65a30d]/60 decoration-2 underline-offset-8'
+                            : 'text-[#000000] group-hover:text-[#ff5500]'
                         }`}
                       >
                         {step}
                       </span>
                     </div>
-                  );
-                })}
-              </div>
+                    {idx < VISION_JOURNEY.length - 1 && (
+                      <span className="font-display font-bold text-lg sm:text-xl text-[#ff5500]/60 select-none">
+                        /
+                      </span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
           </div>
 
