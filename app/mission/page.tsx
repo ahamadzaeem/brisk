@@ -482,7 +482,7 @@ export default function MissionPage() {
       {/* SECTION 2: OUR VISION (Warm Cream Editorial Contrast)             */}
       {/* ================================================================= */}
       <section id="vision" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000]">
-        <div className="max-w-7xl mx-auto space-y-12">
+        <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.4)]">
               OUR VISION
@@ -498,27 +498,54 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* FIFA World Cup Standard Spotlight with Live Tactical Backdrop (Second) */}
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#65a30d]/40" />
+          </div>
+
+          {/* FIFA World Cup Standard Spotlight with Huge Football & Live Tactical Backdrop */}
           <div className="mv-reveal relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.22)] text-center">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <div
+                className="absolute -top-24 -left-24 h-80 w-80 rounded-full animate-pulse"
+                style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.14) 0%, transparent 70%)' }}
+              />
+              <div
+                className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full animate-pulse"
+                style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 70%)', animationDelay: '1.2s' }}
+              />
               <svg
                 viewBox="0 0 600 600"
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-20 animate-[spin_40s_linear_infinite]"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-25 animate-[spin_40s_linear_infinite]"
               >
-                <circle cx="300" cy="300" r="240" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
-                <circle cx="300" cy="300" r="160" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
+                <circle cx="300" cy="300" r="250" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+                <circle cx="300" cy="300" r="170" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
               </svg>
-              <div className="hidden md:block absolute top-6 left-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
-                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="80px" className="object-cover scale-[1.12]" />
+              <svg
+                viewBox="0 0 1200 320"
+                preserveAspectRatio="none"
+                className="absolute inset-0 w-full h-full opacity-35"
+              >
+                <path d="M -60 240 Q 320 40, 620 150 T 1260 60" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="8 12" />
+                <path d="M -60 70 Q 380 250, 700 130 T 1260 220" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="8 12" />
+              </svg>
+              {/* Huge Floating Modern Footballs */}
+              <div className="hidden md:block -left-8 -top-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/40 shadow-[0_0_50px_rgba(204,255,0,0.2)] animate-football-drift">
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="192px" className="object-cover scale-[1.12]" />
               </div>
               <div
-                className="hidden md:block absolute bottom-6 right-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ff5500]/40 animate-football-drift"
+                className="hidden md:block -right-8 -bottom-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ff5500]/40 shadow-[0_0_50px_rgba(255,85,0,0.2)] animate-football-drift"
                 style={{ animationDelay: '1.3s' }}
               >
-                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="80px" className="object-cover scale-[1.12]" />
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="192px" className="object-cover scale-[1.12]" />
               </div>
             </div>
             <div className="relative z-10 space-y-6">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
+                <Trophy className="w-4 h-4" />
+                THE ULTIMATE STANDARD
+              </span>
               <p className="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
                 Our long-term vision is to establish a globally connected football development
                 ecosystem that can identify and develop exceptional Indian talent to international
@@ -533,6 +560,12 @@ export default function MissionPage() {
                 we want to measure the quality of the pathway we build.
               </p>
             </div>
+          </div>
+
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#65a30d]/40 to-[#ff5500]" />
+            <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
           </div>
 
           {/* 7-Stage Vision Journey — Kinetic Typographic Progression (Last) */}
