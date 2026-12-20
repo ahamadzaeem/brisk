@@ -472,42 +472,7 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* 7-Stage Vision Journey — Kinetic Typographic Progression */}
-          <div className="mv-reveal py-4 space-y-6">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#65a30d]">
-              A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6">
-              {VISION_JOURNEY.map((step, idx) => {
-                const isLast = idx === VISION_JOURNEY.length - 1;
-                return (
-                  <React.Fragment key={step}>
-                    <div className="group inline-flex items-baseline gap-1.5 cursor-default">
-                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <span
-                        className={`font-display font-bold uppercase text-lg sm:text-2xl tracking-tight transition-colors duration-200 ${
-                          isLast
-                            ? 'text-[#ff5500] underline decoration-[#65a30d]/60 decoration-2 underline-offset-8'
-                            : 'text-[#000000] group-hover:text-[#ff5500]'
-                        }`}
-                      >
-                        {step}
-                      </span>
-                    </div>
-                    {idx < VISION_JOURNEY.length - 1 && (
-                      <span className="font-display font-bold text-lg sm:text-xl text-[#ff5500]/60 select-none">
-                        /
-                      </span>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* FIFA World Cup Standard Spotlight with Live Tactical Backdrop */}
+          {/* FIFA World Cup Standard Spotlight with Live Tactical Backdrop (Second) */}
           <div className="mv-reveal relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.22)] text-center">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <svg
@@ -541,6 +506,41 @@ export default function MissionPage() {
                 That is not simply a marketing ambition. It is the long-term standard against which
                 we want to measure the quality of the pathway we build.
               </p>
+            </div>
+          </div>
+
+          {/* 7-Stage Vision Journey — Kinetic Typographic Progression (Last) */}
+          <div className="mv-reveal py-4 space-y-6">
+            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#65a30d]">
+              A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6">
+              {VISION_JOURNEY.map((step, idx) => {
+                const isLast = idx === VISION_JOURNEY.length - 1;
+                return (
+                  <React.Fragment key={step}>
+                    <div className="group inline-flex items-baseline gap-1.5 cursor-default">
+                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`font-display font-bold uppercase text-lg sm:text-2xl tracking-tight transition-colors duration-200 ${
+                          isLast
+                            ? 'text-[#ff5500] underline decoration-[#65a30d]/60 decoration-2 underline-offset-8'
+                            : 'text-[#000000] group-hover:text-[#ff5500]'
+                        }`}
+                      >
+                        {step}
+                      </span>
+                    </div>
+                    {idx < VISION_JOURNEY.length - 1 && (
+                      <span className="font-display font-bold text-lg sm:text-xl text-[#ff5500]/60 select-none">
+                        /
+                      </span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
           </div>
         </div>
