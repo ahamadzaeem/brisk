@@ -374,23 +374,23 @@ export default function MissionPage() {
 
           {/* Editorial Stacked Cards + 8-Dimension Development Matrix */}
           <div className="mv-reveal space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-9 space-y-6">
-              <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-tight text-white">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] py-10 sm:py-14 px-7 sm:px-12 text-center space-y-7">
+              <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white max-w-4xl mx-auto">
                 We believe every talented player deserves more than simply being discovered.{' '}
                 <span className="text-[#ccff00]">They deserve to be properly developed.</span>
               </p>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
                 That means understanding the individual player, identifying their strengths and
                 weaknesses, building the right training programme, developing their physical
                 capabilities, improving their tactical intelligence, supporting their nutrition and
                 recovery, strengthening their mentality and preparing them for the demands of
                 professional football.
               </p>
-              <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex flex-wrap justify-center gap-2.5 pt-2 max-w-4xl mx-auto">
                 {MISSION_DIMENSIONS.map((dim) => (
                   <span
                     key={dim}
-                    className="rounded-lg bg-white/[0.05] border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-200"
+                    className="rounded-full bg-[#ccff00]/10 border border-[#ccff00]/35 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00]"
                   >
                     {dim}
                   </span>
@@ -398,22 +398,22 @@ export default function MissionPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#ccff00]/25 bg-gradient-to-br from-[#0e140a] via-[#0c0c0f] to-[#140c08] p-7 sm:p-9 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.22em] text-[#ccff00]">
-                  <Target className="w-4 h-4" />
+            <div className="rounded-3xl border border-[#ccff00]/25 bg-gradient-to-br from-[#0e140a] via-[#0c0c0f] to-[#140c08] py-10 sm:py-14 px-7 sm:px-12 text-center flex flex-col items-center justify-between space-y-6">
+              <div className="space-y-5 max-w-4xl mx-auto">
+                <span className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-display font-bold uppercase tracking-[0.24em] text-[#ccff00]">
+                  <Target className="w-5 h-5" />
                   COMPLETE PLAYER STANDARD
                 </span>
-                <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-tight text-white">
+                <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white">
                   Complete, intelligent, physically prepared, mentally resilient and{' '}
                   <span className="text-[#ff5500]">professionally ready.</span>
                 </p>
-                <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+                <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-3xl mx-auto">
                   Our ultimate mission is to contribute to an India capable of producing more
                   footballers who can compete at the highest levels of world football.
                 </p>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
+              <div className="pt-5 border-t border-white/10 w-full max-w-2xl flex items-center justify-center gap-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
                 <Globe2 className="w-4 h-4" />
                 <span>FROM INDIA TO THE HIGHEST LEVELS OF WORLD FOOTBALL</span>
               </div>
