@@ -377,9 +377,6 @@ export default function MissionPage() {
                 className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-3 hover:-translate-y-1 hover:border-[#ccff00]/45 transition-all duration-300"
               >
                 <div className={`h-1 w-12 rounded-full ${m.bar}`} />
-                <span className="pointer-events-none absolute -bottom-3 right-3 font-display font-bold text-6xl text-white/[0.04] tabular-nums">
-                  {m.num}
-                </span>
                 <p className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${m.accent}`}>
                   {m.text}
                 </p>
