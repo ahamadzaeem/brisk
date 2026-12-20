@@ -629,43 +629,43 @@ export default function MissionPage() {
             </h2>
           </div>
 
-          <div className="mv-values-grid grid md:grid-cols-2 gap-6">
+          <div className="mv-values-grid grid md:grid-cols-2 gap-4 sm:gap-5">
             {VALUES.map((val) => {
               const Icon = val.icon;
               return (
                 <div
                   key={val.num}
-                  className={`mv-value-card group relative overflow-hidden rounded-3xl border p-8 sm:p-10 text-center flex flex-col items-center space-y-5 transition-all duration-300 hover:-translate-y-1 ${
+                  className={`mv-value-card group relative overflow-hidden rounded-2xl border p-5 sm:p-6 text-center flex flex-col items-center space-y-3.5 transition-all duration-300 hover:-translate-y-1 ${
                     val.featured
                       ? 'border-[#ccff00]/35 bg-gradient-to-b from-[#11180c] via-[#0c0c10] to-[#0a0a0d] hover:border-[#ccff00]/65 shadow-[0_12px_40px_rgba(204,255,0,0.06)]'
                       : 'border-white/10 bg-gradient-to-b from-[#111116] to-[#09090c] hover:border-[#ff5500]/55 shadow-[0_12px_36px_rgba(0,0,0,0.35)]'
                   }`}
                 >
                   <div
-                    className={`h-1 w-14 rounded-full ${
+                    className={`h-1 w-12 rounded-full ${
                       val.featured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
                     }`}
                   />
 
                   <span
-                    className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${
                       val.featured
                         ? 'bg-[#ccff00]/15 border-[#ccff00]/45 text-[#ccff00]'
                         : 'bg-[#ff5500]/15 border-[#ff5500]/45 text-[#ff5500]'
                     }`}
                   >
-                    <Icon className="w-6 h-6" />
+                    <Icon className="w-5 h-5" />
                   </span>
 
-                  <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-white tracking-tight">
+                  <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight">
                     {val.title}
                   </h3>
 
-                  <div className="w-16 h-px bg-white/15" />
+                  <div className="w-12 h-px bg-white/15" />
 
-                  <div className="space-y-2.5 max-w-lg mx-auto">
+                  <div className="space-y-2 max-w-md mx-auto">
                     {val.lines.map((line) => (
-                      <p key={line} className="text-slate-300 text-base sm:text-lg leading-relaxed">
+                      <p key={line} className="text-slate-300 text-sm sm:text-base leading-relaxed">
                         {line}
                       </p>
                     ))}
