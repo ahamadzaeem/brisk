@@ -344,7 +344,72 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* 5-Step Bridge Flow */}
+          {/* 1. We believe every talented player deserves... */}
+          <div className="mv-reveal rounded-3xl border border-white/10 bg-white/[0.03] py-10 sm:py-14 px-7 sm:px-12 text-center space-y-7">
+            <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white max-w-4xl mx-auto">
+              We believe every talented player deserves more than simply being discovered.{' '}
+              <span className="text-[#ccff00]">They deserve to be properly developed.</span>
+            </p>
+            <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
+              That means understanding the individual player, identifying their strengths and
+              weaknesses, building the right training programme, developing their physical
+              capabilities, improving their tactical intelligence, supporting their nutrition and
+              recovery, strengthening their mentality and preparing them for the demands of
+              professional football.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5 pt-2 max-w-4xl mx-auto">
+              {MISSION_DIMENSIONS.map((dim) => (
+                <span
+                  key={dim}
+                  className="rounded-full bg-[#ccff00]/10 border border-[#ccff00]/35 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00]"
+                >
+                  {dim}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. 4-Part Mission Manifesto */}
+          <div className="mv-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {MISSION_MANIFESTO.map((m) => (
+              <div
+                key={m.num}
+                className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-3 hover:-translate-y-1 hover:border-[#ccff00]/45 transition-all duration-300"
+              >
+                <div className={`h-1 w-12 rounded-full ${m.bar}`} />
+                <span className="pointer-events-none absolute -bottom-3 right-3 font-display font-bold text-6xl text-white/[0.04] tabular-nums">
+                  {m.num}
+                </span>
+                <p className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${m.accent}`}>
+                  {m.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* 3. Complete Player Standard */}
+          <div className="mv-reveal rounded-3xl border border-[#ccff00]/25 bg-gradient-to-br from-[#0e140a] via-[#0c0c0f] to-[#140c08] py-10 sm:py-14 px-7 sm:px-12 text-center flex flex-col items-center justify-between space-y-6">
+            <div className="space-y-5 max-w-4xl mx-auto">
+              <span className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-display font-bold uppercase tracking-[0.24em] text-[#ccff00]">
+                <Target className="w-5 h-5" />
+                COMPLETE PLAYER STANDARD
+              </span>
+              <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white">
+                Complete, intelligent, physically prepared, mentally resilient and{' '}
+                <span className="text-[#ff5500]">professionally ready.</span>
+              </p>
+              <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-3xl mx-auto">
+                Our ultimate mission is to contribute to an India capable of producing more
+                footballers who can compete at the highest levels of world football.
+              </p>
+            </div>
+            <div className="pt-5 border-t border-white/10 w-full max-w-2xl flex items-center justify-center gap-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
+              <Globe2 className="w-4 h-4" />
+              <span>FROM INDIA TO THE HIGHEST LEVELS OF WORLD FOOTBALL</span>
+            </div>
+          </div>
+
+          {/* 4. 5-Step Bridge Flow (Last) */}
           <div className="mv-bridge-wrap rounded-3xl border border-white/10 bg-[#0d1016] p-6 sm:p-9 space-y-6">
             <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
               WE WANT TO BRIDGE THE GAP BETWEEN
@@ -370,72 +435,6 @@ export default function MissionPage() {
                 </React.Fragment>
               ))}
             </div>
-          </div>
-
-          {/* Editorial Stacked Cards + 8-Dimension Development Matrix */}
-          <div className="mv-reveal space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] py-10 sm:py-14 px-7 sm:px-12 text-center space-y-7">
-              <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white max-w-4xl mx-auto">
-                We believe every talented player deserves more than simply being discovered.{' '}
-                <span className="text-[#ccff00]">They deserve to be properly developed.</span>
-              </p>
-              <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
-                That means understanding the individual player, identifying their strengths and
-                weaknesses, building the right training programme, developing their physical
-                capabilities, improving their tactical intelligence, supporting their nutrition and
-                recovery, strengthening their mentality and preparing them for the demands of
-                professional football.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5 pt-2 max-w-4xl mx-auto">
-                {MISSION_DIMENSIONS.map((dim) => (
-                  <span
-                    key={dim}
-                    className="rounded-full bg-[#ccff00]/10 border border-[#ccff00]/35 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00]"
-                  >
-                    {dim}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-[#ccff00]/25 bg-gradient-to-br from-[#0e140a] via-[#0c0c0f] to-[#140c08] py-10 sm:py-14 px-7 sm:px-12 text-center flex flex-col items-center justify-between space-y-6">
-              <div className="space-y-5 max-w-4xl mx-auto">
-                <span className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-display font-bold uppercase tracking-[0.24em] text-[#ccff00]">
-                  <Target className="w-5 h-5" />
-                  COMPLETE PLAYER STANDARD
-                </span>
-                <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white">
-                  Complete, intelligent, physically prepared, mentally resilient and{' '}
-                  <span className="text-[#ff5500]">professionally ready.</span>
-                </p>
-                <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-3xl mx-auto">
-                  Our ultimate mission is to contribute to an India capable of producing more
-                  footballers who can compete at the highest levels of world football.
-                </p>
-              </div>
-              <div className="pt-5 border-t border-white/10 w-full max-w-2xl flex items-center justify-center gap-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
-                <Globe2 className="w-4 h-4" />
-                <span>FROM INDIA TO THE HIGHEST LEVELS OF WORLD FOOTBALL</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 4-Part Mission Manifesto */}
-          <div className="mv-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MISSION_MANIFESTO.map((m) => (
-              <div
-                key={m.num}
-                className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-3 hover:-translate-y-1 hover:border-[#ccff00]/45 transition-all duration-300"
-              >
-                <div className={`h-1 w-12 rounded-full ${m.bar}`} />
-                <span className="pointer-events-none absolute -bottom-3 right-3 font-display font-bold text-6xl text-white/[0.04] tabular-nums">
-                  {m.num}
-                </span>
-                <p className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${m.accent}`}>
-                  {m.text}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
