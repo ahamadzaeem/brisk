@@ -464,22 +464,47 @@ export default function MissionPage() {
           </div>
 
           {/* 7-Stage Vision Journey */}
-          <div className="mv-reveal rounded-3xl bg-white border border-black/10 p-6 sm:p-9 shadow-sm space-y-6">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] text-[#65a30d]">
+          <div className="mv-reveal rounded-3xl bg-white border border-black/10 p-6 sm:p-9 shadow-sm space-y-7">
+            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {VISION_JOURNEY.map((step, idx) => (
-                <React.Fragment key={step}>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#f3f1eb] border border-black/10 px-4 py-2 font-display font-bold uppercase text-xs sm:text-sm tracking-wider text-[#000000]">
-                    <span className="text-[11px] text-[#ff5500] tabular-nums">0{idx + 1}</span>
-                    {step}
-                  </span>
-                  {idx < VISION_JOURNEY.length - 1 && (
-                    <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />
-                  )}
-                </React.Fragment>
-              ))}
+            <div className="relative">
+              <div
+                className="hidden lg:block absolute top-5 left-8 right-8 h-[2px] bg-gradient-to-r from-[#65a30d]/40 via-[#ff5500]/50 to-[#ff5500]"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+                {VISION_JOURNEY.map((step, idx) => {
+                  const isLast = idx === VISION_JOURNEY.length - 1;
+                  return (
+                    <div
+                      key={step}
+                      className={`group flex lg:flex-col items-center lg:text-center gap-3 rounded-2xl p-3.5 border transition-all duration-300 ${
+                        isLast
+                          ? 'bg-[#09090c] text-white border-[#ff5500]/60 shadow-[0_10px_28px_rgba(255,85,0,0.18)]'
+                          : 'bg-[#f7f5ef] text-[#000000] border-black/10 hover:border-[#ff5500]/45 hover:bg-white'
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display font-bold text-xs tabular-nums ${
+                          isLast
+                            ? 'bg-[#ff5500] text-white shadow-[0_0_16px_rgba(255,85,0,0.45)]'
+                            : 'bg-white border border-black/15 text-[#ff5500]'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`font-display font-bold uppercase text-xs sm:text-[13px] leading-tight tracking-wide ${
+                          isLast ? 'text-[#ccff00]' : 'text-[#000000]'
+                        }`}
+                      >
+                        {step}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
