@@ -630,14 +630,9 @@ export default function MissionPage() {
           </div>
 
           <div className="mv-values-grid grid md:grid-cols-2 gap-4 sm:gap-5">
-            {VALUES.map((val, idx) => {
+            {VALUES.map((val) => {
               const Icon = val.icon;
-              const bgImages = [
-                '/images/brisk-residential-campus.jpg',
-                '/images/stage-2-residential.jpg',
-                '/images/brisk-modern-ball.jpg',
-              ];
-              const bgSrc = bgImages[idx % bgImages.length];
+              const bgSrc = `/images/values/value-${val.num}.jpg`;
               return (
                 <div
                   key={val.num}
