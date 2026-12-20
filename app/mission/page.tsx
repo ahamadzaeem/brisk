@@ -406,31 +406,47 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* 4. 5-Step Bridge Flow (Last) */}
-          <div className="mv-bridge-wrap rounded-3xl border border-white/10 bg-[#0d1016] p-6 sm:p-9 space-y-6">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
+          {/* 4. Kinetic Tactical Bridge Flow (Last) */}
+          <div className="mv-bridge-wrap relative py-10 sm:py-14 text-center space-y-6 overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <div className="w-64 h-64 rounded-full border border-[#ccff00]/10 animate-[spin_36s_linear_infinite]" />
+            </div>
+            <div className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ccff00]/40 animate-football-drift">
+              <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
+            </div>
+            <div
+              className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ff5500]/40 animate-football-drift"
+              style={{ animationDelay: '1.4s' }}
+            >
+              <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
+            </div>
+
+            <p className="relative z-10 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.26em] text-[#ff5500]">
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              {MISSION_BRIDGE.map((step, idx) => (
-                <React.Fragment key={step.num}>
-                  <div
-                    className={`mv-bridge-step inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 font-display font-bold uppercase text-sm sm:text-base tracking-wider border ${
-                      idx === 0
-                        ? 'bg-[#ccff00]/10 border-[#ccff00]/45 text-[#ccff00]'
-                        : idx === MISSION_BRIDGE.length - 1
-                          ? 'bg-[#ff5500]/15 border-[#ff5500]/55 text-[#ff5500]'
-                          : 'bg-white/[0.04] border-white/15 text-white'
-                    }`}
-                  >
-                    <span className="text-[11px] opacity-65 tabular-nums">{step.num}</span>
-                    <span>{step.label}</span>
-                  </div>
-                  {idx < MISSION_BRIDGE.length - 1 && (
-                    <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />
-                  )}
-                </React.Fragment>
-              ))}
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
+              {MISSION_BRIDGE.map((step, idx) => {
+                const isFirst = idx === 0;
+                const isLast = idx === MISSION_BRIDGE.length - 1;
+                return (
+                  <React.Fragment key={step.num}>
+                    <span
+                      className={`mv-bridge-step font-display font-bold uppercase text-xl sm:text-3xl tracking-tight ${
+                        isFirst
+                          ? 'text-[#ccff00]'
+                          : isLast
+                            ? 'text-[#ff5500]'
+                            : 'text-white'
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                    {idx < MISSION_BRIDGE.length - 1 && (
+                      <ArrowRight className="w-5 h-5 text-[#ff5500]/70 shrink-0" />
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -501,6 +517,15 @@ export default function MissionPage() {
                 <circle cx="300" cy="300" r="240" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
                 <circle cx="300" cy="300" r="160" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
               </svg>
+              <div className="hidden md:block absolute top-6 left-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="80px" className="object-cover scale-[1.12]" />
+              </div>
+              <div
+                className="hidden md:block absolute bottom-6 right-8 w-20 h-20 rounded-full overflow-hidden opacity-25 border border-[#ff5500]/40 animate-football-drift"
+                style={{ animationDelay: '1.3s' }}
+              >
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="80px" className="object-cover scale-[1.12]" />
+              </div>
             </div>
             <div className="relative z-10 space-y-6">
               <p className="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
