@@ -424,14 +424,14 @@ export default function MissionPage() {
             <p className="relative z-10 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.26em] text-[#ff5500]">
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
+            <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-4">
               {MISSION_BRIDGE.map((step, idx) => {
                 const isFirst = idx === 0;
                 const isLast = idx === MISSION_BRIDGE.length - 1;
                 return (
                   <React.Fragment key={step.num}>
                     <span
-                      className={`mv-bridge-step font-display font-bold uppercase text-xl sm:text-3xl tracking-tight ${
+                      className={`mv-bridge-step font-display font-bold uppercase text-lg sm:text-xl lg:text-[24px] tracking-tight whitespace-nowrap ${
                         isFirst
                           ? 'text-[#ccff00]'
                           : isLast
@@ -442,7 +442,7 @@ export default function MissionPage() {
                       {step.label}
                     </span>
                     {idx < MISSION_BRIDGE.length - 1 && (
-                      <ArrowRight className="w-5 h-5 text-[#ff5500]/70 shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-[#ff5500]/70 shrink-0" />
                     )}
                   </React.Fragment>
                 );
