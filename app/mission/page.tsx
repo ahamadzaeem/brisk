@@ -649,9 +649,9 @@ export default function MissionPage() {
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover opacity-[0.16] group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover opacity-45 group-hover:opacity-55 group-hover:scale-105 transition-all duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#09090c]/75 via-[#09090c]/85 to-[#09090c]/95" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#09090c]/45 via-[#09090c]/60 to-[#09090c]/80" />
                   </div>
 
                   <div
