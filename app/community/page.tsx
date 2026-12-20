@@ -51,13 +51,12 @@ export default function CommunityPage() {
 
       gsap.from('.com-role', {
         y: 18,
-        opacity: 0,
         duration: 0.45,
         stagger: 0.04,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.com-roles-grid',
-          start: 'top 84%',
+          start: 'top 92%',
           once: true,
         },
       });

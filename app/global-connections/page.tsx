@@ -47,13 +47,12 @@ export default function GlobalConnectionsPage() {
 
       gsap.from('.gc-step', {
         y: 24,
-        opacity: 0,
         duration: 0.55,
         stagger: 0.08,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.gc-steps-grid',
-          start: 'top 84%',
+          start: 'top 92%',
           once: true,
         },
       });

@@ -86,26 +86,24 @@ export default function ImpactPage() {
 
       gsap.from('.imp-measure', {
         y: 24,
-        opacity: 0,
         duration: 0.55,
         stagger: 0.06,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.imp-measures-grid',
-          start: 'top 84%',
+          start: 'top 92%',
           once: true,
         },
       });
 
       gsap.from('.imp-goal', {
         y: 28,
-        opacity: 0,
         duration: 0.65,
         stagger: 0.08,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: '.imp-goals-grid',
-          start: 'top 82%',
+          start: 'top 92%',
           once: true,
         },
       });
