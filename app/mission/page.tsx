@@ -329,12 +329,7 @@ export default function MissionPage() {
       {/* ================================================================= */}
       <section id="mission" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#09090c]">
         <div className="relative max-w-7xl mx-auto">
-          {/* Continuous Vertical Flow Spine */}
-          <div
-            className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-20 bottom-12 w-[2px] bg-gradient-to-b from-[#ff5500] via-[#ccff00]/60 to-[#ff5500]/30"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 space-y-12 sm:space-y-16">
+          <div className="relative z-10 space-y-6 sm:space-y-8">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR MISSION
@@ -348,6 +343,12 @@ export default function MissionPage() {
               develops it scientifically and provides the environment, education and opportunities
               required to reach professional and international football.
             </p>
+          </div>
+
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#ccff00]/40" />
           </div>
 
           {/* 1. We believe every talented player deserves... */}
@@ -375,6 +376,12 @@ export default function MissionPage() {
             </div>
           </div>
 
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#ccff00]/40 to-[#ff5500]" />
+            <span className="h-2 w-2 rounded-full bg-[#ccff00] shadow-[0_0_10px_#ccff00]" />
+          </div>
+
           {/* 2. 4-Part Mission Manifesto */}
           <div className="mv-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {MISSION_MANIFESTO.map((m) => (
@@ -388,6 +395,12 @@ export default function MissionPage() {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#ccff00]/40" />
           </div>
 
           {/* 3. Complete Player Standard */}
@@ -410,6 +423,12 @@ export default function MissionPage() {
               <Globe2 className="w-4 h-4" />
               <span>FROM INDIA TO THE HIGHEST LEVELS OF WORLD FOOTBALL</span>
             </div>
+          </div>
+
+          {/* Flow Connector */}
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className="h-8 w-[2px] bg-gradient-to-b from-[#ccff00]/40 to-[#ff5500]" />
+            <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
           </div>
 
           {/* 4. Kinetic Tactical Bridge Flow (Last) */}
