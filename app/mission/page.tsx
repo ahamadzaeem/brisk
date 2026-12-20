@@ -372,8 +372,8 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* Editorial Split + 8-Dimension Development Matrix */}
-          <div className="mv-reveal grid lg:grid-cols-2 gap-8 items-stretch">
+          {/* Editorial Stacked Cards + 8-Dimension Development Matrix */}
+          <div className="mv-reveal space-y-6">
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-9 space-y-6">
               <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-tight text-white">
                 We believe every talented player deserves more than simply being discovered.{' '}
