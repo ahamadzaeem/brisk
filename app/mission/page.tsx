@@ -328,7 +328,13 @@ export default function MissionPage() {
       {/* SECTION 1: OUR MISSION                                            */}
       {/* ================================================================= */}
       <section id="mission" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#09090c]">
-        <div className="max-w-7xl mx-auto space-y-14">
+        <div className="relative max-w-7xl mx-auto">
+          {/* Continuous Vertical Flow Spine */}
+          <div
+            className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-20 bottom-12 w-[2px] bg-gradient-to-b from-[#ff5500] via-[#ccff00]/60 to-[#ff5500]/30"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-12 sm:space-y-16">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR MISSION
@@ -449,6 +455,7 @@ export default function MissionPage() {
               })}
             </div>
           </div>
+        </div>
         </div>
       </section>
 
