@@ -570,7 +570,7 @@ export default function MissionPage() {
 
           {/* 7-Stage Vision Journey — Kinetic Typographic Progression (Last) */}
           <div className="mv-reveal py-4 space-y-6">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#65a30d]">
+            <p className="text-center font-display font-bold uppercase text-lg sm:text-2xl lg:text-[26px] tracking-[0.14em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6">
