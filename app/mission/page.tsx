@@ -330,7 +330,7 @@ export default function MissionPage() {
       <section id="mission" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#09090c]">
         <div className="max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
-            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR MISSION
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-white max-w-5xl mx-auto">
@@ -458,7 +458,7 @@ export default function MissionPage() {
       <section id="vision" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="mv-reveal text-center space-y-5">
-            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.3)]">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.4)]">
               OUR VISION
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000] max-w-5xl mx-auto">
@@ -552,7 +552,7 @@ export default function MissionPage() {
       <section id="values" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white">
         <div className="max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
-            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_20px_rgba(255,85,0,0.35)]">
+            <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR VALUES
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-white">
