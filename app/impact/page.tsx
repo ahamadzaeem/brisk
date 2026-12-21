@@ -162,8 +162,17 @@ export default function ImpactPage() {
       </section>
 
       {/* 8-POINT MEASUREMENT */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10">
-        <div className="max-w-7xl mx-auto space-y-10">
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10 overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto space-y-10">
           <div className="text-center space-y-3">
             <p className="font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
               HOW WE MEASURE SUCCESS
@@ -174,17 +183,42 @@ export default function ImpactPage() {
           </div>
 
           <div className="imp-measures-grid grid md:grid-cols-2 gap-4 sm:gap-5">
-            {IMPACT_MEASURES.map((item, idx) => (
-              <div
-                key={item}
-                className="imp-measure flex items-start gap-4 rounded-2xl border border-white/10 bg-[#0d1016] p-5 sm:p-6 hover:border-[#ccff00]/45 transition-colors"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ccff00]/10 border border-[#ccff00]/40 text-[#ccff00] font-display font-bold text-xs tabular-nums">
-                  0{idx + 1}
-                </span>
-                <p className="text-slate-200 text-base sm:text-lg leading-relaxed">{item}</p>
-              </div>
-            ))}
+            {IMPACT_MEASURES.map((item, idx) => {
+              const isLime = idx % 2 === 0;
+              return (
+                <div
+                  key={item}
+                  className={`imp-measure group relative overflow-hidden rounded-2xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 ${
+                    isLime
+                      ? 'border-white/10 bg-gradient-to-br from-[#0e140a] via-[#0c0c10] to-[#09090c] hover:border-[#ccff00]/55'
+                      : 'border-white/10 bg-gradient-to-br from-[#140d09] via-[#0c0c10] to-[#09090c] hover:border-[#ff5500]/55'
+                  }`}
+                >
+                  <div
+                    className={`h-1 w-10 rounded-full mb-4 ${
+                      isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                    }`}
+                  />
+                  <span className="pointer-events-none absolute -bottom-4 right-4 font-display font-bold text-7xl text-white/[0.04] tabular-nums leading-none">
+                    0{idx + 1}
+                  </span>
+                  <div className="relative z-10 flex items-start gap-4">
+                    <span
+                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border font-display font-bold text-xs tabular-nums ${
+                        isLime
+                          ? 'bg-[#ccff00]/10 border-[#ccff00]/40 text-[#ccff00]'
+                          : 'bg-[#ff5500]/10 border-[#ff5500]/40 text-[#ff5500]'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
+                      {item}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
