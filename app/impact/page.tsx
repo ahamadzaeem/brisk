@@ -188,39 +188,43 @@ export default function ImpactPage() {
               return (
                 <div
                   key={item}
-                  className={`imp-measure group relative overflow-hidden rounded-2xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 ${
+                  className={`imp-measure group relative overflow-hidden rounded-2xl border p-7 sm:p-8 text-center flex flex-col items-center justify-center transition-all duration-300 hover:-translate-y-1 ${
                     isLime
                       ? 'border-white/10 bg-gradient-to-br from-[#0e140a] via-[#0c0c10] to-[#09090c] hover:border-[#ccff00]/55'
                       : 'border-white/10 bg-gradient-to-br from-[#140d09] via-[#0c0c10] to-[#09090c] hover:border-[#ff5500]/55'
                   }`}
                 >
+                  {/* Subtle Corner Tactical Brackets */}
+                  <span
+                    className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 ${
+                      isLime ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 ${
+                      isLime ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <div
-                    className={`h-1 w-10 rounded-full mb-4 ${
+                    className={`h-1 w-12 rounded-full mb-4 ${
                       isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
                     }`}
                   />
-                  <span className="pointer-events-none absolute -bottom-4 right-4 font-display font-bold text-7xl text-white/[0.04] tabular-nums leading-none">
-                    0{idx + 1}
-                  </span>
-                  <div className="relative z-10 flex items-start gap-4">
-                    <span
-                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border font-display font-bold text-xs tabular-nums ${
-                        isLime
-                          ? 'bg-[#ccff00]/10 border-[#ccff00]/40 text-[#ccff00]'
-                          : 'bg-[#ff5500]/10 border-[#ff5500]/40 text-[#ff5500]'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
-                      {item}
-                    </p>
-                  </div>
+                  <p className="relative z-10 font-display font-bold uppercase text-xl sm:text-2xl leading-snug text-white max-w-lg mx-auto">
+                    {item}
+                  </p>
                 </div>
               );
             })}
           </div>
         </div>
+        {/* Smooth Gradient Blend into Warm Cream Section */}
+        <div
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-b from-transparent to-[#f5f3ed]"
+          aria-hidden="true"
+        />
       </section>
 
       {/* OUR IMPACT GOALS (Warm Cream Contrast) */}
