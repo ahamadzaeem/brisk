@@ -162,7 +162,7 @@ export default function ImpactPage() {
       </section>
 
       {/* 8-POINT MEASUREMENT */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10 overflow-hidden">
+      <section className="relative pt-16 sm:pt-24 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10 overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{
