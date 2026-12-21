@@ -230,26 +230,51 @@ export default function ImpactPage() {
           </div>
 
           {/* OUR ULTIMATE IMPACT SPOTLIGHT */}
-          <div className="relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.22)] text-center space-y-6">
+          <div className="relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-10 sm:p-14 lg:p-20 border border-[#ccff00]/35 shadow-[0_24px_80px_rgba(204,255,0,0.12)] text-center space-y-8">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <div
+                className="absolute -top-24 -left-24 h-80 w-80 rounded-full animate-pulse"
+                style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)' }}
+              />
+              <div
+                className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full animate-pulse"
+                style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.18) 0%, transparent 70%)', animationDelay: '1.2s' }}
+              />
               <svg
                 viewBox="0 0 600 600"
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] opacity-20 animate-[spin_42s_linear_infinite]"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-25 animate-[spin_42s_linear_infinite]"
               >
-                <circle cx="300" cy="300" r="230" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
-                <circle cx="300" cy="300" r="155" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
+                <circle cx="300" cy="300" r="245" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+                <circle cx="300" cy="300" r="165" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
               </svg>
+              <svg
+                viewBox="0 0 1200 320"
+                preserveAspectRatio="none"
+                className="absolute inset-0 w-full h-full opacity-35"
+              >
+                <path d="M -60 240 Q 320 40, 620 150 T 1260 60" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="8 12" />
+                <path d="M -60 70 Q 380 250, 700 130 T 1260 220" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="8 12" />
+              </svg>
+              <div className="hidden md:block -left-8 -top-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/40 shadow-[0_0_50px_rgba(204,255,0,0.2)] animate-football-drift">
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="192px" className="object-cover scale-[1.12]" />
+              </div>
+              <div
+                className="hidden md:block -right-8 -bottom-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ff5500]/40 shadow-[0_0_50px_rgba(255,85,0,0.2)] animate-football-drift"
+                style={{ animationDelay: '1.3s' }}
+              >
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="192px" className="object-cover scale-[1.12]" />
+              </div>
             </div>
-            <div className="relative z-10 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#ccff00]/15 border border-[#ccff00]/45 text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
-                <CheckCircle2 className="w-4 h-4" />
+            <div className="relative z-10 space-y-6">
+              <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl lg:text-2xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" />
                 OUR ULTIMATE IMPACT
               </span>
-              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[44px] leading-[1.04] text-white max-w-4xl mx-auto">
+              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[1.02] text-white max-w-4xl mx-auto">
                 More Indian players competing at the{' '}
                 <span className="text-[#ccff00]">highest levels of world football.</span>
               </p>
-              <p className="font-display font-bold uppercase text-xl sm:text-3xl leading-[1.08] text-[#ff5500] max-w-3xl mx-auto">
+              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[40px] leading-[1.06] text-[#ff5500] max-w-4xl mx-auto">
                 More Indian players representing India on the world’s biggest stage.
               </p>
             </div>
