@@ -96,8 +96,8 @@ export default function CommunityPage() {
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
           <div className="com-hero">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
-              <Users className="w-4 h-4" />
+            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+              <Users className="w-5 h-5 sm:w-6 sm:h-6" />
               OUR COMMUNITY
             </span>
           </div>
@@ -114,17 +114,42 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* OBJECTIVE BANNER */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10">
-        <div className="max-w-5xl mx-auto text-center space-y-6">
-          <p className="text-base sm:text-xl text-slate-300 leading-relaxed">
-            Brisk aims to bring together players, families, coaches, professional footballers,
-            performance specialists, educators, mentors, clubs and football professionals around one
-            common objective:
-          </p>
-          <p className="font-display font-bold uppercase text-3xl sm:text-5xl text-[#ccff00]">
-            HELPING PLAYERS REACH THEIR POTENTIAL.
-          </p>
+      {/* OBJECTIVE SPOTLIGHT BANNER */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#09090c] border-t border-white/10">
+        <div className="max-w-6xl mx-auto">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#ccff00]/30 bg-[#0c0e12] p-8 sm:p-12 lg:p-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <svg
+                viewBox="0 0 600 600"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-20 animate-[spin_42s_linear_infinite]"
+              >
+                <circle cx="300" cy="300" r="235" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+                <circle cx="300" cy="300" r="160" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
+              </svg>
+              <div className="hidden md:block -left-6 -top-6 absolute w-32 h-32 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="128px" className="object-cover scale-[1.12]" />
+              </div>
+              <div
+                className="hidden md:block -right-6 -bottom-6 absolute w-32 h-32 rounded-full overflow-hidden opacity-25 border border-[#ff5500]/40 animate-football-drift"
+                style={{ animationDelay: '1.3s' }}
+              >
+                <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="128px" className="object-cover scale-[1.12]" />
+              </div>
+            </div>
+            <div className="relative z-10 space-y-6">
+              <span className="inline-block rounded-full bg-[#ccff00]/15 border border-[#ccff00]/40 text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
+                ONE COMMON OBJECTIVE
+              </span>
+              <p className="max-w-3xl mx-auto text-base sm:text-xl text-slate-300 leading-relaxed">
+                Brisk aims to bring together players, families, coaches, professional footballers,
+                performance specialists, educators, mentors, clubs and football professionals around
+                one common objective:
+              </p>
+              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[1.02] text-[#ccff00]">
+                HELPING PLAYERS REACH THEIR POTENTIAL.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -145,12 +170,16 @@ export default function CommunityPage() {
             {COMMUNITY_ROLES.map((role, idx) => (
               <div
                 key={role}
-                className="com-role flex items-center gap-3 rounded-2xl bg-white border border-black/10 px-5 py-4 shadow-sm hover:border-[#ff5500]/50 transition-colors"
+                className="com-role group flex items-center gap-3.5 rounded-2xl bg-white border border-black/10 px-5 py-4 shadow-sm hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#ff5500]/55 hover:shadow-[0_12px_28px_rgba(255,85,0,0.14)] transition-all duration-300"
               >
-                <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="font-display font-bold uppercase text-sm sm:text-base text-[#000000]">
+                <span
+                  className={`h-2.5 w-2.5 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-125 ${
+                    idx % 2 === 0
+                      ? 'bg-[#ff5500] shadow-[0_0_8px_rgba(255,85,0,0.6)]'
+                      : 'bg-[#65a30d] shadow-[0_0_8px_rgba(101,163,13,0.6)]'
+                  }`}
+                />
+                <span className="font-display font-bold uppercase text-sm sm:text-base text-[#000000] group-hover:text-[#ff5500] transition-colors">
                   {role}
                 </span>
               </div>
