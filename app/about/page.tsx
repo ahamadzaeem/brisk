@@ -506,13 +506,6 @@ export default function AboutPage() {
         ease: 'none',
       });
 
-      gsap.to('.about-marquee-track', {
-        xPercent: -50,
-        duration: 22,
-        ease: 'none',
-        repeat: -1,
-      });
-
       // Live Tactical Radar & Passing Ball in Our Story Background
       gsap.to('.story-radar-sweep', {
         rotation: 360,
@@ -774,24 +767,6 @@ export default function AboutPage() {
 
           <StadiumForeground />
         </section>
-
-        {/* Kinetic Continuity Ticker Strip */}
-        <div className="border-y border-white/10 bg-[#080a0e] py-3.5 overflow-hidden">
-          <div className="about-marquee-track flex w-max whitespace-nowrap gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
-            {[0, 1, 2, 3].map((dup) => (
-              <div key={dup} className="flex items-center gap-8 shrink-0">
-                <span className="text-[#ccff00]">YOUR JOURNEY</span>
-                <span className="text-[#ff5500]">•</span>
-                <span className="text-white">YOUR DEVELOPMENT</span>
-                <span className="text-[#ff5500]">•</span>
-                <span className="text-[#ccff00]">YOUR PATH TO THE PROFESSIONAL GAME</span>
-                <span className="text-[#ff5500]">•</span>
-                <span className="text-white">DEVELOP · PREPARE · LAUNCH &amp; ADVANCE</span>
-                <span className="text-[#ff5500]">•</span>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* ================================================================= */}
         {/* SECTION 2: OUR CORE BELIEF (3-BEAT VISUAL STORYTELLING)           */}
