@@ -103,7 +103,8 @@ export default function CommunityPage() {
           </div>
 
           <h1 className="com-hero font-display font-bold uppercase leading-[0.9] text-4xl sm:text-6xl lg:text-[78px] tracking-tight text-white">
-            BUILDING A FOOTBALL COMMUNITY{' '}
+            BUILDING A FOOTBALL COMMUNITY
+            <br />
             <span className="text-[#ccff00]">AROUND THE PLAYER.</span>
           </h1>
 
@@ -137,16 +138,16 @@ export default function CommunityPage() {
               </div>
             </div>
             <div className="relative z-10 space-y-6">
-              <span className="inline-block rounded-full bg-[#ccff00]/15 border border-[#ccff00]/40 text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
+              <span className="inline-block rounded-full bg-[#ccff00]/15 border border-[#ccff00]/40 text-[#ccff00] font-display font-bold uppercase text-base sm:text-xl tracking-[0.2em] px-7 py-2.5">
                 ONE COMMON OBJECTIVE
               </span>
+              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[1.02] text-[#ccff00]">
+                HELPING PLAYERS REACH THEIR POTENTIAL.
+              </p>
               <p className="max-w-3xl mx-auto text-base sm:text-xl text-slate-300 leading-relaxed">
                 Brisk aims to bring together players, families, coaches, professional footballers,
                 performance specialists, educators, mentors, clubs and football professionals around
-                one common objective:
-              </p>
-              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[1.02] text-[#ccff00]">
-                HELPING PLAYERS REACH THEIR POTENTIAL.
+                one common objective.
               </p>
             </div>
           </div>
@@ -166,11 +167,11 @@ export default function CommunityPage() {
             </h2>
           </div>
 
-          <div className="com-roles-grid grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          <div className="com-roles-grid flex flex-wrap justify-center gap-3.5">
             {COMMUNITY_ROLES.map((role, idx) => (
               <div
                 key={role}
-                className="com-role group flex items-center gap-3.5 rounded-2xl bg-white border border-black/10 px-5 py-4 shadow-sm hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#ff5500]/55 hover:shadow-[0_12px_28px_rgba(255,85,0,0.14)] transition-all duration-300"
+                className="com-role group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.65rem)] xl:w-[calc(25%-0.7rem)] flex items-center gap-3.5 rounded-2xl bg-white border border-black/10 px-5 py-4 shadow-sm hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#ff5500]/55 hover:shadow-[0_12px_28px_rgba(255,85,0,0.14)] transition-all duration-300"
               >
                 <span
                   className={`h-2.5 w-2.5 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-125 ${
@@ -216,26 +217,28 @@ export default function CommunityPage() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 4-PART CLOSING MANIFESTO */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#060608] text-white">
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {COMMUNITY_PILLARS.map((m) => (
-            <div
-              key={m.num}
-              className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d11] p-6 space-y-3 hover:-translate-y-1 hover:border-[#ccff00]/45 transition-all duration-300"
-            >
-              <div className={`h-1 w-12 rounded-full ${m.bar}`} />
-              <span className="pointer-events-none absolute -bottom-3 right-3 font-display font-bold text-6xl text-white/[0.04] tabular-nums">
-                {m.num}
-              </span>
-              <p className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${m.accent}`}>
-                {m.text}
-              </p>
-            </div>
-          ))}
+          {/* 4-PART CLOSING MANIFESTO (Inside Warm Cream Section) */}
+          <div className="pt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {COMMUNITY_PILLARS.map((m, idx) => (
+              <div
+                key={m.num}
+                className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-6 space-y-3 shadow-sm hover:-translate-y-1 hover:border-[#ff5500]/50 transition-all duration-300"
+              >
+                <div
+                  className={`h-1 w-12 rounded-full ${
+                    idx % 2 === 0 ? 'bg-[#65a30d]' : 'bg-[#ff5500]'
+                  }`}
+                />
+                <p
+                  className={`font-display font-bold uppercase text-xl sm:text-2xl leading-tight ${
+                    idx % 2 === 0 ? 'text-[#000000]' : 'text-[#ff5500]'
+                  }`}
+                >
+                  {m.text}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
