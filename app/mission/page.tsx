@@ -536,8 +536,35 @@ export default function MissionPage() {
       {/* ================================================================= */}
       {/* SECTION 2: OUR VISION (Warm Cream Editorial Contrast)             */}
       {/* ================================================================= */}
-      <section id="vision" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000]">
-        <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+      <section id="vision" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000] overflow-hidden">
+        {/* Subtle Football Pitch & Tactical Trajectory Backdrop for Light Background */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <svg
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="none"
+            className="w-full h-full opacity-45"
+          >
+            {/* Pitch Outer & Halfway Line */}
+            <rect x="40" y="30" width="1120" height="640" fill="none" stroke="rgba(0,0,0,0.07)" strokeWidth="1.5" />
+            <line x1="600" y1="30" x2="600" y2="670" stroke="rgba(0,0,0,0.07)" strokeWidth="1.5" />
+            <circle cx="600" cy="350" r="95" fill="none" stroke="rgba(0,0,0,0.07)" strokeWidth="1.5" />
+            <circle cx="600" cy="350" r="5" fill="rgba(255,85,0,0.25)" />
+            {/* Left & Right Penalty Boxes */}
+            <rect x="40" y="190" width="150" height="320" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="1.5" />
+            <rect x="1010" y="190" width="150" height="320" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="1.5" />
+            {/* Sweeping Tactical Trajectory */}
+            <path
+              d="M 40 220 Q 380 80, 720 180 T 1160 120"
+              fill="none"
+              stroke="rgba(101,163,13,0.25)"
+              strokeWidth="2"
+              strokeDasharray="8 10"
+            />
+            <circle cx="720" cy="180" r="6" fill="rgba(101,163,13,0.45)" />
+            <circle cx="960" cy="145" r="5" fill="rgba(255,85,0,0.45)" />
+          </svg>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto space-y-6 sm:space-y-8">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.4)]">
               OUR VISION
