@@ -161,6 +161,22 @@ export default function MissionPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.to('.mv-radar-sweep', {
+        rotation: 360,
+        transformOrigin: '720px 155px',
+        duration: 6,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      const ballTl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+      ballTl
+        .to('.mv-tactical-ball', { x: 260, y: -78, duration: 1.1, ease: 'power2.inOut' })
+        .to('.mv-tactical-ball', { x: 495, y: -16, duration: 1.0, ease: 'power2.inOut' })
+        .to('.mv-tactical-ball', { x: 648, y: 0, duration: 0.75, ease: 'power2.in' })
+        .to('.mv-goal-flash', { opacity: 0.85, scale: 1.35, transformOrigin: '1385px 155px', duration: 0.35, yoyo: true, repeat: 1 }, '-=0.15')
+        .set('.mv-tactical-ball', { x: 0, y: 0 });
+
       gsap.to('.mv-marquee-track', {
         xPercent: -50,
         duration: 18,
@@ -294,19 +310,51 @@ export default function MissionPage() {
             }}
           />
           <svg
-            viewBox="0 0 600 600"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] opacity-25 animate-[spin_46s_linear_infinite]"
+            viewBox="0 0 1440 310"
+            fill="none"
+            preserveAspectRatio="xMidYMid slice"
+            className="w-full h-full opacity-75"
           >
-            <circle cx="300" cy="300" r="250" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
-            <circle cx="300" cy="300" r="175" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
-          </svg>
-          <svg
-            viewBox="0 0 1200 300"
-            preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full opacity-35"
-          >
-            <path d="M -60 220 Q 320 40, 620 140 T 1260 60" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="8 12" />
-            <path d="M -60 70 Q 380 240, 700 130 T 1260 210" fill="none" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="8 12" />
+            <rect x="40" y="20" width="1360" height="270" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <line x1="720" y1="20" x2="720" y2="290" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <circle cx="720" cy="155" r="64" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <circle cx="720" cy="155" r="4" fill="#ccff00" opacity="0.6" />
+            <rect x="40" y="68" width="145" height="174" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <rect x="1255" y="68" width="145" height="174" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+
+            {/* Radar Sweep */}
+            <path
+              className="mv-radar-sweep"
+              d="M 720 155 L 720 91 A 64 64 0 0 1 776 123 Z"
+              fill="rgba(204,255,0,0.14)"
+            />
+
+            {/* Passing Lanes */}
+            <path d="M 720 155 Q 860 80 980 77" stroke="rgba(204,255,0,0.45)" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path d="M 980 77 Q 1110 95 1215 139" stroke="rgba(204,255,0,0.5)" strokeWidth="1.5" strokeDasharray="5 5" />
+            <path d="M 1215 139 L 1368 155" stroke="rgba(255,85,0,0.7)" strokeWidth="1.8" strokeDasharray="4 4" />
+
+            <circle cx="955" cy="82" r="5.5" fill="#ccff00" />
+            <circle cx="955" cy="82" r="11" stroke="rgba(204,255,0,0.4)" strokeWidth="1" />
+            <circle cx="1175" cy="128" r="5.5" fill="#ccff00" />
+            <circle cx="1175" cy="128" r="11" stroke="rgba(204,255,0,0.4)" strokeWidth="1" />
+            <circle cx="1370" cy="155" r="5.5" fill="#ff5500" opacity="0.85" />
+
+            <circle
+              className="mv-goal-flash"
+              cx="1385"
+              cy="155"
+              r="22"
+              stroke="#ff5500"
+              strokeWidth="3"
+              fill="rgba(255,85,0,0.22)"
+              opacity="0"
+            />
+
+            <g className="mv-tactical-ball">
+              <circle cx="720" cy="155" r="6" fill="#ccff00" />
+              <circle cx="720" cy="155" r="13" stroke="rgba(204,255,0,0.55)" strokeWidth="1.2" />
+            </g>
           </svg>
           <div className="hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-25 border border-[#ccff00]/40 animate-football-drift">
             <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="96px" className="object-cover scale-[1.12]" />
