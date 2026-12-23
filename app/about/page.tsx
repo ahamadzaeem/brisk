@@ -707,24 +707,34 @@ export default function AboutPage() {
             </div>
 
             {/* Open, Scannable Visual Breakdown of the Short About Description */}
-            <div className="about-hero-stagger space-y-8 pt-4 border-t border-white/15">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-6">
-                  <p className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[34px] leading-[1.06] text-white">
-                    Becoming a professional footballer requires{' '}
-                    <span className="text-[#ccff00]">much more than football training alone.</span>
-                  </p>
-                </div>
-                <div className="lg:col-span-6">
-                  <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-                    We bring five essential elements together through a structured{' '}
-                    <span className="text-white font-semibold">
-                      three-stage player-development pathway
-                    </span>
-                    , designed to help aspiring footballers develop their potential, prepare for the
-                    demands of professional football and pursue opportunities at higher levels of
-                    the game:
-                  </p>
+            <div className="about-hero-stagger space-y-6 pt-4 border-t border-white/15">
+              <div className="relative overflow-hidden rounded-2xl bg-[#07090d]/90 border border-white/15 p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
+                <div
+                  className="pointer-events-none absolute top-0 left-6 right-1/2 h-[2px] bg-gradient-to-r from-[#ccff00]/80 to-transparent"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute bottom-0 left-1/2 right-6 h-[2px] bg-gradient-to-l from-[#ff5500]/75 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-6">
+                    <p className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[34px] leading-[1.06] text-white">
+                      Becoming a professional footballer requires{' '}
+                      <span className="text-[#ccff00]">much more than football training alone.</span>
+                    </p>
+                  </div>
+                  <div className="lg:col-span-6">
+                    <p className="text-base sm:text-lg text-slate-100 leading-relaxed">
+                      We bring five essential elements together through a structured{' '}
+                      <span className="text-[#ccff00] font-semibold">
+                        three-stage player-development pathway
+                      </span>
+                      , designed to help aspiring footballers develop their potential, prepare for the
+                      demands of professional football and pursue opportunities at higher levels of
+                      the game:
+                    </p>
+                  </div>
                 </div>
               </div>
 
