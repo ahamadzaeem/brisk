@@ -2,11 +2,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowUpRight,
   Compass,
   Sparkles,
   FlaskConical,
@@ -24,7 +22,6 @@ import {
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EnquiryModal } from '@/components/shared/EnquiryModal';
-import { BriskButton } from '@/components/shared/Button';
 import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
@@ -181,7 +178,13 @@ const VALUES = [
   },
 ];
 
-function DnaPitchCanvas({ opacityClass = 'opacity-55' }: { opacityClass?: string }) {
+function DnaPitchCanvas({
+  theme = 'dark',
+  opacityClass = 'opacity-55',
+}: {
+  theme?: 'dark' | 'light';
+  opacityClass?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -218,45 +221,82 @@ function DnaPitchCanvas({ opacityClass = 'opacity-55' }: { opacityClass?: string
     let passIdx = 0;
     let progress = 0;
 
+    const isLight = theme === 'light';
+    const pitchLine = isLight ? 'rgba(101, 163, 13, 0.16)' : 'rgba(204, 255, 0, 0.06)';
+    const secondaryLine = isLight ? 'rgba(0, 0, 0, 0.07)' : 'rgba(255, 255, 255, 0.06)';
+    const radarFill = isLight ? 'rgba(101, 163, 13, 0.11)' : 'rgba(204, 255, 0, 0.08)';
+    const nodePrimary = isLight ? 'rgba(101, 163, 13, 0.45)' : 'rgba(204, 255, 0, 0.24)';
+    const ringPrimary = isLight ? 'rgba(101, 163, 13, 0.6)' : 'rgba(204, 255, 0, 0.34)';
+    const passStroke = isLight ? 'rgba(255, 85, 0, 0.48)' : 'rgba(255, 85, 0, 0.38)';
+    const ballFill = isLight ? '#ff5500' : '#ccff00';
+
     const draw = (time: number) => {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(204, 255, 0, 0.06)';
+      const pad = 36;
+      const cx = w / 2;
+      const cy = h / 2;
+      const centerR = Math.min(w, h) * 0.13;
+
+      // Undistorted true-geometry pitch lines
+      ctx.strokeStyle = secondaryLine;
       ctx.lineWidth = 1.4;
-      const pad = 32;
       ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
       ctx.beginPath();
-      ctx.moveTo(w / 2, pad);
-      ctx.lineTo(w / 2, h - pad);
+      ctx.moveTo(cx, pad);
+      ctx.lineTo(cx, h - pad);
       ctx.stroke();
 
+      // True circular center circle + outer tactical ring
+      ctx.strokeStyle = pitchLine;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.13, 0, Math.PI * 2);
+      ctx.arc(cx, cy, centerR, 0, Math.PI * 2);
       ctx.stroke();
 
-      const boxW = Math.min(150, w * 0.13);
-      const boxH = Math.min(280, h * 0.35);
-      ctx.strokeRect(pad, h / 2 - boxH / 2, boxW, boxH);
-      ctx.strokeRect(w - pad - boxW, h / 2 - boxH / 2, boxW, boxH);
+      ctx.save();
+      ctx.setLineDash([6, 8]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, centerR * 1.45, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
 
+      // Rotating radar sweep cone (true circular geometry)
+      const angle = (time * 0.001) % (Math.PI * 2);
+      ctx.fillStyle = radarFill;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, centerR, angle, angle + 0.68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Penalty boxes & goal arcs
+      ctx.strokeStyle = secondaryLine;
+      const boxW = Math.min(155, w * 0.13);
+      const boxH = Math.min(290, h * 0.35);
+      ctx.strokeRect(pad, cy - boxH / 2, boxW, boxH);
+      ctx.strokeRect(w - pad - boxW, cy - boxH / 2, boxW, boxH);
+
+      // Moving 4-3-3 player nodes
       const pts = formation.map((p) => ({
         x: p.x * w + Math.sin(time * 0.0011 + p.phase) * 18,
         y: p.y * h + Math.cos(time * 0.0013 + p.phase) * 15,
       }));
 
       pts.forEach((pt, idx) => {
-        ctx.fillStyle = idx === 0 ? 'rgba(255, 85, 0, 0.35)' : 'rgba(204, 255, 0, 0.24)';
+        const isKeeperOrStriker = idx === 0 || idx === 9;
+        ctx.fillStyle = isKeeperOrStriker ? 'rgba(255, 85, 0, 0.45)' : nodePrimary;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = idx === 0 ? 'rgba(255, 85, 0, 0.5)' : 'rgba(204, 255, 0, 0.34)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = isKeeperOrStriker ? 'rgba(255, 85, 0, 0.65)' : ringPrimary;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 11.5, 0, Math.PI * 2);
         ctx.stroke();
       });
 
@@ -269,24 +309,31 @@ function DnaPitchCanvas({ opacityClass = 'opacity-55' }: { opacityClass?: string
       const fromPt = pts[passSequence[passIdx]];
       const toPt = pts[passSequence[(passIdx + 1) % passSequence.length]];
 
+      // Curved passing arc
+      const midX = (fromPt.x + toPt.x) / 2;
+      const midY = (fromPt.y + toPt.y) / 2 - 28;
+
       ctx.save();
       ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = 'rgba(255, 85, 0, 0.38)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = passStroke;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(fromPt.x, fromPt.y);
-      ctx.lineTo(toPt.x, toPt.y);
+      ctx.quadraticCurveTo(midX, midY, toPt.x, toPt.y);
       ctx.stroke();
       ctx.restore();
 
-      const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
-      const by = fromPt.y + (toPt.y - fromPt.y) * progress;
+      // Quadratic Bezier ball position
+      const t = progress;
+      const inv = 1 - t;
+      const bx = inv * inv * fromPt.x + 2 * inv * t * midX + t * t * toPt.x;
+      const by = inv * inv * fromPt.y + 2 * inv * t * midY + t * t * toPt.y;
 
-      ctx.fillStyle = '#ccff00';
-      ctx.shadowColor = '#ccff00';
+      ctx.fillStyle = ballFill;
+      ctx.shadowColor = ballFill;
       ctx.shadowBlur = 14;
       ctx.beginPath();
-      ctx.arc(bx, by, 5, 0, Math.PI * 2);
+      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
 
@@ -298,7 +345,7 @@ function DnaPitchCanvas({ opacityClass = 'opacity-55' }: { opacityClass?: string
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas
@@ -306,6 +353,142 @@ function DnaPitchCanvas({ opacityClass = 'opacity-55' }: { opacityClass?: string
       className={`pointer-events-none absolute inset-0 h-full w-full ${opacityClass}`}
       aria-hidden="true"
     />
+  );
+}
+
+interface ValueCardProps {
+  val: (typeof VALUES)[number];
+  idx: number;
+}
+
+function ValueCard({ val, idx }: ValueCardProps) {
+  const Icon = val.icon;
+  const bgSrc = `/images/values/value-${val.num}.jpg`;
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, sx: 50, sy: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 7,
+      sx: px * 100,
+      sy: py * 100,
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+  };
+
+  const isLeft = idx % 2 === 0;
+
+  return (
+    <div
+      data-side={isLeft ? 'left' : 'right'}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: tilt.active
+          ? `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-6px)`
+          : 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+      }}
+      className={`mv-value-card group relative overflow-hidden rounded-3xl border flex flex-col transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform ${
+        val.featured
+          ? 'border-[#ccff00]/40 bg-[#0b0e0a] hover:border-[#ccff00] shadow-[0_20px_55px_rgba(0,0,0,0.6)] hover:shadow-[0_24px_65px_rgba(204,255,0,0.16)]'
+          : 'border-white/15 bg-[#0b0c10] hover:border-[#ff5500] shadow-[0_20px_55px_rgba(0,0,0,0.6)] hover:shadow-[0_24px_65px_rgba(255,85,0,0.16)]'
+      }`}
+    >
+      {/* Horizontal Synaptic Connector Tick Toward Center DNA Spine (Desktop) */}
+      <span
+        className={`hidden md:block pointer-events-none absolute top-1/2 -translate-y-1/2 h-[2px] w-4 opacity-50 group-hover:opacity-100 transition-opacity ${
+          isLeft ? 'right-0' : 'left-0'
+        } ${val.featured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'}`}
+        aria-hidden="true"
+      />
+
+      {/* Interactive Cursor-Following Spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+        style={{
+          opacity: tilt.active ? 1 : 0,
+          background: `radial-gradient(380px circle at ${tilt.sx}% ${tilt.sy}%, ${
+            val.featured ? 'rgba(204,255,0,0.13)' : 'rgba(255,85,0,0.13)'
+          }, transparent 70%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Top Panoramic Visual Header Showcasing Custom Value Photography */}
+      <div className="relative h-40 sm:h-44 w-full overflow-hidden">
+        <div className="mv-value-img-parallax absolute -inset-y-4 inset-x-0">
+          <Image
+            src={bgSrc}
+            alt={val.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+          />
+        </div>
+
+        {/* Smooth Gradient Melt into Card Body */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9,10,14,0.12) 0%, rgba(9,10,14,0.45) 58%, #0b0c10 100%)',
+          }}
+        />
+
+        {/* Top Glowing Sweep Bar */}
+        <div
+          className={`absolute top-0 inset-x-0 h-[3px] origin-center scale-x-50 group-hover:scale-x-100 transition-transform duration-500 ${
+            val.featured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+          }`}
+        />
+
+        {/* Centered Floating Glass Icon Badge Bridging Image & Text */}
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10">
+          <span
+            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border backdrop-blur-md shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1 ${
+              val.featured
+                ? 'bg-black/75 border-[#ccff00]/60 text-[#ccff00] shadow-[0_0_20px_rgba(204,255,0,0.25)]'
+                : 'bg-black/75 border-[#ff5500]/60 text-[#ff5500] shadow-[0_0_20px_rgba(255,85,0,0.25)]'
+            }`}
+          >
+            <Icon className="w-5 h-5" />
+          </span>
+        </div>
+      </div>
+
+      {/* Centered Card Content Body (No Numbering) */}
+      <div className="relative z-10 px-6 sm:px-8 pt-3 pb-7 text-center flex-1 flex flex-col items-center space-y-3">
+        <h3
+          className={`font-display font-bold uppercase text-2xl sm:text-[26px] tracking-tight text-white transition-colors duration-300 ${
+            val.featured ? 'group-hover:text-[#ccff00]' : 'group-hover:text-[#ff5500]'
+          }`}
+        >
+          {val.title}
+        </h3>
+
+        {/* Animated Expanding Accent Underline */}
+        <div
+          className={`h-[2px] w-10 group-hover:w-24 rounded-full transition-all duration-500 ${
+            val.featured ? 'bg-[#ccff00]/75' : 'bg-[#ff5500]/75'
+          }`}
+        />
+
+        <div className="space-y-2 max-w-md mx-auto pt-0.5">
+          {val.lines.map((line) => (
+            <p key={line} className="text-slate-200 text-sm sm:text-base leading-relaxed">
+              {line}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -349,35 +532,7 @@ export default function MissionPage() {
         )
         .set('.mv-tactical-ball', { x: 0, y: 0 });
 
-      // Vision Light-Theme Tactical Pitch Radar & Passing Ball
-      gsap.to('.mv-vision-radar', {
-        rotation: 360,
-        transformOrigin: '600px 350px',
-        duration: 6,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      const visionBallTl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
-      visionBallTl
-        .to('.mv-vision-ball', { x: 120, y: -170, duration: 1.1, ease: 'power2.inOut' })
-        .to('.mv-vision-ball', { x: 360, y: -205, duration: 1.0, ease: 'power2.inOut' })
-        .to('.mv-vision-ball', { x: 540, y: 0, duration: 0.8, ease: 'power2.in' })
-        .to(
-          '.mv-vision-goal',
-          {
-            opacity: 0.85,
-            scale: 1.35,
-            transformOrigin: '1145px 350px',
-            duration: 0.35,
-            yoyo: true,
-            repeat: 1,
-          },
-          '-=0.15'
-        )
-        .set('.mv-vision-ball', { x: 0, y: 0 });
-
-      // Continuous Sweeping Light Trails Throughout Sections
+      // Continuous Sweeping Light Trails
       gsap.to('.light-trail-path', {
         strokeDashoffset: -400,
         duration: 14,
@@ -400,7 +555,7 @@ export default function MissionPage() {
         repeat: -1,
       });
 
-      // Hero Entrance (transform-only so content is always visible)
+      // Hero Entrance
       gsap.from('.mv-hero-stagger', {
         y: 32,
         duration: 0.8,
@@ -517,24 +672,48 @@ export default function MissionPage() {
           ease: 'none',
           scrollTrigger: {
             trigger: '.mv-values-grid',
-            start: 'top 80%',
+            start: 'top 78%',
             end: 'bottom 60%',
             scrub: 0.6,
           },
         }
       );
 
-      gsap.from('.mv-value-card', {
-        y: 22,
-        duration: 0.55,
-        stagger: 0.05,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.mv-values-grid',
-          start: 'top 92%',
-          once: true,
-        },
+      // Choreographed Alternating 3D Wing Transitions for Each Value Card (No opacity:0 trap!)
+      gsap.utils.toArray<HTMLElement>('.mv-value-card').forEach((card) => {
+        const isLeft = card.dataset.side === 'left';
+        gsap.from(card, {
+          x: isLeft ? -64 : 64,
+          y: 44,
+          rotationZ: isLeft ? -2.2 : 2.2,
+          scale: 0.93,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      });
+
+      // Scroll-Scrubbed Parallax Inside Every Value Card's Image Window
+      gsap.utils.toArray<HTMLElement>('.mv-value-img-parallax').forEach((imgWrap) => {
+        gsap.fromTo(
+          imgWrap,
+          { yPercent: -7 },
+          {
+            yPercent: 7,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: imgWrap,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
       });
     }, el);
 
@@ -557,7 +736,6 @@ export default function MissionPage() {
         <StadiumLighting />
         <LightTrails />
 
-        {/* Three-Stage-Pathway Animated Tactical Pitch Overlay */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <svg
             viewBox="0 0 1440 310"
@@ -698,7 +876,6 @@ export default function MissionPage() {
             every assessment, and every player pathway at Brisk.
           </p>
 
-          {/* Quick-Jump Section Pills */}
           <div className="mv-hero-stagger flex flex-wrap items-center justify-center gap-3 pt-2">
             {[
               { href: '#mission', label: '01 · OUR MISSION' },
@@ -744,8 +921,7 @@ export default function MissionPage() {
         id="mission"
         className="relative overflow-hidden pt-20 sm:pt-28 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#06080c] via-[#090d13] to-[#080a0e]"
       >
-        {/* Live 4-3-3 Tactical Passing Pitch Canvas + Sweeping Light Trails + Floodlights */}
-        <DnaPitchCanvas opacityClass="opacity-55" />
+        <DnaPitchCanvas theme="dark" opacityClass="opacity-55" />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="opacity-45">
             <LightTrails />
@@ -784,7 +960,6 @@ export default function MissionPage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-7 sm:space-y-9">
-          {/* Mission Header */}
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               OUR MISSION
@@ -800,7 +975,6 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#ccff00]/40" />
@@ -808,7 +982,6 @@ export default function MissionPage() {
 
           {/* 1. "We believe every talented player deserves more..." Card WITH Background Image */}
           <div className="mv-reveal group relative overflow-hidden rounded-[32px] border border-[#ccff00]/30 bg-[#080b0e] py-12 sm:py-16 px-7 sm:px-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
-            {/* Rich Floodlit 1-on-1 Player Development Background Image */}
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image
                 src="/images/values/value-04.jpg"
@@ -854,13 +1027,12 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#ccff00]/40 to-[#ff5500]" />
             <span className="h-2 w-2 rounded-full bg-[#ccff00] shadow-[0_0_10px_#ccff00]" />
           </div>
 
-          {/* 2. 4-Part Mission Manifesto (No Numbering, Tactical Brackets + Glass Cards) */}
+          {/* 2. 4-Part Mission Manifesto */}
           <div className="mv-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {MISSION_MANIFESTO.map((m) => (
               <div
@@ -885,13 +1057,12 @@ export default function MissionPage() {
             ))}
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#ccff00]/40" />
           </div>
 
-          {/* 3. Complete Player Standard (With Atmospheric Sunset Pitch Backdrop) */}
+          {/* 3. Complete Player Standard */}
           <div className="mv-reveal group relative overflow-hidden rounded-[32px] border border-[#ccff00]/30 bg-[#090c0a] py-11 sm:py-15 px-7 sm:px-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image
@@ -934,13 +1105,12 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#ccff00]/40 to-[#ff5500]" />
             <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
           </div>
 
-          {/* 4. Kinetic Tactical Bridge Flow (Last in Mission) */}
+          {/* 4. Kinetic Tactical Bridge Flow */}
           <div className="mv-bridge-wrap relative py-12 sm:py-16 text-center space-y-8 overflow-hidden">
             <div className="mv-bridge-ball hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-45 border border-[#65a30d]/60 shadow-[0_0_20px_rgba(101,163,13,0.3)]">
               <Image
@@ -965,10 +1135,8 @@ export default function MissionPage() {
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
 
-            {/* Visual Bridge: Potential === [Development] === [Professional Readiness] === [Opportunity] === Career Progression */}
             <div className="relative z-10 max-w-7xl mx-auto px-2">
               <div className="relative flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
-                {/* Animated Connecting Line Behind Tabs */}
                 <div
                   className="hidden lg:block pointer-events-none absolute left-12 right-12 top-1/2 -translate-y-1/2 h-[2px] bg-white/10 rounded-full overflow-hidden"
                   aria-hidden="true"
@@ -976,14 +1144,12 @@ export default function MissionPage() {
                   <div className="mv-bridge-line h-full w-full origin-left bg-gradient-to-r from-[#ccff00] via-white to-[#ff5500] shadow-[0_0_12px_rgba(255,85,0,0.55)]" />
                 </div>
 
-                {/* Left Anchor: POTENTIAL (Full Green + White Text) */}
                 <div className="relative z-10 shrink-0 rounded-2xl border border-[#65a30d] bg-[#65a30d] px-5 py-3 shadow-[0_0_26px_rgba(101,163,13,0.35)]">
                   <span className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight">
                     POTENTIAL
                   </span>
                 </div>
 
-                {/* 3 Individual Middle Tabs */}
                 {['Development', 'Professional Readiness', 'Opportunity'].map((mid, idx) => (
                   <div
                     key={mid}
@@ -995,7 +1161,6 @@ export default function MissionPage() {
                   </div>
                 ))}
 
-                {/* Right Anchor: CAREER PROGRESSION (Full Orange + White Text) */}
                 <div className="relative z-10 shrink-0 rounded-2xl border border-[#ff5500] bg-[#ff5500] px-5 py-3 shadow-[0_0_26px_rgba(255,85,0,0.35)]">
                   <span className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight">
                     CAREER PROGRESSION
@@ -1006,132 +1171,73 @@ export default function MissionPage() {
           </div>
         </div>
 
-        {/* Smooth Gradient Blend into Warm Cream Our Vision Section */}
         <div
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-b from-transparent to-[#f5f3ed]"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-b from-transparent to-[#f4f1e8]"
           aria-hidden="true"
         />
       </section>
 
       {/* ================================================================= */}
-      {/* SECTION 2: OUR VISION (Warm Cream Editorial Contrast + Live Pitch)*/}
+      {/* SECTION 2: OUR VISION (REDESIGNED ARCHITECTURAL PITCH BACKGROUND) */}
       {/* ================================================================= */}
       <section
         id="vision"
-        className="relative pt-16 sm:pt-24 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 bg-[#f5f3ed] text-[#000000] overflow-hidden"
+        className="relative pt-16 sm:pt-24 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 bg-[#f4f1e8] text-[#000000] overflow-hidden"
       >
-        {/* Animated Football Pitch, Radar Sweep, Passing Ball & Scroll-Spinning Footballs */}
+        {/* Redesigned Precision Architectural Blueprint + True-Geometry Live Tactical Canvas */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Fine Architectural Dot-Matrix Drafting Grid */}
           <div
-            className="absolute -top-24 -right-24 h-96 w-96 rounded-full"
+            className="absolute inset-0 opacity-55"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.08) 0%, transparent 70%)',
+              backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.12) 1.1px, transparent 1.1px)',
+              backgroundSize: '28px 28px',
+            }}
+          />
+
+          {/* Soft Warm-Orange & Turf-Green Studio Light Washes */}
+          <div
+            className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[110px]"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(255,85,0,0.12) 0%, rgba(101,163,13,0.06) 55%, transparent 78%)',
             }}
           />
           <div
-            className="absolute bottom-24 -left-24 h-96 w-96 rounded-full"
+            className="absolute bottom-16 -left-28 w-[520px] h-[520px] rounded-full blur-[120px]"
             style={{
-              background: 'radial-gradient(circle, rgba(101,163,13,0.09) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(101,163,13,0.14) 0%, transparent 70%)',
             }}
           />
-          <svg
-            viewBox="0 0 1200 700"
-            preserveAspectRatio="none"
-            className="w-full h-full opacity-50"
-          >
-            <rect
-              x="40"
-              y="30"
-              width="1120"
-              height="640"
-              fill="none"
-              stroke="rgba(0,0,0,0.07)"
-              strokeWidth="1.5"
+          <div
+            className="absolute top-1/3 -right-28 w-[520px] h-[520px] rounded-full blur-[120px]"
+            style={{
+              background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 70%)',
+            }}
+          />
+
+          {/* True-Geometry Live 4-3-3 Passing & Rotating Radar Canvas (Never Stretched!) */}
+          <DnaPitchCanvas theme="light" opacityClass="opacity-85" />
+
+          {/* Scroll-Spinning Flanking Modern Footballs */}
+          <div className="mv-scroll-ball hidden xl:block absolute top-28 -left-10 w-32 h-32 rounded-full overflow-hidden opacity-20 border-2 border-[#65a30d]/40 shadow-[0_12px_30px_rgba(101,163,13,0.18)]">
+            <Image
+              src="/images/brisk-modern-ball.jpg"
+              alt=""
+              fill
+              sizes="128px"
+              className="object-cover scale-[1.12]"
             />
-            <line
-              x1="600"
-              y1="30"
-              x2="600"
-              y2="670"
-              stroke="rgba(0,0,0,0.07)"
-              strokeWidth="1.5"
+          </div>
+          <div className="mv-scroll-ball hidden xl:block absolute bottom-36 -right-10 w-32 h-32 rounded-full overflow-hidden opacity-20 border-2 border-[#ff5500]/40 shadow-[0_12px_30px_rgba(255,85,0,0.18)]">
+            <Image
+              src="/images/brisk-modern-ball.jpg"
+              alt=""
+              fill
+              sizes="128px"
+              className="object-cover scale-[1.12]"
             />
-            <circle
-              cx="600"
-              cy="350"
-              r="95"
-              fill="none"
-              stroke="rgba(0,0,0,0.07)"
-              strokeWidth="1.5"
-            />
-            <circle cx="600" cy="350" r="5" fill="rgba(255,85,0,0.25)" />
-            <rect
-              x="40"
-              y="190"
-              width="150"
-              height="320"
-              fill="none"
-              stroke="rgba(0,0,0,0.06)"
-              strokeWidth="1.5"
-            />
-            <rect
-              x="1010"
-              y="190"
-              width="150"
-              height="320"
-              fill="none"
-              stroke="rgba(0,0,0,0.06)"
-              strokeWidth="1.5"
-            />
-            <path
-              className="mv-vision-radar"
-              d="M 600 350 L 600 255 A 95 95 0 0 1 682 302 Z"
-              fill="rgba(101,163,13,0.16)"
-            />
-            <path
-              d="M 600 350 Q 650 200, 720 180"
-              fill="none"
-              stroke="rgba(101,163,13,0.35)"
-              strokeWidth="2"
-              strokeDasharray="6 8"
-            />
-            <path
-              d="M 720 180 Q 840 130, 960 145"
-              fill="none"
-              stroke="rgba(101,163,13,0.35)"
-              strokeWidth="2"
-              strokeDasharray="6 8"
-            />
-            <path
-              d="M 960 145 L 1140 350"
-              fill="none"
-              stroke="rgba(255,85,0,0.45)"
-              strokeWidth="2"
-              strokeDasharray="6 8"
-            />
-            <circle cx="720" cy="180" r="6" fill="rgba(101,163,13,0.55)" />
-            <circle cx="960" cy="145" r="6" fill="rgba(255,85,0,0.55)" />
-            <circle
-              className="mv-vision-goal"
-              cx="1145"
-              cy="350"
-              r="22"
-              stroke="#ff5500"
-              strokeWidth="3"
-              fill="rgba(255,85,0,0.2)"
-              opacity="0"
-            />
-            <g className="mv-vision-ball">
-              <circle cx="600" cy="350" r="7" fill="#65a30d" />
-              <circle
-                cx="600"
-                cy="350"
-                r="14"
-                stroke="rgba(101,163,13,0.55)"
-                strokeWidth="1.5"
-              />
-            </g>
-          </svg>
+          </div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-7 sm:space-y-9">
@@ -1151,13 +1257,12 @@ export default function MissionPage() {
             </p>
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#ff5500] to-[#65a30d]/40" />
           </div>
 
-          {/* FIFA World Cup Standard Spotlight with Huge Footballs & Live Tactical Backdrop */}
+          {/* FIFA World Cup Standard Spotlight */}
           <div className="mv-reveal relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.25)] text-center">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <Image
@@ -1265,14 +1370,13 @@ export default function MissionPage() {
             </div>
           </div>
 
-          {/* Flow Connector */}
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-8 w-[2px] bg-gradient-to-b from-[#65a30d]/40 to-[#ff5500]" />
             <span className="h-2 w-2 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
           </div>
 
-          {/* 7-Stage Vision Journey — Kinetic Typographic Progression (Last in Vision) */}
-          <div className="mv-reveal py-4 space-y-6">
+          {/* 7-Stage Vision Journey — Kinetic Typographic Progression */}
+          <div className="mv-reveal rounded-3xl bg-white/75 backdrop-blur-md border border-black/10 py-7 px-6 shadow-[0_16px_45px_rgba(0,0,0,0.06)] space-y-6">
             <p className="text-center font-display font-bold uppercase text-lg sm:text-2xl lg:text-[26px] tracking-[0.14em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
@@ -1315,14 +1419,13 @@ export default function MissionPage() {
       </section>
 
       {/* ================================================================= */}
-      {/* SECTION 3: OUR VALUES (10 Principles Grid + Live Tactical Motion) */}
+      {/* SECTION 3: OUR VALUES (PANORAMIC CARDS + 3D WING TRANSITIONS)     */}
       {/* ================================================================= */}
       <section
         id="values"
         className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050608] text-white overflow-hidden"
       >
-        {/* Live 4-3-3 Tactical Passing Canvas + Sweeping Light Trails + Spinning Rings & Balls */}
-        <DnaPitchCanvas opacityClass="opacity-45" />
+        <DnaPitchCanvas theme="dark" opacityClass="opacity-45" />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="opacity-40">
             <LightTrails />
@@ -1340,29 +1443,6 @@ export default function MissionPage() {
               animationDelay: '1.4s',
             }}
           />
-          <svg
-            viewBox="0 0 600 600"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] opacity-15 animate-[spin_50s_linear_infinite]"
-          >
-            <circle
-              cx="300"
-              cy="300"
-              r="265"
-              fill="none"
-              stroke="#ccff00"
-              strokeWidth="1.2"
-              strokeDasharray="10 14"
-            />
-            <circle
-              cx="300"
-              cy="300"
-              r="190"
-              fill="none"
-              stroke="#ff5500"
-              strokeWidth="1.2"
-              strokeDasharray="6 10"
-            />
-          </svg>
           <div className="mv-scroll-ball hidden xl:block absolute top-36 -left-8 w-28 h-28 rounded-full overflow-hidden opacity-20 border border-[#ccff00]/40">
             <Image
               src="/images/brisk-modern-ball.jpg"
@@ -1395,115 +1475,30 @@ export default function MissionPage() {
             </h2>
           </div>
 
-          <div className="mv-values-grid relative grid md:grid-cols-2 gap-4 sm:gap-6">
-            {/* Scroll-Driven Glowing DNA Spine Between the 2 Columns */}
+          <div className="mv-values-grid relative grid md:grid-cols-2 gap-6 lg:gap-8">
+            {/* Scroll-Driven Glowing DNA Spine + 5 Row Synaptic Nodes Between the 2 Columns */}
             <div
-              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-[3px] bg-white/10 rounded-full overflow-hidden"
+              className="pointer-events-none hidden md:flex flex-col items-center justify-around absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-4"
               aria-hidden="true"
             >
-              <div className="mv-values-spine h-full w-full origin-top bg-gradient-to-b from-[#ccff00] via-[#ff5500] to-[#ccff00] shadow-[0_0_16px_rgba(204,255,0,0.55)]" />
-            </div>
-
-            {VALUES.map((val) => {
-              const Icon = val.icon;
-              const bgSrc = `/images/values/value-${val.num}.jpg`;
-              return (
-                <div
-                  key={val.num}
-                  className={`mv-value-card group relative overflow-hidden rounded-2xl border p-6 sm:p-7 text-center flex flex-col items-center space-y-3.5 transition-all duration-300 hover:-translate-y-1.5 ${
-                    val.featured
-                      ? 'border-[#ccff00]/40 bg-[#0a0c09] hover:border-[#ccff00]/75 shadow-[0_14px_45px_rgba(204,255,0,0.08)]'
-                      : 'border-white/15 bg-[#09090c] hover:border-[#ff5500]/65 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] bg-white/10 rounded-full overflow-hidden">
+                <div className="mv-values-spine h-full w-full origin-top bg-gradient-to-b from-[#ccff00] via-[#ff5500] to-[#ccff00] shadow-[0_0_16px_rgba(204,255,0,0.65)]" />
+              </div>
+              {[0, 1, 2, 3, 4].map((row) => (
+                <span
+                  key={row}
+                  className={`relative z-10 h-3 w-3 rounded-full border-2 border-[#050608] ${
+                    row % 2 === 0
+                      ? 'bg-[#ccff00] shadow-[0_0_12px_#ccff00]'
+                      : 'bg-[#ff5500] shadow-[0_0_12px_#ff5500]'
                   }`}
-                >
-                  {/* Custom Generated Value Photography + Readability Scrim */}
-                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                    <Image
-                      src={bgSrc}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover opacity-50 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#09090c]/40 via-[#09090c]/60 to-[#09090c]/85" />
-                  </div>
-
-                  {/* Subtle Corner Brackets */}
-                  <span
-                    className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 ${
-                      val.featured ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 ${
-                      val.featured ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
-                    }`}
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className={`relative z-10 h-1 w-12 rounded-full ${
-                      val.featured ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
-                    }`}
-                  />
-
-                  <span
-                    className={`relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${
-                      val.featured
-                        ? 'bg-[#ccff00]/18 border-[#ccff00]/50 text-[#ccff00]'
-                        : 'bg-[#ff5500]/18 border-[#ff5500]/50 text-[#ff5500]'
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </span>
-
-                  <h3 className="relative z-10 font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
-                    {val.title}
-                  </h3>
-
-                  <div className="relative z-10 w-12 h-px bg-white/20" />
-
-                  <div className="relative z-10 space-y-2 max-w-md mx-auto">
-                    {val.lines.map((line) => (
-                      <p
-                        key={line}
-                        className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]"
-                      >
-                        {line}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Closing DNA Action Bar */}
-          <div className="mv-reveal pt-4">
-            <div className="rounded-3xl bg-black/70 backdrop-blur-md border border-white/15 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-              <div className="space-y-1.5">
-                <p className="font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
-                  OUR DNA IN ACTION
-                </p>
-                <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-white">
-                  EXPERIENCE THE{' '}
-                  <span className="text-[#ccff00]">THREE-STAGE DEVELOPMENT PATHWAY.</span>
-                </h3>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <Link
-                  href="/journey"
-                  className="inline-flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.15] border border-white/25 hover:border-[#ccff00] text-white hover:text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all"
-                >
-                  <span>Explore Pathway</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <BriskButton variant="lime" onClick={() => setModalOpen(true)}>
-                  APPLY NOW
-                </BriskButton>
-              </div>
+                />
+              ))}
             </div>
+
+            {VALUES.map((val, idx) => (
+              <ValueCard key={val.num} val={val} idx={idx} />
+            ))}
           </div>
         </div>
       </section>
