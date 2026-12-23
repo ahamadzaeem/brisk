@@ -741,7 +741,7 @@ export default function AboutPage() {
                       key={item.num}
                       className="group relative rounded-2xl bg-[#090c10]/92 border border-white/15 hover:border-[#ccff00]/65 p-5 transition-all duration-300 hover:-translate-y-1"
                     >
-                      <div className="flex items-center justify-between mb-3">
+                      <div className="mb-3">
                         <span
                           className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
                             isLime
@@ -750,9 +750,6 @@ export default function AboutPage() {
                           }`}
                         >
                           <Icon className="w-5 h-5" />
-                        </span>
-                        <span className="font-display font-bold text-sm text-white/35 tabular-nums">
-                          {item.num}
                         </span>
                       </div>
                       <p className="font-display font-bold uppercase text-lg sm:text-xl text-white group-hover:text-[#ccff00] transition-colors leading-tight">
