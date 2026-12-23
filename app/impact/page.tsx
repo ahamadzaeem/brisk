@@ -470,7 +470,7 @@ export default function ImpactPage() {
         clearProps: 'transform',
       });
 
-      // Continuous Sweeping Light Trails & Train Marquee
+      // Continuous Sweeping Light Trails
       gsap.to('.light-trail-path', {
         strokeDashoffset: -400,
         duration: 14,
@@ -483,13 +483,6 @@ export default function ImpactPage() {
         duration: 20,
         repeat: -1,
         ease: 'none',
-      });
-
-      gsap.to('.imp-marquee-track', {
-        xPercent: -50,
-        duration: 20,
-        ease: 'none',
-        repeat: -1,
       });
 
       // Scroll-Spinning Footballs
@@ -720,28 +713,6 @@ export default function ImpactPage() {
 
         <StadiumForeground />
       </section>
-
-      {/* Kinetic Continuity Ticker */}
-      <div className="border-y border-white/10 bg-[#080a0e] py-3.5 overflow-hidden">
-        <div className="imp-marquee-track flex w-max whitespace-nowrap gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
-          {[0, 1, 2, 3].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 shrink-0">
-              <span className="text-[#ccff00]">DISCOVERY</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-white">ELEVATION</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-[#ccff00]">READINESS</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-white">ACCESS</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-[#ccff00]">PROGRESSION</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-white">LEGACY</span>
-              <span className="text-[#ff5500]">•</span>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* ================================================================= */}
       {/* 8-POINT MEASUREMENT (ENLARGED HEADING + SYNAPTIC SPINE IGNITION)  */}

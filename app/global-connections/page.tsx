@@ -502,13 +502,6 @@ export default function GlobalConnectionsPage() {
         ease: 'none',
       });
 
-      gsap.to('.gc-marquee-track', {
-        xPercent: -50,
-        duration: 22,
-        ease: 'none',
-        repeat: -1,
-      });
-
       // Scroll-Spinning Flanking Modern Footballs
       gsap.utils.toArray<HTMLElement>('.gc-scroll-ball').forEach((ball, idx) => {
         gsap.to(ball, {
@@ -654,26 +647,6 @@ export default function GlobalConnectionsPage() {
 
         <StadiumForeground />
       </section>
-
-      {/* Kinetic Train Ticker Strip */}
-      <div className="border-y border-white/10 bg-[#080a0e] py-3 overflow-hidden">
-        <div className="gc-marquee-track flex w-max whitespace-nowrap gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
-          {[0, 1, 2, 3].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 shrink-0">
-              <span className="text-[#ccff00]">TRAINING CAMPS</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-white">CLUB SHOWCASES</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-[#ccff00]">PROFESSIONAL TRIALS</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-white">GLOBAL NETWORKS</span>
-              <span className="text-[#ff5500]">•</span>
-              <span className="text-[#ccff00]">CAREER OPPORTUNITIES</span>
-              <span className="text-[#ff5500]">•</span>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* ================================================================= */}
       {/* ECOSYSTEM & 8 GLOBAL OPPORTUNITIES                                */}
