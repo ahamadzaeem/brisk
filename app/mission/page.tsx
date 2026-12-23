@@ -426,8 +426,8 @@ export default function MissionPage() {
                 footballers who can compete at the highest levels of world football.
               </p>
             </div>
-            <div className="pt-5 border-t border-white/10 w-full max-w-2xl flex items-center justify-center gap-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
-              <Globe2 className="w-4 h-4" />
+            <div className="pt-5 border-t border-white/10 w-full max-w-4xl flex items-center justify-center gap-3 text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] font-display font-bold uppercase tracking-tight text-[#ccff00]">
+              <Globe2 className="w-7 h-7 sm:w-9 sm:h-9 shrink-0" />
               <span>FROM INDIA TO THE HIGHEST LEVELS OF WORLD FOOTBALL</span>
             </div>
           </div>
