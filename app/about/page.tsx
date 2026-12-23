@@ -280,60 +280,6 @@ export default function AboutPage() {
         <AboutBrisk onOpenEnquiry={() => setEnquiryOpen(true)} />
 
         {/* ================================================================= */}
-        {/* HERO: ABOUT US                                                    */}
-        {/* ================================================================= */}
-        <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-b border-white/10">
-          <AboutPitchCanvas />
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/12 blur-[110px] animate-pulse" />
-            <div
-              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/14 blur-[110px] animate-pulse"
-              style={{ animationDelay: '1.5s', animationDuration: '5s' }}
-            />
-          </div>
-
-          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
-            <div className="about-hero-reveal space-y-4 max-w-4xl">
-              <span className="inline-block bg-[#ccff00] text-[#000000] font-display font-bold uppercase tracking-widest text-xs px-3.5 py-1 rounded">
-                ABOUT US
-              </span>
-              <h1 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-6xl lg:text-7xl text-white">
-                YOUR ROADMAP TO{' '}
-                <span className="text-[#ccff00]">PROFESSIONAL FOOTBALL</span>
-              </h1>
-              <p className="font-display font-bold uppercase tracking-wide text-lg sm:text-2xl text-[#ff5500]">
-                Your Journey. Your Development. Your Path to the Professional Game.
-              </p>
-            </div>
-
-            <div className="about-hero-reveal grid grid-cols-1 lg:grid-cols-2 gap-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-5xl">
-              <div className="space-y-4">
-                <p>
-                  At Brisk Pro Football Mastery, we believe becoming a professional footballer
-                  requires much more than football training alone.
-                </p>
-                <p>
-                  It demands the right guidance, personalized development, scientific preparation,
-                  professional mentorship and opportunities to progress.
-                </p>
-              </div>
-              <div className="space-y-4">
-                <p>
-                  We bring these elements together through a structured three-stage
-                  player-development pathway, designed to help aspiring footballers develop their
-                  potential, prepare for the demands of professional football and pursue
-                  opportunities at higher levels of the game.
-                </p>
-                <p className="text-white font-semibold">
-                  We don’t just focus on how players train today. We focus on what they need to
-                  become tomorrow.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
         {/* 2.1 OUR CORE BELIEF                                               */}
         {/* ================================================================= */}
         <section className="about-reveal-section relative overflow-hidden bg-[#f3f1eb] text-[#000000] py-16 sm:py-24">
