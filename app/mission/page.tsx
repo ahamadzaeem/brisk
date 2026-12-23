@@ -189,17 +189,50 @@ export default function MissionPage() {
         });
       });
 
-      gsap.from('.mv-bridge-step', {
-        y: 18,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: 'power2.out',
+      const bridgeTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.mv-bridge-wrap',
-          start: 'top 92%',
+          start: 'top 80%',
           once: true,
         },
       });
+
+      bridgeTl
+        .fromTo(
+          '.mv-bridge-line',
+          { scaleX: 0 },
+          { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }
+        )
+        .to(
+          '.mv-bridge-mid-0',
+          {
+            borderColor: 'rgba(204,255,0,0.65)',
+            boxShadow: '0 0 22px rgba(204,255,0,0.22)',
+            color: '#ccff00',
+            duration: 0.3,
+          },
+          0.25
+        )
+        .to(
+          '.mv-bridge-mid-1',
+          {
+            borderColor: 'rgba(255,255,255,0.6)',
+            boxShadow: '0 0 22px rgba(255,255,255,0.18)',
+            color: '#ffffff',
+            duration: 0.3,
+          },
+          0.55
+        )
+        .to(
+          '.mv-bridge-mid-2',
+          {
+            borderColor: 'rgba(255,85,0,0.65)',
+            boxShadow: '0 0 22px rgba(255,85,0,0.24)',
+            color: '#ff5500',
+            duration: 0.3,
+          },
+          0.85
+        );
 
       gsap.from('.mv-value-card', {
         y: 24,
@@ -457,32 +490,42 @@ export default function MissionPage() {
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
 
-            {/* Visual Bridge: Potential <== [Development -> Professional Readiness -> Opportunity] ==> Career Progression */}
-            <div className="relative z-10 max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-5 px-4">
-              {/* Left Anchor: POTENTIAL */}
-              <div className="mv-bridge-step shrink-0 rounded-2xl border border-[#ccff00]/50 bg-[#ccff00]/10 px-6 py-3.5 shadow-[0_0_24px_rgba(204,255,0,0.18)]">
-                <span className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#ccff00] tracking-tight">
-                  POTENTIAL
-                </span>
-              </div>
+            {/* Visual Bridge: Potential === [Development] === [Professional Readiness] === [Opportunity] === Career Progression */}
+            <div className="relative z-10 max-w-6xl mx-auto px-2">
+              <div className="relative flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
+                {/* Animated Connecting Line Behind Tabs */}
+                <div
+                  className="hidden lg:block pointer-events-none absolute left-10 right-10 top-1/2 -translate-y-1/2 h-[3px] bg-white/10 rounded-full overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <div className="mv-bridge-line h-full w-full origin-left bg-gradient-to-r from-[#ccff00] via-white to-[#ff5500] shadow-[0_0_14px_rgba(255,85,0,0.6)]" />
+                </div>
 
-              {/* Center Bridge Span */}
-              <div className="flex-1 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 rounded-2xl border border-dashed border-white/20 bg-white/[0.03] px-4 py-3.5">
+                {/* Left Anchor: POTENTIAL */}
+                <div className="relative z-10 shrink-0 rounded-2xl border border-[#ccff00]/55 bg-[#0c1009] px-5 py-3 shadow-[0_0_24px_rgba(204,255,0,0.2)]">
+                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-[#ccff00] tracking-tight">
+                    POTENTIAL
+                  </span>
+                </div>
+
+                {/* 3 Individual Middle Tabs */}
                 {['Development', 'Professional Readiness', 'Opportunity'].map((mid, idx) => (
-                  <React.Fragment key={mid}>
-                    <span className="mv-bridge-step font-display font-bold uppercase text-base sm:text-lg lg:text-xl text-white tracking-tight">
+                  <div
+                    key={mid}
+                    className={`mv-bridge-mid-${idx} relative z-10 shrink-0 rounded-2xl border border-white/15 bg-[#0d0f14] px-4 py-3 text-slate-300 transition-colors`}
+                  >
+                    <span className="font-display font-bold uppercase text-sm sm:text-base lg:text-lg tracking-tight whitespace-nowrap">
                       {mid}
                     </span>
-                    {idx < 2 && <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />}
-                  </React.Fragment>
+                  </div>
                 ))}
-              </div>
 
-              {/* Right Anchor: CAREER PROGRESSION */}
-              <div className="mv-bridge-step shrink-0 rounded-2xl border border-[#ff5500]/55 bg-[#ff5500]/15 px-6 py-3.5 shadow-[0_0_24px_rgba(255,85,0,0.2)]">
-                <span className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#ff5500] tracking-tight">
-                  CAREER PROGRESSION
-                </span>
+                {/* Right Anchor: CAREER PROGRESSION */}
+                <div className="relative z-10 shrink-0 rounded-2xl border border-[#ff5500]/55 bg-[#140b07] px-5 py-3 shadow-[0_0_24px_rgba(255,85,0,0.22)]">
+                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-[#ff5500] tracking-tight">
+                    CAREER PROGRESSION
+                  </span>
+                </div>
               </div>
             </div>
           </div>
