@@ -334,7 +334,7 @@ export default function ImpactPage() {
                 More Indian players competing at the{' '}
                 <span className="text-[#ccff00]">highest levels of world football.</span>
               </p>
-              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[40px] leading-[1.06] text-[#ff5500] max-w-4xl mx-auto">
+              <p className="text-lg sm:text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto">
                 More Indian players representing India on the world’s biggest stage.
               </p>
             </div>
