@@ -778,13 +778,13 @@ export default function AboutPage() {
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center opacity-[0.18]"
+              className="object-cover object-center opacity-[0.08]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, #050608 0%, rgba(6,9,14,0.72) 22%, rgba(6,9,14,0.76) 78%, #000000 100%)',
+                  'linear-gradient(180deg, #050608 0%, rgba(6,9,14,0.82) 22%, rgba(6,9,14,0.85) 78%, #000000 100%)',
               }}
             />
 
@@ -792,26 +792,28 @@ export default function AboutPage() {
             <div
               className="absolute top-12 -left-24 w-[520px] h-[520px] rounded-full blur-[120px] animate-pulse"
               style={{
-                background: 'radial-gradient(circle, rgba(255,85,0,0.20) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(255,85,0,0.10) 0%, transparent 70%)',
               }}
             />
             <div
               className="absolute bottom-16 -right-24 w-[560px] h-[560px] rounded-full blur-[130px] animate-pulse"
               style={{
-                background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(204,255,0,0.08) 0%, transparent 70%)',
                 animationDelay: '1.4s',
               }}
             />
 
-            {/* Sweeping Orange & Volt-Lime Light Trails */}
-            <LightTrails />
+            {/* Sweeping Orange & Volt-Lime Light Trails (Subtle) */}
+            <div className="opacity-35">
+              <LightTrails />
+            </div>
 
             {/* Animated Tactical Pitch SVG with Radar Sweep, Passing Lanes & Moving Ball */}
             <svg
               viewBox="0 0 1440 640"
               fill="none"
               preserveAspectRatio="xMidYMid slice"
-              className="absolute inset-0 w-full h-full opacity-75"
+              className="absolute inset-0 w-full h-full opacity-30"
             >
               <rect
                 x="48"
@@ -911,7 +913,7 @@ export default function AboutPage() {
             </svg>
 
             {/* Scroll-Spinning 3D Modern Footballs on Margins */}
-            <div className="about-scroll-ball hidden lg:block absolute top-24 -left-8 w-32 h-32 rounded-full overflow-hidden opacity-30 border-2 border-[#ff5500]/45 shadow-[0_0_40px_rgba(255,85,0,0.22)]">
+            <div className="about-scroll-ball hidden lg:block absolute top-24 -left-8 w-32 h-32 rounded-full overflow-hidden opacity-15 border border-[#ff5500]/35">
               <Image
                 src="/images/brisk-modern-ball.jpg"
                 alt=""
@@ -920,7 +922,7 @@ export default function AboutPage() {
                 className="object-cover scale-[1.12]"
               />
             </div>
-            <div className="about-scroll-ball hidden lg:block absolute bottom-1/3 -right-8 w-28 h-28 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_40px_rgba(204,255,0,0.22)]">
+            <div className="about-scroll-ball hidden lg:block absolute bottom-1/3 -right-8 w-28 h-28 rounded-full overflow-hidden opacity-15 border border-[#ccff00]/35">
               <Image
                 src="/images/brisk-modern-ball.jpg"
                 alt=""
