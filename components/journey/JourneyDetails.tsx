@@ -954,37 +954,31 @@ export function Stage1FullModel() {
                       </div>
                     )}
 
-                    {/* Step 07: Interactive Brisk App Modules */}
+                    {/* Step 07: All 3 Brisk App Modules Visible Simultaneously */}
                     {st.isAppStep && (
-                      <div className="pt-2 space-y-3">
-                        <div className="flex flex-wrap gap-2">
-                          {(Object.keys(APP_MODULES) as AppTabKey[]).map((k) => (
-                            <button
-                              key={k}
-                              type="button"
-                              onClick={() => setAppTab(k)}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                                appTab === k
-                                  ? 'bg-[#ccff00] text-black shadow-[0_0_20px_rgba(204,255,0,0.45)]'
-                                  : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                              }`}
-                            >
-                              <Smartphone className="w-3.5 h-3.5" />
+                      <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        {(Object.keys(APP_MODULES) as AppTabKey[]).map((k) => (
+                          <div
+                            key={k}
+                            className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2"
+                          >
+                            <div className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#ccff00]">
+                              <Smartphone className="w-3.5 h-3.5 shrink-0" />
                               <span>{APP_MODULES[k].label}</span>
-                            </button>
-                          ))}
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {APP_MODULES[appTab].items.map((item) => (
-                            <div
-                              key={item}
-                              className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2 text-xs sm:text-sm text-white flex items-center gap-2"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#ccff00]" />
-                              <span>{item}</span>
                             </div>
-                          ))}
-                        </div>
+                            <ul className="space-y-1.5">
+                              {APP_MODULES[k].items.map((item) => (
+                                <li
+                                  key={item}
+                                  className="text-xs text-slate-200 flex items-start gap-1.5 leading-snug"
+                                >
+                                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#ff5500] shrink-0" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
                       </div>
                     )}
 
