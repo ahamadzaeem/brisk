@@ -393,7 +393,7 @@ export default function MissionPage() {
 
           <h1 className="mv-hero-stagger font-display font-bold uppercase leading-[0.88] text-5xl sm:text-7xl lg:text-[96px] tracking-tight">
             <span className="text-white">OUR </span>
-            <span className="text-[#ccff00]">DNA.</span>
+            <span className="text-[#ccff00]">DNA</span>
           </h1>
 
           <p className="mv-hero-stagger max-w-3xl mx-auto text-base sm:text-xl text-slate-300 leading-relaxed">
