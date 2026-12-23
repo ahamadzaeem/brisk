@@ -635,7 +635,8 @@ export default function MissionPage() {
                 around the world.
               </p>
               <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[46px] leading-[1.02] text-[#ccff00] max-w-4xl mx-auto">
-                WE WANT TO HELP DEVELOP PLAYERS WHO CAN WEAR THE INDIAN JERSEY AT THE FIFA WORLD CUP.
+                WE WANT TO HELP DEVELOP PLAYERS WHO CAN WEAR THE INDIAN JERSEY AT THE{' '}
+                <span className="whitespace-nowrap">FIFA WORLD CUP.</span>
               </p>
               <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-400">
                 That is not simply a marketing ambition. It is the long-term standard against which
