@@ -14,7 +14,7 @@ interface HeaderProps {
 const DRAWER_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About Brisk', href: '/about' },
-  { label: 'Mission, Vision & Values', href: '/mission' },
+  { label: 'Our DNA', href: '/mission' },
   { label: 'Our Impact', href: '/impact' },
   { label: 'Our Community', href: '/community' },
   { label: 'Global Connections', href: '/global-connections' },
