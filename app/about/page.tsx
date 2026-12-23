@@ -1218,9 +1218,9 @@ export default function AboutPage() {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover opacity-35"
+                className="object-cover object-center opacity-70"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#080a0d]/80 via-[#080a0d]/70 to-[#080a0d]/90" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#080a0d]/58 via-[#080a0d]/40 to-[#080a0d]/72" />
 
               <div className="relative z-10 max-w-4xl mx-auto space-y-6">
                 <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-200 leading-relaxed">
