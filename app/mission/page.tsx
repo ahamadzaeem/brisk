@@ -473,9 +473,6 @@ export default function MissionPage() {
 
           {/* 4. Kinetic Tactical Bridge Flow (Last) */}
           <div className="mv-bridge-wrap relative py-12 sm:py-16 text-center space-y-8 overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <div className="w-72 h-72 rounded-full border border-[#ccff00]/10 animate-[spin_36s_linear_infinite]" />
-            </div>
             <div className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ccff00]/40 animate-football-drift">
               <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
             </div>
@@ -491,14 +488,14 @@ export default function MissionPage() {
             </p>
 
             {/* Visual Bridge: Potential === [Development] === [Professional Readiness] === [Opportunity] === Career Progression */}
-            <div className="relative z-10 max-w-6xl mx-auto px-2">
+            <div className="relative z-10 max-w-7xl mx-auto px-2">
               <div className="relative flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
                 {/* Animated Connecting Line Behind Tabs */}
                 <div
-                  className="hidden lg:block pointer-events-none absolute left-10 right-10 top-1/2 -translate-y-1/2 h-[3px] bg-white/10 rounded-full overflow-hidden"
+                  className="hidden lg:block pointer-events-none absolute left-12 right-12 top-1/2 -translate-y-1/2 h-[2px] bg-white/10 rounded-full overflow-hidden"
                   aria-hidden="true"
                 >
-                  <div className="mv-bridge-line h-full w-full origin-left bg-gradient-to-r from-[#ccff00] via-white to-[#ff5500] shadow-[0_0_14px_rgba(255,85,0,0.6)]" />
+                  <div className="mv-bridge-line h-full w-full origin-left bg-gradient-to-r from-[#ccff00] via-white to-[#ff5500] shadow-[0_0_12px_rgba(255,85,0,0.55)]" />
                 </div>
 
                 {/* Left Anchor: POTENTIAL */}
@@ -512,9 +509,9 @@ export default function MissionPage() {
                 {['Development', 'Professional Readiness', 'Opportunity'].map((mid, idx) => (
                   <div
                     key={mid}
-                    className={`mv-bridge-mid-${idx} relative z-10 shrink-0 rounded-2xl border border-white/15 bg-[#0d0f14] px-4 py-3 text-slate-300 transition-colors`}
+                    className={`mv-bridge-mid-${idx} relative z-10 shrink-0 rounded-2xl border border-white/15 bg-[#0d0f14] px-5 py-3 text-slate-300 transition-colors`}
                   >
-                    <span className="font-display font-bold uppercase text-sm sm:text-base lg:text-lg tracking-tight whitespace-nowrap">
+                    <span className="font-display font-bold uppercase text-lg sm:text-xl lg:text-2xl tracking-tight whitespace-nowrap">
                       {mid}
                     </span>
                   </div>
