@@ -655,7 +655,7 @@ export default function MissionPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6">
               {VISION_JOURNEY.map((step, idx) => {
-                const isLast = idx === VISION_JOURNEY.length - 1;
+                const isEndpoint = idx === 0 || idx === VISION_JOURNEY.length - 1;
                 return (
                   <React.Fragment key={step}>
                     <div className="group inline-flex items-baseline gap-1.5 cursor-default">
@@ -664,7 +664,7 @@ export default function MissionPage() {
                       </span>
                       <span
                         className={`font-display font-bold uppercase text-lg sm:text-2xl tracking-tight transition-colors duration-200 ${
-                          isLast
+                          isEndpoint
                             ? 'text-[#ff5500] underline decoration-[#65a30d]/60 decoration-2 underline-offset-8'
                             : 'text-[#000000] group-hover:text-[#ff5500]'
                         }`}
