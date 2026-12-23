@@ -305,43 +305,6 @@ function AboutPitchCanvas() {
   );
 }
 
-function FlowConduit({
-  nextLabel,
-  accent = 'lime',
-}: {
-  nextLabel: string;
-  accent?: 'lime' | 'orange';
-}) {
-  const isLime = accent === 'lime';
-  return (
-    <div className="relative z-20 flex flex-col items-center justify-center pt-4 select-none">
-      <div className="relative h-16 sm:h-20 w-[3px] rounded-full bg-white/12 overflow-hidden">
-        <div
-          className={`about-conduit-fill h-full w-full origin-top ${
-            isLime
-              ? 'bg-gradient-to-b from-[#ff5500] via-[#ccff00] to-[#ccff00]'
-              : 'bg-gradient-to-b from-[#ccff00] via-[#ff5500] to-[#ff5500]'
-          }`}
-        />
-      </div>
-      <div
-        className={`mt-2 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.24em] backdrop-blur-md ${
-          isLime
-            ? 'border-[#ccff00]/40 bg-[#ccff00]/10 text-[#ccff00] shadow-[0_0_20px_rgba(204,255,0,0.2)]'
-            : 'border-[#ff5500]/45 bg-[#ff5500]/10 text-[#ff5500] shadow-[0_0_20px_rgba(255,85,0,0.22)]'
-        }`}
-      >
-        <span
-          className={`h-2 w-2 rounded-full animate-ping ${
-            isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
-          }`}
-        />
-        <span>{nextLabel}</span>
-      </div>
-    </div>
-  );
-}
-
 export default function AboutPage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -414,23 +377,6 @@ export default function AboutPage() {
             scrub: 0.7,
           },
         });
-      });
-
-      gsap.utils.toArray<HTMLElement>('.about-conduit-fill').forEach((bar) => {
-        gsap.fromTo(
-          bar,
-          { scaleY: 0.15 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: bar,
-              start: 'top 88%',
-              end: 'bottom 45%',
-              scrub: 0.5,
-            },
-          }
-        );
       });
 
       // Scroll-scrubbed vertical line for Story Timeline
@@ -512,7 +458,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 1: HERO + VISUAL SHORT DESCRIPTION (NO CLUTTERED BOXES)   */}
         {/* ================================================================= */}
-        <section className="about-stadium-wrap relative overflow-hidden bg-[#000000] pt-16 sm:pt-24 pb-12 sm:pb-16">
+        <section className="about-stadium-wrap relative overflow-hidden bg-[#000000] pt-14 sm:pt-20 pb-8 sm:pb-10">
           <StadiumBackground />
           <StadiumLighting />
           <LightTrails />
@@ -619,8 +565,6 @@ export default function AboutPage() {
                 })}
               </div>
             </div>
-
-            <FlowConduit nextLabel="CHAPTER 01 · OUR CORE BELIEF" accent="lime" />
           </div>
 
           <StadiumForeground />
@@ -649,11 +593,11 @@ export default function AboutPage() {
         {/* ================================================================= */}
         <section
           id="core-belief"
-          className="relative overflow-hidden bg-gradient-to-b from-[#06080c] via-[#0a0e14] to-[#06070a] pt-16 sm:pt-24 pb-12 sm:pb-16"
+          className="relative overflow-hidden bg-gradient-to-b from-[#06080c] via-[#0a0e14] to-[#050608] pt-10 sm:pt-14 pb-8 sm:pb-10"
         >
           <AboutPitchCanvas />
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
             {/* Header */}
             <div className="about-flow-block text-center max-w-5xl mx-auto space-y-5">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl lg:text-2xl tracking-[0.2em] px-8 py-3 shadow-[0_0_26px_rgba(255,85,0,0.4)]">
@@ -788,8 +732,6 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-
-            <FlowConduit nextLabel="CHAPTER 02 · OUR STORY" accent="orange" />
           </div>
         </section>
 
@@ -798,7 +740,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         <section
           id="our-story"
-          className="relative overflow-hidden bg-[#050608] border-t border-white/10 pt-16 sm:pt-24 pb-12 sm:pb-16"
+          className="relative overflow-hidden bg-[#050608] pt-8 sm:pt-12 pb-8 sm:pb-10"
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-35"
@@ -810,7 +752,7 @@ export default function AboutPage() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
             {/* Story Header */}
             <div className="about-flow-block text-center max-w-5xl mx-auto space-y-5">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl lg:text-2xl tracking-[0.2em] px-8 py-3 shadow-[0_0_26px_rgba(255,85,0,0.4)]">
@@ -976,8 +918,6 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
-
-            <FlowConduit nextLabel="CHAPTER 03 · WHAT WE DO" accent="lime" />
           </div>
         </section>
 
@@ -986,7 +926,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         <section
           id="what-we-do"
-          className="about-stadium-wrap relative overflow-hidden bg-[#000000] border-t border-white/10 py-20 sm:py-28"
+          className="about-stadium-wrap relative overflow-hidden bg-[#000000] pt-10 sm:pt-14 pb-16 sm:pb-24"
         >
           <StadiumBackground />
           <StadiumLighting />
