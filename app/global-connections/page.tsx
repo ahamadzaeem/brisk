@@ -649,17 +649,22 @@ export default function GlobalConnectionsPage() {
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5">
           <div className="gc-hero">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.48)]">
-              <Globe2 className="w-5 h-5 sm:w-6 sm:h-6" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base lg:text-lg tracking-[0.18em] px-6 py-2 shadow-[0_0_24px_rgba(255,85,0,0.42)]">
+              <Globe2 className="w-4 h-4 sm:w-5 sm:h-5" />
               OUR GLOBAL CONNECTIONS
             </span>
           </div>
 
           <h1 className="gc-hero font-display font-bold uppercase leading-[0.9] text-4xl sm:text-6xl lg:text-[84px] tracking-tight text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
             <span className="block text-white">INDIAN POTENTIAL</span>
-            <span className="block text-[#ff5500]">TO</span>
-            <span className="block text-[#ccff00]">THE GLOBAL GAME.</span>
+            <span className="block text-[#ccff00]">TO</span>
+            <span className="block text-[#ff5500]">THE GLOBAL GAME.</span>
           </h1>
+
+          <p className="gc-hero max-w-2xl mx-auto text-sm sm:text-lg text-slate-300 leading-relaxed">
+            Connecting ambitious Indian footballers with international environments, coaching,
+            competitions and professional opportunities.
+          </p>
         </div>
 
         <StadiumForeground />
