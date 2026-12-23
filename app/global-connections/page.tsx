@@ -656,9 +656,9 @@ export default function GlobalConnectionsPage() {
           </div>
 
           <h1 className="gc-hero font-display font-bold uppercase leading-[0.9] text-4xl sm:text-6xl lg:text-[84px] tracking-tight text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
-            FROM INDIAN POTENTIAL
-            <br />
-            <span className="text-[#ccff00]">TO THE GLOBAL GAME.</span>
+            <span className="block text-white">INDIAN POTENTIAL</span>
+            <span className="block text-[#ff5500]">TO</span>
+            <span className="block text-[#ccff00]">THE GLOBAL GAME.</span>
           </h1>
         </div>
 
