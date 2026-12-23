@@ -439,9 +439,9 @@ export default function MissionPage() {
           </div>
 
           {/* 4. Kinetic Tactical Bridge Flow (Last) */}
-          <div className="mv-bridge-wrap relative py-10 sm:py-14 text-center space-y-6 overflow-hidden">
+          <div className="mv-bridge-wrap relative py-12 sm:py-16 text-center space-y-8 overflow-hidden">
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <div className="w-64 h-64 rounded-full border border-[#ccff00]/10 animate-[spin_36s_linear_infinite]" />
+              <div className="w-72 h-72 rounded-full border border-[#ccff00]/10 animate-[spin_36s_linear_infinite]" />
             </div>
             <div className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ccff00]/40 animate-football-drift">
               <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
@@ -453,32 +453,37 @@ export default function MissionPage() {
               <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
             </div>
 
-            <p className="relative z-10 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.26em] text-[#ff5500]">
+            <p className="relative z-10 font-display font-bold uppercase text-lg sm:text-2xl lg:text-[28px] tracking-[0.18em] text-[#ff5500]">
               WE WANT TO BRIDGE THE GAP BETWEEN
             </p>
-            <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-4">
-              {MISSION_BRIDGE.map((step, idx) => {
-                const isFirst = idx === 0;
-                const isLast = idx === MISSION_BRIDGE.length - 1;
-                return (
-                  <React.Fragment key={step.num}>
-                    <span
-                      className={`mv-bridge-step font-display font-bold uppercase text-lg sm:text-xl lg:text-[24px] tracking-tight whitespace-nowrap ${
-                        isFirst
-                          ? 'text-[#ccff00]'
-                          : isLast
-                            ? 'text-[#ff5500]'
-                            : 'text-white'
-                      }`}
-                    >
-                      {step.label}
+
+            {/* Visual Bridge: Potential <== [Development -> Professional Readiness -> Opportunity] ==> Career Progression */}
+            <div className="relative z-10 max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-5 px-4">
+              {/* Left Anchor: POTENTIAL */}
+              <div className="mv-bridge-step shrink-0 rounded-2xl border border-[#ccff00]/50 bg-[#ccff00]/10 px-6 py-3.5 shadow-[0_0_24px_rgba(204,255,0,0.18)]">
+                <span className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#ccff00] tracking-tight">
+                  POTENTIAL
+                </span>
+              </div>
+
+              {/* Center Bridge Span */}
+              <div className="flex-1 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 rounded-2xl border border-dashed border-white/20 bg-white/[0.03] px-4 py-3.5">
+                {['Development', 'Professional Readiness', 'Opportunity'].map((mid, idx) => (
+                  <React.Fragment key={mid}>
+                    <span className="mv-bridge-step font-display font-bold uppercase text-base sm:text-lg lg:text-xl text-white tracking-tight">
+                      {mid}
                     </span>
-                    {idx < MISSION_BRIDGE.length - 1 && (
-                      <ArrowRight className="w-4 h-4 text-[#ff5500]/70 shrink-0" />
-                    )}
+                    {idx < 2 && <ArrowRight className="w-4 h-4 text-[#ff5500] shrink-0" />}
                   </React.Fragment>
-                );
-              })}
+                ))}
+              </div>
+
+              {/* Right Anchor: CAREER PROGRESSION */}
+              <div className="mv-bridge-step shrink-0 rounded-2xl border border-[#ff5500]/55 bg-[#ff5500]/15 px-6 py-3.5 shadow-[0_0_24px_rgba(255,85,0,0.2)]">
+                <span className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#ff5500] tracking-tight">
+                  CAREER PROGRESSION
+                </span>
+              </div>
             </div>
           </div>
         </div>
