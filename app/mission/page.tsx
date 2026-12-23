@@ -567,7 +567,8 @@ export default function MissionPage() {
               OUR VISION
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000] max-w-5xl mx-auto">
-              TO HELP BUILD A GENERATION OF INDIAN FOOTBALLERS CAPABLE OF{' '}
+              TO HELP BUILD A GENERATION OF INDIAN FOOTBALLERS CAPABLE OF
+              <br />
               <span className="text-[#ff5500]">COMPETING WITH THE WORLD’S BEST.</span>
             </h2>
             <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-700 leading-relaxed">
@@ -704,7 +705,8 @@ export default function MissionPage() {
               OUR VALUES
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-white">
-              THE PRINCIPLES THAT GUIDE{' '}
+              THE PRINCIPLES THAT GUIDE
+              <br />
               <span className="text-[#ccff00]">HOW WE DEVELOP PLAYERS.</span>
             </h2>
           </div>
