@@ -405,7 +405,8 @@ export default function MissionPage() {
           {/* 1. We believe every talented player deserves... */}
           <div className="mv-reveal rounded-3xl border border-white/10 bg-white/[0.03] py-10 sm:py-14 px-7 sm:px-12 text-center space-y-7">
             <p className="font-display font-bold uppercase text-3xl sm:text-4xl lg:text-[42px] leading-[1.04] text-white max-w-4xl mx-auto">
-              We believe every talented player deserves more than simply being discovered.{' '}
+              We believe every talented player deserves more than simply being discovered.
+              <br />
               <span className="text-[#ccff00]">They deserve to be properly developed.</span>
             </p>
             <p className="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
@@ -707,6 +708,23 @@ export default function MissionPage() {
           }}
           aria-hidden="true"
         />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div
+            className="absolute -top-24 -left-24 h-96 w-96 rounded-full animate-pulse"
+            style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 70%)' }}
+          />
+          <div
+            className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full animate-pulse"
+            style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 70%)', animationDelay: '1.4s' }}
+          />
+          <svg
+            viewBox="0 0 600 600"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] opacity-15 animate-[spin_50s_linear_infinite]"
+          >
+            <circle cx="300" cy="300" r="260" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+            <circle cx="300" cy="300" r="185" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="6 10" />
+          </svg>
+        </div>
         <div className="relative z-10 max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
