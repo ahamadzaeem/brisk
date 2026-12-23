@@ -161,6 +161,13 @@ export default function MissionPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.to('.mv-marquee-track', {
+        xPercent: -50,
+        duration: 18,
+        ease: 'none',
+        repeat: -1,
+      });
+
       gsap.from('.mv-hero-stagger', {
         y: 40,
         opacity: 0,
@@ -308,8 +315,8 @@ export default function MissionPage() {
 
       {/* Kinetic Ticker Strip */}
       <div className="border-y border-white/10 bg-[#0b0b0f] py-3.5 overflow-hidden">
-        <div className="flex whitespace-nowrap animate-[marquee_28s_linear_infinite] gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
-          {[0, 1].map((dup) => (
+        <div className="mv-marquee-track flex w-max whitespace-nowrap gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
+          {[0, 1, 2, 3].map((dup) => (
             <div key={dup} className="flex items-center gap-8 shrink-0">
               <span className="text-[#ccff00]">IDENTIFY POTENTIAL</span>
               <span className="text-[#ff5500]">•</span>
