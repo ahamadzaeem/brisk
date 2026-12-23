@@ -84,6 +84,21 @@ export default function ImpactPage() {
         ease: 'power3.out',
       });
 
+      gsap.fromTo(
+        '.imp-scroll-line',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.imp-measures-grid',
+            start: 'top 75%',
+            end: 'bottom 65%',
+            scrub: 0.6,
+          },
+        }
+      );
+
       gsap.from('.imp-measure', {
         y: 24,
         duration: 0.55,
@@ -182,7 +197,14 @@ export default function ImpactPage() {
             </h2>
           </div>
 
-          <div className="imp-measures-grid grid md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="imp-measures-grid relative grid md:grid-cols-2 gap-4 sm:gap-6">
+            {/* Scroll-Driven Glowing Flow Line Between Columns */}
+            <div
+              className="pointer-events-none hidden md:block absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-[3px] bg-white/10 rounded-full overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="imp-scroll-line h-full w-full origin-top bg-gradient-to-b from-[#ccff00] via-[#ff5500] to-[#ccff00] shadow-[0_0_16px_rgba(255,85,0,0.6)]" />
+            </div>
             {IMPACT_MEASURES.map((item, idx) => {
               const isLime = idx % 2 === 0;
               return (
