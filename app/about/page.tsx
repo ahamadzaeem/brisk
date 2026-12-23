@@ -346,6 +346,34 @@ export default function AboutPage() {
         repeat: -1,
       });
 
+      // Live Tactical Radar & Passing Ball in Our Story Background
+      gsap.to('.story-radar-sweep', {
+        rotation: 360,
+        transformOrigin: '720px 320px',
+        duration: 7,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      const storyBallTl = gsap.timeline({ repeat: -1, repeatDelay: 0.5 });
+      storyBallTl
+        .to('.story-tactical-ball', { x: 240, y: -110, duration: 1.2, ease: 'power2.inOut' })
+        .to('.story-tactical-ball', { x: 470, y: -35, duration: 1.1, ease: 'power2.inOut' })
+        .to('.story-tactical-ball', { x: 630, y: 0, duration: 0.85, ease: 'power2.in' })
+        .to(
+          '.story-goal-flash',
+          {
+            opacity: 0.85,
+            scale: 1.4,
+            transformOrigin: '1350px 320px',
+            duration: 0.35,
+            yoyo: true,
+            repeat: 1,
+          },
+          '-=0.15'
+        )
+        .set('.story-tactical-ball', { x: 0, y: 0 });
+
       gsap.utils.toArray<HTMLElement>('.about-stadium-wrap').forEach((wrap) => {
         const bowl = wrap.querySelector('.stadium-layer-bowl');
         const lights = wrap.querySelector('.stadium-layer-lights');
@@ -740,17 +768,168 @@ export default function AboutPage() {
         {/* ================================================================= */}
         <section
           id="our-story"
-          className="relative overflow-hidden bg-[#050608] pt-8 sm:pt-12 pb-8 sm:pb-10"
+          className="relative overflow-hidden bg-[#06090e] pt-10 sm:pt-14 pb-10 sm:pb-12"
         >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-35"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-              backgroundSize: '52px 52px',
-            }}
-            aria-hidden="true"
-          />
+          {/* Multi-Layered Live Tactical Pitch, Floodlights, Light Trails & Scroll Footballs */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            {/* Subtle Floodlit Night Pitch Photo Texture */}
+            <Image
+              src="/images/values/value-05.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center opacity-[0.18]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, #050608 0%, rgba(6,9,14,0.72) 22%, rgba(6,9,14,0.76) 78%, #000000 100%)',
+              }}
+            />
+
+            {/* Dual Ambient Stadium Floodlight Blooms */}
+            <div
+              className="absolute top-12 -left-24 w-[520px] h-[520px] rounded-full blur-[120px] animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(255,85,0,0.20) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="absolute bottom-16 -right-24 w-[560px] h-[560px] rounded-full blur-[130px] animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)',
+                animationDelay: '1.4s',
+              }}
+            />
+
+            {/* Sweeping Orange & Volt-Lime Light Trails */}
+            <LightTrails />
+
+            {/* Animated Tactical Pitch SVG with Radar Sweep, Passing Lanes & Moving Ball */}
+            <svg
+              viewBox="0 0 1440 640"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              className="absolute inset-0 w-full h-full opacity-75"
+            >
+              <rect
+                x="48"
+                y="36"
+                width="1344"
+                height="568"
+                stroke="rgba(204,255,0,0.11)"
+                strokeWidth="1.5"
+              />
+              <line
+                x1="720"
+                y1="36"
+                x2="720"
+                y2="604"
+                stroke="rgba(255,255,255,0.10)"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="720"
+                cy="320"
+                r="105"
+                stroke="rgba(204,255,0,0.16)"
+                strokeWidth="1.5"
+                strokeDasharray="8 8"
+              />
+              <circle cx="720" cy="320" r="5" fill="#ccff00" opacity="0.65" />
+              <rect
+                x="48"
+                y="180"
+                width="150"
+                height="280"
+                stroke="rgba(255,255,255,0.09)"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="1242"
+                y="180"
+                width="150"
+                height="280"
+                stroke="rgba(255,85,0,0.18)"
+                strokeWidth="1.5"
+              />
+
+              {/* Rotating Radar Cone */}
+              <path
+                className="story-radar-sweep"
+                d="M 720 320 L 720 215 A 105 105 0 0 1 811 268 Z"
+                fill="rgba(204,255,0,0.14)"
+              />
+
+              {/* Dashed Tactical Passing Trajectory */}
+              <path
+                d="M 720 320 Q 840 220 960 210"
+                stroke="rgba(204,255,0,0.45)"
+                strokeWidth="1.8"
+                strokeDasharray="6 6"
+              />
+              <path
+                d="M 960 210 Q 1085 235 1190 285"
+                stroke="rgba(204,255,0,0.5)"
+                strokeWidth="1.8"
+                strokeDasharray="6 6"
+              />
+              <path
+                d="M 1190 285 L 1350 320"
+                stroke="rgba(255,85,0,0.7)"
+                strokeWidth="2"
+                strokeDasharray="5 5"
+              />
+
+              {/* Formation Nodes */}
+              <circle cx="520" cy="230" r="5" fill="#ccff00" opacity="0.45" />
+              <circle cx="540" cy="415" r="5" fill="#ccff00" opacity="0.45" />
+              <circle cx="960" cy="210" r="6" fill="#ccff00" />
+              <circle cx="960" cy="210" r="13" stroke="rgba(204,255,0,0.4)" strokeWidth="1.2" />
+              <circle cx="1190" cy="285" r="6" fill="#ccff00" />
+              <circle cx="1190" cy="285" r="13" stroke="rgba(204,255,0,0.4)" strokeWidth="1.2" />
+              <circle cx="1350" cy="320" r="6" fill="#ff5500" />
+
+              {/* Goal Impact Flash */}
+              <circle
+                className="story-goal-flash"
+                cx="1350"
+                cy="320"
+                r="24"
+                stroke="#ff5500"
+                strokeWidth="3"
+                fill="rgba(255,85,0,0.24)"
+                opacity="0"
+              />
+
+              {/* Travelling Tactical Ball */}
+              <g className="story-tactical-ball">
+                <circle cx="720" cy="320" r="6.5" fill="#ccff00" />
+                <circle cx="720" cy="320" r="14" stroke="rgba(204,255,0,0.6)" strokeWidth="1.4" />
+              </g>
+            </svg>
+
+            {/* Scroll-Spinning 3D Modern Footballs on Margins */}
+            <div className="about-scroll-ball hidden lg:block absolute top-24 -left-8 w-32 h-32 rounded-full overflow-hidden opacity-30 border-2 border-[#ff5500]/45 shadow-[0_0_40px_rgba(255,85,0,0.22)]">
+              <Image
+                src="/images/brisk-modern-ball.jpg"
+                alt=""
+                fill
+                sizes="128px"
+                className="object-cover scale-[1.12]"
+              />
+            </div>
+            <div className="about-scroll-ball hidden lg:block absolute bottom-1/3 -right-8 w-28 h-28 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_40px_rgba(204,255,0,0.22)]">
+              <Image
+                src="/images/brisk-modern-ball.jpg"
+                alt=""
+                fill
+                sizes="112px"
+                className="object-cover scale-[1.12]"
+              />
+            </div>
+          </div>
 
           <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
             {/* Story Header */}
