@@ -32,6 +32,7 @@ import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { TacticalOverlay } from '@/components/home/about/TacticalOverlay';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -186,15 +187,12 @@ function AboutPitchCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const formation = [
       { x: 0.08, y: 0.5 },
@@ -278,22 +276,10 @@ function AboutPitchCanvas() {
       const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
       const by = fromPt.y + (toPt.y - fromPt.y) * progress;
 
-      ctx.fillStyle = '#ccff00';
-      ctx.shadowColor = '#ccff00';
-      ctx.shadowBlur = 16;
-      ctx.beginPath();
-      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      animId = requestAnimationFrame(draw);
+      drawGlowDot(ctx, bx, by, 5.5, '#ccff00', 1);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, []);
 
   return (
@@ -381,14 +367,14 @@ export default function AboutPage() {
           gsap.to(bowl, {
             y: -45,
             ease: 'none',
-            scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+            scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
           });
         }
         if (lights) {
           gsap.to(lights, {
             y: -65,
             ease: 'none',
-            scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: 1.3 },
+            scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
           });
         }
       });
@@ -402,7 +388,7 @@ export default function AboutPage() {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.7,
+            scrub: 0.3,
           },
         });
       });
@@ -418,7 +404,7 @@ export default function AboutPage() {
             trigger: '.about-story-timeline',
             start: 'top 80%',
             end: 'bottom 55%',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         }
       );
@@ -434,7 +420,7 @@ export default function AboutPage() {
             trigger: '.about-stages-wrap',
             start: 'top 82%',
             end: 'bottom 60%',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         }
       );
@@ -451,7 +437,7 @@ export default function AboutPage() {
             trigger: '.ecosystem-grid',
             start: 'top 84%',
             end: 'bottom 58%',
-            scrub: 0.8,
+            scrub: 0.3,
           },
         });
       }
@@ -528,7 +514,7 @@ export default function AboutPage() {
 
               {/* Tomorrow Manifesto Quote on Right */}
               <div className="lg:col-span-5 about-hero-stagger">
-                <div className="rounded-2xl bg-black/55 backdrop-blur-md border-l-4 border-[#ccff00] border-y border-r border-y-white/10 border-r-white/10 p-6 sm:p-7">
+                <div className="rounded-2xl bg-[#090c10]/90 border-l-4 border-[#ccff00] border-y border-r border-y-white/10 border-r-white/10 p-6 sm:p-7">
                   <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.08] text-white">
                     We don’t just focus on how players train today.{' '}
                     <span className="text-[#ccff00]">
@@ -569,7 +555,7 @@ export default function AboutPage() {
                   return (
                     <div
                       key={item.num}
-                      className="group relative rounded-2xl bg-black/65 backdrop-blur-md border border-white/15 hover:border-[#ccff00]/65 p-5 transition-all duration-300 hover:-translate-y-1"
+                      className="group relative rounded-2xl bg-[#090c10]/92 border border-white/15 hover:border-[#ccff00]/65 p-5 transition-all duration-300 hover:-translate-y-1"
                     >
                       <div className="flex items-center justify-between mb-3">
                         <span
@@ -708,7 +694,7 @@ export default function AboutPage() {
                   return (
                     <div
                       key={pillar.label}
-                      className="group rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/12 hover:border-[#ccff00]/55 p-4 sm:p-5 flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1"
+                      className="group rounded-2xl bg-[#0d1016]/90 border border-white/12 hover:border-[#ccff00]/55 p-4 sm:p-5 flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1"
                     >
                       <span
                         className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
@@ -790,15 +776,15 @@ export default function AboutPage() {
 
             {/* Dual Ambient Stadium Floodlight Blooms */}
             <div
-              className="absolute top-12 -left-24 w-[520px] h-[520px] rounded-full blur-[120px] animate-pulse"
+              className="absolute top-0 -left-36 w-[660px] h-[660px] rounded-full animate-pulse"
               style={{
-                background: 'radial-gradient(circle, rgba(255,85,0,0.10) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 68%)',
               }}
             />
             <div
-              className="absolute bottom-16 -right-24 w-[560px] h-[560px] rounded-full blur-[130px] animate-pulse"
+              className="absolute bottom-4 -right-36 w-[700px] h-[700px] rounded-full animate-pulse"
               style={{
-                background: 'radial-gradient(circle, rgba(204,255,0,0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(204,255,0,0.10) 0%, transparent 68%)',
                 animationDelay: '1.4s',
               }}
             />
@@ -1191,7 +1177,7 @@ export default function AboutPage() {
                 {ECOSYSTEM_PILLARS.map((pillar) => (
                   <div
                     key={pillar.num}
-                    className="group relative rounded-2xl bg-black/68 backdrop-blur-md border border-white/15 p-6 sm:p-7 hover:border-[#ccff00]/60 hover:-translate-y-1 transition-all duration-300 shadow-[0_18px_45px_rgba(0,0,0,0.5)]"
+                    className="group relative rounded-2xl bg-[#090c10]/92 border border-white/15 p-6 sm:p-7 hover:border-[#ccff00]/60 hover:-translate-y-1 transition-all duration-300 shadow-[0_18px_45px_rgba(0,0,0,0.5)]"
                   >
                     <div
                       className="pointer-events-none absolute top-0 left-6 right-1/2 h-[1.5px] bg-gradient-to-r from-[#ccff00]/75 to-transparent opacity-70 group-hover:opacity-100 transition-opacity"
@@ -1227,7 +1213,7 @@ export default function AboutPage() {
                   {PATHWAY_CONNECTIONS.map((pc, idx) => (
                     <div
                       key={pc.step}
-                      className="relative rounded-2xl bg-black/65 backdrop-blur-md border border-white/15 p-6 flex flex-col justify-between space-y-2"
+                      className="relative rounded-2xl bg-[#090c10]/90 border border-white/15 p-6 flex flex-col justify-between space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-2 font-display font-bold text-xs tracking-[0.2em] text-slate-400">
@@ -1248,7 +1234,7 @@ export default function AboutPage() {
               </div>
 
               {/* Open, High-Contrast Objective Finale */}
-              <div className="rounded-[32px] bg-black/75 backdrop-blur-md border border-white/15 p-8 sm:p-12 lg:p-14 text-center space-y-7 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+              <div className="rounded-[32px] bg-[#090c10]/92 border border-white/15 p-8 sm:p-12 lg:p-14 text-center space-y-7 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
                 <span className="inline-block rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
                   CONNECTED BY ONE COMMON OBJECTIVE
                 </span>

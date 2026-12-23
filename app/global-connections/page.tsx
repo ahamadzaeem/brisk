@@ -25,6 +25,7 @@ import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -149,15 +150,12 @@ function GlobalArcsCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const destinations = [
       { x: 0.14, y: 0.24, orange: true, phase: 0.0 },
@@ -231,24 +229,17 @@ function GlobalArcsCanvas({
         ctx.arc(tx, ty, 3.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Travelling signal dot along arc
+        // Travelling signal dot along arc (fast 2-circle halo)
         const t = (time * 0.00024 + d.phase) % 1;
         const inv = 1 - t;
         const px = inv * inv * cx + 2 * inv * t * mx + t * t * tx;
         const py = inv * inv * cy + 2 * inv * t * my + t * t * ty;
 
-        ctx.globalAlpha = 1 - Math.abs(t - 0.5) * 0.6;
-        ctx.shadowColor = col;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
+        drawGlowDot(ctx, px, py, 3.5, col, 1 - Math.abs(t - 0.5) * 0.6);
       });
 
       // Origin hub pulse ring (India)
-      const pulse = ((time * 0.0008) % 1);
+      const pulse = (time * 0.0008) % 1;
       ctx.strokeStyle = orange;
       ctx.globalAlpha = (1 - pulse) * (isLight ? 0.35 : 0.55);
       ctx.lineWidth = 1.8;
@@ -262,15 +253,9 @@ function GlobalArcsCanvas({
       ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
-
-      animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, [theme]);
 
   return (
@@ -304,7 +289,7 @@ function OpportunityCard({
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className={`gc-opp group relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[175px] shadow-[0_18px_45px_rgba(0,0,0,0.48)] ${
+      className={`gc-opp group relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[175px] shadow-[0_18px_45px_rgba(0,0,0,0.48)] ${
         isLime
           ? 'bg-gradient-to-br from-[#0e150a]/90 via-[#0b0d12]/92 to-[#090a0e]/95 hover:border-[#ccff00]/75'
           : 'bg-gradient-to-br from-[#160d08]/90 via-[#0b0d12]/92 to-[#090a0e]/95 hover:border-[#ff5500]/75'
@@ -451,7 +436,7 @@ function JourneyStepCard({
         {/* Floating Glass Icon Badge */}
         <div className="absolute bottom-3 right-5 z-10">
           <span
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${
               isLime
                 ? 'bg-black/75 border-[#ccff00]/55 text-[#ccff00]'
                 : 'bg-black/75 border-[#ff5500]/55 text-[#ff5500]'
@@ -534,7 +519,7 @@ export default function GlobalConnectionsPage() {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         });
       });
@@ -566,7 +551,7 @@ export default function GlobalConnectionsPage() {
             trigger: '.gc-steps-grid',
             start: 'top 80%',
             end: 'bottom 58%',
-            scrub: 0.7,
+            scrub: 0.3,
           },
         });
       }
@@ -599,7 +584,7 @@ export default function GlobalConnectionsPage() {
               trigger: imgWrap,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.7,
+              scrub: 0.3,
             },
           }
         );
@@ -810,15 +795,15 @@ export default function GlobalConnectionsPage() {
             }}
           />
           <div
-            className="absolute -top-28 right-1/4 w-[620px] h-[420px] rounded-full blur-[120px]"
+            className="absolute -top-36 right-1/4 w-[760px] h-[520px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 72%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute bottom-32 left-1/4 w-[620px] h-[420px] rounded-full blur-[120px]"
+            className="absolute bottom-24 left-1/4 w-[760px] h-[520px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(101,163,13,0.13) 0%, transparent 72%)',
+              background: 'radial-gradient(circle, rgba(101,163,13,0.15) 0%, transparent 68%)',
             }}
           />
           <GlobalArcsCanvas theme="light" opacityClass="opacity-65" />

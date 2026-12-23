@@ -5,30 +5,30 @@ import React from 'react';
 export function StadiumLighting() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Upper-right stadium floodlight bloom */}
+      {/* Upper-right stadium floodlight bloom (pure radial gradient, zero GPU blur pass) */}
       <div
-        className="stadium-layer-lights absolute -top-28 -right-20 w-[620px] h-[620px] rounded-full blur-[130px] opacity-35"
+        className="stadium-layer-lights absolute -top-36 -right-28 w-[760px] h-[760px] rounded-full opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(220,235,255,0.22) 0%, rgba(204,255,0,0.08) 40%, transparent 72%)',
+            'radial-gradient(circle, rgba(220,235,255,0.22) 0%, rgba(204,255,0,0.09) 34%, transparent 70%)',
         }}
       />
 
       {/* Secondary upper-left subtle cool floodlight */}
       <div
-        className="hidden md:block stadium-layer-lights absolute -top-36 -left-24 w-[480px] h-[480px] rounded-full blur-[140px] opacity-25"
+        className="hidden md:block stadium-layer-lights absolute -top-44 -left-32 w-[620px] h-[620px] rounded-full opacity-40"
         style={{
           background:
-            'radial-gradient(circle, rgba(180,210,255,0.16) 0%, transparent 70%)',
+            'radial-gradient(circle, rgba(180,210,255,0.16) 0%, transparent 68%)',
         }}
       />
 
       {/* Dramatic orange horizon glow near lower stadium bowl */}
       <div
-        className="absolute bottom-16 left-1/2 -translate-x-1/2 w-[90%] max-w-[1200px] h-[240px] blur-[110px] opacity-30"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[96%] max-w-[1320px] h-[340px] opacity-45"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(255,85,0,0.32) 0%, rgba(255,85,0,0.08) 55%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(255,85,0,0.34) 0%, rgba(255,85,0,0.09) 48%, transparent 74%)',
         }}
       />
 

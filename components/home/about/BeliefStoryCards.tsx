@@ -22,7 +22,7 @@ function GlassCard({ eyebrow, eyebrowColor, children }: GlassCardProps) {
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="about-glass-card group relative rounded-2xl bg-[#000000]/72 backdrop-blur-md border border-white/15 p-7 sm:p-8 lg:p-9 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ccff00]/45 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+      className="about-glass-card group relative rounded-2xl bg-[#080a0e]/88 border border-white/15 p-7 sm:p-8 lg:p-9 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ccff00]/45 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
     >
       {/* Lime/orange corner edge glow matching reference */}
       <div

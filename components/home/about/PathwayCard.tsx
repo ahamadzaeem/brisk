@@ -11,7 +11,7 @@ export interface PathwayStage {
 
 export function PathwayCard({ num, label, title, desc }: PathwayStage) {
   return (
-    <div className="pathway-stage-card group relative rounded-2xl bg-[#0e1722]/80 backdrop-blur-md border border-white/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ccff00]/45 overflow-hidden">
+    <div className="pathway-stage-card group relative rounded-2xl bg-[#0e1722]/92 border border-white/10 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ccff00]/45 overflow-hidden">
       {/* Subtle sweeping hover sheen */}
       <div
         className="pointer-events-none absolute -inset-x-full top-0 h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#ccff00]/[0.07] to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[300%] transition-all duration-700"

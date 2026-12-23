@@ -332,7 +332,7 @@ export function StageOneToTwoBridge() {
             </div>
 
             {/* Origin & Destination Labels */}
-            <div className="absolute bottom-4 left-4 sm:left-8 z-20 rounded-xl bg-black/80 backdrop-blur-md border border-[#ff5500]/50 px-3.5 py-2">
+            <div className="absolute bottom-4 left-4 sm:left-8 z-20 rounded-xl bg-black/90 border border-[#ff5500]/50 px-3.5 py-2">
               <p className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-[#ff5500]">
                 STAGE 01 · FOUNDATION
               </p>
@@ -341,7 +341,7 @@ export function StageOneToTwoBridge() {
               </p>
             </div>
 
-            <div className="absolute bottom-4 right-4 sm:right-8 z-20 rounded-xl bg-black/80 backdrop-blur-md border border-[#ccff00]/60 px-3.5 py-2 text-right">
+            <div className="absolute bottom-4 right-4 sm:right-8 z-20 rounded-xl bg-black/90 border border-[#ccff00]/60 px-3.5 py-2 text-right">
               <p className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-[#ccff00]">
                 STAGE 02 · IMMERSION
               </p>

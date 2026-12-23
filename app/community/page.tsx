@@ -28,6 +28,7 @@ import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -125,15 +126,12 @@ function CommunityConstellationCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const nodes = Array.from({ length: 16 }, (_, i) => {
       const angle = (i / 16) * Math.PI * 2;
@@ -203,13 +201,7 @@ function CommunityConstellationCanvas({
           const t = (((time * 0.00038 + pt.phase) % 1) + 1) % 1;
           const sx = pt.x + (cx - pt.x) * t;
           const sy = pt.y + (cy - pt.y) * t;
-          ctx.globalAlpha = (1 - t) * (isLight ? 0.5 : 0.8);
-          ctx.shadowColor = col;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(sx, sy, 3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
+          drawGlowDot(ctx, sx, sy, 3, col, (1 - t) * (isLight ? 0.5 : 0.8));
         }
       });
 
@@ -221,15 +213,9 @@ function CommunityConstellationCanvas({
       ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = 1;
-
-      animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, [theme]);
 
   return (
@@ -431,7 +417,7 @@ export default function CommunityPage() {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         });
       });
@@ -448,7 +434,7 @@ export default function CommunityPage() {
             trigger: '.com-network-grid',
             start: 'top 80%',
             end: 'bottom 58%',
-            scrub: 0.7,
+            scrub: 0.3,
           },
         });
       }
@@ -500,7 +486,7 @@ export default function CommunityPage() {
               trigger: img,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.7,
+              scrub: 0.3,
             },
           }
         );
@@ -517,7 +503,7 @@ export default function CommunityPage() {
             trigger: '.com-manifesto-wrap',
             start: 'top 86%',
             end: 'bottom 68%',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         }
       );
@@ -725,15 +711,15 @@ export default function CommunityPage() {
             }}
           />
           <div
-            className="absolute -top-28 right-1/4 w-[620px] h-[420px] rounded-full blur-[120px]"
+            className="absolute -top-36 right-1/4 w-[760px] h-[520px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 72%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute bottom-32 left-1/4 w-[620px] h-[420px] rounded-full blur-[120px]"
+            className="absolute bottom-24 left-1/4 w-[760px] h-[520px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(101,163,13,0.13) 0%, transparent 72%)',
+              background: 'radial-gradient(circle, rgba(101,163,13,0.15) 0%, transparent 68%)',
             }}
           />
           <CommunityConstellationCanvas theme="light" opacityClass="opacity-65" />

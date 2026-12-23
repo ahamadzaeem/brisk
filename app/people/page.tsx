@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EnquiryModal } from '@/components/shared/EnquiryModal';
 import { BriskButton } from '@/components/shared/Button';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,15 +74,12 @@ function PeoplePitchCanvas({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const formation = [
       { x: 0.08, y: 0.5 },
@@ -175,22 +173,10 @@ function PeoplePitchCanvas({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
       const bx = fromPt.x + (toPt.x - fromPt.x) * progress;
       const by = fromPt.y + (toPt.y - fromPt.y) * progress;
 
-      ctx.fillStyle = ballColor;
-      ctx.shadowColor = ballColor;
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      animId = requestAnimationFrame(draw);
+      drawGlowDot(ctx, bx, by, 5.5, ballColor, 1);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, [theme]);
 
   return (
@@ -246,10 +232,19 @@ export default function PeoplePage() {
         <section className="relative overflow-hidden bg-[#000000] text-white py-16 sm:py-24 border-b border-white/10">
           <PeoplePitchCanvas theme="dark" />
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#ccff00]/12 blur-[110px] animate-pulse" />
             <div
-              className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#ff5500]/14 blur-[110px] animate-pulse"
-              style={{ animationDelay: '1.5s', animationDuration: '5s' }}
+              className="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 68%)',
+              }}
+            />
+            <div
+              className="absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full animate-pulse"
+              style={{
+                background: 'radial-gradient(circle, rgba(255,85,0,0.18) 0%, transparent 68%)',
+                animationDelay: '1.5s',
+                animationDuration: '5s',
+              }}
             />
           </div>
 

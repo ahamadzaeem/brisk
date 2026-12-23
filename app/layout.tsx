@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Oswald, Outfit, Caveat } from 'next/font/google';
 import './globals.css';
+import { ScrollOptimizer } from '@/components/shared/ScrollOptimizer';
 
 const oswald = Oswald({
   subsets: ['latin'],
@@ -46,6 +47,7 @@ export default function RootLayout({
       className={`${oswald.variable} ${outfit.variable} ${caveat.variable}`}
     >
       <body className="min-h-screen bg-[#000000] text-slate-50 antialiased selection:bg-[#ff5500] selection:text-white">
+        <ScrollOptimizer />
         {children}
       </body>
     </html>

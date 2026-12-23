@@ -207,7 +207,7 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
             <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 bg-black/50 backdrop-blur-md border border-white/25 hover:border-[#ccff00] text-white hover:text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm px-6 py-3 rounded-full transition-colors"
+                className="inline-flex items-center gap-2 bg-black/78 border border-white/25 hover:border-[#ccff00] text-white hover:text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm px-6 py-3 rounded-full transition-colors"
               >
                 <span>Read Full Story</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -254,7 +254,6 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 stroke="url(#ropeGrad)"
                 strokeWidth="5.5"
                 strokeLinecap="round"
-                style={{ filter: 'drop-shadow(0 0 8px rgba(204, 255, 0, 0.35))' }}
               />
             </svg>
 
@@ -262,7 +261,7 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
               {ECOSYSTEM_PILLARS.map((pillar, idx) => (
                 <div
                   key={pillar.title}
-                  className="group relative rounded-xl bg-black/65 backdrop-blur-md border border-white/12 p-5 sm:p-6 hover:border-[#ccff00]/50 hover:-translate-y-0.5 transition-all duration-300"
+                  className="group relative rounded-xl bg-[#090c10]/90 border border-white/12 p-5 sm:p-6 hover:border-[#ccff00]/50 hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
                     <span className="font-display font-bold text-4xl sm:text-5xl text-[#ccff00]/80 group-hover:text-[#ccff00] tabular-nums leading-none flex-shrink-0">

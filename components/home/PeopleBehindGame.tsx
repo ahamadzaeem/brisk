@@ -28,7 +28,7 @@ export function PeopleBehindGame({ onOpenEnquiry }: PeopleBehindGameProps) {
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-5 bg-[#000000]/85 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
+            <div className="absolute bottom-4 left-5 bg-[#000000]/90 border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
               THE PEOPLE BEHIND THE GAME
             </div>
           </div>

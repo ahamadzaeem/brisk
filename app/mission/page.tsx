@@ -26,6 +26,7 @@ import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -193,15 +194,12 @@ function DnaPitchCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const formation = [
       { x: 0.08, y: 0.5 },
@@ -329,22 +327,10 @@ function DnaPitchCanvas({
       const bx = inv * inv * fromPt.x + 2 * inv * t * midX + t * t * toPt.x;
       const by = inv * inv * fromPt.y + 2 * inv * t * midY + t * t * toPt.y;
 
-      ctx.fillStyle = ballFill;
-      ctx.shadowColor = ballFill;
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      animId = requestAnimationFrame(draw);
+      drawGlowDot(ctx, bx, by, 5.5, ballFill, 1);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, [theme]);
 
   return (
@@ -452,7 +438,7 @@ function ValueCard({ val, idx }: ValueCardProps) {
         {/* Centered Floating Glass Icon Badge Bridging Image & Text */}
         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10">
           <span
-            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border backdrop-blur-md shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1 ${
+            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1 ${
               val.featured
                 ? 'bg-black/75 border-[#ccff00]/60 text-[#ccff00] shadow-[0_0_20px_rgba(204,255,0,0.25)]'
                 : 'bg-black/75 border-[#ff5500]/60 text-[#ff5500] shadow-[0_0_20px_rgba(255,85,0,0.25)]'
@@ -572,7 +558,7 @@ export default function MissionPage() {
           trigger: '.mv-hero-wrap',
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 1.1,
+          scrub: 0.3,
         },
       });
 
@@ -586,7 +572,7 @@ export default function MissionPage() {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         });
       });
@@ -614,7 +600,7 @@ export default function MissionPage() {
           trigger: '.mv-bridge-wrap',
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 0.5,
+          scrub: 0.25,
         },
       });
 
@@ -674,7 +660,7 @@ export default function MissionPage() {
             trigger: '.mv-values-grid',
             start: 'top 78%',
             end: 'bottom 60%',
-            scrub: 0.6,
+            scrub: 0.25,
           },
         }
       );
@@ -710,7 +696,7 @@ export default function MissionPage() {
               trigger: imgWrap,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.7,
+              scrub: 0.3,
             },
           }
         );
@@ -885,7 +871,7 @@ export default function MissionPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-white/20 bg-black/55 backdrop-blur-md hover:border-[#ccff00]/70 hover:bg-[#ccff00]/15 hover:text-[#ccff00] px-5 py-2.5 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] text-slate-100 transition-all"
+                className="rounded-full border border-white/20 bg-black/80 hover:border-[#ccff00]/70 hover:bg-[#ccff00]/15 hover:text-[#ccff00] px-5 py-2.5 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] text-slate-100 transition-all"
               >
                 {item.label}
               </a>
@@ -927,15 +913,15 @@ export default function MissionPage() {
             <LightTrails />
           </div>
           <div
-            className="absolute top-20 -left-24 h-[480px] w-[480px] rounded-full blur-[120px] animate-pulse"
+            className="absolute top-10 -left-36 h-[620px] w-[620px] rounded-full animate-pulse"
             style={{
-              background: 'radial-gradient(circle, rgba(204,255,0,0.10) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute bottom-32 -right-24 h-[500px] w-[500px] rounded-full blur-[130px] animate-pulse"
+            className="absolute bottom-20 -right-36 h-[640px] w-[640px] rounded-full animate-pulse"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 68%)',
               animationDelay: '1.3s',
             }}
           />
@@ -1018,7 +1004,7 @@ export default function MissionPage() {
                 {MISSION_DIMENSIONS.map((dim) => (
                   <span
                     key={dim}
-                    className="rounded-full bg-black/65 backdrop-blur-md border border-[#ccff00]/45 hover:border-[#ccff00] hover:bg-[#ccff00]/15 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00] transition-colors"
+                    className="rounded-full bg-[#090c10]/90 border border-[#ccff00]/45 hover:border-[#ccff00] hover:bg-[#ccff00]/15 px-4 py-2 text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-[#ccff00] transition-colors"
                   >
                     {dim}
                   </span>
@@ -1037,7 +1023,7 @@ export default function MissionPage() {
             {MISSION_MANIFESTO.map((m) => (
               <div
                 key={m.num}
-                className={`group relative overflow-hidden rounded-2xl border border-white/12 bg-black/65 backdrop-blur-md p-6 sm:p-7 space-y-3.5 hover:-translate-y-1.5 ${m.hoverBorder} transition-all duration-300 shadow-[0_16px_40px_rgba(0,0,0,0.45)]`}
+                className={`group relative overflow-hidden rounded-2xl border border-white/12 bg-[#090c10]/90 p-6 sm:p-7 space-y-3.5 hover:-translate-y-1.5 ${m.hoverBorder} transition-all duration-300 shadow-[0_16px_40px_rgba(0,0,0,0.45)]`}
               >
                 <span
                   className={`pointer-events-none absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 ${m.bracket}`}
@@ -1197,22 +1183,22 @@ export default function MissionPage() {
 
           {/* Soft Warm-Orange & Turf-Green Studio Light Washes */}
           <div
-            className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[110px]"
+            className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1080px] h-[540px] rounded-full"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(255,85,0,0.12) 0%, rgba(101,163,13,0.06) 55%, transparent 78%)',
+                'radial-gradient(ellipse at center, rgba(255,85,0,0.14) 0%, rgba(101,163,13,0.07) 50%, transparent 72%)',
             }}
           />
           <div
-            className="absolute bottom-16 -left-28 w-[520px] h-[520px] rounded-full blur-[120px]"
+            className="absolute bottom-8 -left-40 w-[680px] h-[680px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(101,163,13,0.14) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(101,163,13,0.16) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute top-1/3 -right-28 w-[520px] h-[520px] rounded-full blur-[120px]"
+            className="absolute top-1/3 -right-40 w-[680px] h-[680px] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.12) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 68%)',
             }}
           />
 
@@ -1376,7 +1362,7 @@ export default function MissionPage() {
           </div>
 
           {/* 7-Stage Vision Journey — Kinetic Typographic Progression */}
-          <div className="mv-reveal rounded-3xl bg-white/75 backdrop-blur-md border border-black/10 py-7 px-6 shadow-[0_16px_45px_rgba(0,0,0,0.06)] space-y-6">
+          <div className="mv-reveal rounded-3xl bg-white/92 border border-black/10 py-7 px-6 shadow-[0_16px_45px_rgba(0,0,0,0.06)] space-y-6">
             <p className="text-center font-display font-bold uppercase text-lg sm:text-2xl lg:text-[26px] tracking-[0.14em] text-[#65a30d]">
               A STRUCTURED JOURNEY FOR TALENTED CHILDREN FROM ANY PART OF INDIA
             </p>
@@ -1431,15 +1417,15 @@ export default function MissionPage() {
             <LightTrails />
           </div>
           <div
-            className="absolute -top-24 -left-24 h-96 w-96 rounded-full blur-[110px] animate-pulse"
+            className="absolute -top-36 -left-36 h-[500px] w-[500px] rounded-full animate-pulse"
             style={{
-              background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(204,255,0,0.14) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-[110px] animate-pulse"
+            className="absolute -bottom-36 -right-36 h-[500px] w-[500px] rounded-full animate-pulse"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 68%)',
               animationDelay: '1.4s',
             }}
           />

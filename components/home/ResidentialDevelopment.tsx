@@ -23,6 +23,7 @@ import {
 import { STAGE_TWO_CONTENT } from '@/data/features';
 import { BriskButton } from '@/components/shared/Button';
 import { RESIDENTIAL_18_ITEMS } from '@/components/journey/JourneyDetails';
+import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -415,19 +416,16 @@ export function ResidentialPillarsCanvasBg() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const nodes = Array.from({ length: 24 }, (_, i) => ({
-      x: Math.random() * (canvas.width || 1200),
-      y: Math.random() * (canvas.height || 1200),
+      x: Math.random() * (canvas.parentElement?.clientWidth || 1200),
+      y: Math.random() * (canvas.parentElement?.clientHeight || 1200),
       vx: (Math.random() - 0.5) * 0.9,
       vy: (Math.random() - 0.5) * 0.9,
       phase: i * 0.6,
@@ -480,25 +478,13 @@ export function ResidentialPillarsCanvasBg() {
         ctx.fill();
       }
 
-      // Glowing animated footballs travelling across the pitch
+      // Glowing animated footballs travelling across the pitch (fast alpha halo)
       const ballX = ((Math.sin(time * 0.0006) + 1) / 2) * (w - 100) + 50;
       const ballY = ((Math.cos(time * 0.0004) + 1) / 2) * (h - 100) + 50;
-      ctx.fillStyle = '#ff5500';
-      ctx.shadowColor = '#ff5500';
-      ctx.shadowBlur = 16;
-      ctx.beginPath();
-      ctx.arc(ballX, ballY, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      animId = requestAnimationFrame(draw);
+      drawGlowDot(ctx, ballX, ballY, 7, '#ff5500', 1);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, []);
 
   return (

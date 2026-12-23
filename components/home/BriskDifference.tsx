@@ -74,8 +74,18 @@ export function BriskDifference() {
       {/* Kinetic Stadium & Tactical Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 pitch-grid opacity-25" />
-        <div className="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#ff5500]/12 blur-[140px] animate-float-slow" />
-        <div className="absolute -bottom-24 -right-24 w-[500px] h-[500px] rounded-full bg-[#ccff00]/10 blur-[150px] animate-float-reverse" />
+        <div
+          className="absolute -top-36 -left-36 w-[620px] h-[620px] rounded-full animate-float-slow"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,85,0,0.16) 0%, transparent 68%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-36 -right-36 w-[680px] h-[680px] rounded-full animate-float-reverse"
+          style={{
+            background: 'radial-gradient(circle, rgba(204,255,0,0.13) 0%, transparent 68%)',
+          }}
+        />
 
         <svg viewBox="0 0 800 800" className="bd-ring-cw absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] opacity-[0.08]">
           <circle cx="400" cy="400" r="350" fill="none" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="10 14" />
@@ -122,7 +132,7 @@ export function BriskDifference() {
         </div>
 
         {/* 7-Step Flowing Kinetic Pathway Ribbon (Zero Card Boxes) */}
-        <div className="bd-steps-grid relative rounded-3xl bg-white/[0.025] border border-white/12 p-6 sm:p-10 backdrop-blur-md">
+        <div className="bd-steps-grid relative rounded-3xl bg-[#0a0c10]/85 border border-white/12 p-6 sm:p-10">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {DIFFERENCE_STEPS.map((step, i) => (
               <React.Fragment key={step}>

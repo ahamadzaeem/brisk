@@ -251,15 +251,15 @@ export function PeopleAndRealPlayers({ onOpenEnquiry }: PeopleAndRealPlayersProp
       <section className="relative bg-[#000000] text-white py-24 sm:py-28 lg:py-32 overflow-hidden">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
-            className="absolute top-12 -left-32 w-[540px] h-[540px] rounded-full blur-[150px] opacity-25"
+            className="absolute top-0 -left-44 w-[700px] h-[700px] rounded-full opacity-40"
             style={{
-              background: 'radial-gradient(circle, rgba(255,85,0,0.45) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(255,85,0,0.38) 0%, transparent 68%)',
             }}
           />
           <div
-            className="absolute bottom-0 -right-32 w-[600px] h-[600px] rounded-full blur-[160px] opacity-20"
+            className="absolute -bottom-16 -right-44 w-[760px] h-[760px] rounded-full opacity-35"
             style={{
-              background: 'radial-gradient(circle, rgba(204,255,0,0.4) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(204,255,0,0.34) 0%, transparent 68%)',
             }}
           />
 

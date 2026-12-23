@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { STAGE_ONE_CONTENT } from '@/data/features';
 import { BriskButton } from '@/components/shared/Button';
+import { startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -503,19 +504,16 @@ function ProAdvantageCanvasBg() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId = 0;
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       canvas.width = parent.clientWidth;
       canvas.height = parent.clientHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     const nodes = Array.from({ length: 32 }, (_, i) => ({
-      x: Math.random() * (canvas.width || 1000),
-      y: Math.random() * (canvas.height || 600),
+      x: Math.random() * (canvas.parentElement?.clientWidth || 1000),
+      y: Math.random() * (canvas.parentElement?.clientHeight || 600),
       vx: (Math.random() - 0.5) * 0.65,
       vy: (Math.random() - 0.5) * 0.65,
       r: Math.random() * 2 + 1.5,
@@ -560,15 +558,9 @@ function ProAdvantageCanvasBg() {
         ctx.fill();
         ctx.globalAlpha = 1;
       }
-
-      animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return startVisibleCanvasLoop(canvas, draw, resize);
   }, []);
 
   return (

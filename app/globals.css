@@ -17,7 +17,6 @@
 html {
   background-color: var(--brisk-navy);
   color: var(--brisk-white);
-  scroll-behavior: smooth;
   font-size: 17px;
 }
 
@@ -25,9 +24,10 @@ body {
   font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--brisk-navy);
   color: var(--brisk-white);
-  overflow-x: hidden;
+  overflow-x: clip;
   font-size: 1rem;
   line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
 }
 
 .font-display {
