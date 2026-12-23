@@ -189,6 +189,17 @@ export default function MissionPage() {
         });
       });
 
+      gsap.to('.mv-bridge-ball', {
+        rotation: 720,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.mv-bridge-wrap',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.5,
+        },
+      });
+
       const bridgeTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.mv-bridge-wrap',
@@ -473,13 +484,10 @@ export default function MissionPage() {
 
           {/* 4. Kinetic Tactical Bridge Flow (Last) */}
           <div className="mv-bridge-wrap relative py-12 sm:py-16 text-center space-y-8 overflow-hidden">
-            <div className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ccff00]/40 animate-football-drift">
+            <div className="mv-bridge-ball hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-40 border border-[#65a30d]/60 shadow-[0_0_20px_rgba(101,163,13,0.3)]">
               <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
             </div>
-            <div
-              className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-30 border border-[#ff5500]/40 animate-football-drift"
-              style={{ animationDelay: '1.4s' }}
-            >
+            <div className="mv-bridge-ball hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full overflow-hidden opacity-40 border border-[#ff5500]/60 shadow-[0_0_20px_rgba(255,85,0,0.3)]">
               <Image src="/images/brisk-modern-ball.jpg" alt="" fill sizes="64px" className="object-cover scale-[1.12]" />
             </div>
 
@@ -498,9 +506,9 @@ export default function MissionPage() {
                   <div className="mv-bridge-line h-full w-full origin-left bg-gradient-to-r from-[#ccff00] via-white to-[#ff5500] shadow-[0_0_12px_rgba(255,85,0,0.55)]" />
                 </div>
 
-                {/* Left Anchor: POTENTIAL */}
-                <div className="relative z-10 shrink-0 rounded-2xl border border-[#ccff00]/55 bg-[#0c1009] px-5 py-3 shadow-[0_0_24px_rgba(204,255,0,0.2)]">
-                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-[#ccff00] tracking-tight">
+                {/* Left Anchor: POTENTIAL (Full Green + White Text) */}
+                <div className="relative z-10 shrink-0 rounded-2xl border border-[#65a30d] bg-[#65a30d] px-5 py-3 shadow-[0_0_26px_rgba(101,163,13,0.35)]">
+                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight">
                     POTENTIAL
                   </span>
                 </div>
@@ -517,9 +525,9 @@ export default function MissionPage() {
                   </div>
                 ))}
 
-                {/* Right Anchor: CAREER PROGRESSION */}
-                <div className="relative z-10 shrink-0 rounded-2xl border border-[#ff5500]/55 bg-[#140b07] px-5 py-3 shadow-[0_0_24px_rgba(255,85,0,0.22)]">
-                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-[#ff5500] tracking-tight">
+                {/* Right Anchor: CAREER PROGRESSION (Full Orange + White Text) */}
+                <div className="relative z-10 shrink-0 rounded-2xl border border-[#ff5500] bg-[#ff5500] px-5 py-3 shadow-[0_0_26px_rgba(255,85,0,0.35)]">
+                  <span className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight">
                     CAREER PROGRESSION
                   </span>
                 </div>
