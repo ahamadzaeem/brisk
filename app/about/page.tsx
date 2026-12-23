@@ -7,6 +7,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EnquiryModal } from '@/components/shared/EnquiryModal';
 import { BriskButton } from '@/components/shared/Button';
+import { AboutBrisk } from '@/components/home/AboutBrisk';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -275,6 +276,9 @@ export default function AboutPage() {
       <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
 
       <main className="flex-1 pt-20 sm:pt-24">
+        {/* Exact Landing Page About Section */}
+        <AboutBrisk onOpenEnquiry={() => setEnquiryOpen(true)} />
+
         {/* ================================================================= */}
         {/* HERO: ABOUT US                                                    */}
         {/* ================================================================= */}
