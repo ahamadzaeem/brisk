@@ -177,6 +177,22 @@ export default function MissionPage() {
         .to('.mv-goal-flash', { opacity: 0.85, scale: 1.35, transformOrigin: '1385px 155px', duration: 0.35, yoyo: true, repeat: 1 }, '-=0.15')
         .set('.mv-tactical-ball', { x: 0, y: 0 });
 
+      gsap.to('.mv-vision-radar', {
+        rotation: 360,
+        transformOrigin: '600px 350px',
+        duration: 6,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      const visionBallTl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+      visionBallTl
+        .to('.mv-vision-ball', { x: 120, y: -170, duration: 1.1, ease: 'power2.inOut' })
+        .to('.mv-vision-ball', { x: 360, y: -205, duration: 1.0, ease: 'power2.inOut' })
+        .to('.mv-vision-ball', { x: 540, y: 0, duration: 0.8, ease: 'power2.in' })
+        .to('.mv-vision-goal', { opacity: 0.85, scale: 1.35, transformOrigin: '1145px 350px', duration: 0.35, yoyo: true, repeat: 1 }, '-=0.15')
+        .set('.mv-vision-ball', { x: 0, y: 0 });
+
       gsap.to('.mv-marquee-track', {
         xPercent: -50,
         duration: 18,
@@ -606,16 +622,50 @@ export default function MissionPage() {
             {/* Left & Right Penalty Boxes */}
             <rect x="40" y="190" width="150" height="320" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="1.5" />
             <rect x="1010" y="190" width="150" height="320" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="1.5" />
+            {/* Radar Sweep */}
+            <path
+              className="mv-vision-radar"
+              d="M 600 350 L 600 255 A 95 95 0 0 1 682 302 Z"
+              fill="rgba(101,163,13,0.16)"
+            />
             {/* Sweeping Tactical Trajectory */}
             <path
-              d="M 40 220 Q 380 80, 720 180 T 1160 120"
+              d="M 600 350 Q 650 200, 720 180"
               fill="none"
-              stroke="rgba(101,163,13,0.25)"
+              stroke="rgba(101,163,13,0.35)"
               strokeWidth="2"
-              strokeDasharray="8 10"
+              strokeDasharray="6 8"
             />
-            <circle cx="720" cy="180" r="6" fill="rgba(101,163,13,0.45)" />
-            <circle cx="960" cy="145" r="5" fill="rgba(255,85,0,0.45)" />
+            <path
+              d="M 720 180 Q 840 130, 960 145"
+              fill="none"
+              stroke="rgba(101,163,13,0.35)"
+              strokeWidth="2"
+              strokeDasharray="6 8"
+            />
+            <path
+              d="M 960 145 L 1140 350"
+              fill="none"
+              stroke="rgba(255,85,0,0.45)"
+              strokeWidth="2"
+              strokeDasharray="6 8"
+            />
+            <circle cx="720" cy="180" r="6" fill="rgba(101,163,13,0.55)" />
+            <circle cx="960" cy="145" r="6" fill="rgba(255,85,0,0.55)" />
+            <circle
+              className="mv-vision-goal"
+              cx="1145"
+              cy="350"
+              r="22"
+              stroke="#ff5500"
+              strokeWidth="3"
+              fill="rgba(255,85,0,0.2)"
+              opacity="0"
+            />
+            <g className="mv-vision-ball">
+              <circle cx="600" cy="350" r="7" fill="#65a30d" />
+              <circle cx="600" cy="350" r="14" stroke="rgba(101,163,13,0.55)" strokeWidth="1.5" />
+            </g>
           </svg>
         </div>
         <div className="relative z-10 max-w-7xl mx-auto space-y-6 sm:space-y-8">
