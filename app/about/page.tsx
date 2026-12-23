@@ -109,50 +109,231 @@ const THREE_STAGES = [
 const ECOSYSTEM_PILLARS = [
   {
     num: '01',
+    tag: 'SCOUTING',
     title: 'Talent Identification & Assessment',
     desc: 'Understanding each player’s abilities, potential and development requirements.',
+    image: '/images/beyond-the-pitch/scouting-trials.png',
+    imageAlt: 'Football talent identification and scouting assessment',
+    icon: Target,
+    accent: 'lime' as const,
   },
   {
     num: '02',
+    tag: 'TRAINING',
     title: 'Individualized Football Development',
     desc: 'Personalized technical, tactical and position-specific training.',
+    image: '/images/online-development/stage1-online.png',
+    imageAlt: 'Individualized technical and tactical football development',
+    icon: Sparkles,
+    accent: 'orange' as const,
   },
   {
     num: '03',
+    tag: 'PERFORMANCE',
     title: 'Sports Science & Physical Performance',
     desc: 'Strength and conditioning, speed, agility, endurance and physical preparation.',
+    image: '/images/beyond-the-pitch/fitness-wellbeing.png',
+    imageAlt: 'Sports science and physical conditioning for footballers',
+    icon: Activity,
+    accent: 'lime' as const,
   },
   {
     num: '04',
+    tag: 'RECOVERY',
     title: 'Sports Nutrition & Recovery',
     desc: 'Individualized nutritional guidance, recovery strategies and injury prevention.',
+    image: '/images/values/value-03.jpg',
+    imageAlt: 'Evidence-based sports nutrition, recovery and injury prevention',
+    icon: HeartPulse,
+    accent: 'orange' as const,
   },
   {
     num: '05',
+    tag: 'INTELLIGENCE',
     title: 'Football Intelligence & Mental Performance',
     desc: 'Tactical understanding, decision-making, psychological preparation and game awareness.',
+    image: '/images/stage3/s3-07-psychology.jpg',
+    imageAlt: 'Tactical football intelligence and mental performance',
+    icon: Brain,
+    accent: 'lime' as const,
   },
   {
     num: '06',
+    tag: 'EDUCATION',
     title: 'Education & Personal Development',
     desc: 'Academic education, discipline, leadership, communication and life skills.',
+    image: '/images/beyond-the-pitch/education-support.png',
+    imageAlt: 'Academic education and personal development for student athletes',
+    icon: GraduationCap,
+    accent: 'orange' as const,
   },
   {
     num: '07',
+    tag: 'MENTORSHIP',
     title: 'Professional Coaching & Mentorship',
     desc: 'Learning from experienced coaches, professional footballers and specialists across different areas of the game.',
+    image: '/images/people/pro-demo-action.jpg',
+    imageAlt: 'Professional football coaching and player mentorship',
+    icon: Users,
+    accent: 'lime' as const,
   },
   {
     num: '08',
+    tag: 'EXPOSURE',
     title: 'Competition & Professional Exposure',
     desc: 'Opportunities to experience higher levels of football and demonstrate individual ability.',
+    image: '/images/values/value-02.jpg',
+    imageAlt: 'High-level football competition and professional exposure',
+    icon: Trophy,
+    accent: 'orange' as const,
   },
   {
     num: '09',
+    tag: 'CAREER',
     title: 'Career Development & Professional Opportunities',
     desc: 'Appropriate pathways towards club trials, professional opportunities and continued career guidance.',
+    image: '/images/beyond-the-pitch/career-support.png',
+    imageAlt: 'Professional football career pathway and club opportunities',
+    icon: TrendingUp,
+    accent: 'lime' as const,
   },
 ];
+
+function EcosystemPillarCard({
+  pillar,
+}: {
+  pillar: (typeof ECOSYSTEM_PILLARS)[number];
+}) {
+  const Icon = pillar.icon;
+  const isLime = pillar.accent === 'lime';
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, sx: 50, sy: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 5,
+      ry: (px - 0.5) * 5,
+      sx: px * 100,
+      sy: py * 100,
+      active: true,
+    });
+  };
+
+  return (
+    <article
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setTilt((t) => ({ ...t, rx: 0, ry: 0, active: false }))}
+      style={{
+        transform: tilt.active
+          ? `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-6px)`
+          : 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+      }}
+      className={`group relative overflow-hidden rounded-3xl bg-[#0a0d12] border transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.55)] ${
+        isLime
+          ? 'border-[#ccff00]/22 hover:border-[#ccff00]/80 hover:shadow-[0_24px_56px_rgba(204,255,0,0.16)]'
+          : 'border-[#ff5500]/22 hover:border-[#ff5500]/80 hover:shadow-[0_24px_56px_rgba(255,85,0,0.18)]'
+      }`}
+    >
+      {/* Interactive Cursor Spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+        style={{
+          opacity: tilt.active ? 1 : 0,
+          background: `radial-gradient(340px circle at ${tilt.sx}% ${tilt.sy}%, ${
+            isLime ? 'rgba(204,255,0,0.12)' : 'rgba(255,85,0,0.13)'
+          }, transparent 70%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Panoramic Photo Header */}
+      <div className="relative h-36 sm:h-40 w-full overflow-hidden">
+        <Image
+          src={pillar.image}
+          alt={pillar.imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(10,13,18,0.18) 0%, rgba(10,13,18,0.55) 62%, #0a0d12 100%)',
+          }}
+        />
+
+        {/* Top-left Numeral + Category Capsule */}
+        <div className="absolute top-3.5 left-4 z-10 flex items-center gap-2">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 font-display font-bold text-xs tracking-[0.14em] tabular-nums shadow-lg ${
+              isLime ? 'bg-[#ccff00] text-black' : 'bg-[#ff5500] text-white'
+            }`}
+          >
+            {pillar.num}
+          </span>
+          <span className="inline-flex items-center rounded-full bg-black/75 border border-white/15 px-3 py-1 font-display font-bold uppercase text-[10px] tracking-[0.2em] text-slate-200">
+            {pillar.tag}
+          </span>
+        </div>
+
+        {/* Top-right Oversized Subtle Watermark Numeral */}
+        <span
+          className={`pointer-events-none absolute -top-2 right-4 font-display font-bold text-6xl leading-none select-none transition-colors duration-300 ${
+            isLime
+              ? 'text-[#ccff00]/[0.14] group-hover:text-[#ccff00]/30'
+              : 'text-[#ff5500]/[0.14] group-hover:text-[#ff5500]/30'
+          }`}
+          aria-hidden="true"
+        >
+          {pillar.num}
+        </span>
+
+        {/* Floating Icon Badge Bridging Photo & Text */}
+        <div className="absolute bottom-2.5 right-4 z-10">
+          <span
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5 ${
+              isLime
+                ? 'bg-[#0b0e13]/92 border-[#ccff00]/55 text-[#ccff00]'
+                : 'bg-[#0b0e13]/92 border-[#ff5500]/55 text-[#ff5500]'
+            }`}
+          >
+            <Icon className="w-5 h-5" />
+          </span>
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="relative z-10 p-6 sm:p-7 pt-4 flex-1 flex flex-col space-y-3">
+        {/* Corner tactical bottom-left bracket */}
+        <span
+          className={`pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 ${
+            isLime ? 'border-[#ccff00]/40' : 'border-[#ff5500]/40'
+          }`}
+          aria-hidden="true"
+        />
+
+        <div
+          className={`h-[2px] w-10 group-hover:w-20 rounded-full transition-all duration-500 ${
+            isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+          }`}
+        />
+        <h3
+          className={`font-display font-bold uppercase text-xl sm:text-[22px] text-white leading-[1.08] transition-colors ${
+            isLime ? 'group-hover:text-[#ccff00]' : 'group-hover:text-[#ff5500]'
+          }`}
+        >
+          {pillar.title}
+        </h3>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          {pillar.desc}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 const PATHWAY_CONNECTIONS = [
   {
@@ -426,8 +607,8 @@ export default function AboutPage() {
       );
 
       // Client-favorite Serpentine Rope Animation connecting 01 -> 09 in What We Do
-      const ropeLine = el.querySelector<SVGPathElement>('.ecosystem-rope-line');
-      if (ropeLine) {
+      const ropeLines = el.querySelectorAll<SVGPathElement>('.ecosystem-rope-line');
+      ropeLines.forEach((ropeLine) => {
         const ropeLen = ropeLine.getTotalLength();
         gsap.set(ropeLine, { strokeDasharray: ropeLen, strokeDashoffset: ropeLen });
         gsap.to(ropeLine, {
@@ -440,7 +621,7 @@ export default function AboutPage() {
             scrub: 0.3,
           },
         });
-      }
+      });
 
       gsap.utils.toArray<HTMLElement>('.about-flow-block').forEach((block) => {
         gsap.from(block, {
@@ -1135,68 +1316,60 @@ export default function AboutPage() {
                 complete footballer.
               </p>
 
-              <p className="font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ccff00] pt-1">
-                OUR INTEGRATED DEVELOPMENT ECOSYSTEM ENCOMPASSES
-              </p>
+              <div className="pt-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2">
+                  OUR INTEGRATED DEVELOPMENT ECOSYSTEM ENCOMPASSES
+                </span>
+              </div>
             </div>
 
-            {/* Client-Favorite 9-Pillar Semi-Transparent Black + Volt-Green Grid with Serpentine Rope */}
+            {/* Redesigned 9-Pillar Editorial Photo Cards with Serpentine Energy Rope */}
             <div className="ecosystem-grid relative">
               <svg
-                viewBox="0 0 1200 540"
+                viewBox="0 0 1200 720"
                 preserveAspectRatio="none"
                 className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0"
                 aria-hidden="true"
               >
                 <defs>
                   <linearGradient id="aboutRopeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#ff5500" stopOpacity="0.9" />
+                    <stop offset="0%" stopColor="#ff5500" stopOpacity="0.95" />
                     <stop offset="50%" stopColor="#ccff00" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#ff5500" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#ff5500" stopOpacity="0.95" />
                   </linearGradient>
                 </defs>
+                {/* Dashed background guide */}
                 <path
-                  d="M 180 90 L 1020 90 C 1130 90, 1130 270, 1020 270 L 180 270 C 70 270, 70 450, 180 450 L 1020 450"
+                  d="M 180 120 L 1020 120 C 1150 120, 1150 360, 1020 360 L 180 360 C 50 360, 50 600, 180 600 L 1020 600"
                   fill="none"
                   stroke="rgba(255,255,255,0.12)"
                   strokeWidth="3.5"
                   strokeDasharray="8 10"
                 />
+                {/* Fast translucent halo stroke (replaces slow SVG drop-shadow filter) */}
                 <path
                   className="ecosystem-rope-line"
-                  d="M 180 90 L 1020 90 C 1130 90, 1130 270, 1020 270 L 180 270 C 70 270, 70 450, 180 450 L 1020 450"
+                  d="M 180 120 L 1020 120 C 1150 120, 1150 360, 1020 360 L 180 360 C 50 360, 50 600, 180 600 L 1020 600"
                   fill="none"
                   stroke="url(#aboutRopeGrad)"
-                  strokeWidth="5.5"
+                  strokeWidth="12"
+                  strokeOpacity="0.22"
                   strokeLinecap="round"
-                  style={{ filter: 'drop-shadow(0 0 10px rgba(204, 255, 0, 0.45))' }}
+                />
+                {/* Sharp neon core line */}
+                <path
+                  className="ecosystem-rope-line"
+                  d="M 180 120 L 1020 120 C 1150 120, 1150 360, 1020 360 L 180 360 C 50 360, 50 600, 180 600 L 1020 600"
+                  fill="none"
+                  stroke="url(#aboutRopeGrad)"
+                  strokeWidth="5"
+                  strokeLinecap="round"
                 />
               </svg>
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
                 {ECOSYSTEM_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.num}
-                    className="group relative rounded-2xl bg-[#090c10]/92 border border-white/15 p-6 sm:p-7 hover:border-[#ccff00]/60 hover:-translate-y-1 transition-all duration-300 shadow-[0_18px_45px_rgba(0,0,0,0.5)]"
-                  >
-                    <div
-                      className="pointer-events-none absolute top-0 left-6 right-1/2 h-[1.5px] bg-gradient-to-r from-[#ccff00]/75 to-transparent opacity-70 group-hover:opacity-100 transition-opacity"
-                      aria-hidden="true"
-                    />
-                    <div className="flex items-start gap-4">
-                      <span className="font-display font-bold text-4xl sm:text-5xl text-[#ccff00]/85 group-hover:text-[#ccff00] tabular-nums leading-none flex-shrink-0 drop-shadow-[0_0_12px_rgba(204,255,0,0.25)]">
-                        {pillar.num}
-                      </span>
-                      <div>
-                        <h3 className="font-display font-bold uppercase text-lg sm:text-xl text-white group-hover:text-[#ccff00] transition-colors mb-1.5 leading-snug">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                          {pillar.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                  <EcosystemPillarCard key={pillar.num} pillar={pillar} />
                 ))}
               </div>
             </div>
