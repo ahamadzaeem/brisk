@@ -255,7 +255,7 @@ export const RESIDENTIAL_18_ITEMS = [
     num: '11',
     title: 'TRAIN ALONGSIDE PROFESSIONAL PLAYERS',
     tagline: 'SEE THE STANDARD. EXPERIENCE THE INTENSITY.',
-    desc: 'At selected opportunities, Brisk players may have the opportunity to train alongside professional footballers (subject to player eligibility, scheduling and professional-player availability).',
+    desc: 'At selected opportunities, Brisk players may have the opportunity to train alongside professional footballers.',
     bullets: ['Professional training intensity', 'Speed of play', 'Decision-making under pressure', 'Professional standards', 'Training discipline', 'The difference between youth and professional football'],
   },
   {
