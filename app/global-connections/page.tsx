@@ -620,7 +620,7 @@ export default function GlobalConnectionsPage() {
       {/* ================================================================= */}
       {/* HERO: NIGHT STADIUM + LIVE GLOBAL FLIGHT ARCS                     */}
       {/* ================================================================= */}
-      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
+      <section className="relative pt-28 sm:pt-36 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
         <StadiumBackground />
         <StadiumLighting />
         <LightTrails />
@@ -636,7 +636,7 @@ export default function GlobalConnectionsPage() {
               className="object-cover scale-[1.12]"
             />
           </div>
-          <div className="gc-scroll-ball hidden md:block absolute bottom-20 left-12 w-20 h-20 rounded-full overflow-hidden opacity-25 border-2 border-[#ff5500]/45 shadow-[0_0_30px_rgba(255,85,0,0.2)]">
+          <div className="gc-scroll-ball hidden md:block absolute bottom-10 left-12 w-20 h-20 rounded-full overflow-hidden opacity-25 border-2 border-[#ff5500]/45 shadow-[0_0_30px_rgba(255,85,0,0.2)]">
             <Image
               src="/images/brisk-modern-ball.jpg"
               alt=""
@@ -647,7 +647,7 @@ export default function GlobalConnectionsPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5">
           <div className="gc-hero">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.48)]">
               <Globe2 className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -660,18 +660,13 @@ export default function GlobalConnectionsPage() {
             <br />
             <span className="text-[#ccff00]">TO THE GLOBAL GAME.</span>
           </h1>
-
-          <p className="gc-hero max-w-3xl mx-auto text-base sm:text-xl text-slate-200 leading-relaxed">
-            The ambition of Brisk is global. We want Indian players to be capable of competing
-            wherever the highest levels of football are played.
-          </p>
         </div>
 
         <StadiumForeground />
       </section>
 
       {/* Kinetic Train Ticker Strip */}
-      <div className="border-y border-white/10 bg-[#080a0e] py-3.5 overflow-hidden">
+      <div className="border-y border-white/10 bg-[#080a0e] py-3 overflow-hidden">
         <div className="gc-marquee-track flex w-max whitespace-nowrap gap-8 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em]">
           {[0, 1, 2, 3].map((dup) => (
             <div key={dup} className="flex items-center gap-8 shrink-0">
@@ -693,7 +688,7 @@ export default function GlobalConnectionsPage() {
       {/* ================================================================= */}
       {/* ECOSYSTEM & 8 GLOBAL OPPORTUNITIES                                */}
       {/* ================================================================= */}
-      <section className="relative pt-16 sm:pt-24 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#06080c] via-[#090c12] to-[#080a0e] overflow-hidden">
+      <section className="relative pt-8 sm:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#06080c] via-[#090c12] to-[#080a0e] overflow-hidden">
         <GlobalArcsCanvas theme="dark" opacityClass="opacity-35" />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="opacity-35">
@@ -710,9 +705,9 @@ export default function GlobalConnectionsPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto space-y-12 sm:space-y-14">
-          {/* Ecosystem Intro Card with Atmospheric Stadium Tunnel Backdrop */}
-          <div className="group relative overflow-hidden rounded-[32px] border border-white/15 bg-[#0a0d12] p-8 sm:p-12 lg:p-14 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
+        <div className="relative z-10 max-w-7xl mx-auto space-y-6 sm:space-y-8">
+          {/* Continuous Narrative Card with Atmospheric Stadium Tunnel Backdrop */}
+          <div className="group relative overflow-hidden rounded-[32px] border border-white/15 bg-[#0a0d12] p-7 sm:p-10 lg:p-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
             <Image
               src="/images/values/value-10.jpg"
               alt=""
@@ -722,31 +717,53 @@ export default function GlobalConnectionsPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a0d12]/80 via-[#0a0d12]/72 to-[#0a0d12]/90" />
 
-            <div className="relative z-10 max-w-4xl mx-auto space-y-5">
-              <p className="text-base sm:text-xl text-slate-200 leading-relaxed">
-                That requires more than training in India. It requires understanding the global
-                game and creating meaningful connections with the wider football ecosystem. Brisk
-                aims to develop relationships with football professionals, coaches, academies,
-                clubs, scouts and other organizations across India and international football
-                markets.
+            <div className="relative z-10 max-w-4xl mx-auto">
+              {/* Single-line opening statement */}
+              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[42px] text-[#ccff00] leading-none tracking-tight sm:whitespace-nowrap">
+                The ambition of Brisk is global.
               </p>
-              <div className="pt-2">
-                <span className="inline-block rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2">
-                  THESE CONNECTIONS CAN CREATE OPPORTUNITIES FOR ELIGIBLE PLAYERS TO EXPERIENCE
-                </span>
+
+              {/* Next paragraph after spacing */}
+              <p className="mt-6 sm:mt-8 text-lg sm:text-2xl text-white font-medium leading-relaxed">
+                We want Indian players to be capable of competing wherever the highest levels of
+                football are played.
+              </p>
+
+              {/* Direct continuation paragraphs with no break */}
+              <div className="mt-3 sm:mt-4 space-y-2.5 text-base sm:text-lg text-slate-200 leading-relaxed">
+                <p>
+                  That requires more than training in India. It requires understanding the global
+                  game and creating meaningful connections with the wider football ecosystem.
+                </p>
+                <p>
+                  Brisk aims to develop relationships with football professionals, coaches,
+                  academies, clubs, scouts and other organizations across India and international
+                  football markets.
+                </p>
               </div>
             </div>
           </div>
 
-          {/* 8 Sleek Glassmorphic Opportunity Cards */}
-          <div className="gc-opps-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {GLOBAL_OPPORTUNITIES.map((opp) => (
-              <OpportunityCard key={opp.label} opp={opp} />
-            ))}
+          {/* Opportunity Cards Heading + 8 Glassmorphic Opportunity Cards */}
+          <div className="space-y-5 sm:space-y-6">
+            <div className="text-center space-y-3">
+              <span className="inline-block rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2">
+                THESE CONNECTIONS CAN CREATE OPPORTUNITIES FOR ELIGIBLE PLAYERS TO EXPERIENCE
+              </span>
+              <h2 className="font-display font-bold uppercase leading-[0.95] text-3xl sm:text-5xl lg:text-[54px] text-white tracking-tight">
+                GLOBAL <span className="text-[#ccff00]">OPPORTUNITIES</span>
+              </h2>
+            </div>
+
+            <div className="gc-opps-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {GLOBAL_OPPORTUNITIES.map((opp) => (
+                <OpportunityCard key={opp.label} opp={opp} />
+              ))}
+            </div>
           </div>
 
           {/* Right Opportunity / Right Stage Spotlight Banner */}
-          <div className="relative overflow-hidden rounded-[32px] border border-[#ccff00]/35 bg-[#090c10] p-8 sm:p-12 lg:p-14 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#ccff00]/35 bg-[#090c10] p-7 sm:p-10 lg:p-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
             <Image
               src="/images/ambition/ultimate-ambition.png"
               alt=""
@@ -770,7 +787,7 @@ export default function GlobalConnectionsPage() {
 
         {/* Smooth Gradient Blend into Warm Cream Global Journey Section */}
         <div
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-b from-transparent to-[#f4f1e8]"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-12 bg-gradient-to-b from-transparent to-[#f4f1e8]"
           aria-hidden="true"
         />
       </section>
@@ -778,7 +795,7 @@ export default function GlobalConnectionsPage() {
       {/* ================================================================= */}
       {/* 6-STEP GLOBAL PATHWAY (Warm Cream Architectural Contrast)         */}
       {/* ================================================================= */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#f4f1e8] text-[#000000] overflow-hidden">
+      <section className="relative pt-10 sm:pt-14 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#f4f1e8] text-[#000000] overflow-hidden">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
             className="absolute inset-0 opacity-55"
@@ -802,7 +819,7 @@ export default function GlobalConnectionsPage() {
           <GlobalArcsCanvas theme="light" opacityClass="opacity-65" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-16">
+        <div className="relative z-10 max-w-7xl mx-auto space-y-8 sm:space-y-10">
           <div className="text-center space-y-5">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.4)]">
               <Plane className="w-5 h-5 sm:w-6 sm:h-6" />
