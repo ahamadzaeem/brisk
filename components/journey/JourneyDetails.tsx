@@ -772,7 +772,7 @@ export function Stage1FullModel() {
     '/images/stages/step-08-analysis.jpg',
     '/images/stages/step-09-progressive.jpg',
     '/images/pillars/pillar-10.jpg',
-    '/images/pillars/pillar-13.jpg',
+    '/images/stages/step-11-theory.jpg',
     '/images/brisk-residential-campus.jpg',
   ];
 
