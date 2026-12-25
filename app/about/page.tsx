@@ -647,10 +647,39 @@ export default function AboutPage() {
         {/* SECTION 1: HERO + VISUAL SHORT DESCRIPTION (NO CLUTTERED BOXES)   */}
         {/* ================================================================= */}
         <section className="about-stadium-wrap relative overflow-hidden bg-[#000000] pt-14 sm:pt-20 pb-8 sm:pb-10">
-          <StadiumBackground />
+          <StadiumBackground
+            imageSrc="/images/about/stadium-bg.jpg"
+            overlayGradient="linear-gradient(180deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 45%, rgba(0,0,0,0.24) 76%, rgba(0,0,0,0.68) 100%)"
+            priority
+          />
           <StadiumLighting />
           <LightTrails />
           <TacticalOverlay />
+
+          {/* Perspective Pitch-Corridor Roadmap Guide Lines */}
+          <svg
+            viewBox="0 0 1440 520"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
+            aria-hidden="true"
+          >
+            <path
+              d="M 160 520 L 580 190 M 1280 520 L 860 190"
+              stroke="rgba(204,255,0,0.24)"
+              strokeWidth="1.4"
+              strokeDasharray="6 8"
+            />
+            <ellipse
+              cx="720"
+              cy="205"
+              rx="180"
+              ry="42"
+              stroke="rgba(255,85,0,0.28)"
+              strokeWidth="1.3"
+              strokeDasharray="5 7"
+            />
+          </svg>
 
           <div
             className="about-scroll-ball pointer-events-none hidden lg:block absolute top-20 right-10 w-28 h-28 rounded-full overflow-hidden opacity-35 border-2 border-[#ccff00]/45 shadow-[0_0_45px_rgba(204,255,0,0.22)]"
@@ -684,6 +713,24 @@ export default function AboutPage() {
                 <p className="about-hero-stagger font-display font-bold uppercase tracking-[0.08em] text-base sm:text-xl lg:text-2xl text-[#ff5500]">
                   Your Journey. Your Development. Your Path to the Professional Game.
                 </p>
+
+                {/* Live 3-Stage Roadmap Horizon Indicator */}
+                <div className="about-hero-stagger flex flex-wrap items-center gap-2.5 pt-1">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#090c10]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+                    <span className="h-2 w-2 rounded-full bg-[#ccff00] animate-pulse" />
+                    DEVELOP
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-white/45" />
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#090c10]/90 border border-[#ff5500]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ff5500]">
+                    <span className="h-2 w-2 rounded-full bg-[#ff5500]" />
+                    PREPARE
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-white/45" />
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#090c10]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-white">
+                    <span className="h-2 w-2 rounded-full bg-[#ccff00]" />
+                    LAUNCH &amp; ADVANCE
+                  </span>
+                </div>
               </div>
 
               {/* Tomorrow Manifesto Quote on Right */}

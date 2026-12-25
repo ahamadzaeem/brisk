@@ -667,9 +667,42 @@ export default function ImpactPage() {
       {/* HERO: OUR IMPACT (NIGHT STADIUM + LIVE TACTICAL MOTION)           */}
       {/* ================================================================= */}
       <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground />
+        <StadiumBackground
+          imageSrc="/images/pillars/pillar-12.jpg"
+          imageClassName="object-cover object-center opacity-95"
+          overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.74) 0%, rgba(4,6,10,0.52) 45%, rgba(4,6,10,0.62) 78%, rgba(6,8,12,0.92) 100%)"
+          priority
+        />
         <StadiumLighting />
         <LightTrails />
+        <ImpactPitchCanvas theme="dark" opacityClass="opacity-45" />
+
+        {/* Rising Match-Impact Progression Trajectory Arcs */}
+        <svg
+          viewBox="0 0 1440 520"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+          aria-hidden="true"
+        >
+          <path
+            d="M 90 440 C 390 410, 740 280, 1340 95"
+            stroke="#ccff00"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            strokeDasharray="8 10"
+          />
+          <path
+            d="M 160 470 C 510 430, 860 320, 1380 155"
+            stroke="#ff5500"
+            strokeOpacity="0.42"
+            strokeWidth="1.8"
+            strokeDasharray="6 10"
+          />
+          <circle cx="460" cy="366" r="5" fill="#ff5500" />
+          <circle cx="885" cy="238" r="5.5" fill="#ccff00" />
+          <circle cx="1260" cy="118" r="6" fill="#ccff00" />
+        </svg>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="imp-scroll-ball hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_35px_rgba(204,255,0,0.2)]">
@@ -709,6 +742,22 @@ export default function ImpactPage() {
             Our impact will not be measured simply by how many players enter our programmes. It
             will be measured by genuine, lasting progression.
           </p>
+
+          {/* Connected Football Progression Signal Strip */}
+          <div className="imp-hero flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/40 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+              <span className="h-2 w-2 rounded-full bg-[#ccff00] animate-pulse" />
+              IDENTIFIED TALENT
+            </span>
+            <span className="text-[#ff5500] font-bold">→</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ff5500]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-white">
+              GENUINE IMPROVEMENT
+            </span>
+            <span className="text-[#ccff00] font-bold">→</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/40 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+              HIGHER-LEVEL COMPETITION
+            </span>
+          </div>
         </div>
 
         <StadiumForeground />

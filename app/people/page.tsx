@@ -790,10 +790,45 @@ export default function PeoplePage() {
       {/* HERO: NIGHT STADIUM + 11v11 TACTICAL PITCH                          */}
       {/* =================================================================== */}
       <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground />
+        <StadiumBackground
+          imageSrc="/images/pillars/pillar-09.jpg"
+          imageClassName="object-cover object-[center_28%] opacity-90"
+          overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.74) 0%, rgba(4,6,10,0.52) 45%, rgba(4,6,10,0.64) 78%, rgba(4,6,8,0.94) 100%)"
+          priority
+        />
         <StadiumLighting />
         <LightTrails />
-        <TacticalEcosystemPitchCanvas theme="dark" opacityClass="opacity-65" />
+        <TacticalEcosystemPitchCanvas theme="dark" opacityClass="opacity-55" />
+
+        {/* Coach's Tactical Chalkboard Play Overlay (Curved Runs & X/O Pressing Markers) */}
+        <svg
+          viewBox="0 0 1440 480"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-40"
+          aria-hidden="true"
+        >
+          <path
+            d="M 150 350 Q 320 190 480 230"
+            stroke="#ccff00"
+            strokeWidth="1.8"
+            strokeDasharray="6 7"
+          />
+          <polygon points="484,231 471,222 473,237" fill="#ccff00" />
+          <circle cx="150" cy="350" r="8" stroke="#ccff00" strokeWidth="1.8" />
+
+          <path
+            d="M 1290 340 Q 1120 180 960 225"
+            stroke="#ff5500"
+            strokeWidth="1.8"
+            strokeDasharray="6 7"
+          />
+          <polygon points="956,226 969,217 967,232" fill="#ff5500" />
+          <g stroke="#ff5500" strokeWidth="1.8" strokeLinecap="round">
+            <line x1="1283" y1="333" x2="1297" y2="347" />
+            <line x1="1297" y1="333" x2="1283" y2="347" />
+          </g>
+        </svg>
 
         {/* Flanking Scroll-Spinning Modern Footballs */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -833,6 +868,22 @@ export default function PeoplePage() {
               DRIVEN BY PEOPLE WHO WANT TO DEVELOP THE NEXT GENERATION.
             </span>
           </h1>
+
+          {/* Football Leadership & Pro Demonstration Role Strip */}
+          <div className="people-hero-stagger flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+              <span className="h-2 w-2 rounded-full bg-[#ccff00] animate-pulse" />
+              PRO FOOTBALLERS
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ff5500]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-white">
+              <span className="h-2 w-2 rounded-full bg-[#ff5500]" />
+              EXPERIENCED COACHES
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+              <span className="h-2 w-2 rounded-full bg-[#ccff00]" />
+              TECHNICAL &amp; PERFORMANCE SPECIALISTS
+            </span>
+          </div>
         </div>
 
         <StadiumForeground />

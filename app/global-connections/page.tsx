@@ -598,11 +598,44 @@ export default function GlobalConnectionsPage() {
       {/* ================================================================= */}
       {/* HERO: NIGHT STADIUM + LIVE GLOBAL FLIGHT ARCS                     */}
       {/* ================================================================= */}
-      <section className="relative pt-28 sm:pt-36 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground />
+      <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
+        <StadiumBackground
+          imageSrc="/images/hero/stadium-bg.jpg"
+          imageClassName="object-cover object-center opacity-95"
+          overlayGradient="linear-gradient(180deg, rgba(4,6,12,0.72) 0%, rgba(4,6,12,0.44) 45%, rgba(4,6,12,0.56) 78%, rgba(6,8,12,0.92) 100%)"
+          priority
+        />
         <StadiumLighting />
         <LightTrails />
-        <GlobalArcsCanvas theme="dark" opacityClass="opacity-65" />
+        <GlobalArcsCanvas theme="dark" opacityClass="opacity-75" />
+
+        {/* Rotating International Meridian Compass Reticle */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <svg
+            viewBox="0 0 600 600"
+            className="w-[440px] h-[440px] sm:w-[560px] sm:h-[560px] opacity-25 animate-[spin_54s_linear_infinite]"
+          >
+            <circle
+              cx="300"
+              cy="300"
+              r="255"
+              fill="none"
+              stroke="#ff5500"
+              strokeWidth="1.2"
+              strokeDasharray="10 14"
+            />
+            <ellipse
+              cx="300"
+              cy="300"
+              rx="255"
+              ry="115"
+              fill="none"
+              stroke="#ccff00"
+              strokeWidth="1.1"
+              strokeDasharray="6 10"
+            />
+          </svg>
+        </div>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="gc-scroll-ball hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_35px_rgba(204,255,0,0.2)]">
@@ -639,10 +672,26 @@ export default function GlobalConnectionsPage() {
             <span className="block text-[#ff5500]">THE GLOBAL GAME.</span>
           </h1>
 
-          <p className="gc-hero max-w-2xl mx-auto text-sm sm:text-lg text-slate-300 leading-relaxed">
+          <p className="gc-hero max-w-2xl mx-auto text-sm sm:text-lg text-slate-200 leading-relaxed">
             Connecting ambitious Indian footballers with international environments, coaching,
             competitions and professional opportunities.
           </p>
+
+          {/* Connected Global Route Bridge Pills */}
+          <div className="gc-hero flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ccff00]">
+              <span className="h-2 w-2 rounded-full bg-[#ccff00] animate-pulse" />
+              LOCAL GROUNDS IN INDIA
+            </span>
+            <span className="text-[#ff5500] font-bold">⇄</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ff5500]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-white">
+              INTERNATIONAL CLUBS &amp; TRIALS
+            </span>
+            <span className="text-[#ccff00] font-bold">⇄</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border border-[#ccff00]/45 px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] text-[#ff5500]">
+              THE WORLD STAGE
+            </span>
+          </div>
         </div>
 
         <StadiumForeground />

@@ -3,30 +3,41 @@
 import React from 'react';
 import Image from 'next/image';
 
-export function StadiumBackground() {
+export interface StadiumBackgroundProps {
+  imageSrc?: string;
+  imageClassName?: string;
+  overlayGradient?: string;
+  priority?: boolean;
+}
+
+export function StadiumBackground({
+  imageSrc = '/images/about/stadium-bg.jpg',
+  imageClassName = 'object-cover object-center opacity-100',
+  overlayGradient = 'linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.34) 45%, rgba(0, 0, 0, 0.38) 78%, rgba(0, 0, 0, 0.72) 100%)',
+  priority = false,
+}: StadiumBackgroundProps) {
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[#000000]"
       aria-hidden="true"
     >
-      {/* Photorealistic Night Stadium Environment */}
+      {/* Bespoke Thematic Hero Photograph */}
       <div className="stadium-layer-bowl absolute inset-0 scale-105">
         <Image
-          src="/images/about/stadium-bg.jpg"
+          src={imageSrc}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-100"
-          priority={false}
+          className={imageClassName}
+          priority={priority}
         />
       </div>
 
-      {/* Subtle readability vignette — keeps stadium lights, seating & pitch clearly visible */}
+      {/* Tailored readability vignette — keeps hero photography vivid while ensuring crisp text contrast */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            'linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.12) 78%, rgba(0, 0, 0, 0.45) 100%)',
+          background: overlayGradient,
         }}
       />
 

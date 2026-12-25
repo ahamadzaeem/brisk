@@ -538,10 +538,46 @@ export default function CommunityPage() {
       {/* HERO: NIGHT STADIUM + CONSTELLATION                               */}
       {/* ================================================================= */}
       <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground />
+        <StadiumBackground
+          imageSrc="/images/pillars/pillar-11.jpg"
+          imageClassName="object-cover object-center opacity-95"
+          overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.74) 0%, rgba(4,6,10,0.50) 46%, rgba(4,6,10,0.62) 78%, rgba(8,10,14,0.92) 100%)"
+          priority
+        />
         <StadiumLighting />
         <LightTrails />
-        <CommunityConstellationCanvas theme="dark" opacityClass="opacity-55" />
+        <CommunityConstellationCanvas theme="dark" opacityClass="opacity-60" />
+
+        {/* 360° Player-Centric Rondo Support Orbit Rings */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <svg
+            viewBox="0 0 640 640"
+            className="w-[460px] h-[460px] sm:w-[600px] sm:h-[600px] opacity-30 animate-[spin_50s_linear_infinite]"
+          >
+            <circle
+              cx="320"
+              cy="320"
+              r="275"
+              fill="none"
+              stroke="#ccff00"
+              strokeWidth="1.2"
+              strokeDasharray="8 12"
+            />
+            <circle
+              cx="320"
+              cy="320"
+              r="205"
+              fill="none"
+              stroke="#ff5500"
+              strokeWidth="1.2"
+              strokeDasharray="6 10"
+            />
+            <circle cx="320" cy="45" r="5.5" fill="#ccff00" />
+            <circle cx="595" cy="320" r="5.5" fill="#ff5500" />
+            <circle cx="320" cy="595" r="5.5" fill="#ccff00" />
+            <circle cx="45" cy="320" r="5.5" fill="#ff5500" />
+          </svg>
+        </div>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="com-scroll-ball hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_35px_rgba(204,255,0,0.2)]">
@@ -582,6 +618,32 @@ export default function CommunityPage() {
             Developing a footballer should never be the responsibility of one coach alone. It takes
             a community.
           </p>
+
+          {/* 360° Ecosystem Circle Strip */}
+          <div className="com-hero flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            {[
+              { label: 'PLAYERS & FAMILIES', lime: true },
+              { label: 'COACHES & PROS', lime: false },
+              { label: 'SPORTS SCIENCE', lime: true },
+              { label: 'MENTORS & CLUBS', lime: false },
+            ].map((pill) => (
+              <span
+                key={pill.label}
+                className={`inline-flex items-center gap-2 rounded-full bg-[#090c11]/90 border px-4 py-1.5 font-display font-bold uppercase text-[11px] sm:text-xs tracking-[0.18em] ${
+                  pill.lime
+                    ? 'border-[#ccff00]/40 text-[#ccff00]'
+                    : 'border-[#ff5500]/45 text-white'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    pill.lime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+                  }`}
+                />
+                {pill.label}
+              </span>
+            ))}
+          </div>
         </div>
 
         <StadiumForeground />

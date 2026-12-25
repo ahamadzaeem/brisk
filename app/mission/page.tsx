@@ -718,9 +718,41 @@ export default function MissionPage() {
       {/* HERO: OUR DNA (NIGHT STADIUM + LIVE TACTICAL PITCH ANIMATION)     */}
       {/* ================================================================= */}
       <section className="mv-hero-wrap relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground />
+        <StadiumBackground
+          imageSrc="/images/pillars/pillar-13.jpg"
+          imageClassName="object-cover object-center opacity-90"
+          overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.72) 0%, rgba(4,6,10,0.52) 48%, rgba(4,6,10,0.62) 80%, rgba(5,6,8,0.92) 100%)"
+          priority
+        />
         <StadiumLighting />
         <LightTrails />
+
+        {/* Counter-Rotating Tactical DNA Pitch Compass Rings */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <svg
+            viewBox="0 0 600 600"
+            className="w-[460px] h-[460px] sm:w-[580px] sm:h-[580px] opacity-25 animate-[spin_46s_linear_infinite]"
+          >
+            <circle
+              cx="300"
+              cy="300"
+              r="260"
+              fill="none"
+              stroke="#ccff00"
+              strokeWidth="1.2"
+              strokeDasharray="12 14"
+            />
+            <circle
+              cx="300"
+              cy="300"
+              r="195"
+              fill="none"
+              stroke="#ff5500"
+              strokeWidth="1.2"
+              strokeDasharray="6 10"
+            />
+          </svg>
+        </div>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <svg
