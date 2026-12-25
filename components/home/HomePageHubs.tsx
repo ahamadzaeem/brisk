@@ -26,6 +26,7 @@ import {
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { SectionDivider } from '@/components/shared/SectionDivider';
 import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
+import { WORLD_BORDER_LINES, WORLD_COUNTRY_DOTS } from '@/data/worldGlobeData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -415,19 +416,24 @@ function HubGlobalArcsCanvas() {
       canvas.height = parent.clientHeight;
     };
 
-    // Precompute evenly distributed Fibonacci-sphere dots for the 3D rotating dotted globe
-    const NUM_DOTS = 480;
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    const globeDots = Array.from({ length: NUM_DOTS }, (_, i) => {
-      const y = 1 - (i / (NUM_DOTS - 1)) * 2;
-      const radiusAtY = Math.sqrt(1 - y * y);
-      const theta = goldenAngle * i;
-      return {
-        x: Math.cos(theta) * radiusAtY,
-        y,
-        z: Math.sin(theta) * radiusAtY,
-        accent: i % 19 === 0 ? 'lime' : i % 23 === 0 ? 'orange' : 'white',
-      };
+    const DEG = Math.PI / 180;
+    // Precompute radians for fast 60fps projection of real Natural Earth countries
+    const landDots = WORLD_COUNTRY_DOTS.map(([lat, lon, isIndia]) => ({
+      lat: lat * DEG,
+      lon: lon * DEG,
+      cosLat: Math.cos(lat * DEG),
+      sinLat: Math.sin(lat * DEG),
+      isIndia,
+    }));
+
+    const borderPolys = WORLD_BORDER_LINES.map((flat) => {
+      const arr: { cosLat: number; sinLat: number; lon: number }[] = [];
+      for (let i = 0; i < flat.length; i += 2) {
+        const lat = flat[i] * DEG;
+        const lon = flat[i + 1] * DEG;
+        arr.push({ cosLat: Math.cos(lat), sinLat: Math.sin(lat), lon });
+      }
+      return arr;
     });
 
     const destinations = [
@@ -441,7 +447,8 @@ function HubGlobalArcsCanvas() {
       { x: 0.91, y: 0.6, orange: false, phase: 0.85 },
     ];
 
-    const tilt = 0.28; // Subtle axial tilt (~16 deg)
+    // Tilt slightly toward Northern Hemisphere so India, Europe & Asia read clearly
+    const tilt = 20 * DEG;
     const cosTilt = Math.cos(tilt);
     const sinTilt = Math.sin(tilt);
 
@@ -452,47 +459,114 @@ function HubGlobalArcsCanvas() {
 
       const cx = w * 0.5;
       const cy = h * 0.52;
-      const r = Math.min(w, h) * 0.42;
+      const r = Math.min(w, h) * 0.43;
 
-      // Rotating 3D Dotted Globe (75% transparent = ~0.25 max opacity envelope)
-      const rot = time * 0.00028;
-      const cosR = Math.cos(rot);
-      const sinR = Math.sin(rot);
+      // Start centered near India (~78 deg E) and rotate steadily
+      const centerLon = (78 + (time * 0.008)) * DEG;
 
+      // 3D Rotating Dotted World Globe (75% transparent = 0.25 alpha)
       ctx.save();
       ctx.globalAlpha = 0.25;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
-      ctx.lineWidth = 1.2;
+
+      // Outer globe silhouette rim
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
 
-      for (let i = 0; i < globeDots.length; i++) {
-        const d = globeDots[i];
-        // Rotate around Y axis
-        const x1 = d.x * cosR - d.z * sinR;
-        const z1 = d.x * sinR + d.z * cosR;
-        // Apply axial tilt around X axis
-        const y2 = d.y * cosTilt - z1 * sinTilt;
-        const z2 = d.y * sinTilt + z1 * cosTilt;
-
-        // Depth factor (0 at back edge, 1 at front center)
-        const depth = (z2 + 1) * 0.5;
-        const px = cx + x1 * r;
-        const py = cy + y2 * r;
-        const dotSize = 1.2 + depth * 1.9;
-
-        if (d.accent === 'lime') {
-          ctx.fillStyle = `rgba(204, 255, 0, ${0.35 + depth * 0.65})`;
-        } else if (d.accent === 'orange') {
-          ctx.fillStyle = `rgba(255, 85, 0, ${0.35 + depth * 0.65})`;
-        } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + depth * 0.82})`;
-        }
-
+      // Subtle latitude / longitude graticule lines for true globe depth
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 0.75;
+      for (const latDeg of [-30, 0, 30, 60]) {
+        const latR = latDeg * DEG;
+        const cL = Math.cos(latR);
+        const sL = Math.sin(latR);
         ctx.beginPath();
-        ctx.arc(px, py, dotSize, 0, Math.PI * 2);
-        ctx.fill();
+        let started = false;
+        for (let lonDeg = -180; lonDeg <= 180; lonDeg += 8) {
+          const dLon = lonDeg * DEG - centerLon;
+          const x = cL * Math.sin(dLon);
+          const y = -sL;
+          const z = cL * Math.cos(dLon);
+          const y2 = y * cosTilt + z * sinTilt;
+          const z2 = -y * sinTilt + z * cosTilt;
+          if (z2 > 0) {
+            const px = cx + x * r;
+            const py = cy + y2 * r;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Real Natural Earth Country Borders & Coastlines (Front Hemisphere)
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.62)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < borderPolys.length; i++) {
+        const poly = borderPolys[i];
+        ctx.beginPath();
+        let started = false;
+        for (let j = 0; j < poly.length; j++) {
+          const p = poly[j];
+          const dLon = p.lon - centerLon;
+          const x = p.cosLat * Math.sin(dLon);
+          const y = -p.sinLat;
+          const z = p.cosLat * Math.cos(dLon);
+          const y2 = y * cosTilt + z * sinTilt;
+          const z2 = -y * sinTilt + z * cosTilt;
+          if (z2 > 0) {
+            const px = cx + x * r;
+            const py = cy + y2 * r;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Real Natural Earth Dotted Landmasses (India highlighted in bright orange #ff5500)
+      for (let i = 0; i < landDots.length; i++) {
+        const d = landDots[i];
+        const dLon = d.lon - centerLon;
+        const x = d.cosLat * Math.sin(dLon);
+        const y = -d.sinLat;
+        const z = d.cosLat * Math.cos(dLon);
+        const y2 = y * cosTilt + z * sinTilt;
+        const z2 = -y * sinTilt + z * cosTilt;
+
+        if (z2 < -0.15) continue; // Keep back hemisphere ultra-clean
+
+        const px = cx + x * r;
+        const py = cy + y2 * r;
+        const front = z2 > 0;
+
+        if (d.isIndia) {
+          ctx.fillStyle = front ? '#ff5500' : 'rgba(255, 85, 0, 0.35)';
+          ctx.beginPath();
+          ctx.arc(px, py, front ? 2.8 : 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = front
+            ? `rgba(255, 255, 255, ${0.5 + z2 * 0.5})`
+            : 'rgba(255, 255, 255, 0.16)';
+          ctx.beginPath();
+          ctx.arc(px, py, front ? 1.55 + z2 * 0.85 : 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       ctx.restore();
 
