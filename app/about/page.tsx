@@ -112,7 +112,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'SCOUTING',
     title: 'Talent Identification & Assessment',
     desc: 'Understanding each player’s abilities, potential and development requirements.',
-    image: '/images/beyond-the-pitch/scouting-trials.png',
+    image: '/images/ecosystem/eco-01-talent.jpg',
     imageAlt: 'Football talent identification and scouting assessment',
     icon: Target,
     accent: 'lime' as const,
@@ -122,7 +122,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'TRAINING',
     title: 'Individualized Football Development',
     desc: 'Personalized technical, tactical and position-specific training.',
-    image: '/images/online-development/stage1-online.png',
+    image: '/images/ecosystem/eco-02-individualized.jpg',
     imageAlt: 'Individualized technical and tactical football development',
     icon: Sparkles,
     accent: 'orange' as const,
@@ -132,7 +132,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'PERFORMANCE',
     title: 'Sports Science & Physical Performance',
     desc: 'Strength and conditioning, speed, agility, endurance and physical preparation.',
-    image: '/images/beyond-the-pitch/fitness-wellbeing.png',
+    image: '/images/ecosystem/eco-03-sports-science.jpg',
     imageAlt: 'Sports science and physical conditioning for footballers',
     icon: Activity,
     accent: 'lime' as const,
@@ -142,7 +142,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'RECOVERY',
     title: 'Sports Nutrition & Recovery',
     desc: 'Individualized nutritional guidance, recovery strategies and injury prevention.',
-    image: '/images/values/value-03.jpg',
+    image: '/images/ecosystem/eco-04-nutrition-recovery.jpg',
     imageAlt: 'Evidence-based sports nutrition, recovery and injury prevention',
     icon: HeartPulse,
     accent: 'orange' as const,
@@ -152,7 +152,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'INTELLIGENCE',
     title: 'Football Intelligence & Mental Performance',
     desc: 'Tactical understanding, decision-making, psychological preparation and game awareness.',
-    image: '/images/stage3/s3-07-psychology.jpg',
+    image: '/images/ecosystem/eco-05-intelligence-mental.jpg',
     imageAlt: 'Tactical football intelligence and mental performance',
     icon: Brain,
     accent: 'lime' as const,
@@ -162,7 +162,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'EDUCATION',
     title: 'Education & Personal Development',
     desc: 'Academic education, discipline, leadership, communication and life skills.',
-    image: '/images/beyond-the-pitch/education-support.png',
+    image: '/images/ecosystem/eco-06-education.jpg',
     imageAlt: 'Academic education and personal development for student athletes',
     icon: GraduationCap,
     accent: 'orange' as const,
@@ -172,7 +172,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'MENTORSHIP',
     title: 'Professional Coaching & Mentorship',
     desc: 'Learning from experienced coaches, professional footballers and specialists across different areas of the game.',
-    image: '/images/people/pro-demo-action.jpg',
+    image: '/images/ecosystem/eco-07-coaching-mentorship.jpg',
     imageAlt: 'Professional football coaching and player mentorship',
     icon: Users,
     accent: 'lime' as const,
@@ -182,7 +182,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'EXPOSURE',
     title: 'Competition & Professional Exposure',
     desc: 'Opportunities to experience higher levels of football and demonstrate individual ability.',
-    image: '/images/values/value-02.jpg',
+    image: '/images/ecosystem/eco-08-competition.jpg',
     imageAlt: 'High-level football competition and professional exposure',
     icon: Trophy,
     accent: 'orange' as const,
@@ -192,7 +192,7 @@ const ECOSYSTEM_PILLARS = [
     tag: 'CAREER',
     title: 'Career Development & Professional Opportunities',
     desc: 'Appropriate pathways towards club trials, professional opportunities and continued career guidance.',
-    image: '/images/beyond-the-pitch/career-support.png',
+    image: '/images/ecosystem/eco-09-career.jpg',
     imageAlt: 'Professional football career pathway and club opportunities',
     icon: TrendingUp,
     accent: 'lime' as const,
@@ -265,31 +265,16 @@ function EcosystemPillarCard({
           }}
         />
 
-        {/* Top-left Numeral + Category Capsule */}
-        <div className="absolute top-3.5 left-4 z-10 flex items-center gap-2">
+        {/* Top-left Category Capsule (No Numbering) */}
+        <div className="absolute top-3.5 left-4 z-10 flex items-center">
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1 font-display font-bold text-xs tracking-[0.14em] tabular-nums shadow-lg ${
+            className={`inline-flex items-center rounded-full px-3.5 py-1 font-display font-bold uppercase text-[10px] tracking-[0.2em] shadow-lg ${
               isLime ? 'bg-[#ccff00] text-black' : 'bg-[#ff5500] text-white'
             }`}
           >
-            {pillar.num}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-black/75 border border-white/15 px-3 py-1 font-display font-bold uppercase text-[10px] tracking-[0.2em] text-slate-200">
             {pillar.tag}
           </span>
         </div>
-
-        {/* Top-right Oversized Subtle Watermark Numeral */}
-        <span
-          className={`pointer-events-none absolute -top-2 right-4 font-display font-bold text-6xl leading-none select-none transition-colors duration-300 ${
-            isLime
-              ? 'text-[#ccff00]/[0.14] group-hover:text-[#ccff00]/30'
-              : 'text-[#ff5500]/[0.14] group-hover:text-[#ff5500]/30'
-          }`}
-          aria-hidden="true"
-        >
-          {pillar.num}
-        </span>
 
         {/* Floating Icon Badge Bridging Photo & Text */}
         <div className="absolute bottom-2.5 right-4 z-10">
