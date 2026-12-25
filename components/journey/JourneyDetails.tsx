@@ -763,7 +763,7 @@ export function Stage1FullModel() {
   // 100% Football-Focused Imagery (Pitch, Strikers, Coaches, Rondo, Stadium, Gym, Video Lab)
   const stepImages = [
     '/images/stages/step-01-enquiry.jpg',
-    '/images/pillars/pillar-11.jpg',
+    '/images/stages/step-02-assessment.jpg',
     '/images/pillars/pillar-13.jpg',
     '/images/pillars/pillar-09.jpg',
     '/images/stage-2-residential.jpg',
