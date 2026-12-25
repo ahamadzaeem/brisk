@@ -846,14 +846,14 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       fill
                       sizes="(max-width: 1024px) 100vw, 680px"
                       className={`object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 ${
-                        useDarkSurface ? 'opacity-50' : 'opacity-32'
+                        useDarkSurface ? 'opacity-85' : 'opacity-65'
                       }`}
                     />
                     <div
                       className={`absolute inset-0 ${
                         useDarkSurface
-                          ? 'bg-gradient-to-r from-[#000000]/88 via-[#000000]/60 to-[#000000]/45'
-                          : 'bg-gradient-to-r from-white/92 via-white/75 to-white/60'
+                          ? 'bg-gradient-to-r from-[#000000]/80 via-[#000000]/42 to-[#000000]/12'
+                          : 'bg-gradient-to-r from-white/88 via-white/55 to-white/20'
                       }`}
                     />
                     {/* Zero-Filter Radial Ambient Glows & Tactical Corner Ring */}
