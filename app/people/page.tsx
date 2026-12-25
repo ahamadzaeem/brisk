@@ -723,7 +723,7 @@ export default function PeoplePage() {
           {/* CLOSING MANIFESTO SPOTLIGHT: ONE GAME. MANY EXPERTS. ONE PURPOSE. */}
           <div className="people-flow-block relative overflow-hidden rounded-[32px] border border-[#ccff00]/40 bg-[#090c10] text-white p-9 sm:p-14 lg:p-18 shadow-[0_28px_80px_rgba(0,0,0,0.35)]">
             <Image
-              src="/images/people/people-huddle.png"
+              src="/images/people/people-huddle.jpg"
               alt=""
               fill
               sizes="100vw"

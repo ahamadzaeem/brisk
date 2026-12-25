@@ -1329,7 +1329,7 @@ export function HomePageHubs() {
               className="group lg:col-span-5 relative overflow-hidden rounded-[28px] bg-[#090c11] text-white border border-black/15 min-h-[340px] p-7 sm:p-8 flex flex-col justify-between shadow-[0_22px_55px_rgba(15,23,42,0.18)]"
             >
               <Image
-                src="/images/people/people-huddle.png"
+                src="/images/people/people-huddle.jpg"
                 alt="Brisk coaching huddle around young footballers"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

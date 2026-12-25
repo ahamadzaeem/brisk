@@ -682,7 +682,7 @@ export default function CommunityPage() {
           <div className="group relative overflow-hidden rounded-[36px] border border-[#ccff00]/35 bg-[#0b0d12] p-9 sm:p-14 lg:p-16 text-center shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <Image
-                src="/images/people/people-huddle.png"
+                src="/images/people/people-huddle.jpg"
                 alt=""
                 fill
                 sizes="100vw"

@@ -1515,7 +1515,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
     surface: 'black',
     layout: 'panoramic',
     icon: Trophy,
-    image: '/images/people/people-huddle.png',
+    image: '/images/people/people-huddle.jpg',
   },
   '03': {
     phase: 'trials',
