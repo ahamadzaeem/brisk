@@ -171,7 +171,7 @@ export const STAGE_THREE_CONTENT = {
   supportingCopy:
     'For eligible players who demonstrate the required technical ability, tactical understanding, physical readiness, mentality and professional discipline, BRISK aims to create opportunities to progress towards professional football.',
   cta: 'Explore the Professional Pathway',
-  image: '/images/professional-pathway/stage3-pathway.png',
+  image: '/images/professional-pathway/stage3-pathway.jpg',
   imageAlt: 'Aspiring Indian footballer looking toward professional stadium stage',
   progression: [
     'PLAYER READINESS ASSESSMENT',
