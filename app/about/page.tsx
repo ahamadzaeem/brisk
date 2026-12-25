@@ -910,22 +910,28 @@ export default function AboutPage() {
             </div>
 
             {/* Beat 3: The Gap We Bridge & FIFA World Cup Ambition Banner */}
-            <div className="about-flow-block relative overflow-hidden rounded-[28px] border border-[#ccff00]/35 bg-[#090c10] p-8 sm:p-11 lg:p-14 text-center">
+            <div className="about-flow-block relative overflow-hidden rounded-[28px] border border-[#ccff00]/35 bg-[#090c10] p-8 sm:p-11 lg:p-14 text-center shadow-[0_24px_65px_rgba(0,0,0,0.55)]">
               <Image
                 src="/images/ambition/ultimate-ambition.png"
-                alt=""
+                alt="Sunset football pitch and match ball inside a packed stadium"
                 fill
                 sizes="100vw"
-                className="object-cover opacity-25"
+                className="object-cover object-center opacity-70"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#090c10]/95 via-[#090c10]/80 to-[#090c10]/95" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(7,9,13,0.62) 0%, rgba(7,9,13,0.42) 50%, rgba(7,9,13,0.74) 100%)',
+                }}
+              />
 
-              <div className="relative z-10 max-w-4xl mx-auto space-y-5">
-                <span className="inline-block rounded-full bg-[#ccff00]/15 border border-[#ccff00]/45 text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
+              <div className="relative z-10 max-w-4xl mx-auto space-y-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+                <span className="inline-block rounded-full bg-[#090c10]/80 border border-[#ccff00]/55 text-[#ccff00] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
                   THIS IS THE GAP BRISK PRO FOOTBALL MASTERY AIMS TO ADDRESS
                 </span>
 
-                <p className="text-base sm:text-xl text-slate-200 leading-relaxed">
+                <p className="text-base sm:text-xl text-white leading-relaxed font-medium">
                   We believe that talent should not be limited by a lack of direction, access or
                   opportunity. Every promising player deserves a meaningful pathway to develop,
                   compete and progress — contributing to a generation of Indian players capable of
