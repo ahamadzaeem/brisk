@@ -770,7 +770,7 @@ export function Stage1FullModel() {
     '/images/stages/step-06-content-creation.jpg',
     '/images/stages/stage-1-online.jpg',
     '/images/stages/step-08-analysis.jpg',
-    '/images/pillars/pillar-06.jpg',
+    '/images/stages/step-09-progressive.jpg',
     '/images/pillars/pillar-10.jpg',
     '/images/pillars/pillar-13.jpg',
     '/images/brisk-residential-campus.jpg',
