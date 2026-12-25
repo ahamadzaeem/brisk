@@ -32,6 +32,7 @@ interface ProPlayerProfile {
   name: string;
   badge: string;
   position: string;
+  image: string;
 }
 
 const PRO_PLAYERS: ProPlayerProfile[] = [
@@ -40,36 +41,35 @@ const PRO_PLAYERS: ProPlayerProfile[] = [
     name: 'Arjun Kuruniyan',
     badge: 'ISL Player',
     position: 'Winger',
+    image: '/images/players/brisk-player-1.jpg',
   },
   {
     id: 'player-2',
     name: 'Vishnu Kola',
     badge: 'ISL Player',
     position: 'Midfielder',
+    image: '/images/players/brisk-player-2.jpg',
   },
   {
     id: 'player-3',
     name: 'Danish Farooq',
     badge: 'ISL Player',
     position: 'Forward',
+    image: '/images/players/brisk-player-3.jpg',
   },
   {
     id: 'player-4',
     name: 'Rohan Sandhu',
     badge: 'ISL Player',
     position: 'Defender',
+    image: '/images/players/brisk-player-4.jpg',
   },
   {
     id: 'player-5',
     name: 'Karthik Nair',
     badge: 'ISL Player',
     position: 'Attacking Midfielder',
-  },
-  {
-    id: 'player-6',
-    name: 'Kabir Thapa',
-    badge: 'ISL Player',
-    position: 'Full Back',
+    image: '/images/players/brisk-player-5.jpg',
   },
 ];
 
@@ -924,32 +924,36 @@ export default function LearnFromRealPlayersPage() {
             </div>
           </div>
 
-          {/* 6 Professional Player Portrait Cards — 3 in 1st Row, 3 in 2nd Row */}
-          <div className="rp-players-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {PRO_PLAYERS.map((player) => (
+          {/* 5 Professional Player Portrait Cards — 3 in 1st Row, 2 Centered in 2nd Row */}
+          <div className="rp-players-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8">
+            {PRO_PLAYERS.map((player, idx) => (
               <article
                 key={player.id}
-                className="rp-player-card group relative rounded-[24px] overflow-hidden bg-[#000000] shadow-[0_22px_50px_rgba(0,0,0,0.20)] hover:shadow-[0_28px_65px_rgba(0,0,0,0.34)] transition-all duration-500 hover:-translate-y-1.5 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end"
+                className={`rp-player-card group relative rounded-[24px] overflow-hidden bg-[#000000] shadow-[0_22px_50px_rgba(0,0,0,0.22)] hover:shadow-[0_28px_65px_rgba(0,0,0,0.36)] transition-all duration-500 hover:-translate-y-1.5 min-h-[480px] sm:min-h-[540px] flex flex-col justify-end lg:col-span-2 ${
+                  idx === 3 ? 'lg:col-start-2' : ''
+                }`}
               >
-                {/* Placeholder Space for Future Player Portrait */}
+                <Image
+                  src={player.image}
+                  alt={player.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+
+                {/* Readability Gradient Vignette at Bottom */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111923] via-[#0a0f14] to-[#000000]"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 56%, rgba(0,0,0,0.82) 84%, rgba(0,0,0,0.95) 100%)',
+                  }}
                   aria-hidden="true"
-                >
-                  <div className="absolute inset-0 pitch-grid opacity-20" />
-                  <div className="absolute inset-x-0 top-1/3 flex flex-col items-center justify-center gap-2 opacity-30">
-                    <span className="w-16 h-16 rounded-full border border-dashed border-white/40 flex items-center justify-center font-display font-bold text-lg text-[#ccff00]">
-                      PRO
-                    </span>
-                    <span className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-slate-300">
-                      PLAYER PHOTO SLOT
-                    </span>
-                  </div>
-                </div>
+                />
 
                 {/* Card Content Overlay */}
                 <div className="relative z-10 p-6 sm:p-7 space-y-2.5">
-                  <h3 className="text-2xl sm:text-[26px] font-bold text-white leading-tight tracking-tight">
+                  <h3 className="text-2xl sm:text-[26px] font-bold text-white leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
                     {player.name}
                   </h3>
 
