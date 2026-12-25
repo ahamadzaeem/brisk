@@ -765,7 +765,7 @@ export function Stage1FullModel() {
     '/images/stages/step-01-enquiry.jpg',
     '/images/stages/step-02-assessment.jpg',
     '/images/pillars/pillar-13.jpg',
-    '/images/pillars/pillar-09.jpg',
+    '/images/stages/step-04-expert-team.jpg',
     '/images/stage-2-residential.jpg',
     '/images/pillars/pillar-10.jpg',
     '/images/pillars/pillar-04.jpg',
