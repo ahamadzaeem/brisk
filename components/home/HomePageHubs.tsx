@@ -41,7 +41,7 @@ const PATHWAY_STAGES = [
     subtitle: 'WHERE POTENTIAL BECOMES DEVELOPMENT',
     desc: 'A 12-step personalized online development programme combining pro-demonstrated drill videos, video analysis, sports nutrition, S&C and pro mentorship.',
     chain: ['ASSESSMENT', 'PLAN', 'TRAINING', 'PROGRESS'],
-    image: '/images/online-development/stage1-online.png',
+    image: '/images/stages/stage-1-online.jpg',
     href: '/journey#stage-1',
   },
   {
@@ -51,7 +51,7 @@ const PATHWAY_STAGES = [
     subtitle: 'WHERE FOOTBALL MEETS EDUCATION & LIFE',
     desc: 'An immersive 18-pillar residential environment uniting daily professional football training, regular academic schooling, sports science and recovery.',
     chain: ['FOOTBALL', 'EDUCATION', 'SCIENCE', 'EXPOSURE'],
-    image: '/images/brisk-residential-campus.jpg',
+    image: '/images/stages/stage-2-residential.jpg',
     href: '/journey#stage-2',
   },
   {
@@ -61,7 +61,7 @@ const PATHWAY_STAGES = [
     subtitle: 'FROM DEVELOPMENT TO THE PROFESSIONAL GAME',
     desc: 'Readiness assessment, Brisk-exclusive scouting showcases, domestic and international club trials, representation and long-term career progression.',
     chain: ['READINESS', 'TRIALS', 'PRO CLUB', 'CAREER'],
-    image: '/images/stage3/s3-18-career.jpg',
+    image: '/images/stages/stage-3-pathway.jpg',
     href: '/journey#stage-3',
   },
 ];
