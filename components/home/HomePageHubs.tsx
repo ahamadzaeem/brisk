@@ -958,32 +958,7 @@ export function HomePageHubs() {
             </Link>
           </div>
 
-          {/* Signature /mission Bridge Flow: Potential -> Career Progression */}
-          <div className="hub-dna-bridge hub-reveal relative rounded-3xl bg-white/95 border border-black/10 p-6 sm:p-8 shadow-[0_18px_48px_rgba(15,23,42,0.08)] space-y-4">
-            <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-[#ff5500]">
-              WE BRIDGE THE GAP BETWEEN
-            </p>
-            <div className="relative flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-              {/* Animated connecting beam behind pills on desktop */}
-              <div
-                className="hidden lg:block pointer-events-none absolute left-10 right-10 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-slate-200 overflow-hidden"
-                aria-hidden="true"
-              >
-                <div className="hub-dna-bridge-fill origin-left h-full w-full bg-gradient-to-r from-[#65a30d] via-[#ccff00] to-[#ff5500]" />
-              </div>
-
-              {DNA_BRIDGE_STEPS.map((st) => (
-                <div
-                  key={st.label}
-                  className={`relative z-10 rounded-2xl border px-5 py-3.5 text-center font-display font-bold uppercase text-sm sm:text-base tracking-[0.14em] shadow-md ${st.style}`}
-                >
-                  {st.label}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 3 DNA Pillar Summary Cards */}
+          {/* 3 DNA Pillar Summary Cards (The Foundation, The Future, Our BRISK Standard) */}
           <div className="hub-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
             {DNA_PILLARS.map((item) => {
               const isLime = item.accent === 'lime';
@@ -1016,6 +991,31 @@ export function HomePageHubs() {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Signature /mission Bridge Flow: Potential -> Career Progression */}
+          <div className="hub-dna-bridge hub-reveal relative rounded-3xl bg-white/95 border border-black/10 p-6 sm:p-9 shadow-[0_18px_48px_rgba(15,23,42,0.08)] space-y-6">
+            <p className="text-center font-display font-bold uppercase text-2xl sm:text-3xl lg:text-[40px] leading-tight tracking-[0.12em] text-[#ff5500]">
+              WE BRIDGE THE GAP BETWEEN
+            </p>
+            <div className="relative flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+              {/* Animated connecting beam behind pills on desktop */}
+              <div
+                className="hidden lg:block pointer-events-none absolute left-10 right-10 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-slate-200 overflow-hidden"
+                aria-hidden="true"
+              >
+                <div className="hub-dna-bridge-fill origin-left h-full w-full bg-gradient-to-r from-[#65a30d] via-[#ccff00] to-[#ff5500]" />
+              </div>
+
+              {DNA_BRIDGE_STEPS.map((st) => (
+                <div
+                  key={st.label}
+                  className={`relative z-10 rounded-2xl border px-5 py-3.5 text-center font-display font-bold uppercase text-sm sm:text-base tracking-[0.14em] shadow-md ${st.style}`}
+                >
+                  {st.label}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
