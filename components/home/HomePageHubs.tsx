@@ -1441,41 +1441,64 @@ export function HomePageHubs() {
             </div>
           </div>
 
-          {/* Sleek 5-Card Real BRISK Player Lineup Row */}
-          <div className="hub-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {PRO_PLAYERS.map((player) => (
-              <Link
-                key={player.id}
-                href="/learn-from-real-players"
-                className="group relative rounded-[22px] overflow-hidden bg-[#000000] shadow-[0_18px_42px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] transition-all duration-500 hover:-translate-y-1.5 min-h-[370px] sm:min-h-[390px] flex flex-col justify-end"
-              >
-                <Image
-                  src={player.image}
-                  alt={player.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
+          {/* Train-Style Infinite Leftward Looping Player Showcase */}
+          <div className="hub-reveal player-train-wrap relative -mx-5 sm:-mx-8 lg:-mx-12 overflow-hidden py-3">
+            {/* Soft Left & Right Edge Fades */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
+
+            <div className="animate-player-train flex w-max">
+              {[0, 1].map((dup) => (
                 <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.86) 85%, rgba(0,0,0,0.96) 100%)',
-                  }}
-                />
-                <div className="relative z-10 p-5 space-y-2">
-                  <h3 className="text-xl font-bold text-white leading-tight">{player.name}</h3>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-[11px] px-3 py-0.5">
-                      {player.badge}
-                    </span>
-                    <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider">
-                      {player.position}
-                    </span>
-                  </div>
+                  key={dup}
+                  aria-hidden={dup === 1 ? true : undefined}
+                  className="flex shrink-0 gap-5 pr-5"
+                >
+                  {PRO_PLAYERS.map((player) => (
+                    <Link
+                      key={`${dup}-${player.id}`}
+                      href="/learn-from-real-players"
+                      tabIndex={dup === 1 ? -1 : undefined}
+                      className="group relative w-[250px] sm:w-[285px] lg:w-[305px] shrink-0 rounded-[22px] overflow-hidden bg-[#000000] shadow-[0_18px_42px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] transition-all duration-500 hover:-translate-y-1.5 min-h-[380px] sm:min-h-[410px] flex flex-col justify-end"
+                    >
+                      <Image
+                        src={player.image}
+                        alt={player.name}
+                        fill
+                        sizes="(max-width: 640px) 250px, (max-width: 1024px) 285px, 305px"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.86) 85%, rgba(0,0,0,0.96) 100%)',
+                        }}
+                      />
+                      <div className="relative z-10 p-5 space-y-2">
+                        <h3 className="text-xl font-bold text-white leading-tight">
+                          {player.name}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-[11px] px-3 py-0.5">
+                            {player.badge}
+                          </span>
+                          <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider">
+                            {player.position}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Interactive 5-Step Pro Drill Loop Bar + Page Redirection CTA */}

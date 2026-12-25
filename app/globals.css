@@ -129,3 +129,21 @@ body {
 .animate-football-drift-reverse {
   animation: footballDriftReverse 20s ease-in-out infinite;
 }
+
+@keyframes playerTrainLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-player-train {
+  animation: playerTrainLoop 28s linear infinite;
+  will-change: transform;
+}
+
+.player-train-wrap:hover .animate-player-train {
+  animation-play-state: paused;
+}
