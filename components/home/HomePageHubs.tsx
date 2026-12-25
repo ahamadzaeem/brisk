@@ -76,19 +76,19 @@ const DNA_BRIDGE_STEPS = [
 
 const DNA_PILLARS = [
   {
-    tag: 'OUR MISSION',
+    tag: 'THE FOUNDATION',
     title: 'IDENTIFY, DEVELOP & ADVANCE POTENTIAL',
     desc: 'Creating a structured scientific pathway that finds promising football talent across India and prepares complete, resilient footballers.',
     accent: 'lime' as const,
   },
   {
-    tag: 'OUR VISION',
+    tag: 'THE FUTURE',
     title: 'COMPETING WITH THE WORLD’S BEST',
     desc: 'Building a globally connected ecosystem developing Indian footballers for top international leagues — and ultimately the FIFA World Cup.',
     accent: 'orange' as const,
   },
   {
-    tag: 'OUR 10 VALUES',
+    tag: 'OUR BRISK STANDARD',
     title: 'PRINCIPLES THAT GUIDE EVERY SESSION',
     desc: 'Potential, Excellence, Science, Individual Development, Football Intelligence, Discipline, Education, Resilience, Integrity & Long-Term Growth.',
     accent: 'lime' as const,

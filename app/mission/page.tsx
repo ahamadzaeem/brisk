@@ -896,9 +896,9 @@ export default function MissionPage() {
 
           <div className="mv-hero-stagger flex flex-wrap items-center justify-center gap-3 pt-2">
             {[
-              { href: '#mission', label: '01 · OUR MISSION' },
-              { href: '#vision', label: '02 · OUR VISION' },
-              { href: '#values', label: '03 · OUR VALUES' },
+              { href: '#mission', label: '01 · THE FOUNDATION' },
+              { href: '#vision', label: '02 · THE FUTURE' },
+              { href: '#values', label: '03 · OUR BRISK STANDARD' },
             ].map((item) => (
               <a
                 key={item.href}
@@ -980,7 +980,7 @@ export default function MissionPage() {
         <div className="relative z-10 max-w-7xl mx-auto space-y-7 sm:space-y-9">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
-              OUR MISSION
+              THE FOUNDATION
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.93] text-4xl sm:text-5xl lg:text-[66px] text-white max-w-5xl mx-auto">
               TO IDENTIFY, DEVELOP AND ADVANCE{' '}
@@ -1261,7 +1261,7 @@ export default function MissionPage() {
         <div className="relative z-10 max-w-7xl mx-auto space-y-7 sm:space-y-9">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.4)]">
-              OUR VISION
+              THE FUTURE
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000] max-w-5xl mx-auto">
               TO HELP BUILD A GENERATION OF INDIAN FOOTBALLERS CAPABLE OF
@@ -1484,7 +1484,7 @@ export default function MissionPage() {
         <div className="relative z-10 max-w-7xl mx-auto space-y-14">
           <div className="mv-reveal text-center space-y-5">
             <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
-              OUR VALUES
+              OUR BRISK STANDARD
             </span>
             <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-white">
               THE PRINCIPLES THAT GUIDE
