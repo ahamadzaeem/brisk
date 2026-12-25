@@ -415,6 +415,21 @@ function HubGlobalArcsCanvas() {
       canvas.height = parent.clientHeight;
     };
 
+    // Precompute evenly distributed Fibonacci-sphere dots for the 3D rotating dotted globe
+    const NUM_DOTS = 480;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const globeDots = Array.from({ length: NUM_DOTS }, (_, i) => {
+      const y = 1 - (i / (NUM_DOTS - 1)) * 2;
+      const radiusAtY = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+      return {
+        x: Math.cos(theta) * radiusAtY,
+        y,
+        z: Math.sin(theta) * radiusAtY,
+        accent: i % 19 === 0 ? 'lime' : i % 23 === 0 ? 'orange' : 'white',
+      };
+    });
+
     const destinations = [
       { x: 0.12, y: 0.24, orange: true, phase: 0.0 },
       { x: 0.2, y: 0.72, orange: false, phase: 0.22 },
@@ -426,30 +441,62 @@ function HubGlobalArcsCanvas() {
       { x: 0.91, y: 0.6, orange: false, phase: 0.85 },
     ];
 
+    const tilt = 0.28; // Subtle axial tilt (~16 deg)
+    const cosTilt = Math.cos(tilt);
+    const sinTilt = Math.sin(tilt);
+
     const draw = (time: number) => {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
       const cx = w * 0.5;
-      const cy = h * 0.54;
-      const r = Math.min(w, h) * 0.38;
+      const cy = h * 0.52;
+      const r = Math.min(w, h) * 0.42;
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.065)';
+      // Rotating 3D Dotted Globe (75% transparent = ~0.25 max opacity envelope)
+      const rot = time * 0.00028;
+      const cosR = Math.cos(rot);
+      const sinR = Math.sin(rot);
+
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
 
-      [0.36, 0.72].forEach((scale) => {
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r * scale, r, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r, r * scale * 0.75, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      });
+      for (let i = 0; i < globeDots.length; i++) {
+        const d = globeDots[i];
+        // Rotate around Y axis
+        const x1 = d.x * cosR - d.z * sinR;
+        const z1 = d.x * sinR + d.z * cosR;
+        // Apply axial tilt around X axis
+        const y2 = d.y * cosTilt - z1 * sinTilt;
+        const z2 = d.y * sinTilt + z1 * cosTilt;
 
+        // Depth factor (0 at back edge, 1 at front center)
+        const depth = (z2 + 1) * 0.5;
+        const px = cx + x1 * r;
+        const py = cy + y2 * r;
+        const dotSize = 1.2 + depth * 1.9;
+
+        if (d.accent === 'lime') {
+          ctx.fillStyle = `rgba(204, 255, 0, ${0.35 + depth * 0.65})`;
+        } else if (d.accent === 'orange') {
+          ctx.fillStyle = `rgba(255, 85, 0, ${0.35 + depth * 0.65})`;
+        } else {
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + depth * 0.82})`;
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, dotSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Radiating curved global flight arcs over the rotating dotted globe
       destinations.forEach((d) => {
         const tx = d.x * w;
         const ty = d.y * h;
