@@ -12,16 +12,15 @@ interface HeaderProps {
 }
 
 const DRAWER_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'About Brisk', href: '/about' },
+  { label: 'BRISK', href: '/' },
+  { label: 'About BRISK', href: '/about' },
+  { label: 'Three Stage Pathway', href: '/journey' },
   { label: 'Our DNA', href: '/mission' },
-  { label: 'Our Impact', href: '/impact' },
-  { label: 'Our Community', href: '/community' },
+  { label: 'Impact', href: '/impact' },
   { label: 'Global Connections', href: '/global-connections' },
-  { label: 'Our Three Stage Pathway', href: '/journey' },
-  { label: 'People Behind Brisk', href: '/people' },
+  { label: 'Community', href: '/community' },
   { label: 'Learn From Real Players', href: '/learn-from-real-players' },
-  { label: 'Our Community', href: '/#beyond' },
+  { label: 'People Behind BRISK', href: '/people' },
   { label: 'Testimonials', href: '/#stories' },
   { label: 'Contact', href: '/#footer' },
 ];
@@ -172,7 +171,7 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
                   >
                     <div className="flex items-baseline gap-4">
                       <span className="font-display font-bold text-sm text-[#ff5500] tabular-nums">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-tight">
                         {item.label}
