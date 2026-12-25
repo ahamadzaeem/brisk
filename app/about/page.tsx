@@ -912,8 +912,8 @@ export default function AboutPage() {
             {/* Beat 3: The Gap We Bridge & FIFA World Cup Ambition Banner */}
             <div className="about-flow-block relative overflow-hidden rounded-[28px] border border-[#ccff00]/35 bg-[#090c10] p-8 sm:p-11 lg:p-14 text-center shadow-[0_24px_65px_rgba(0,0,0,0.55)]">
               <Image
-                src="/images/ambition/ultimate-ambition.png"
-                alt="Sunset football pitch and match ball inside a packed stadium"
+                src="/images/stage3/s3-18-career.jpg"
+                alt="Young footballer stepping from the tunnel onto a packed floodlit stadium pitch"
                 fill
                 sizes="100vw"
                 className="object-cover object-center opacity-70"
