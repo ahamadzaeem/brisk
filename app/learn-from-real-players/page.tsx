@@ -22,9 +22,56 @@ import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { SectionDivider } from '@/components/shared/SectionDivider';
 import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface ProPlayerProfile {
+  id: string;
+  name: string;
+  badge: string;
+  position: string;
+}
+
+const PRO_PLAYERS: ProPlayerProfile[] = [
+  {
+    id: 'player-1',
+    name: 'Arjun Kuruniyan',
+    badge: 'ISL Player',
+    position: 'Winger',
+  },
+  {
+    id: 'player-2',
+    name: 'Vishnu Kola',
+    badge: 'ISL Player',
+    position: 'Midfielder',
+  },
+  {
+    id: 'player-3',
+    name: 'Danish Farooq',
+    badge: 'ISL Player',
+    position: 'Forward',
+  },
+  {
+    id: 'player-4',
+    name: 'Rohan Sandhu',
+    badge: 'ISL Player',
+    position: 'Defender',
+  },
+  {
+    id: 'player-5',
+    name: 'Karthik Nair',
+    badge: 'ISL Player',
+    position: 'Attacking Midfielder',
+  },
+  {
+    id: 'player-6',
+    name: 'Kabir Thapa',
+    badge: 'ISL Player',
+    position: 'Full Back',
+  },
+];
 
 const DRILL_LOOP = [
   {
@@ -653,6 +700,19 @@ export default function LearnFromRealPlayersPage() {
         });
       });
 
+      gsap.from('.rp-player-card', {
+        y: 36,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.rp-players-grid',
+          start: 'top 88%',
+          once: true,
+        },
+      });
+
       const ropeLines = el.querySelectorAll<SVGPathElement>('.rp-serpentine-rope');
       ropeLines.forEach((rope) => {
         const len = rope.getTotalLength();
@@ -805,6 +865,113 @@ export default function LearnFromRealPlayersPage() {
         </div>
 
         <StadiumForeground />
+      </section>
+
+      {/* Diagonal BRISK Transition into Crisp White Player Showcase */}
+      <SectionDivider variant="torn" topBg="#000000" bottomBg="#ffffff" />
+
+      {/* =================================================================== */}
+      {/* SECTION 2: PROFESSIONAL PLAYERS SHOWCASE (CRISP WHITE 3x2 GRID)     */}
+      {/* =================================================================== */}
+      <section className="relative bg-[#ffffff] text-[#000000] py-20 sm:py-24 lg:py-28 overflow-hidden">
+        {/* Subtle micro-dot athletic texture on white */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(0,0,0,0.055) 1px, transparent 0)',
+            backgroundSize: '28px 28px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-14">
+          {/* Top 3-Column Header on Crisp White with BRISK Black & Orange */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left: Label + Big Stacked Headline */}
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <span className="font-display font-bold text-sm text-[#ff5500]">//</span>
+                <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#ff5500]">
+                  PROFESSIONAL PLAYERS
+                </p>
+              </div>
+              <h2 className="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.92] tracking-tight text-[#000000]">
+                LEARN FROM
+                <span className="block text-[#ff5500]">REAL PLAYERS.</span>
+              </h2>
+            </div>
+
+            {/* Center: Supporting Description */}
+            <div className="lg:col-span-5 space-y-2.5">
+              <p className="font-display font-bold uppercase text-lg sm:text-xl text-[#000000] tracking-wide">
+                SEE HOW THE PROFESSIONALS DO IT. THEN MAKE IT YOURS.
+              </p>
+              <p className="text-base sm:text-[17px] text-slate-700 leading-relaxed font-medium">
+                Our professional players share their journey, technical demonstrations and
+                real-world experience through Stage 1 drill videos, live sessions and mentorship.
+                Get guidance from those who have competed at the highest levels.
+              </p>
+            </div>
+
+            {/* Right: Angled Handwritten Script */}
+            <div className="lg:col-span-3 flex lg:justify-end">
+              <div className="font-script font-bold text-4xl sm:text-[44px] leading-[0.95] -rotate-6 select-none">
+                <span className="block text-[#000000]">Same</span>
+                <span className="block text-[#000000]">Journey.</span>
+                <span className="block text-[#ff5500]">Higher</span>
+                <span className="block text-[#ff5500]">Possibilities.</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 6 Professional Player Portrait Cards — 3 in 1st Row, 3 in 2nd Row */}
+          <div className="rp-players-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {PRO_PLAYERS.map((player) => (
+              <article
+                key={player.id}
+                className="rp-player-card group relative rounded-[24px] overflow-hidden bg-[#000000] shadow-[0_22px_50px_rgba(0,0,0,0.20)] hover:shadow-[0_28px_65px_rgba(0,0,0,0.34)] transition-all duration-500 hover:-translate-y-1.5 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end"
+              >
+                {/* Placeholder Space for Future Player Portrait */}
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111923] via-[#0a0f14] to-[#000000]"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-0 pitch-grid opacity-20" />
+                  <div className="absolute inset-x-0 top-1/3 flex flex-col items-center justify-center gap-2 opacity-30">
+                    <span className="w-16 h-16 rounded-full border border-dashed border-white/40 flex items-center justify-center font-display font-bold text-lg text-[#ccff00]">
+                      PRO
+                    </span>
+                    <span className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-slate-300">
+                      PLAYER PHOTO SLOT
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Content Overlay */}
+                <div className="relative z-10 p-6 sm:p-7 space-y-2.5">
+                  <h3 className="text-2xl sm:text-[26px] font-bold text-white leading-tight tracking-tight">
+                    {player.name}
+                  </h3>
+
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-xs sm:text-[13px] px-3.5 py-1 tracking-wide shadow-[0_0_16px_rgba(204,255,0,0.28)]">
+                      {player.badge}
+                    </span>
+                    <span className="text-sm sm:text-base font-semibold text-[#ff5500] uppercase tracking-wider">
+                      {player.position}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Smooth blend from crisp white into warm tactical pitch-board section */}
+        <div
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-14 bg-gradient-to-b from-transparent to-[#f4f1e8]"
+          aria-hidden="true"
+        />
       </section>
 
       {/* =================================================================== */}
