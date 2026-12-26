@@ -46,7 +46,7 @@ const PRO_PLAYERS: ProPlayerProfile[] = [
   {
     id: 'player-2',
     name: 'Vishnu',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Forward',
     bio: 'Sharp attacking forward with ISL experience, combining quick close control, intelligent movement and decisive finishing.',
     drills: ['First-Touch Box Movement', 'Quick Turn & Release', 'Attacking 1v1 Execution'],
@@ -55,7 +55,7 @@ const PRO_PLAYERS: ProPlayerProfile[] = [
   {
     id: 'player-3',
     name: 'Abdul Rabeeh',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     bio: 'Explosive ISL right winger renowned for blistering acceleration, direct touchline dribbling and pinpoint delivery.',
     drills: ['Touchline Speed Dribbling', 'Body Feints & Cut-Ins', 'High-Tempo Crossing'],
@@ -64,7 +64,7 @@ const PRO_PLAYERS: ProPlayerProfile[] = [
   {
     id: 'player-4',
     name: 'Noufal',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     bio: 'Creative ISL wide attacker known for 1v1 flair, agility in tight spaces and chance creation in the final third.',
     drills: ['Tight-Space Ball Mastery', '1v1 Change of Pace', 'Final-Third Combination Play'],
@@ -73,7 +73,7 @@ const PRO_PLAYERS: ProPlayerProfile[] = [
   {
     id: 'player-5',
     name: 'Sanan',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     bio: 'Exciting young ISL winger combining technical sharpness, two-footed ball control and fearless attacking runs.',
     drills: ['Half-Space Driving Runs', 'Disguised Cutting & Shooting', 'Agility & Weak-Foot Mastery'],
@@ -480,9 +480,6 @@ export function PeopleAndRealPlayers({ onOpenEnquiry }: PeopleAndRealPlayersProp
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-xs sm:text-[13px] px-3.5 py-1 tracking-wide shadow-[0_0_16px_rgba(204,255,0,0.28)]">
                       {player.badge}
-                    </span>
-                    <span className="text-sm sm:text-base font-semibold text-[#ff5500] uppercase tracking-wider">
-                      {player.position}
                     </span>
                   </div>
                 </div>

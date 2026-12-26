@@ -170,28 +170,28 @@ const PRO_PLAYERS = [
   {
     id: 'player-2',
     name: 'Vishnu',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Forward',
     image: '/images/players/brisk-player-2.jpg',
   },
   {
     id: 'player-3',
     name: 'Abdul Rabeeh',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     image: '/images/players/brisk-player-3.jpg',
   },
   {
     id: 'player-4',
     name: 'Noufal',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     image: '/images/players/brisk-player-4.jpg',
   },
   {
     id: 'player-5',
     name: 'Sanan',
-    badge: 'ISL Player',
+    badge: 'Indian International Player',
     position: 'Winger',
     image: '/images/players/brisk-player-5.jpg',
   },
@@ -1491,9 +1491,6 @@ export function HomePageHubs() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-[11px] px-3 py-0.5">
                             {player.badge}
-                          </span>
-                          <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider">
-                            {player.position}
                           </span>
                         </div>
                       </div>
