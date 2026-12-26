@@ -739,22 +739,6 @@ export function Stage1FullModel() {
           }
         }
       });
-
-      gsap.fromTo(
-        '.s1-fixed-scroll-cue',
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.25,
-          scrollTrigger: {
-            trigger: '.s1-cards-area',
-            start: 'top 75%',
-            end: 'bottom 85%',
-            toggleActions: 'play reverse play reverse',
-          },
-        }
-      );
     }, sec);
 
     return () => ctx.revert();
@@ -806,19 +790,6 @@ export function Stage1FullModel() {
             <span className="text-[#ff5500]">12 STEPS</span>{' '}
             <span className="text-[#ccff00]">BRISK ONLINE PLAYER DEVELOPMENT MODEL</span>
           </h2>
-        </div>
-
-        {/* Fixed Bottom Scroll-Down Mouse Cue (Visible only while scrolling Stage 1 cards) */}
-        <div
-          className="s1-fixed-scroll-cue opacity-0 invisible fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center gap-2.5 rounded-full bg-[#090e15]/95 border border-[#ccff00]/45 px-4 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.75)]"
-          aria-hidden="true"
-        >
-          <div className="w-5 h-8 rounded-full border-2 border-[#ccff00] flex items-start justify-center p-1">
-            <span className="w-1 h-2 rounded-full bg-[#ccff00] animate-bounce" />
-          </div>
-          <span className="text-xs font-display font-bold uppercase tracking-[0.2em] text-white">
-            SCROLL DOWN
-          </span>
         </div>
 
         {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
@@ -1784,21 +1755,6 @@ export function Stage3FullPathway() {
           });
         }
       });
-      gsap.fromTo(
-        '.s3-fixed-scroll-cue',
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.25,
-          scrollTrigger: {
-            trigger: '.s3-cards-area',
-            start: 'top 75%',
-            end: 'bottom 85%',
-            toggleActions: 'play reverse play reverse',
-          },
-        }
-      );
     }, el);
 
     const refreshId = requestAnimationFrame(() => {
@@ -1960,19 +1916,6 @@ export function Stage3FullPathway() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-14 sm:space-y-20">
-
-        {/* Fixed Bottom Scroll-Down Mouse Cue (Visible only while scrolling Stage 3 cards) */}
-        <div
-          className="s3-fixed-scroll-cue opacity-0 invisible fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center gap-2.5 rounded-full bg-[#09090b]/95 border border-[#ff5500]/55 px-4 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.75)]"
-          aria-hidden="true"
-        >
-          <div className="w-5 h-8 rounded-full border-2 border-[#ff5500] flex items-start justify-center p-1">
-            <span className="w-1 h-2 rounded-full bg-[#ff5500] animate-bounce" />
-          </div>
-          <span className="text-xs font-display font-bold uppercase tracking-[0.2em] text-white">
-            SCROLL DOWN
-          </span>
-        </div>
 
         {/* 4 Editorial Chapters: Sticky Left Index Rail + Right Architectural Card Stream */}
         <div className="s3-cards-area space-y-20 sm:space-y-28">
