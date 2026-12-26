@@ -1054,7 +1054,7 @@ export default function LearnFromRealPlayersPage() {
               <div className="group relative overflow-hidden rounded-[26px] border border-black/15 bg-[#090c11] shadow-[0_20px_50px_rgba(15,23,42,0.16)]">
                 <div className="relative h-56 sm:h-64 w-full overflow-hidden">
                   <Image
-                    src="/images/online-development/stage1-online.png"
+                    src="/images/stages/stage-1-online.jpg"
                     alt="Stage 1 individualized football drill videos performed by real professional footballers"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
