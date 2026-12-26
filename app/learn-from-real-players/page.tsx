@@ -1171,13 +1171,13 @@ export default function LearnFromRealPlayersPage() {
           {/* CLOSING STADIUM TUNNEL MANIFESTO */}
           <div className="rp-flow-block relative overflow-hidden rounded-[32px] bg-[#080a0f] border border-[#ccff00]/35 p-8 sm:p-14 lg:p-16 shadow-[0_28px_80px_rgba(0,0,0,0.65)] text-center">
             <Image
-              src="/images/values/value-10.jpg"
+              src="/images/impact/impact-03-readiness.jpg"
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center opacity-60"
+              className="object-cover object-[50%_25%] opacity-65"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#080a0f]/68 via-[#080a0f]/52 to-[#080a0f]/86" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#080a0f]/72 via-[#080a0f]/58 to-[#080a0f]/88" />
 
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <svg
