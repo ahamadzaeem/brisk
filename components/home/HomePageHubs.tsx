@@ -436,17 +436,6 @@ function HubGlobalArcsCanvas() {
       return arr;
     });
 
-    const destinations = [
-      { x: 0.12, y: 0.24, orange: true, phase: 0.0 },
-      { x: 0.2, y: 0.72, orange: false, phase: 0.22 },
-      { x: 0.34, y: 0.18, orange: false, phase: 0.44 },
-      { x: 0.74, y: 0.22, orange: true, phase: 0.15 },
-      { x: 0.88, y: 0.38, orange: false, phase: 0.58 },
-      { x: 0.82, y: 0.76, orange: true, phase: 0.36 },
-      { x: 0.09, y: 0.5, orange: true, phase: 0.72 },
-      { x: 0.91, y: 0.6, orange: false, phase: 0.85 },
-    ];
-
     // Tilt slightly toward Northern Hemisphere so India, Europe & Asia read clearly
     const tilt = 20 * DEG;
     const cosTilt = Math.cos(tilt);
@@ -569,54 +558,6 @@ function HubGlobalArcsCanvas() {
         }
       }
       ctx.restore();
-
-      // Radiating curved global flight arcs over the rotating dotted globe
-      destinations.forEach((d) => {
-        const tx = d.x * w;
-        const ty = d.y * h;
-        const mx = (cx + tx) / 2;
-        const my = Math.min(cy, ty) - Math.min(110, Math.hypot(tx - cx, ty - cy) * 0.28);
-        const col = d.orange ? '#ff5500' : '#ccff00';
-
-        ctx.save();
-        ctx.setLineDash([5, 7]);
-        ctx.strokeStyle = d.orange ? 'rgba(255,85,0,0.36)' : 'rgba(204,255,0,0.32)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.quadraticCurveTo(mx, my, tx, ty);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = col;
-        ctx.globalAlpha = 0.7;
-        ctx.beginPath();
-        ctx.arc(tx, ty, 3.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        const t = (time * 0.00025 + d.phase) % 1;
-        const inv = 1 - t;
-        const px = inv * inv * cx + 2 * inv * t * mx + t * t * tx;
-        const py = inv * inv * cy + 2 * inv * t * my + t * t * ty;
-
-        drawGlowDot(ctx, px, py, 3.5, col, 1 - Math.abs(t - 0.5) * 0.6);
-      });
-
-      const pulse = (time * 0.0008) % 1;
-      ctx.strokeStyle = '#ff5500';
-      ctx.globalAlpha = (1 - pulse) * 0.55;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 8 + pulse * 34, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.globalAlpha = 0.9;
-      ctx.fillStyle = '#ff5500';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
     };
 
     return startVisibleCanvasLoop(canvas, draw, resize);
@@ -1246,18 +1187,6 @@ export function HomePageHubs() {
       {/* =================================================================== */}
       <section className="relative pt-16 sm:pt-20 pb-24 sm:pb-32 px-5 sm:px-8 lg:px-12 bg-gradient-to-b from-[#080b12] via-[#070a11] to-[#080a0e] text-white overflow-hidden border-t border-white/10">
         <HubGlobalArcsCanvas />
-
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="hub-scroll-ball hidden lg:block absolute bottom-16 right-12 w-24 h-24 rounded-full overflow-hidden opacity-28 border-2 border-[#ff5500]/45">
-            <Image
-              src="/images/brisk-modern-ball.jpg"
-              alt=""
-              fill
-              sizes="96px"
-              className="object-cover scale-[1.12]"
-            />
-          </div>
-        </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
           <div className="hub-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
