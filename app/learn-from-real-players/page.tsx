@@ -924,50 +924,68 @@ export default function LearnFromRealPlayersPage() {
             </div>
           </div>
 
-          {/* 5 Professional Player Portrait Cards — 3 in 1st Row, 2 Centered in 2nd Row */}
-          <div className="rp-players-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8">
-            {PRO_PLAYERS.map((player, idx) => (
-              <article
-                key={player.id}
-                className={`rp-player-card group relative rounded-[24px] overflow-hidden bg-[#000000] shadow-[0_22px_50px_rgba(0,0,0,0.22)] hover:shadow-[0_28px_65px_rgba(0,0,0,0.36)] transition-all duration-500 hover:-translate-y-1.5 min-h-[480px] sm:min-h-[540px] flex flex-col justify-end lg:col-span-2 ${
-                  idx === 3 ? 'lg:col-start-2' : ''
-                }`}
-              >
-                <Image
-                  src={player.image}
-                  alt={player.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+          {/* Train-Style Infinite Leftward Looping Player Showcase (Full Portrait Card Size) */}
+          <div className="rp-players-grid player-train-wrap relative -mx-5 sm:-mx-8 lg:-mx-12 overflow-hidden py-4">
+            {/* Soft Left & Right Edge Fades */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
 
-                {/* Readability Gradient Vignette at Bottom */}
+            <div className="animate-player-train flex w-max">
+              {[0, 1].map((dup) => (
                 <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 56%, rgba(0,0,0,0.82) 84%, rgba(0,0,0,0.95) 100%)',
-                  }}
-                  aria-hidden="true"
-                />
+                  key={dup}
+                  aria-hidden={dup === 1 ? true : undefined}
+                  className="flex shrink-0 gap-6 lg:gap-8 pr-6 lg:pr-8"
+                >
+                  {PRO_PLAYERS.map((player) => (
+                    <article
+                      key={`${dup}-${player.id}`}
+                      className="rp-player-card group relative shrink-0 w-[310px] sm:w-[360px] lg:w-[400px] rounded-[24px] overflow-hidden bg-[#000000] shadow-[0_22px_50px_rgba(0,0,0,0.22)] hover:shadow-[0_28px_65px_rgba(0,0,0,0.36)] transition-all duration-500 hover:-translate-y-1.5 min-h-[480px] sm:min-h-[540px] flex flex-col justify-end"
+                    >
+                      <Image
+                        src={player.image}
+                        alt={player.name}
+                        fill
+                        sizes="(max-width: 640px) 310px, (max-width: 1024px) 360px, 400px"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
 
-                {/* Card Content Overlay */}
-                <div className="relative z-10 p-6 sm:p-7 space-y-2.5">
-                  <h3 className="text-2xl sm:text-[26px] font-bold text-white leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
-                    {player.name}
-                  </h3>
+                      {/* Readability Gradient Vignette at Bottom */}
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 56%, rgba(0,0,0,0.82) 84%, rgba(0,0,0,0.95) 100%)',
+                        }}
+                        aria-hidden="true"
+                      />
 
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-xs sm:text-[13px] px-3.5 py-1 tracking-wide shadow-[0_0_16px_rgba(204,255,0,0.28)]">
-                      {player.badge}
-                    </span>
-                    <span className="text-sm sm:text-base font-semibold text-[#ff5500] uppercase tracking-wider">
-                      {player.position}
-                    </span>
-                  </div>
+                      {/* Card Content Overlay */}
+                      <div className="relative z-10 p-6 sm:p-7 space-y-2.5">
+                        <h3 className="text-2xl sm:text-[26px] font-bold text-white leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+                          {player.name}
+                        </h3>
+
+                        <div className="flex items-center gap-2.5">
+                          <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-xs sm:text-[13px] px-3.5 py-1 tracking-wide shadow-[0_0_16px_rgba(204,255,0,0.28)]">
+                            {player.badge}
+                          </span>
+                          <span className="text-sm sm:text-base font-semibold text-[#ff5500] uppercase tracking-wider">
+                            {player.position}
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
