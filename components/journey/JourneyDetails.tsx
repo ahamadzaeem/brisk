@@ -771,7 +771,7 @@ export function Stage1FullModel() {
     '/images/stages/stage-1-online.jpg',
     '/images/stages/step-08-analysis.jpg',
     '/images/stages/step-09-progressive.jpg',
-    '/images/pillars/pillar-10.jpg',
+    '/images/stages/step-10-mentorship.jpg',
     '/images/stages/step-11-theory.jpg',
     '/images/brisk-residential-campus.jpg',
   ];
