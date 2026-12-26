@@ -23,7 +23,6 @@ import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
 import { SectionDivider } from '@/components/shared/SectionDivider';
-import { TrainFlowCapsule } from '@/components/shared/TrainFlowCapsule';
 import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -842,11 +841,6 @@ export default function LearnFromRealPlayersPage() {
             <span className="block">SEE HOW THE PROFESSIONALS DO IT.</span>
             <span className="block text-[#ccff00]">THEN MAKE IT YOURS.</span>
           </h1>
-
-          {/* Signature Animated Pathway Capsule */}
-          <div className="rp-hero-stagger pt-1 flex justify-center">
-            <TrainFlowCapsule />
-          </div>
 
           {/* 5 Execution Quality Pills */}
           <div className="rp-hero-stagger flex flex-wrap items-center justify-center gap-2.5 pt-1">
