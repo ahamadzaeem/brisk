@@ -408,14 +408,14 @@ function ValueCard({ val, idx }: ValueCardProps) {
       />
 
       {/* Top Panoramic Visual Header Showcasing Custom Value Photography */}
-      <div className="relative h-40 sm:h-44 w-full overflow-hidden">
-        <div className="mv-value-img-parallax absolute -inset-y-4 inset-x-0">
+      <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+        <div className="mv-value-img-parallax absolute -inset-y-3 inset-x-0">
           <Image
             src={bgSrc}
             alt={val.title}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+            className="object-cover object-[50%_22%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
           />
         </div>
 
@@ -424,7 +424,7 @@ function ValueCard({ val, idx }: ValueCardProps) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(9,10,14,0.12) 0%, rgba(9,10,14,0.45) 58%, #0b0c10 100%)',
+              'linear-gradient(180deg, rgba(9,10,14,0.04) 0%, rgba(9,10,14,0.18) 68%, #0b0c10 100%)',
           }}
         />
 
