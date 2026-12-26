@@ -12,9 +12,9 @@ export interface HeroContent {
 
 export const HERO_CONTENT: HeroContent = {
   label: 'BRISK PRO FOOTBALL MASTERY',
-  headlineTop: 'DREAMING OF BECOMING A',
-  headlineHighlight: 'PROFESSIONAL',
-  headlineBottom: 'FOOTBALLER...?',
+  headlineTop: 'DREAMING OF BECOMING',
+  headlineHighlight: 'A PROFESSIONAL',
+  headlineBottom: 'FOOTBALLER...',
   supportingLine: 'Your journey starts here.',
   primaryCta: 'Join the Programme',
   secondaryCta: 'Watch Our Story',
