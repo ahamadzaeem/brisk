@@ -1084,11 +1084,11 @@ export default function MissionPage() {
           <div className="mv-reveal group relative overflow-hidden rounded-[32px] border border-[#ccff00]/30 bg-[#090c0a] py-11 sm:py-15 px-7 sm:px-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image
-                src="/images/ambition/ultimate-ambition.png"
+                src="/images/professional-pathway/stage3-pathway.jpg"
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-35 group-hover:scale-[1.02] transition-transform duration-700"
+                className="object-cover object-center opacity-45 group-hover:scale-[1.02] transition-transform duration-700"
               />
               <div
                 className="absolute inset-0"
