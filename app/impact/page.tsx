@@ -50,7 +50,7 @@ const IMPACT_DRIVERS = [
     title: 'IDENTIFY MORE POTENTIAL',
     desc: 'Find promising footballers from across India, not only from traditional football centres.',
     icon: Sparkles,
-    image: '/images/values/value-01.jpg',
+    image: '/images/impact/impact-01-discovery.jpg',
     accent: 'lime' as const,
   },
   {
@@ -58,7 +58,7 @@ const IMPACT_DRIVERS = [
     title: 'DEVELOP BETTER PLAYERS',
     desc: 'Use structured, individualized and scientific development to maximize each player’s potential.',
     icon: TrendingUp,
-    image: '/images/values/value-03.jpg',
+    image: '/images/impact/impact-02-elevation.jpg',
     accent: 'orange' as const,
   },
   {
@@ -66,7 +66,7 @@ const IMPACT_DRIVERS = [
     title: 'CREATE PROFESSIONAL-READY FOOTBALLERS',
     desc: 'Prepare players for the technical, tactical, physical, mental and professional demands of the game.',
     icon: ShieldCheck,
-    image: '/images/pillars/pillar-11.jpg',
+    image: '/images/impact/impact-03-readiness.jpg',
     accent: 'lime' as const,
   },
   {
@@ -74,7 +74,7 @@ const IMPACT_DRIVERS = [
     title: 'CREATE OPPORTUNITIES',
     desc: 'Connect eligible players with appropriate high-level trials, clubs, competitions and football environments.',
     icon: Target,
-    image: '/images/beyond-the-pitch/scouting-trials.png',
+    image: '/images/impact/impact-04-access.jpg',
     accent: 'orange' as const,
   },
   {
@@ -82,7 +82,7 @@ const IMPACT_DRIVERS = [
     title: 'SUPPORT CAREERS',
     desc: 'Continue supporting Brisk athletes as they transition into professional football and progress through their careers.',
     icon: Briefcase,
-    image: '/images/beyond-the-pitch/career-support.png',
+    image: '/images/impact/impact-05-progression.jpg',
     accent: 'lime' as const,
   },
   {
@@ -90,7 +90,7 @@ const IMPACT_DRIVERS = [
     title: 'CONTRIBUTE TO INDIAN FOOTBALL',
     desc: 'Help create a stronger pipeline of players capable of competing internationally.',
     icon: Globe2,
-    image: '/images/ambition/ultimate-ambition.png',
+    image: '/images/impact/impact-06-legacy.jpg',
     accent: 'orange' as const,
   },
 ];
