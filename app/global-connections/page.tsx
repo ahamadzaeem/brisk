@@ -92,7 +92,7 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'PATHWAY',
     text: 'They may progress through Brisk’s development pathway.',
-    image: '/images/online-development/stage1-online.png',
+    image: '/images/stages/stage-1-online.jpg',
     imageAlt: 'Structured Brisk football development pathway',
     icon: ShieldCheck,
     accent: 'orange' as const,
@@ -100,15 +100,15 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'RESIDENTIAL',
     text: 'They may enter the residential development environment.',
-    image: '/images/brisk-residential-campus.jpg',
-    imageAlt: 'Brisk residential football campus',
+    image: '/images/stage-2-residential.jpg',
+    imageAlt: 'Brisk residential football academy campus',
     icon: Sparkles,
     accent: 'lime' as const,
   },
   {
     badge: 'CLUB TRIAL',
     text: 'They may earn an opportunity to trial with a professional club.',
-    image: '/images/beyond-the-pitch/scouting-trials.png',
+    image: '/images/impact/impact-04-access.jpg',
     imageAlt: 'Professional club trial environment',
     icon: Target,
     accent: 'orange' as const,
@@ -116,7 +116,7 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'GLOBAL STAGE',
     text: 'They may eventually compete in another country.',
-    image: '/images/stage3/s3-11-transfers.jpg',
+    image: '/images/stage3/s3-04-intl-exposure.jpg',
     imageAlt: 'International club opportunity abroad',
     icon: Plane,
     accent: 'lime' as const,
@@ -124,7 +124,7 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'INDIA',
     text: 'And one day, they may return to represent India on the biggest stage in world football.',
-    image: '/images/values/value-02.jpg',
+    image: '/images/impact/impact-06-legacy.jpg',
     imageAlt: 'Representing India on the biggest stage in world football',
     icon: Trophy,
     accent: 'orange' as const,
