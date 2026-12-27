@@ -17,7 +17,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-between pt-20 sm:pt-24 pb-4 overflow-hidden"
+      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-between pt-20 sm:pt-24 pb-2 overflow-hidden"
     >
       {/* Deepest Stadium Sunset Background (10-15% on left, more visible on right) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
