@@ -341,13 +341,7 @@ export default function PeoplePage() {
       {/* =================================================================== */}
       {/* HERO: FLOODLIT COACHING BRIEFING + 11v11 TACTICAL PITCH             */}
       {/* =================================================================== */}
-      <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground
-          imageSrc="/images/pillars/pillar-09.jpg"
-          imageClassName="object-cover object-[center_28%] opacity-90"
-          overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.74) 0%, rgba(4,6,10,0.52) 45%, rgba(4,6,10,0.64) 78%, rgba(4,6,8,0.94) 100%)"
-          priority
-        />
+      <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-[#080b12] via-[#06090e] to-[#050608]">
         <StadiumLighting />
         <LightTrails />
         <TacticalEcosystemPitchCanvas theme="dark" opacityClass="opacity-55" />
