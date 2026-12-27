@@ -25,6 +25,7 @@ import { StadiumBackground } from '@/components/home/about/StadiumBackground';
 import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { StadiumForeground } from '@/components/home/about/StadiumForeground';
+import { WorldGlobeCanvas } from '@/components/shared/WorldGlobeCanvas';
 import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -598,65 +599,8 @@ export default function GlobalConnectionsPage() {
       {/* ================================================================= */}
       {/* HERO: NIGHT STADIUM + LIVE GLOBAL FLIGHT ARCS                     */}
       {/* ================================================================= */}
-      <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
-        <StadiumBackground
-          imageSrc="/images/hero/stadium-bg.jpg"
-          imageClassName="object-cover object-center opacity-95"
-          overlayGradient="linear-gradient(180deg, rgba(4,6,12,0.72) 0%, rgba(4,6,12,0.44) 45%, rgba(4,6,12,0.56) 78%, rgba(6,8,12,0.92) 100%)"
-          priority
-        />
-        <StadiumLighting />
-        <LightTrails />
-        <GlobalArcsCanvas theme="dark" opacityClass="opacity-75" />
-
-        {/* Rotating International Meridian Compass Reticle */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
-          <svg
-            viewBox="0 0 600 600"
-            className="w-[440px] h-[440px] sm:w-[560px] sm:h-[560px] opacity-25 animate-[spin_54s_linear_infinite]"
-          >
-            <circle
-              cx="300"
-              cy="300"
-              r="255"
-              fill="none"
-              stroke="#ff5500"
-              strokeWidth="1.2"
-              strokeDasharray="10 14"
-            />
-            <ellipse
-              cx="300"
-              cy="300"
-              rx="255"
-              ry="115"
-              fill="none"
-              stroke="#ccff00"
-              strokeWidth="1.1"
-              strokeDasharray="6 10"
-            />
-          </svg>
-        </div>
-
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="gc-scroll-ball hidden md:block absolute top-28 right-12 w-24 h-24 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/45 shadow-[0_0_35px_rgba(204,255,0,0.2)]">
-            <Image
-              src="/images/brisk-modern-ball.jpg"
-              alt=""
-              fill
-              sizes="96px"
-              className="object-cover scale-[1.12]"
-            />
-          </div>
-          <div className="gc-scroll-ball hidden md:block absolute bottom-10 left-12 w-20 h-20 rounded-full overflow-hidden opacity-25 border-2 border-[#ff5500]/45 shadow-[0_0_30px_rgba(255,85,0,0.2)]">
-            <Image
-              src="/images/brisk-modern-ball.jpg"
-              alt=""
-              fill
-              sizes="80px"
-              className="object-cover scale-[1.12]"
-            />
-          </div>
-        </div>
+      <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-[#080b12] via-[#070a11] to-[#080a0e]">
+        <WorldGlobeCanvas />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-5">
           <div className="gc-hero">
