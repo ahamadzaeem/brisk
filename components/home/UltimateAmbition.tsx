@@ -1,32 +1,31 @@
 import React from 'react';
 import Image from 'next/image';
 import { AMBITION_CONTENT } from '@/data/homepage';
-import { BriskButton } from '@/components/shared/Button';
 import { Reveal } from '@/components/shared/Reveal';
 
 interface UltimateAmbitionProps {
-  onOpenEnquiry: () => void;
+  onOpenEnquiry?: () => void;
 }
 
-export function UltimateAmbition({ onOpenEnquiry }: UltimateAmbitionProps) {
+export function UltimateAmbition({}: UltimateAmbitionProps) {
   return (
     <section
       id="ultimate-ambition"
       className="relative bg-[#000000] text-white py-24 sm:py-32 overflow-hidden text-center"
     >
-      {/* Full-Width Sunset Pitch & Ball Background (No baked-in text) */}
+      {/* Full-Width Bold Sunset Stadium & Nike Ball Background */}
       <Image
-        src={AMBITION_CONTENT.image}
+        src="/images/professional-pathway/stage3-pathway.jpg"
         alt={AMBITION_CONTENT.imageAlt}
         fill
         sizes="100vw"
-        className="object-cover object-center opacity-50"
+        className="object-cover object-center opacity-65"
       />
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(0, 0, 0,0.55) 0%, rgba(0, 0, 0,0.88) 72%, #000000 100%)',
+            'radial-gradient(circle at center, rgba(0, 0, 0,0.48) 0%, rgba(0, 0, 0,0.82) 74%, #000000 100%)',
         }}
       />
       <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#000000] to-transparent pointer-events-none" />
@@ -48,15 +47,6 @@ export function UltimateAmbition({ onOpenEnquiry }: UltimateAmbitionProps) {
             are identified early, understood individually, developed systematically and progressively
             exposed to higher levels of the game.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-            <BriskButton variant="lime" onClick={onOpenEnquiry}>
-              {AMBITION_CONTENT.primaryCta}
-            </BriskButton>
-            <BriskButton variant="story" href="#stories">
-              {AMBITION_CONTENT.secondaryCta}
-            </BriskButton>
-          </div>
         </Reveal>
       </div>
     </section>
