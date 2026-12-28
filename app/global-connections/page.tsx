@@ -863,72 +863,73 @@ export default function GlobalConnectionsPage() {
             </div>
           </div>
 
-          {/* CLOSING SPOTLIGHT */}
-          <div className="relative overflow-hidden rounded-[32px] bg-[#09090c] text-white p-10 sm:p-14 lg:p-20 border border-[#ccff00]/35 shadow-[0_24px_80px_rgba(0,0,0,0.3)] text-center space-y-6">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div
-                className="absolute -top-24 -left-24 h-80 w-80 rounded-full animate-pulse"
-                style={{
-                  background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)',
-                }}
-              />
-              <div
-                className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full animate-pulse"
-                style={{
-                  background: 'radial-gradient(circle, rgba(255,85,0,0.18) 0%, transparent 70%)',
-                  animationDelay: '1.2s',
-                }}
-              />
-              <svg
-                viewBox="0 0 600 600"
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-25 animate-[spin_42s_linear_infinite]"
-              >
-                <circle
-                  cx="300"
-                  cy="300"
-                  r="245"
-                  fill="none"
-                  stroke="#ccff00"
-                  strokeWidth="1.2"
-                  strokeDasharray="10 14"
-                />
-                <circle
-                  cx="300"
-                  cy="300"
-                  r="165"
-                  fill="none"
-                  stroke="#ff5500"
-                  strokeWidth="1.2"
-                  strokeDasharray="6 10"
-                />
-              </svg>
-              <div className="gc-scroll-ball hidden md:block -left-8 -top-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ccff00]/40 shadow-[0_0_50px_rgba(204,255,0,0.2)]">
-                <Image
-                  src="/images/brisk-modern-ball.jpg"
-                  alt=""
-                  fill
-                  sizes="192px"
-                  className="object-cover scale-[1.12]"
-                />
-              </div>
-              <div className="gc-scroll-ball hidden md:block -right-8 -bottom-8 absolute w-40 h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden opacity-30 border-2 border-[#ff5500]/40 shadow-[0_0_50px_rgba(255,85,0,0.2)]">
-                <Image
-                  src="/images/brisk-modern-ball.jpg"
-                  alt=""
-                  fill
-                  sizes="192px"
-                  className="object-cover scale-[1.12]"
-                />
-              </div>
-            </div>
+          {/* CLOSING SPOTLIGHT — Redesigned with Live Rotating World Globe */}
+          <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#070b12] via-[#06090f] to-[#0a0807] text-white p-10 sm:p-14 lg:p-20 border border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.45)] text-center">
+            {/* Top Tricolor Gradient Rim */}
+            <div
+              className="pointer-events-none absolute top-0 inset-x-0 h-[3px]"
+              style={{ background: 'linear-gradient(90deg, #ff5500 0%, #ccff00 50%, #ff5500 100%)' }}
+              aria-hidden="true"
+            />
 
-            <div className="relative z-10 space-y-6">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ff5500]/15 border border-[#ff5500]/50 text-[#ff5500] mx-auto shadow-[0_0_24px_rgba(255,85,0,0.25)]">
-                <Compass className="w-7 h-7" />
+            {/* Live Rotating Dotted World Globe */}
+            <WorldGlobeCanvas alpha={0.38} className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />
+
+            {/* Soft Vignette for Razor-Sharp Text */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(6,9,15,0.42) 0%, rgba(6,9,15,0.78) 72%, rgba(6,9,15,0.92) 100%)',
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-4xl mx-auto space-y-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
+                <Globe2 className="w-4 h-4" />
+                GLOBAL PATHWAY
               </span>
-              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] text-[#ccff00] leading-[1.02] max-w-4xl mx-auto">
-                THAT IS THE GLOBAL PATHWAY WE WANT TO HELP BUILD.
-              </p>
+
+              <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[58px] leading-[0.98] tracking-tight">
+                <span className="block text-white">THAT IS THE GLOBAL PATHWAY</span>
+                <span className="block text-[#ccff00] mt-1">WE WANT TO HELP BUILD.</span>
+              </h3>
+
+              {/* Compact Route Strip */}
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 pt-1 font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em]">
+                {['INDIA', 'DEVELOPMENT', 'EXPOSURE', 'GLOBAL STAGE'].map((node, i, arr) => (
+                  <React.Fragment key={node}>
+                    <span
+                      className={
+                        i === 0
+                          ? 'text-[#ff5500]'
+                          : i === arr.length - 1
+                          ? 'text-[#ccff00]'
+                          : 'text-slate-200'
+                      }
+                    >
+                      {node}
+                    </span>
+                    {i < arr.length - 1 && (
+                      <span className="text-[#ff5500]/75" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#000000] hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-8 py-3.5 transition-colors duration-300 shadow-[0_0_26px_rgba(204,255,0,0.3)]"
+                >
+                  <span>Start Your Journey</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
