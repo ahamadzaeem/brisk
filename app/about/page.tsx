@@ -249,19 +249,19 @@ function EcosystemPillarCard({
       />
 
       {/* Panoramic Photo Header */}
-      <div className="relative h-36 sm:h-40 w-full overflow-hidden">
+      <div className="relative h-48 sm:h-52 w-full overflow-hidden">
         <Image
           src={pillar.image}
           alt={pillar.imageAlt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+          className="object-cover object-[50%_15%] opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(10,13,18,0.18) 0%, rgba(10,13,18,0.55) 62%, #0a0d12 100%)',
+              'linear-gradient(180deg, rgba(10,13,18,0.08) 0%, rgba(10,13,18,0.32) 66%, #0a0d12 100%)',
           }}
         />
 
