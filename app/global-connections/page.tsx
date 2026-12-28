@@ -765,15 +765,6 @@ export default function GlobalConnectionsPage() {
 
           {/* Right Opportunity / Right Stage Spotlight Banner */}
           <div className="relative overflow-hidden rounded-[32px] border border-[#ccff00]/35 bg-[#090c10] p-7 sm:p-10 lg:p-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
-            <Image
-              src="/images/ambition/ultimate-ambition.png"
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-center opacity-25"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#090c10]/94 via-[#090c10]/80 to-[#090c10]/94" />
-
             <div className="relative z-10 max-w-4xl mx-auto space-y-4">
               <p className="font-display font-bold uppercase text-xl sm:text-2xl lg:text-[28px] text-white leading-snug">
                 Our goal is not to move players abroad simply because an opportunity exists.
