@@ -2038,7 +2038,9 @@ export function Stage3FullPathway() {
                             alt={pillar.title}
                             fill
                             sizes="(max-width: 1024px) 100vw, 760px"
-                            className="object-cover object-center scale-[1.04] grayscale-[18%] group-hover:grayscale-0 group-hover:scale-[1.09] transition-[transform,filter] duration-700 ease-out"
+                            className={`object-cover transform-gpu scale-[1.04] grayscale-[18%] group-hover:grayscale-0 group-hover:scale-[1.09] transition-[transform,filter] duration-700 ease-out ${
+                              pillar.num === '07' ? 'object-[92%_22%]' : 'object-[50%_22%]'
+                            }`}
                           />
                         </div>
 
