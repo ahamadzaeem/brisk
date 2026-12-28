@@ -1002,14 +1002,17 @@ export default function ImpactPage() {
             <div className="relative z-10 space-y-6">
               <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl lg:text-2xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
                 <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" />
-                OUR ULTIMATE IMPACT
+                OUR IMPACT SUMMARY
               </span>
-              <p className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[1.02] text-white max-w-4xl mx-auto">
-                More Indian players competing at the{' '}
-                <span className="text-[#ccff00]">highest levels of world football.</span>
+              <p className="font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[46px] leading-[1.06] text-white max-w-4xl mx-auto">
+                Real development. Preserved education.{' '}
+                <span className="text-[#ccff00]">Legitimate global pathways.</span>
               </p>
-              <p className="text-lg sm:text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto">
-                More Indian players representing India on the world’s biggest stage.
+              <p className="text-base sm:text-xl text-white/90 leading-relaxed max-w-3xl mx-auto">
+                At BRISK, impact means discovering promising talent across India, elevating every
+                player through structured and scientific development, protecting their academic
+                journey, and creating real pathways to professional clubs and international
+                football — supporting athletes long after their first opportunity.
               </p>
             </div>
           </div>
