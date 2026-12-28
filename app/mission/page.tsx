@@ -1403,10 +1403,7 @@ export default function MissionPage() {
                 const isEndpoint = idx === 0 || idx === VISION_JOURNEY.length - 1;
                 return (
                   <React.Fragment key={step}>
-                    <div className="group inline-flex items-baseline gap-1.5 cursor-default">
-                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
-                        0{idx + 1}
-                      </span>
+                    <div className="group inline-flex items-baseline cursor-default">
                       <span
                         className={`font-display font-bold uppercase text-lg sm:text-2xl tracking-tight transition-colors duration-200 ${
                           isEndpoint
@@ -1418,8 +1415,8 @@ export default function MissionPage() {
                       </span>
                     </div>
                     {idx < VISION_JOURNEY.length - 1 && (
-                      <span className="font-display font-bold text-lg sm:text-xl text-[#ff5500]/60 select-none">
-                        /
+                      <span className="font-display font-bold text-lg sm:text-xl text-[#ff5500] select-none" aria-hidden="true">
+                        →
                       </span>
                     )}
                   </React.Fragment>
