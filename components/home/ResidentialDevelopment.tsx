@@ -817,7 +817,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 680px"
-                      className={`object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 ${
+                      className={`object-cover object-[50%_22%] transform-gpu transition-transform duration-700 ease-out group-hover:scale-105 ${
                         useDarkSurface ? 'opacity-85' : 'opacity-65'
                       }`}
                     />

@@ -1492,16 +1492,16 @@ export function HomePageHubs() {
                         : 'hover:border-[#ff5500] shadow-[0_14px_38px_rgba(15,23,42,0.07)] hover:shadow-[0_22px_48px_rgba(255,85,0,0.18)]'
                     }`}
                   >
-                    {/* Subtle Photographic Depth Background */}
+                    {/* Subtle Photographic Depth Background (Safari/Retina-optimized) */}
                     <Image
                       src={cardImgs[idx % cardImgs.length]}
                       alt=""
                       fill
                       sizes="(max-width: 640px) 100vw, 35vw"
-                      className="object-cover object-[50%_24%] opacity-[0.14] group-hover:opacity-[0.26] group-hover:scale-110 transition-all duration-700 ease-out"
+                      className="object-cover object-[50%_22%] opacity-35 transform-gpu group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-out"
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/92 via-white/86 to-white/75 group-hover:via-white/78 transition-colors duration-500"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/88 via-white/76 to-white/62 group-hover:via-white/68 transition-colors duration-500"
                       aria-hidden="true"
                     />
 

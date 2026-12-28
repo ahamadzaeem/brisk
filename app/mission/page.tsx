@@ -1288,9 +1288,9 @@ export default function MissionPage() {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-20"
+                className="object-cover object-[50%_22%] opacity-45 transform-gpu"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#09090c]/80 via-[#09090c]/75 to-[#09090c]/90" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#09090c]/72 via-[#09090c]/58 to-[#09090c]/84" />
               <div
                 className="absolute -top-24 -left-24 h-80 w-80 rounded-full animate-pulse"
                 style={{

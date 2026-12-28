@@ -405,21 +405,21 @@ function JourneyStepCard({
       />
 
       {/* Panoramic Photo Header with Scroll Parallax */}
-      <div className="relative h-44 w-full overflow-hidden">
-        <div className="gc-step-parallax absolute -inset-y-4 inset-x-0">
+      <div className="relative h-52 w-full overflow-hidden">
+        <div className="gc-step-parallax absolute -inset-y-3 inset-x-0">
           <Image
             src={step.image}
             alt={step.imageAlt}
             fill
             sizes="(max-width: 1024px) 100vw, 33vw"
-            className="object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+            className="object-cover object-[50%_20%] opacity-95 transform-gpu group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
           />
         </div>
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,13,17,0.14) 0%, rgba(11,13,17,0.5) 60%, #0b0d11 100%)',
+              'linear-gradient(180deg, rgba(11,13,17,0.06) 0%, rgba(11,13,17,0.26) 68%, #0b0d11 100%)',
           }}
         />
 

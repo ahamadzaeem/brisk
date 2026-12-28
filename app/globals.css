@@ -147,3 +147,10 @@ body {
 .player-train-wrap:hover .animate-player-train {
   animation-play-state: paused;
 }
+
+/* Prevent Safari/WebKit from dropping or dimming fill background images inside rounded overflow-hidden cards */
+section img[class*="object-cover"] {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+}
