@@ -539,7 +539,7 @@ export default function CommunityPage() {
       {/* ================================================================= */}
       <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#000000]">
         <StadiumBackground
-          imageSrc="/images/pillars/pillar-11.jpg"
+          imageSrc="/images/community/community-hero.jpg"
           imageClassName="object-cover object-center opacity-95"
           overlayGradient="linear-gradient(180deg, rgba(4,6,10,0.74) 0%, rgba(4,6,10,0.50) 46%, rgba(4,6,10,0.62) 78%, rgba(8,10,14,0.92) 100%)"
           priority
