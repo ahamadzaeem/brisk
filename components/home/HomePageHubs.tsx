@@ -1471,36 +1471,92 @@ export function HomePageHubs() {
               </div>
             </Link>
 
-            {/* Right: 2x2 Community Network Pillars */}
+            {/* Right: 2x2 Animated Community Network Pillars */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              {COMMUNITY_PILLARS.map((pillar) => {
+              {COMMUNITY_PILLARS.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 const isLime = pillar.accent === 'lime';
+                const cardImgs = [
+                  '/images/stages/step-10-mentorship.jpg',
+                  '/images/stage2/s2-07-recovery.jpg',
+                  '/images/stage2/s2-01-schooling.jpg',
+                  '/images/stage3/s3-17-family.jpg',
+                ];
                 return (
                   <Link
                     key={pillar.title}
                     href="/community"
-                    className="group rounded-3xl bg-white/95 border border-black/10 hover:border-[#ff5500] p-6 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1 shadow-[0_14px_38px_rgba(15,23,42,0.07)]"
+                    className={`group relative overflow-hidden rounded-3xl bg-white border border-black/10 p-6 flex flex-col justify-between gap-4 transition-all duration-500 ease-out hover:-translate-y-2 ${
+                      isLime
+                        ? 'hover:border-[#65a30d] shadow-[0_14px_38px_rgba(15,23,42,0.07)] hover:shadow-[0_22px_48px_rgba(101,163,13,0.18)]'
+                        : 'hover:border-[#ff5500] shadow-[0_14px_38px_rgba(15,23,42,0.07)] hover:shadow-[0_22px_48px_rgba(255,85,0,0.18)]'
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
+                    {/* Subtle Photographic Depth Background */}
+                    <Image
+                      src={cardImgs[idx % cardImgs.length]}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, 35vw"
+                      className="object-cover object-[50%_24%] opacity-[0.14] group-hover:opacity-[0.26] group-hover:scale-110 transition-all duration-700 ease-out"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/92 via-white/86 to-white/75 group-hover:via-white/78 transition-colors duration-500"
+                      aria-hidden="true"
+                    />
+
+                    {/* Animated Top Accent Sweep Bar */}
+                    <span
+                      className={`pointer-events-none absolute top-0 inset-x-0 h-[3px] origin-left scale-x-[0.22] group-hover:scale-x-100 transition-transform duration-500 ease-out ${
+                        isLime ? 'bg-[#65a30d]' : 'bg-[#ff5500]'
+                      }`}
+                      aria-hidden="true"
+                    />
+
+                    {/* Spinning Tactical Corner Ring */}
+                    <div
+                      className={`pointer-events-none absolute -right-10 -bottom-10 w-28 h-28 rounded-full border border-dashed opacity-25 group-hover:opacity-65 group-hover:rotate-45 transition-all duration-700 ${
+                        isLime ? 'border-[#65a30d]' : 'border-[#ff5500]'
+                      }`}
+                      aria-hidden="true"
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between">
                       <span
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
                           isLime
-                            ? 'bg-[#65a30d]/15 text-[#4d7c0f]'
-                            : 'bg-[#ff5500]/12 text-[#ff5500]'
+                            ? 'bg-[#65a30d]/15 text-[#4d7c0f] group-hover:bg-[#65a30d] group-hover:text-white'
+                            : 'bg-[#ff5500]/12 text-[#ff5500] group-hover:bg-[#ff5500] group-hover:text-white'
                         }`}
                       >
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="font-display font-bold uppercase text-[11px] tracking-[0.2em] text-slate-500">
+                      <span className="inline-flex items-center gap-1.5 font-display font-bold uppercase text-[11px] tracking-[0.2em] text-slate-600">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full animate-pulse ${
+                            isLime ? 'bg-[#65a30d]' : 'bg-[#ff5500]'
+                          }`}
+                        />
                         {pillar.tag}
                       </span>
                     </div>
-                    <div className="space-y-1.5">
-                      <h3 className="font-display font-bold uppercase text-xl text-[#000000] group-hover:text-[#ff5500] transition-colors">
+                    <div className="relative z-10 space-y-2">
+                      <h3
+                        className={`font-display font-bold uppercase text-xl text-[#000000] transition-colors ${
+                          isLime ? 'group-hover:text-[#4d7c0f]' : 'group-hover:text-[#ff5500]'
+                        }`}
+                      >
                         {pillar.title}
                       </h3>
                       <p className="text-sm text-slate-700 leading-relaxed">{pillar.desc}</p>
+                      <span
+                        className={`pt-1 inline-flex items-center gap-1.5 font-display font-bold uppercase text-[11px] tracking-[0.18em] transition-all duration-300 group-hover:translate-x-1 ${
+                          isLime ? 'text-[#4d7c0f]' : 'text-[#ff5500]'
+                        }`}
+                      >
+                        <span>Explore Network</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
                   </Link>
                 );
