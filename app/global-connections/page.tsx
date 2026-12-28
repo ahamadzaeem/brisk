@@ -669,9 +669,9 @@ export default function GlobalConnectionsPage() {
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center opacity-25 group-hover:scale-[1.02] transition-transform duration-700"
+              className="object-cover object-[50%_22%] opacity-70 transform-gpu group-hover:scale-[1.02] transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0a0d12]/80 via-[#0a0d12]/72 to-[#0a0d12]/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0a0d12]/58 via-[#0a0d12]/46 to-[#0a0d12]/64" />
 
             <div className="relative z-10 max-w-4xl mx-auto">
               {/* Single-line opening statement */}
