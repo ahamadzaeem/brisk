@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Trophy } from 'lucide-react';
@@ -91,20 +92,47 @@ export function StageTwoToThreeBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="rounded-[32px] bg-[#121215] border border-[#ff5500]/40 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
-          <div className="inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl tracking-[0.18em] px-7 py-3 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
+        <div className="relative overflow-hidden rounded-[32px] bg-[#0b0c10] border border-[#ff5500]/45 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+          {/* Epic Tunnel Walkout Background + Tactical Motion Overlays */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <Image
+              src="/images/stages/stage-3-pathway.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 1440px"
+              className="object-cover object-[50%_24%] opacity-55 transform-gpu"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#09090b]/78 via-[#09090b]/58 to-[#09090b]/86" />
+            <svg
+              viewBox="0 0 600 600"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-25 animate-[spin_48s_linear_infinite]"
+            >
+              <circle cx="300" cy="300" r="240" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+              <circle cx="300" cy="300" r="175" fill="none" stroke="#ff5500" strokeWidth="1.1" strokeDasharray="6 12" />
+            </svg>
+            <div
+              className="absolute -top-24 -left-24 w-80 h-80 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.22) 0%, transparent 70%)' }}
+            />
+            <div
+              className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.16) 0%, transparent 70%)' }}
+            />
+          </div>
+
+          <div className="relative z-10 inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl tracking-[0.18em] px-7 py-3 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
             <Trophy className="w-5 h-5 text-[#ccff00]" />
             <span>STAGE 02 → STAGE 03 · THE FINAL STEP</span>
           </div>
 
-          <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-5xl mx-auto tracking-tight">
+          <h3 className="relative z-10 font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-5xl mx-auto tracking-tight">
             <span className="block">PREPARED ON THE PITCH.</span>
             <span className="block text-[#ccff00] mt-1.5">
               READY FOR THE PROFESSIONAL GAME.
             </span>
           </h3>
 
-          <div className="pt-1 flex justify-center">
+          <div className="relative z-10 pt-1 flex justify-center">
             <a
               href="#professional-pathway"
               className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-[#09090b] hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-wider px-7 py-3.5 transition-colors duration-200 shadow-[0_0_24px_rgba(204,255,0,0.3)]"
