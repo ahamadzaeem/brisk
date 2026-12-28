@@ -572,6 +572,102 @@ function HubGlobalArcsCanvas() {
   );
 }
 
+function HubImpactFlowCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    };
+
+    const routes = [
+      { x0: -0.05, y0: 0.85, cx: 0.28, cy: 0.18, x1: 1.05, y1: 0.24, orange: false, phase: 0.0 },
+      { x0: -0.05, y0: 0.35, cx: 0.45, cy: 0.88, x1: 1.05, y1: 0.62, orange: true, phase: 0.34 },
+      { x0: 0.08, y0: 1.08, cx: 0.56, cy: 0.35, x1: 0.94, y1: -0.08, orange: false, phase: 0.68 },
+      { x0: -0.04, y0: 0.62, cx: 0.48, cy: 0.42, x1: 1.04, y1: 0.88, orange: true, phase: 0.18 },
+    ];
+
+    const draw = (time: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle animated tactical grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1;
+      const step = 64;
+      const drift = (time * 0.012) % step;
+      for (let x = -step + drift; x < w + step; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+
+      // Expanding center-circle radar rings behind heading/cards
+      const rcx = w * 0.48;
+      const rcy = h * 0.5;
+      const maxR = Math.min(w, h) * 0.56;
+      for (let k = 0; k < 3; k++) {
+        const p = (time * 0.00018 + k * 0.33) % 1;
+        ctx.strokeStyle = k % 2 === 0 ? '#ccff00' : '#ff5500';
+        ctx.globalAlpha = (1 - p) * 0.2;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(rcx, rcy, 24 + p * maxR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Flowing curved pass/trajectory arcs with glowing traveler nodes
+      routes.forEach((rt) => {
+        const x0 = rt.x0 * w;
+        const y0 = rt.y0 * h;
+        const cx = rt.cx * w;
+        const cy = rt.cy * h;
+        const x1 = rt.x1 * w;
+        const y1 = rt.y1 * h;
+        const col = rt.orange ? '#ff5500' : '#ccff00';
+
+        ctx.save();
+        ctx.setLineDash([6, 10]);
+        ctx.lineDashOffset = -time * 0.025;
+        ctx.strokeStyle = rt.orange ? 'rgba(255,85,0,0.28)' : 'rgba(204,255,0,0.26)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(cx, cy, x1, y1);
+        ctx.stroke();
+        ctx.restore();
+
+        const t = (time * 0.00016 + rt.phase) % 1;
+        const inv = 1 - t;
+        const px = inv * inv * x0 + 2 * inv * t * cx + t * t * x1;
+        const py = inv * inv * y0 + 2 * inv * t * cy + t * t * y1;
+        drawGlowDot(ctx, px, py, 3.6, col, 0.85);
+      });
+    };
+
+    return startVisibleCanvasLoop(canvas, draw, resize);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+      aria-hidden="true"
+    />
+  );
+}
+
 function HubConstellationCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -1096,9 +1192,29 @@ export function HomePageHubs() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-22"
+          className="object-cover object-center opacity-32"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#06080c]/92 via-[#06080c]/82 to-[#080b12]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06080c]/88 via-[#06080c]/72 to-[#080b12]/94" />
+        <HubImpactFlowCanvas />
+
+        {/* Subtle ambient corner radial glows + rotating tactical ring */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div
+            className="absolute -top-24 -left-24 w-96 h-96 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(204,255,0,0.12) 0%, transparent 70%)' }}
+          />
+          <div
+            className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.14) 0%, transparent 70%)' }}
+          />
+          <svg
+            viewBox="0 0 520 520"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-18 animate-[spin_55s_linear_infinite]"
+          >
+            <circle cx="260" cy="260" r="220" fill="none" stroke="#ccff00" strokeWidth="1" strokeDasharray="10 14" />
+            <circle cx="260" cy="260" r="150" fill="none" stroke="#ff5500" strokeWidth="1" strokeDasharray="6 12" />
+          </svg>
+        </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Impact Essence + 6 Driver Pills + CTA */}
