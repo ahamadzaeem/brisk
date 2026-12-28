@@ -222,10 +222,10 @@ function DnaPitchCanvas({
     const isLight = theme === 'light';
     const pitchLine = isLight ? 'rgba(101, 163, 13, 0.16)' : 'rgba(204, 255, 0, 0.06)';
     const secondaryLine = isLight ? 'rgba(0, 0, 0, 0.07)' : 'rgba(255, 255, 255, 0.06)';
-    const radarFill = isLight ? 'rgba(101, 163, 13, 0.11)' : 'rgba(204, 255, 0, 0.08)';
-    const nodePrimary = isLight ? 'rgba(101, 163, 13, 0.45)' : 'rgba(204, 255, 0, 0.24)';
-    const ringPrimary = isLight ? 'rgba(101, 163, 13, 0.6)' : 'rgba(204, 255, 0, 0.34)';
-    const passStroke = isLight ? 'rgba(255, 85, 0, 0.48)' : 'rgba(255, 85, 0, 0.38)';
+    const radarFill = isLight ? 'rgba(101, 163, 13, 0.18)' : 'rgba(204, 255, 0, 0.08)';
+    const nodePrimary = isLight ? 'rgba(101, 163, 13, 0.8)' : 'rgba(204, 255, 0, 0.24)';
+    const ringPrimary = isLight ? 'rgba(101, 163, 13, 0.88)' : 'rgba(204, 255, 0, 0.34)';
+    const passStroke = isLight ? 'rgba(255, 85, 0, 0.82)' : 'rgba(255, 85, 0, 0.38)';
     const ballFill = isLight ? '#ff5500' : '#ccff00';
 
     const draw = (time: number) => {
@@ -240,7 +240,7 @@ function DnaPitchCanvas({
 
       // Undistorted true-geometry pitch lines
       ctx.strokeStyle = secondaryLine;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = isLight ? 2.2 : 1.4;
       ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
       ctx.beginPath();
@@ -250,7 +250,7 @@ function DnaPitchCanvas({
 
       // True circular center circle + outer tactical ring
       ctx.strokeStyle = pitchLine;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = isLight ? 2.4 : 1.6;
       ctx.beginPath();
       ctx.arc(cx, cy, centerR, 0, Math.PI * 2);
       ctx.stroke();
@@ -1235,10 +1235,10 @@ export default function MissionPage() {
           />
 
           {/* True-Geometry Live 4-3-3 Passing & Rotating Radar Canvas (Never Stretched!) */}
-          <DnaPitchCanvas theme="light" opacityClass="opacity-85" />
+          <DnaPitchCanvas theme="light" opacityClass="opacity-100" />
 
           {/* Scroll-Spinning Flanking Modern Footballs */}
-          <div className="mv-scroll-ball hidden xl:block absolute top-28 -left-10 w-32 h-32 rounded-full overflow-hidden opacity-20 border-2 border-[#65a30d]/40 shadow-[0_12px_30px_rgba(101,163,13,0.18)]">
+          <div className="mv-scroll-ball hidden xl:block absolute top-28 -left-10 w-32 h-32 rounded-full overflow-hidden opacity-35 border-2 border-[#65a30d]/55 shadow-[0_12px_30px_rgba(101,163,13,0.22)]">
             <Image
               src="/images/brisk-modern-ball.jpg"
               alt=""
@@ -1247,7 +1247,7 @@ export default function MissionPage() {
               className="object-cover scale-[1.12]"
             />
           </div>
-          <div className="mv-scroll-ball hidden xl:block absolute bottom-36 -right-10 w-32 h-32 rounded-full overflow-hidden opacity-20 border-2 border-[#ff5500]/40 shadow-[0_12px_30px_rgba(255,85,0,0.18)]">
+          <div className="mv-scroll-ball hidden xl:block absolute bottom-36 -right-10 w-32 h-32 rounded-full overflow-hidden opacity-35 border-2 border-[#ff5500]/55 shadow-[0_12px_30px_rgba(255,85,0,0.22)]">
             <Image
               src="/images/brisk-modern-ball.jpg"
               alt=""
