@@ -992,6 +992,11 @@ export function Stage1FullModel() {
                           : 'bg-gradient-to-l from-black/30 via-transparent to-[#090e15]'
                       }`}
                     />
+                    {cardImg === '/images/brisk-residential-campus.jpg' && (
+                      <span className="pointer-events-none absolute top-3 right-4 z-20 rounded-full bg-black/45 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white/65 font-medium">
+                        Architectural Design Concept
+                      </span>
+                    )}
                     {/* Tactical Pitch Corner HUD Tag on Image (No Expensive backdrop-blur) */}
                     <div
                       className={`absolute bottom-4 ${

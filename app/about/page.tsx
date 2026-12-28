@@ -1151,6 +1151,9 @@ export default function AboutPage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                <span className="pointer-events-none absolute top-3.5 right-4 z-10 rounded-full bg-black/45 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white/65 font-medium">
+                  Architectural Design Concept
+                </span>
                 <div className="absolute bottom-6 left-6 right-6 space-y-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs tracking-[0.18em] px-3.5 py-1">
                     <GraduationCap className="w-3.5 h-3.5" />
