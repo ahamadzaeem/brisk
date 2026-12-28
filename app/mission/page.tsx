@@ -1088,13 +1088,13 @@ export default function MissionPage() {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-45 group-hover:scale-[1.02] transition-transform duration-700"
+                className="object-cover object-center opacity-80 transform-gpu group-hover:scale-[1.02] transition-transform duration-700"
               />
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(135deg, rgba(14,20,10,0.86) 0%, rgba(12,12,15,0.82) 50%, rgba(20,12,8,0.88) 100%)',
+                    'linear-gradient(135deg, rgba(14,20,10,0.56) 0%, rgba(12,12,15,0.44) 50%, rgba(20,12,8,0.58) 100%)',
                 }}
               />
             </div>
