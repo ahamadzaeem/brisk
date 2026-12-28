@@ -393,14 +393,18 @@ export function StageOneToTwoBridge() {
             {/* Campus Background Image + Dark Scrim */}
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image
-                src="/images/stages/stage-1-to-2-bridge.jpg"
-                alt="BRISK player and family meeting with coaching team for Stage 2"
+                src="/images/brisk-residential-campus.jpg"
+                alt="Brisk Residential Development Center Campus"
                 fill
                 sizes="(max-width: 1024px) 100vw, 1440px"
-                className="object-cover object-[50%_22%] opacity-65 transform-gpu"
+                className="object-cover object-center opacity-70 transform-gpu"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#070b0f]/70 via-[#070b0f]/45 to-[#070b0f]/75" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#070b0f]/68 via-[#070b0f]/42 to-[#070b0f]/74" />
             </div>
+
+            <span className="pointer-events-none absolute bottom-3 right-5 z-20 text-[10px] uppercase tracking-[0.16em] text-white/60 font-medium">
+              Architectural Design Concept
+            </span>
 
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#ccff00] z-10"
