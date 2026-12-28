@@ -39,9 +39,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: 'SUPPORT',
     links: [
-      { label: 'Player Stories', href: '#stories' },
-      { label: 'Beyond The Pitch', href: '#beyond-the-pitch' },
-      { label: 'Apply Now', href: '#apply' },
+      { label: 'Player Stories', href: '/#stories' },
+      { label: 'Beyond The Pitch', href: '/#beyond-the-pitch' },
+      { label: 'Contact Us', href: '/contact' },
+      { label: 'Apply Now', href: '/contact' },
     ],
   },
   {

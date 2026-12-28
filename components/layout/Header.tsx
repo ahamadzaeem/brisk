@@ -22,7 +22,7 @@ const DRAWER_LINKS = [
   { label: 'Learn From Real Players', href: '/learn-from-real-players' },
   { label: 'People Behind BRISK', href: '/people' },
   { label: 'Testimonials', href: '/#stories' },
-  { label: 'Contact', href: '/#footer' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function Header({ onOpenEnquiry }: HeaderProps) {
