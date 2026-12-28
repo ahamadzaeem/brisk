@@ -290,19 +290,59 @@ function OpportunityCard({
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className={`gc-opp group relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[175px] shadow-[0_18px_45px_rgba(0,0,0,0.48)] ${
+      className={`gc-opp group relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-7 transition-all duration-500 ease-out hover:-translate-y-2 flex flex-col justify-between min-h-[185px] shadow-[0_18px_45px_rgba(0,0,0,0.48)] ${
         isLime
-          ? 'bg-gradient-to-br from-[#0e150a]/90 via-[#0b0d12]/92 to-[#090a0e]/95 hover:border-[#ccff00]/75'
-          : 'bg-gradient-to-br from-[#160d08]/90 via-[#0b0d12]/92 to-[#090a0e]/95 hover:border-[#ff5500]/75'
+          ? 'bg-gradient-to-br from-[#111b0c]/95 via-[#0b0d12]/94 to-[#090a0e]/96 hover:border-[#ccff00] hover:shadow-[0_22px_50px_rgba(204,255,0,0.18)]'
+          : 'bg-gradient-to-br from-[#1b0e08]/95 via-[#0b0d12]/94 to-[#090a0e]/96 hover:border-[#ff5500] hover:shadow-[0_22px_50px_rgba(255,85,0,0.2)]'
       }`}
     >
+      {/* Animated Top Accent Sweep Bar */}
+      <span
+        className={`pointer-events-none absolute top-0 inset-x-0 h-[3px] origin-left scale-x-[0.22] group-hover:scale-x-100 transition-transform duration-500 ease-out ${
+          isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+        }`}
+        aria-hidden="true"
+      />
+
+      {/* Ambient Rotating Tactical Corner Ring */}
+      <svg
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute -right-10 -bottom-10 w-32 h-32 opacity-25 group-hover:opacity-60 transition-opacity duration-500 animate-[spin_28s_linear_infinite]"
+        aria-hidden="true"
+      >
+        <circle
+          cx="60"
+          cy="60"
+          r="46"
+          fill="none"
+          stroke={isLime ? '#ccff00' : '#ff5500'}
+          strokeWidth="1.4"
+          strokeDasharray="6 8"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r="30"
+          fill="none"
+          stroke={isLime ? '#ff5500' : '#ccff00'}
+          strokeWidth="1"
+          strokeDasharray="4 8"
+        />
+      </svg>
+
+      {/* Diagonal Hover Shimmer Sweep */}
+      <div
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -skew-x-12 translate-x-[-100%] group-hover:translate-x-[400%] transition-transform duration-1000 ease-out"
+        aria-hidden="true"
+      />
+
       {/* Interactive Cursor Spotlight */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
           background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, ${
-            isLime ? 'rgba(204,255,0,0.14)' : 'rgba(255,85,0,0.14)'
+            isLime ? 'rgba(204,255,0,0.16)' : 'rgba(255,85,0,0.16)'
           }, transparent 70%)`,
         }}
         aria-hidden="true"
@@ -310,33 +350,38 @@ function OpportunityCard({
 
       {/* Corner Tactical Brackets */}
       <span
-        className={`pointer-events-none absolute top-3.5 right-3.5 w-3 h-3 border-t-2 border-r-2 ${
-          isLime ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
+        className={`pointer-events-none absolute top-3.5 right-3.5 w-3 h-3 border-t-2 border-r-2 transition-all duration-300 group-hover:w-5 group-hover:h-5 ${
+          isLime ? 'border-[#ccff00]/55 group-hover:border-[#ccff00]' : 'border-[#ff5500]/55 group-hover:border-[#ff5500]'
         }`}
         aria-hidden="true"
       />
       <span
-        className={`pointer-events-none absolute bottom-3.5 left-3.5 w-3 h-3 border-b-2 border-l-2 ${
-          isLime ? 'border-[#ccff00]/45' : 'border-[#ff5500]/45'
+        className={`pointer-events-none absolute bottom-3.5 left-3.5 w-3 h-3 border-b-2 border-l-2 transition-all duration-300 group-hover:w-5 group-hover:h-5 ${
+          isLime ? 'border-[#ccff00]/55 group-hover:border-[#ccff00]' : 'border-[#ff5500]/55 group-hover:border-[#ff5500]'
         }`}
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex items-center justify-between gap-3">
         <span
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${
             isLime
-              ? 'bg-[#ccff00]/15 border-[#ccff00]/45 text-[#ccff00]'
-              : 'bg-[#ff5500]/15 border-[#ff5500]/45 text-[#ff5500]'
+              ? 'bg-[#ccff00]/15 border-[#ccff00]/45 text-[#ccff00] group-hover:bg-[#ccff00] group-hover:text-black'
+              : 'bg-[#ff5500]/15 border-[#ff5500]/45 text-[#ff5500] group-hover:bg-[#ff5500] group-hover:text-white'
           }`}
         >
           <Icon className="w-5 h-5" />
         </span>
         <span
-          className={`font-display font-bold uppercase text-[11px] tracking-[0.2em] ${
-            isLime ? 'text-[#ccff00]/80' : 'text-[#ff5500]/85'
+          className={`inline-flex items-center gap-1.5 font-display font-bold uppercase text-[11px] tracking-[0.2em] ${
+            isLime ? 'text-[#ccff00]/90' : 'text-[#ff5500]'
           }`}
         >
+          <span
+            className={`h-1.5 w-1.5 rounded-full animate-pulse ${
+              isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+            }`}
+          />
           {opp.tag}
         </span>
       </div>
