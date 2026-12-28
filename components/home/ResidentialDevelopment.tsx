@@ -611,8 +611,38 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         {/* ================================================================= */}
         {/* 1. HEADER + COMPLETE MODEL PILLAR BADGES                          */}
         {/* ================================================================= */}
-        <div className="space-y-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
+        <div className="relative space-y-10">
+          {/* Subtle Light-Theme Animated Tactical Pitch Rings & Passing Arcs */}
+          <div className="pointer-events-none absolute -inset-x-6 -top-10 h-[440px] overflow-hidden" aria-hidden="true">
+            <div
+              className="absolute -top-16 left-[12%] w-80 h-80 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,85,0,0.09) 0%, transparent 70%)' }}
+            />
+            <div
+              className="absolute top-6 right-[10%] w-80 h-80 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(101,163,13,0.11) 0%, transparent 70%)' }}
+            />
+            <svg
+              viewBox="0 0 600 600"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[600px] sm:h-[600px] opacity-25 animate-[spin_64s_linear_infinite]"
+            >
+              <circle cx="300" cy="300" r="255" fill="none" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="10 14" />
+              <circle cx="300" cy="300" r="185" fill="none" stroke="#65a30d" strokeWidth="1.1" strokeDasharray="6 12" />
+            </svg>
+            <svg
+              viewBox="0 0 1200 380"
+              fill="none"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full opacity-45"
+            >
+              <path d="M-20 320 Q 300 40, 600 200 T 1220 70" stroke="#65a30d" strokeWidth="1.5" strokeDasharray="7 10" />
+              <path d="M-20 110 Q 340 350, 640 175 T 1220 295" stroke="#ff5500" strokeWidth="1.4" strokeDasharray="6 11" />
+              <circle cx="220" cy="175" r="4.5" fill="#65a30d" className="animate-pulse" />
+              <circle cx="980" cy="145" r="4.5" fill="#ff5500" className="animate-pulse" />
+            </svg>
+          </div>
+
+          <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
             <div className="space-y-4">
               <div>
                 <span className="inline-block rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.2em] px-6 py-2 shadow-[0_0_22px_rgba(255,85,0,0.35)]">
@@ -627,7 +657,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               <h2 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[62px] text-[#000000]">
                 <span className="block">WHERE FOOTBALL DEVELOPMENT MEETS</span>
                 <span className="block text-[#ff5500] mt-1">
-                  EDUCATION, LIFE &amp; THE PROFESSIONAL GAME.
+                  <span className="block">EDUCATION, LIFE &amp;</span>
+                  <span className="block">THE PROFESSIONAL GAME.</span>
                 </span>
               </h2>
             </div>
