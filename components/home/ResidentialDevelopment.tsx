@@ -740,7 +740,8 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
           <div className="max-w-6xl mx-auto text-center space-y-2">
             <h3 className="font-display font-bold uppercase leading-[0.94] text-4xl sm:text-5xl lg:text-[64px] text-[#000000]">
               <span className="block">EVERY PILLAR OF STAGE 2</span>
-              <span className="block text-[#ff5500] mt-1">LIFE &amp; TRAINING.</span>
+              <span className="block mx-auto my-3 h-[2px] w-20 bg-[#65a30d] rounded-full" aria-hidden="true" />
+              <span className="block text-[#ff5500]">LIFE &amp; TRAINING.</span>
             </h3>
           </div>
 
