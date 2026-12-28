@@ -1397,38 +1397,8 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Clean Visual Culmination (Replaces Box-in-a-Box Screenshot 5!) */}
+            {/* Clean Visual Culmination */}
             <div className="about-flow-block pt-6 space-y-10">
-              {/* 3-Phase Connection Strip */}
-              <div className="space-y-5">
-                <p className="text-center font-display font-bold uppercase text-xs sm:text-sm tracking-[0.24em] text-slate-300">
-                  HOW ALL 9 ELEMENTS CONNECT ACROSS OUR THREE-STAGE PATHWAY
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {PATHWAY_CONNECTIONS.map((pc, idx) => (
-                    <div
-                      key={pc.step}
-                      className="relative rounded-2xl bg-[#090c10]/90 border border-white/15 p-6 flex flex-col justify-between space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-2 font-display font-bold text-xs tracking-[0.2em] text-slate-400">
-                          <span className={`h-2 w-2 rounded-full ${pc.dot}`} />
-                          {pc.step}
-                        </span>
-                        {idx < 2 && <ArrowRight className="hidden md:block w-4 h-4 text-white/35" />}
-                      </div>
-                      <h4 className={`font-display font-bold uppercase text-xl sm:text-2xl ${pc.accent}`}>
-                        {pc.title}
-                      </h4>
-                      <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                        {pc.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               {/* Open, High-Contrast Objective Finale */}
               <div className="rounded-[32px] bg-[#090c10]/92 border border-white/15 p-8 sm:p-12 lg:p-14 text-center space-y-7 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
                 <span className="inline-block rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
