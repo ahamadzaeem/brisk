@@ -77,19 +77,19 @@ const DNA_BRIDGE_STEPS = [
 
 const DNA_PILLARS = [
   {
-    tag: 'THE FOUNDATION',
+    tag: 'OUR FOUNDATION',
     title: 'IDENTIFY, DEVELOP & ADVANCE POTENTIAL',
     desc: 'Creating a structured scientific pathway that finds promising football talent across India and prepares complete, resilient footballers.',
     accent: 'lime' as const,
   },
   {
-    tag: 'THE FUTURE',
+    tag: 'OUR FUTURE',
     title: 'COMPETING WITH THE WORLD’S BEST',
     desc: 'Building a globally connected ecosystem developing Indian footballers for top international leagues — and ultimately the FIFA World Cup.',
     accent: 'orange' as const,
   },
   {
-    tag: 'OUR BRISK STANDARD',
+    tag: 'OUR STANDARD',
     title: 'PRINCIPLES THAT GUIDE EVERY SESSION',
     desc: 'Potential, Excellence, Science, Individual Development, Football Intelligence, Discipline, Education, Resilience, Integrity & Long-Term Growth.',
     accent: 'lime' as const,
@@ -1020,7 +1020,7 @@ export function HomePageHubs() {
             </Link>
           </div>
 
-          {/* 3 DNA Pillar Summary Cards (The Foundation, The Future, Our BRISK Standard) */}
+          {/* 3 DNA Pillar Summary Cards (Our Foundation, Our Future, Our Standard) */}
           <div className="hub-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
             {DNA_PILLARS.map((item) => {
               const isLime = item.accent === 'lime';
