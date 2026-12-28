@@ -117,7 +117,7 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'GLOBAL STAGE',
     text: 'They may eventually compete in another country.',
-    image: '/images/stage3/s3-04-intl-exposure.jpg',
+    image: '/images/global-connections/global-stage-map.jpg',
     imageAlt: 'International club opportunity abroad',
     icon: Plane,
     accent: 'lime' as const,
