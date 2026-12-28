@@ -205,8 +205,39 @@ export function StageOneToTwoBridge() {
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}
-        <div className="max-w-6xl mx-auto text-center space-y-8">
-          <div className="space-y-5">
+        <div className="relative max-w-6xl mx-auto text-center space-y-8 py-8 sm:py-12 px-4 sm:px-8 rounded-[32px] overflow-hidden">
+          {/* Subtle Atmospheric Background & Animated Tactical Elements */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <img
+              src="/images/stages/stage-1-online.jpg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.18] transform-gpu"
+              style={{ WebkitMaskImage: 'radial-gradient(ellipse at center, black 35%, transparent 82%)', maskImage: 'radial-gradient(ellipse at center, black 35%, transparent 82%)' }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#06090e]/70 via-[#06090e]/55 to-[#06090e]/85" />
+            {/* Rotating Center-Circle Tactical Rings */}
+            <svg
+              viewBox="0 0 600 600"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[620px] sm:h-[620px] opacity-25 animate-[spin_58s_linear_infinite]"
+            >
+              <circle cx="300" cy="300" r="260" fill="none" stroke="#ccff00" strokeWidth="1.2" strokeDasharray="10 14" />
+              <circle cx="300" cy="300" r="190" fill="none" stroke="#ff5500" strokeWidth="1.1" strokeDasharray="6 12" />
+            </svg>
+            {/* Curved Pitch Passing Arcs & Pulsing Waypoints */}
+            <svg
+              viewBox="0 0 1200 420"
+              fill="none"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full opacity-40"
+            >
+              <path d="M-20 360 Q 320 60, 600 220 T 1220 90" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="7 10" />
+              <path d="M-20 120 Q 380 390, 640 200 T 1220 330" stroke="#ff5500" strokeWidth="1.5" strokeDasharray="6 11" />
+              <circle cx="240" cy="186" r="4.5" fill="#ccff00" className="animate-pulse" />
+              <circle cx="940" cy="164" r="4.5" fill="#ff5500" className="animate-pulse" />
+            </svg>
+          </div>
+
+          <div className="relative z-10 space-y-5">
             <div className="bridge-reveal inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white px-8 sm:px-10 py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
               <span className="text-2xl sm:text-4xl lg:text-[44px] leading-none font-display font-bold uppercase tracking-[0.06em] text-white">
                 THE FOUNDATION OF THE JOURNEY
@@ -221,7 +252,7 @@ export function StageOneToTwoBridge() {
             </h2>
           </div>
 
-          <div className="bridge-reveal max-w-3xl mx-auto space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed text-center">
+          <div className="relative z-10 bridge-reveal max-w-3xl mx-auto space-y-4 text-base sm:text-lg text-slate-200 leading-relaxed text-center">
             <p className="text-white font-semibold">
               At Brisk, we believe the starting point is never the destination.
             </p>
