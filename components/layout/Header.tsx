@@ -21,7 +21,7 @@ const DRAWER_LINKS = [
   { label: 'Community', href: '/community' },
   { label: 'Learn From Real Players', href: '/learn-from-real-players' },
   { label: 'People Behind BRISK', href: '/people' },
-  { label: 'Testimonials', href: '/#stories' },
+  { label: 'Testimonials', href: '/testimonials' },
   { label: 'Contact', href: '/contact' },
 ];
 

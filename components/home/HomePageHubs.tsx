@@ -18,6 +18,7 @@ import {
   Globe2,
   HeartHandshake,
   Play,
+  Shuffle,
   Sparkles,
   Target,
   Trophy,
@@ -25,7 +26,9 @@ import {
 } from 'lucide-react';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import { SectionDivider } from '@/components/shared/SectionDivider';
+import { TestimonialCard } from '@/components/shared/TestimonialCard';
 import { drawGlowDot, startVisibleCanvasLoop } from '@/components/shared/canvasPerf';
+import { PLAYER_TESTIMONIALS, pickRandomTestimonials } from '@/data/testimonials';
 import { WORLD_BORDER_LINES, WORLD_COUNTRY_DOTS } from '@/data/worldGlobeData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -211,41 +214,6 @@ const PEOPLE_DOMAINS = [
   { label: 'Technical', icon: Crosshair, accent: 'lime' as const },
   { label: 'Performance', icon: Activity, accent: 'orange' as const },
   { label: 'Management', icon: Briefcase, accent: 'lime' as const },
-];
-
-const TESTIMONIAL_CARDS = [
-  {
-    id: 'BRISK-01-ONL',
-    stage: 'STAGE 01 · DEVELOP',
-    role: 'Attacking Midfielder',
-    quote:
-      'Seeing real professional players demonstrate every drill changed how I train on my own — my first touch, body shape and confidence improved within weeks.',
-    accent: 'lime' as const,
-  },
-  {
-    id: 'BRISK-02-RES',
-    stage: 'STAGE 02 · PREPARE',
-    role: 'Center Back',
-    quote:
-      'Balancing daily football sessions, strength work, nutrition and academics in one structured system taught me what living like a professional actually takes.',
-    accent: 'orange' as const,
-  },
-  {
-    id: 'BRISK-03-PAR',
-    stage: 'PARENT PERSPECTIVE',
-    role: 'Brisk Family',
-    quote:
-      'For the first time we have complete clarity on our son’s football progress without sacrificing his education — every step of the pathway is transparent.',
-    accent: 'lime' as const,
-  },
-  {
-    id: 'BRISK-04-PRO',
-    stage: 'STAGE 03 · PATHWAY',
-    role: 'Wide Forward',
-    quote:
-      'From video corrections to match intelligence and trial readiness, Brisk prepared me for the speed and intensity of higher-level club environments.',
-    accent: 'orange' as const,
-  },
 ];
 
 /* ========================================================================= */
@@ -765,6 +733,13 @@ function HubConstellationCanvas() {
 export function HomePageHubs() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [activeDrillStep, setActiveDrillStep] = useState(0);
+  const [randomTestimonials, setRandomTestimonials] = useState(() =>
+    PLAYER_TESTIMONIALS.slice(0, 5)
+  );
+
+  useEffect(() => {
+    setRandomTestimonials(pickRandomTestimonials(5));
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -1804,87 +1779,57 @@ export function HomePageHubs() {
       </section>
 
       {/* =================================================================== */}
-      {/* 8. TESTIMONIALS & PLAYER VOICES (id="stories") — 60FPS ZERO-WEBGL   */}
+      {/* 8. TESTIMONIALS & PLAYER VOICES (id="stories") — 5 RANDOM PLAYERS   */}
       {/* =================================================================== */}
       <section
         id="stories"
         className="relative py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#080b10] text-white border-t border-white/10 overflow-hidden"
       >
         <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
-          <div className="hub-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
+          <div className="hub-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-4 max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2">
                 <Target className="w-4 h-4" />
-                PLAYER STORIES &amp; TESTIMONIALS
+                PLAYER TESTIMONIALS
               </span>
               <h2 className="font-display font-bold uppercase leading-[0.92] text-4xl sm:text-5xl lg:text-[58px] text-white">
-                VOICES FROM{' '}
-                <span className="text-[#ccff00]">THE BRISK PATHWAY.</span>
+                VOICES OF{' '}
+                <span className="text-[#ccff00]">INDIAN FOOTBALLERS.</span>
               </h2>
-              <p className="text-base text-slate-300 leading-relaxed max-w-xl">
-                Real development journeys, structured coaching feedback and family perspectives
-                from across the Brisk football ecosystem.
+              <p className="text-base text-slate-300 leading-relaxed">
+                Hear directly from players across India on training, personal growth and stepping
+                into professional football with BRISK PRO FOOTBALL MASTERY.
               </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative w-full aspect-[21/9] rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-                <Image
-                  src="/images/stories/stories-triptych.png"
-                  alt="Brisk player stories and matchday experiences"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setRandomTestimonials(pickRandomTestimonials(5))}
+                className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-display font-bold uppercase text-xs tracking-[0.16em] px-5 py-3.5 transition-colors cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5 text-[#ccff00]" />
+                <span>Shuffle 5</span>
+              </button>
+              <Link
+                href="/testimonials"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.28)]"
+              >
+                <span>View All Testimonials</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
 
-          <div className="hub-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TESTIMONIAL_CARDS.map((card) => {
-              const isLime = card.accent === 'lime';
-              return (
-                <article
-                  key={card.id}
-                  className={`group relative rounded-3xl bg-[#0b0f16] border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.45)] ${
-                    isLime
-                      ? 'border-white/12 hover:border-[#ccff00]/70'
-                      : 'border-white/12 hover:border-[#ff5500]/70'
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`font-display font-bold uppercase text-[11px] tracking-[0.2em] ${
-                          isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'
-                        }`}
-                      >
-                        {card.stage}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-display font-bold uppercase tracking-[0.18em] text-slate-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#ccff00]" />
-                        {card.id}
-                      </span>
-                    </div>
-
-                    <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
-                      &ldquo;{card.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="font-display font-bold uppercase text-sm text-white tracking-wide">
-                      {card.role}
-                    </span>
-                    <span
-                      className={`h-1.5 w-8 rounded-full ${
-                        isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
-                      }`}
-                    />
-                  </div>
-                </article>
-              );
-            })}
+          <div className="hub-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 items-stretch">
+            {randomTestimonials.map((item, idx) => (
+              <TestimonialCard
+                key={item.id}
+                item={item}
+                accent={idx % 2 === 0 ? 'lime' : 'orange'}
+                className={`lg:col-span-2 ${idx === 3 ? 'lg:col-start-2' : ''}`}
+              />
+            ))}
           </div>
         </div>
       </section>
