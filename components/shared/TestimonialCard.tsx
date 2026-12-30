@@ -137,10 +137,10 @@ export function TestimonialCard({
       ref={cardRef}
       data-accent={accent}
       onMouseMove={handleMouseMove}
-      className={`testimonial-wall-card group relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0e121a] via-[#0a0d13] to-[#080a0f] border ${borderState} p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.6)] ${
+      className={`testimonial-wall-card group relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0e131d]/92 via-[#090d14]/90 to-[#070a10]/92 border ${borderState} p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.62)] ${
         isLime
-          ? 'hover:border-[#ccff00]/80 hover:shadow-[0_24px_56px_rgba(204,255,0,0.15)]'
-          : 'hover:border-[#ff5500]/80 hover:shadow-[0_24px_56px_rgba(255,85,0,0.17)]'
+          ? 'hover:border-[#ccff00]/80 hover:shadow-[0_24px_56px_rgba(204,255,0,0.16)]'
+          : 'hover:border-[#ff5500]/80 hover:shadow-[0_24px_56px_rgba(255,85,0,0.18)]'
       } ${className}`}
     >
       {/* Interactive Stadium Floodlight Cursor Sheen (Zero React Re-renders) */}

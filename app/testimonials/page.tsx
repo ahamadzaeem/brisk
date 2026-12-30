@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,7 +17,6 @@ import {
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { EnquiryModal } from '@/components/shared/EnquiryModal';
-import { StadiumLighting } from '@/components/home/about/StadiumLighting';
 import { LightTrails } from '@/components/home/about/LightTrails';
 import {
   PlayerFaceCutout,
@@ -28,10 +28,11 @@ import { PLAYER_TESTIMONIALS, PlayerTestimonial } from '@/data/testimonials';
 gsap.registerPlugin(ScrollTrigger);
 
 /* ========================================================================= */
-/* 60FPS SUBTLE TACTICAL PITCH CANVAS (AUTO-PAUSED OFF-SCREEN)               */
+/* FULL-VIEWPORT FIXED LIVE STADIUM & TACTICAL TELEMETRY CANVAS (60FPS)      */
+/* Stays alive behind the entire scroll of the page, reacting to time+scroll */
 /* ========================================================================= */
 
-function WallTacticalCanvas() {
+function LiveStadiumArenaCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -41,77 +42,270 @@ function WallTacticalCanvas() {
     if (!ctx) return;
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      canvas.width = parent.clientWidth;
-      canvas.height = parent.clientHeight;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
 
-    const nodes = [
-      { x: 0.12, y: 0.32 },
-      { x: 0.26, y: 0.68 },
-      { x: 0.38, y: 0.26 },
-      { x: 0.5, y: 0.54 },
-      { x: 0.64, y: 0.28 },
-      { x: 0.76, y: 0.66 },
-      { x: 0.88, y: 0.34 },
-    ].map((p, i) => ({ ...p, phase: i * 0.85 }));
+    // 12 formation nodes distributed across the full viewport
+    const formation = [
+      { x: 0.07, y: 0.22 },
+      { x: 0.09, y: 0.52 },
+      { x: 0.07, y: 0.8 },
+      { x: 0.26, y: 0.16 },
+      { x: 0.24, y: 0.44 },
+      { x: 0.27, y: 0.76 },
+      { x: 0.5, y: 0.24 },
+      { x: 0.5, y: 0.52 },
+      { x: 0.5, y: 0.82 },
+      { x: 0.74, y: 0.2 },
+      { x: 0.76, y: 0.54 },
+      { x: 0.73, y: 0.82 },
+      { x: 0.92, y: 0.32 },
+      { x: 0.91, y: 0.7 },
+    ].map((p, i) => ({
+      ...p,
+      phase: i * 0.68,
+      isLime: i % 2 === 0,
+    }));
+
+    // Multiple active passing circuits across the pitch
+    const passRoutes = [
+      [1, 4, 7, 6, 9, 12, 10, 7, 5, 2, 1],
+      [0, 3, 6, 10, 13, 11, 8, 4, 0],
+      [2, 5, 8, 7, 9, 13, 10, 6, 3, 1, 2],
+    ];
+
+    // Curved long-ball tactical arcs
+    const longArcs = [
+      { x0: 0.05, y0: 0.84, cx: 0.36, cy: 0.12, x1: 0.93, y1: 0.26, lime: true, speed: 0.00022, offset: 0.0 },
+      { x0: 0.08, y0: 0.2, cx: 0.54, cy: 0.92, x1: 0.94, y1: 0.68, lime: false, speed: 0.00019, offset: 0.38 },
+      { x0: 0.18, y0: 0.9, cx: 0.52, cy: 0.32, x1: 0.86, y1: 0.16, lime: true, speed: 0.00025, offset: 0.71 },
+    ];
+
+    // Drifting floodlight stadium sparks / particles
+    const sparks = Array.from({ length: 34 }, (_, i) => ({
+      x: ((i * 37) % 100) / 100,
+      y: ((i * 61) % 100) / 100,
+      r: 1.2 + (i % 3) * 0.75,
+      vx: (i % 2 === 0 ? 1 : -1) * (0.000018 + (i % 4) * 0.000006),
+      vy: -0.000035 - (i % 5) * 0.00001,
+      lime: i % 3 !== 0,
+      phase: i * 0.9,
+    }));
 
     const draw = (time: number) => {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
+      const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+      const scrollWave = scrollY * 0.0014;
+
+      const padX = Math.max(24, w * 0.032);
+      const padY = Math.max(24, h * 0.055);
+      const pw = w - padX * 2;
+      const ph = h - padY * 2;
       const cx = w * 0.5;
       const cy = h * 0.52;
-      const r = Math.min(w, h) * 0.28;
+      const centerR = Math.min(w, h) * 0.19;
 
-      ctx.strokeStyle = 'rgba(204, 255, 0, 0.08)';
-      ctx.lineWidth = 1.1;
+      // 1. Crisp Visible Stadium Pitch Boundary, Penalty Boxes & Halfway Line
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.16)';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(padX, padY, pw, ph);
+
+      // Left & Right penalty areas
+      const boxW = pw * 0.11;
+      const boxH = ph * 0.44;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(padX, cy - boxH / 2, boxW, boxH);
+      ctx.strokeRect(padX + pw - boxW, cy - boxH / 2, boxW, boxH);
+
+      // Center vertical/horizontal pitch crosshairs
+      ctx.setLineDash([7, 9]);
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.18)';
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.moveTo(cx, padY);
+      ctx.lineTo(cx, padY + ph);
       ctx.stroke();
 
-      ctx.setLineDash([5, 8]);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
       ctx.beginPath();
-      ctx.moveTo(w * 0.08, cy);
-      ctx.lineTo(w * 0.92, cy);
+      ctx.moveTo(padX, cy);
+      ctx.lineTo(padX + pw, cy);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const pts = nodes.map((n) => ({
-        x: n.x * w + Math.sin(time * 0.0009 + n.phase) * 10,
-        y: n.y * h + Math.cos(time * 0.001 + n.phase) * 8,
+      // 2. Rotating Tactical Center Circle + Sweeping Radar Sector (Reacts to Scroll + Time)
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.24)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, centerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(time * 0.00035 + scrollWave);
+      ctx.setLineDash([10, 10]);
+      ctx.strokeStyle = 'rgba(255, 85, 0, 0.28)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, centerR * 1.28, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Radar sweep wedge
+      const sweepGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, centerR * 1.25);
+      sweepGrad.addColorStop(0, 'rgba(204, 255, 0, 0.16)');
+      sweepGrad.addColorStop(1, 'rgba(204, 255, 0, 0)');
+      ctx.fillStyle = sweepGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, centerR * 1.25, -0.35, 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Curved Long-Ball Tactical Arcs + Flying Glowing Match Balls
+      longArcs.forEach((arc) => {
+        const shiftY = Math.sin(scrollWave + arc.offset * 5) * 28;
+        const ax0 = arc.x0 * w;
+        const ay0 = arc.y0 * h + shiftY;
+        const acx = arc.cx * w;
+        const acy = arc.cy * h - shiftY;
+        const ax1 = arc.x1 * w;
+        const ay1 = arc.y1 * h + shiftY * 0.5;
+
+        ctx.setLineDash([5, 7]);
+        ctx.strokeStyle = arc.lime
+          ? 'rgba(204, 255, 0, 0.24)'
+          : 'rgba(255, 85, 0, 0.25)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(ax0, ay0);
+        ctx.quadraticCurveTo(acx, acy, ax1, ay1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const t = ((time * arc.speed + arc.offset + scrollY * 0.00018) % 1 + 1) % 1;
+        const omt = 1 - t;
+        const bx = omt * omt * ax0 + 2 * omt * t * acx + t * t * ax1;
+        const by = omt * omt * ay0 + 2 * omt * t * acy + t * t * ay1;
+
+        drawGlowDot(
+          ctx,
+          bx,
+          by,
+          4.2,
+          arc.lime ? '#ccff00' : '#ff5500',
+          0.95
+        );
+      });
+
+      // 4. Live Formation Nodes + Active Passing Network Lines
+      const pts = formation.map((n, idx) => ({
+        x:
+          n.x * w +
+          Math.sin(time * 0.0011 + n.phase) * 18 +
+          Math.cos(scrollWave + idx) * 10,
+        y:
+          n.y * h +
+          Math.cos(time * 0.001 + n.phase) * 16 +
+          Math.sin(scrollWave * 0.8 + idx) * 14,
+        isLime: n.isLime,
+        phase: n.phase,
       }));
 
-      ctx.strokeStyle = 'rgba(204, 255, 0, 0.08)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < pts.length - 1; i++) {
-        ctx.beginPath();
-        ctx.moveTo(pts[i].x, pts[i].y);
-        ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
-        ctx.stroke();
-      }
+      // Draw tactical links
+      ctx.lineWidth = 1.15;
+      passRoutes.forEach((route, rIdx) => {
+        ctx.strokeStyle =
+          rIdx % 2 === 0
+            ? 'rgba(204, 255, 0, 0.16)'
+            : 'rgba(255, 85, 0, 0.16)';
+        for (let i = 0; i < route.length - 1; i++) {
+          const a = pts[route[i]];
+          const b = pts[route[i + 1]];
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
 
-      pts.forEach((p, idx) => {
+        // Traveling ball along each passing circuit
+        const segCount = route.length - 1;
+        const raw =
+          ((time * (0.00055 + rIdx * 0.00012) + scrollY * 0.0006 + rIdx * 1.7) %
+            segCount +
+            segCount) %
+          segCount;
+        const seg = Math.floor(raw);
+        const frac = raw - seg;
+        const p0 = pts[route[seg]];
+        const p1 = pts[route[seg + 1]];
+        const px = p0.x + (p1.x - p0.x) * frac;
+        const py = p0.y + (p1.y - p0.y) * frac;
+
+        // Highlight active pass segment brightly
+        ctx.save();
+        ctx.strokeStyle =
+          rIdx % 2 === 0
+            ? 'rgba(204, 255, 0, 0.55)'
+            : 'rgba(255, 85, 0, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.restore();
+
+        drawGlowDot(
+          ctx,
+          px,
+          py,
+          4.4,
+          rIdx % 2 === 0 ? '#ccff00' : '#ff5500',
+          1
+        );
+      });
+
+      // Draw pulsing player formation markers
+      pts.forEach((p) => {
+        const pulse = 7 + Math.sin(time * 0.003 + p.phase) * 2.5;
+        ctx.strokeStyle = p.isLime
+          ? 'rgba(204, 255, 0, 0.36)'
+          : 'rgba(255, 85, 0, 0.36)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+
         drawGlowDot(
           ctx,
           p.x,
           p.y,
-          2.4,
-          idx % 2 === 0 ? '#ccff00' : '#ff5500',
-          0.55
+          3,
+          p.isLime ? '#ccff00' : '#ff5500',
+          0.85
         );
       });
 
-      const total = pts.length - 1;
-      const raw = ((time * 0.00045) % total + total) % total;
-      const seg = Math.floor(raw);
-      const frac = raw - seg;
-      const bx = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * frac;
-      const by = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * frac;
-      drawGlowDot(ctx, bx, by, 3.6, '#ccff00', 0.92);
+      // 5. Drifting Stadium Floodlight Sparks
+      sparks.forEach((sp) => {
+        const sx = (((sp.x + time * sp.vx) % 1) + 1) % 1;
+        const sy =
+          (((sp.y + time * sp.vy - scrollY * 0.00018) % 1) + 1) % 1;
+        const alpha = 0.32 + 0.28 * Math.sin(time * 0.0024 + sp.phase);
+        drawGlowDot(
+          ctx,
+          sx * w,
+          sy * h,
+          sp.r,
+          sp.lime ? '#ccff00' : '#ff5500',
+          alpha
+        );
+      });
     };
 
     return startVisibleCanvasLoop(canvas, draw, resize);
@@ -120,7 +314,7 @@ function WallTacticalCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+      className="pointer-events-none h-full w-full opacity-95"
       aria-hidden="true"
     />
   );
@@ -138,33 +332,33 @@ function TacticalFootballSVG({ accent = 'lime' }: { accent?: 'lime' | 'orange' }
         cx="60"
         cy="60"
         r="54"
-        fill="rgba(8,11,17,0.8)"
+        fill="rgba(8,12,20,0.82)"
         stroke={stroke}
-        strokeOpacity="0.34"
-        strokeWidth="1.5"
+        strokeOpacity="0.55"
+        strokeWidth="1.8"
       />
       <circle
         cx="60"
         cy="60"
         r="45"
         fill="none"
-        stroke="rgba(255,255,255,0.1)"
+        stroke="rgba(255,255,255,0.2)"
         strokeDasharray="5 5"
-        strokeWidth="1"
+        strokeWidth="1.2"
       />
       <polygon
         points="60,36 81,51 73,76 47,76 39,51"
         fill={stroke}
-        fillOpacity="0.14"
+        fillOpacity="0.22"
         stroke={stroke}
-        strokeOpacity="0.55"
-        strokeWidth="1.5"
+        strokeOpacity="0.78"
+        strokeWidth="1.6"
       />
-      <line x1="60" y1="36" x2="60" y2="8" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
-      <line x1="81" y1="51" x2="109" y2="42" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
-      <line x1="73" y1="76" x2="92" y2="100" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
-      <line x1="47" y1="76" x2="28" y2="100" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
-      <line x1="39" y1="51" x2="11" y2="42" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
+      <line x1="60" y1="36" x2="60" y2="8" stroke={stroke} strokeOpacity="0.5" strokeWidth="1.4" />
+      <line x1="81" y1="51" x2="109" y2="42" stroke={stroke} strokeOpacity="0.5" strokeWidth="1.4" />
+      <line x1="73" y1="76" x2="92" y2="100" stroke={stroke} strokeOpacity="0.5" strokeWidth="1.4" />
+      <line x1="47" y1="76" x2="28" y2="100" stroke={stroke} strokeOpacity="0.5" strokeWidth="1.4" />
+      <line x1="39" y1="51" x2="11" y2="42" stroke={stroke} strokeOpacity="0.5" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -192,6 +386,7 @@ export default function TestimonialsPage() {
   const colRightRef = useRef<HTMLDivElement>(null);
   const watermark1Ref = useRef<HTMLDivElement>(null);
   const watermark2Ref = useRef<HTMLDivElement>(null);
+  const watermark3Ref = useRef<HTMLDivElement>(null);
 
   const filteredWithIndex = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -242,11 +437,10 @@ export default function TestimonialsPage() {
         clearProps: 'transform,opacity',
       });
 
-      // Subtle hero depth recession as user scrolls down into the wall
       if (heroInnerRef.current) {
         gsap.to(heroInnerRef.current, {
           y: -46,
-          opacity: 0.42,
+          opacity: 0.45,
           ease: 'none',
           scrollTrigger: {
             trigger: heroInnerRef.current,
@@ -257,7 +451,6 @@ export default function TestimonialsPage() {
         });
       }
 
-      // Smooth velocity-driven organic tilt wave on the 3-column grid
       const skewSetter = gridVelocityRef.current
         ? gsap.quickTo(gridVelocityRef.current, 'skewY', {
             duration: 0.35,
@@ -289,51 +482,70 @@ export default function TestimonialsPage() {
       // Flanking scroll-spinning tactical footballs
       gsap.utils.toArray<HTMLElement>('.wall-scroll-ball').forEach((ball, idx) => {
         gsap.to(ball, {
-          rotation: idx % 2 === 0 ? 640 : -640,
-          y: idx % 2 === 0 ? -120 : 120,
+          rotation: idx % 2 === 0 ? 720 : -720,
+          y: idx % 2 === 0 ? -140 : 140,
           ease: 'none',
           scrollTrigger: {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.4,
+            scrub: 0.35,
           },
         });
       });
 
-      // Horizontal scrubbed stadium watermarks behind the wall
-      if (watermark1Ref.current && wallRef.current) {
-        gsap.fromTo(
-          watermark1Ref.current,
-          { xPercent: -14 },
-          {
-            xPercent: 14,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: wallRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.5,
-            },
-          }
-        );
-      }
+      // Horizontal scrubbed stadium watermarks across 3 depths of the wall
+      if (wallRef.current) {
+        if (watermark1Ref.current) {
+          gsap.fromTo(
+            watermark1Ref.current,
+            { xPercent: -18 },
+            {
+              xPercent: 18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wallRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.45,
+              },
+            }
+          );
+        }
 
-      if (watermark2Ref.current && wallRef.current) {
-        gsap.fromTo(
-          watermark2Ref.current,
-          { xPercent: 14 },
-          {
-            xPercent: -14,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: wallRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.5,
-            },
-          }
-        );
+        if (watermark2Ref.current) {
+          gsap.fromTo(
+            watermark2Ref.current,
+            { xPercent: 18 },
+            {
+              xPercent: -18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wallRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.45,
+              },
+            }
+          );
+        }
+
+        if (watermark3Ref.current) {
+          gsap.fromTo(
+            watermark3Ref.current,
+            { xPercent: -16 },
+            {
+              xPercent: 16,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wallRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.45,
+              },
+            }
+          );
+        }
       }
     }, root);
 
@@ -352,14 +564,13 @@ export default function TestimonialsPage() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // 1. Scrubbed 3D perspective rise & scale as each card enters the viewport
       gsap.utils.toArray<HTMLElement>('.wall-card-item').forEach((cardWrap) => {
         gsap.fromTo(
           cardWrap,
           {
             y: 54,
             scale: 0.94,
-            opacity: 0.16,
+            opacity: 0.18,
           },
           {
             y: 0,
@@ -375,7 +586,6 @@ export default function TestimonialsPage() {
           }
         );
 
-        // 2. Auto-illuminate card border & neon top bar when passing through center reading band
         const article = cardWrap.querySelector<HTMLElement>('.testimonial-wall-card');
         if (article) {
           ScrollTrigger.create({
@@ -393,7 +603,6 @@ export default function TestimonialsPage() {
         }
       });
 
-      // 3. Desktop 3-column differential scroll-velocity parallax glide
       if (!searchQuery.trim() && filteredWithIndex.length >= 12) {
         const mm = gsap.matchMedia();
         mm.add('(min-width: 1024px)', () => {
@@ -463,8 +672,65 @@ export default function TestimonialsPage() {
   return (
     <div
       ref={pageRef}
-      className="min-h-screen bg-[#020305] text-white selection:bg-[#ccff00] selection:text-black overflow-x-clip"
+      className="relative min-h-screen bg-[#03050a] text-white selection:bg-[#ccff00] selection:text-black overflow-x-clip"
     >
+      {/* =================================================================== */}
+      {/* PERSISTENT FIXED LIVE STADIUM & TACTICAL PITCH BACKDROP             */}
+      {/* Remains vivid and animated behind every card from top to bottom!    */}
+      {/* =================================================================== */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        {/* Atmospheric Floodlit Stadium Bowl Photography */}
+        <Image
+          src="/images/values/value-05.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-[0.2]"
+          priority
+        />
+
+        {/* Deep Contrast Stadium Vignette + Coloured Floodlight Cones */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 65% 50% at 14% 16%, rgba(204,255,0,0.13) 0%, transparent 65%), radial-gradient(ellipse 60% 50% at 88% 24%, rgba(255,85,0,0.14) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 50% 88%, rgba(204,255,0,0.11) 0%, transparent 68%), linear-gradient(180deg, rgba(3,5,10,0.72) 0%, rgba(3,6,12,0.78) 50%, rgba(3,5,10,0.86) 100%)',
+          }}
+        />
+
+        {/* Drifting Diagonal Floodlight Aura Ribbons */}
+        <div
+          className="animate-float-slow absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full opacity-60"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(204,255,0,0.16) 0%, rgba(204,255,0,0) 70%)',
+          }}
+        />
+        <div
+          className="animate-float-reverse absolute top-[35%] -right-28 w-[560px] h-[560px] rounded-full opacity-60"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,85,0,0.16) 0%, rgba(255,85,0,0) 70%)',
+          }}
+        />
+
+        {/* Crisp Tactical Pitch Grid */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(204, 255, 0, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+          }}
+        />
+
+        {/* Live 60FPS Tactical Formation, Radar Sweep, Passing Circuits & Sparks */}
+        <LiveStadiumArenaCanvas />
+      </div>
+
       <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
       <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
 
@@ -518,13 +784,13 @@ export default function TestimonialsPage() {
         <span className="font-display font-bold text-[10px] tracking-[0.16em] text-[#ccff00]">
           {Math.round(scrollPct * 100)}%
         </span>
-        <div className="w-[3px] h-32 rounded-full bg-white/10 overflow-hidden">
+        <div className="w-[3px] h-32 rounded-full bg-white/15 overflow-hidden">
           <div
             className="w-full h-full origin-top bg-gradient-to-b from-[#ccff00] via-[#ccff00] to-[#ff5500]"
             style={{ transform: `scaleY(${Math.max(0.04, scrollPct)})` }}
           />
         </div>
-        <span className="font-display font-bold text-[10px] tracking-[0.14em] text-slate-400">
+        <span className="font-display font-bold text-[10px] tracking-[0.14em] text-slate-300">
           50
         </span>
       </div>
@@ -532,42 +798,26 @@ export default function TestimonialsPage() {
       {/* =================================================================== */}
       {/* CENTERED BRISK STADIUM HERO ("WALL OF INDIAN FOOTBALLERS.")         */}
       {/* =================================================================== */}
-      <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-14 overflow-hidden">
-        <StadiumLighting />
+      <section className="relative z-10 pt-32 pb-12 sm:pt-36 sm:pb-14 overflow-hidden">
         <LightTrails />
-        <WallTacticalCanvas />
-        <div
-          className="pitch-grid pointer-events-none absolute inset-0 opacity-55"
-          aria-hidden="true"
-        />
-
-        {/* Soft Pitch-Black Bottom Vignette Blending Directly into the Wall */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(2,3,5,0) 0%, rgba(2,3,5,1) 100%)',
-          }}
-          aria-hidden="true"
-        />
 
         <div
           ref={heroInnerRef}
           className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-6 will-change-transform"
         >
           <div className="wall-hero-reveal flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_26px_rgba(255,85,0,0.36)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_26px_rgba(255,85,0,0.38)]">
               <Quote className="w-3.5 h-3.5" />
               PLAYER TESTIMONIALS
             </span>
           </div>
 
-          <h1 className="wall-hero-reveal font-display font-bold uppercase leading-[0.92] text-5xl sm:text-7xl lg:text-[84px] tracking-tight text-white">
+          <h1 className="wall-hero-reveal font-display font-bold uppercase leading-[0.92] text-5xl sm:text-7xl lg:text-[84px] tracking-tight text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.75)]">
             WALL OF{' '}
             <span className="text-[#ccff00]">INDIAN FOOTBALLERS.</span>
           </h1>
 
-          <p className="wall-hero-reveal mx-auto max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p className="wall-hero-reveal mx-auto max-w-2xl text-base sm:text-lg text-slate-200 leading-relaxed">
             Real footballers. Real pathways. Hear directly from 50 players across India on how
             scientific coaching, structured mentorship and personalized training at BRISK PRO
             FOOTBALL MASTERY shape the journey to professional football.
@@ -583,7 +833,7 @@ export default function TestimonialsPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search any player name or keyword..."
                 aria-label="Search player testimonials"
-                className="w-full rounded-full bg-[#0b0f17] border border-white/15 focus:border-[#ccff00] pl-11 pr-10 py-3.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
+                className="w-full rounded-full bg-[#0a0f18]/95 border border-white/20 focus:border-[#ccff00] pl-11 pr-10 py-3.5 text-sm text-white placeholder:text-slate-400 outline-none transition-colors shadow-[0_12px_32px_rgba(0,0,0,0.6)]"
               />
               {searchQuery && (
                 <button
@@ -597,9 +847,9 @@ export default function TestimonialsPage() {
               )}
             </div>
 
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-[#0b0f17] border border-white/12 px-5 py-3.5 shrink-0">
+            <div className="inline-flex items-center gap-2.5 rounded-full bg-[#0a0f18]/95 border border-white/15 px-5 py-3.5 shrink-0 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
               <Sparkles className="w-3.5 h-3.5 text-[#ccff00]" />
-              <span className="font-display font-bold uppercase text-xs tracking-[0.18em] text-slate-200">
+              <span className="font-display font-bold uppercase text-xs tracking-[0.18em] text-slate-100">
                 {filteredWithIndex.length} OF {PLAYER_TESTIMONIALS.length} VOICES
               </span>
             </div>
@@ -622,8 +872,8 @@ export default function TestimonialsPage() {
                   onClick={() =>
                     setSpotlightPlayer({ player: p, index: realIdx + 1 })
                   }
-                  className={`group flex items-center gap-3 rounded-full bg-[#0a0e15]/95 border border-white/10 px-2.5 py-1.5 pr-4 transition-all hover:scale-[1.03] cursor-pointer ${
-                    isLime ? 'hover:border-[#ccff00]/80' : 'hover:border-[#ff5500]/80'
+                  className={`group flex items-center gap-3 rounded-full bg-[#0a0e16]/95 border border-white/15 px-2.5 py-1.5 pr-4 transition-all hover:scale-[1.03] cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.45)] ${
+                    isLime ? 'hover:border-[#ccff00]/85' : 'hover:border-[#ff5500]/85'
                   }`}
                 >
                   <PlayerFaceCutout
@@ -642,51 +892,54 @@ export default function TestimonialsPage() {
       </section>
 
       {/* =================================================================== */}
-      {/* THE 3-COLUMN SCROLL-VELOCITY PARALLAX WALL (ALL 50 TESTIMONIALS)    */}
+      {/* THE 3-COLUMN SCROLL-VELOCITY PARALLAX WALL (TRANSPARENT OVER ARENA) */}
       {/* =================================================================== */}
       <section
         ref={wallRef}
-        className="relative pt-6 pb-28 sm:pb-36 px-5 sm:px-8 lg:px-12 bg-[#020305] overflow-hidden"
+        className="relative z-10 pt-6 pb-28 sm:pb-36 px-5 sm:px-8 lg:px-12 overflow-hidden"
       >
-        {/* Fast GPU-Safe Ambient Stadium Glow Pools (Zero CSS blur filter) */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 16% 18%, rgba(204,255,0,0.06) 0%, transparent 38%), radial-gradient(circle at 84% 46%, rgba(255,85,0,0.06) 0%, transparent 40%), radial-gradient(circle at 22% 78%, rgba(204,255,0,0.055) 0%, transparent 38%)',
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Horizontal Scroll-Scrubbed Giant Background Stadium Watermarks */}
+        {/* Visible Horizontal Scroll-Scrubbed Giant Background Stadium Ribbons */}
         <div
           ref={watermark1Ref}
-          className="pointer-events-none absolute inset-x-0 top-[28%] flex justify-center select-none will-change-transform"
+          className="pointer-events-none absolute inset-x-0 top-[18%] flex justify-center select-none will-change-transform"
           aria-hidden="true"
         >
-          <span className="font-display font-bold uppercase text-[15vw] leading-none tracking-tighter text-white/[0.025] whitespace-nowrap">
+          <span className="font-display font-bold uppercase text-[14vw] leading-none tracking-tighter text-[#ccff00]/[0.075] whitespace-nowrap">
             PRECISION · DISCIPLINE · MASTERY
           </span>
         </div>
 
         <div
           ref={watermark2Ref}
-          className="pointer-events-none absolute inset-x-0 top-[66%] flex justify-center select-none will-change-transform"
+          className="pointer-events-none absolute inset-x-0 top-[50%] flex justify-center select-none will-change-transform"
           aria-hidden="true"
         >
-          <span className="font-display font-bold uppercase text-[15vw] leading-none tracking-tighter text-[#ccff00]/[0.025] whitespace-nowrap">
+          <span className="font-display font-bold uppercase text-[14vw] leading-none tracking-tighter text-[#ff5500]/[0.075] whitespace-nowrap">
             50 VOICES · INDIAN FOOTBALL
           </span>
         </div>
 
-        {/* Flanking Scroll-Spinning Tactical Footballs */}
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[16%] left-5 w-32 h-32 opacity-45">
+        <div
+          ref={watermark3Ref}
+          className="pointer-events-none absolute inset-x-0 top-[82%] flex justify-center select-none will-change-transform"
+          aria-hidden="true"
+        >
+          <span className="font-display font-bold uppercase text-[14vw] leading-none tracking-tighter text-[#ccff00]/[0.07] whitespace-nowrap">
+            TRAIN · DEVELOP · COMPETE · PROGRESS
+          </span>
+        </div>
+
+        {/* Flanking Scroll-Spinning Tactical Footballs (Visible on Laptops lg+) */}
+        <div className="wall-scroll-ball pointer-events-none hidden lg:block absolute top-[10%] -left-10 xl:left-3 w-36 h-36 opacity-65">
           <TacticalFootballSVG accent="lime" />
         </div>
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[50%] right-5 w-36 h-36 opacity-45">
+        <div className="wall-scroll-ball pointer-events-none hidden lg:block absolute top-[34%] -right-10 xl:right-3 w-40 h-40 opacity-65">
           <TacticalFootballSVG accent="orange" />
         </div>
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[82%] left-6 w-32 h-32 opacity-40">
+        <div className="wall-scroll-ball pointer-events-none hidden lg:block absolute top-[60%] -left-8 xl:left-4 w-36 h-36 opacity-65">
+          <TacticalFootballSVG accent="orange" />
+        </div>
+        <div className="wall-scroll-ball pointer-events-none hidden lg:block absolute top-[86%] -right-8 xl:right-4 w-36 h-36 opacity-65">
           <TacticalFootballSVG accent="lime" />
         </div>
 
@@ -762,7 +1015,7 @@ export default function TestimonialsPage() {
               </div>
             </>
           ) : (
-            <div className="max-w-xl mx-auto rounded-3xl bg-[#0a0e15] border border-white/12 p-12 text-center space-y-4">
+            <div className="max-w-xl mx-auto rounded-3xl bg-[#0a0e15]/95 border border-white/15 p-12 text-center space-y-4">
               <p className="font-display font-bold uppercase text-2xl text-white">
                 No matching player found
               </p>
@@ -784,9 +1037,9 @@ export default function TestimonialsPage() {
       {/* =================================================================== */}
       {/* CLOSING BRISK STADIUM CTA                                           */}
       {/* =================================================================== */}
-      <section className="relative py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#060910] border-t border-white/10">
+      <section className="relative z-10 py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#05080f]/90 border-t border-white/10">
         <div className="max-w-[1380px] mx-auto">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f1726] via-[#090d15] to-[#160d08] border border-white/15 p-8 sm:p-14 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f1726]/95 via-[#090d15]/95 to-[#160d08]/95 border border-white/15 p-8 sm:p-14 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
             <LightTrails />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
@@ -866,7 +1119,9 @@ export default function TestimonialsPage() {
         </div>
       )}
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
