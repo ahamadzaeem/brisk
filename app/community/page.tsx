@@ -43,6 +43,7 @@ interface NetworkGroup {
   accent: 'orange' | 'lime';
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   caption: string;
   roles: NetworkRole[];
 }
@@ -52,8 +53,9 @@ const NETWORK_GROUPS: NetworkGroup[] = [
     badge: 'COACHING & PROS',
     title: 'LEARN FROM THOSE WHO PLAY & LEAD',
     accent: 'orange',
-    image: '/images/people/pro-demo-action.jpg',
-    imageAlt: 'Football coaches and professional players guiding youth athletes',
+    image: '/images/community/network-01-coaching-pros.jpg',
+    imageAlt: 'Indian footballer performing cone dribbling drill with international coach',
+    imagePosition: 'object-[50%_20%]',
     caption: 'Direct pitch guidance from real match experience.',
     roles: [
       { label: 'Football coaches', icon: Trophy },
@@ -67,6 +69,7 @@ const NETWORK_GROUPS: NetworkGroup[] = [
     accent: 'lime',
     image: '/images/values/value-03.jpg',
     imageAlt: 'Sports science lab and physical conditioning preparation',
+    imagePosition: 'object-[50%_24%]',
     caption: 'Evidence-based body, fuel, and recovery support.',
     roles: [
       { label: 'Strength & conditioning specialists', icon: Activity },
@@ -79,8 +82,9 @@ const NETWORK_GROUPS: NetworkGroup[] = [
     badge: 'MIND & EDUCATION',
     title: 'COMPLETE PLAYER & PERSON',
     accent: 'lime',
-    image: '/images/values/value-07.jpg',
-    imageAlt: 'Student athlete balancing academics and mentorship',
+    image: '/images/community/network-03-mind-education.jpg',
+    imageAlt: 'Indian student-athletes in academy classroom overlooking the training pitch',
+    imagePosition: 'object-[50%_40%]',
     caption: 'Balancing resilience, intelligence, and academics.',
     roles: [
       { label: 'Mental-performance professionals', icon: Brain },
@@ -92,8 +96,9 @@ const NETWORK_GROUPS: NetworkGroup[] = [
     badge: 'CLUBS, PEERS & FAMILY',
     title: 'THE ECOSYSTEM AROUND YOU',
     accent: 'orange',
-    image: '/images/people/people-ecosystem.jpg',
-    imageAlt: 'Scouts, clubs, teammates, and families surrounding the player',
+    image: '/images/community/network-04-clubs-peers-family.jpg',
+    imageAlt: 'Scouts, clubs, fellow Indian athletes, and supporters surrounding the player in a stadium showcase',
+    imagePosition: 'object-[50%_24%]',
     caption: 'Connecting ambition with real football environments.',
     roles: [
       { label: 'Scouts and football professionals', icon: Search },
@@ -286,7 +291,7 @@ function NetworkGroupCard({
             alt={group.imageAlt}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-center opacity-90 group-hover:scale-105 transition-transform duration-700 ease-out"
+            className={`object-cover ${group.imagePosition ?? 'object-center'} opacity-95 group-hover:scale-105 transition-transform duration-700 ease-out`}
           />
         </div>
         <div
@@ -687,13 +692,13 @@ export default function CommunityPage() {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-25 group-hover:scale-[1.03] transition-transform duration-700"
+                className="object-cover object-[50%_28%] opacity-70 group-hover:scale-[1.03] transition-transform duration-700"
               />
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(circle at center, rgba(11,13,18,0.68) 0%, rgba(11,13,18,0.88) 70%, rgba(11,13,18,0.96) 100%)',
+                    'radial-gradient(circle at center, rgba(11,13,18,0.32) 0%, rgba(11,13,18,0.56) 68%, rgba(11,13,18,0.8) 100%)',
                 }}
               />
               <svg
