@@ -1,13 +1,8 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { HERO_CONTENT } from '@/data/homepage';
 import { BriskButton } from '@/components/shared/Button';
 import { CapabilityBar } from '@/components/home/CapabilityBar';
@@ -20,12 +15,6 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Subtle interactive pointer parallax so the cutout floats in front of the stadium video
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const springX = useSpring(pointerX, { stiffness: 65, damping: 20, mass: 0.6 });
-  const springY = useSpring(pointerY, { stiffness: 65, damping: 20, mass: 0.6 });
-
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
@@ -37,31 +26,12 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
     }
   }, [prefersReduced]);
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLElement>) => {
-      if (prefersReduced) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      pointerX.set(nx * -18);
-      pointerY.set(ny * -10);
-    },
-    [pointerX, pointerY, prefersReduced]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    pointerX.set(0);
-    pointerY.set(0);
-  }, [pointerX, pointerY]);
-
   return (
     <section
       id="home"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-between pt-20 sm:pt-24 pb-2 overflow-hidden"
     >
-      {/* Animated Stadium Video Background + Black Readability Overlay for Left Text */}
+      {/* Animated Stadium Video Background + Lighter Left Black Text Overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <video
           ref={videoRef}
@@ -79,58 +49,31 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.88) 36%, rgba(0, 0, 0, 0.52) 56%, rgba(0, 0, 0, 0.22) 80%, rgba(0, 0, 0, 0.35) 100%)',
+              'linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.62) 32%, rgba(0, 0, 0, 0.34) 54%, rgba(0, 0, 0, 0.14) 80%, rgba(0, 0, 0, 0.24) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 18%, transparent 82%, #000000 100%)',
+              'linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, transparent 18%, transparent 84%, #000000 100%)',
           }}
         />
       </div>
 
-      {/* Center-Right: Large Player Cutout with Dynamic Zoom, Drift & Parallax Motion */}
-      <motion.div
-        style={prefersReduced ? undefined : { x: springX, y: springY }}
-        initial={prefersReduced ? false : { opacity: 0, scale: 0.93, y: 24 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden md:flex items-end justify-end absolute right-[-2%] lg:right-[0%] bottom-[-22px] z-10 w-[74%] lg:w-[76%] max-w-[1220px] pointer-events-none will-change-transform"
-      >
-        <motion.div
-          animate={
-            prefersReduced
-              ? undefined
-              : {
-                  scale: [1, 1.052, 1.024, 1],
-                  y: [0, -13, -5, 0],
-                  x: [0, -10, 6, 0],
-                  rotate: [0, -0.55, 0.35, 0],
-                }
-          }
-          transition={
-            prefersReduced
-              ? undefined
-              : {
-                  duration: 6.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }
-          }
-          className="relative w-full aspect-[16/10] origin-bottom will-change-transform"
-        >
+      {/* Center-Right: Static Player Cutout Anchored to the Bottom of the Hero */}
+      <div className="hidden md:flex items-end justify-end absolute right-[-2%] lg:right-[0%] bottom-[-22px] z-10 w-[74%] lg:w-[76%] max-w-[1220px] pointer-events-none">
+        <div className="relative w-full aspect-[16/10]">
           <Image
             src="/images/hero/player-cutout-v2.png"
             alt={HERO_CONTENT.imageAlt}
             fill
             priority
             sizes="(max-width: 1024px) 74vw, 1220px"
-            className="object-contain object-bottom drop-shadow-[0_22px_54px_rgba(0,0,0,0.88)]"
+            className="object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
           />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Main Content Area */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 my-auto py-6 lg:pb-10">
@@ -170,23 +113,8 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             </svg>
           </div>
 
-          {/* Mobile Player Preview with Smooth Zoom & Drift */}
-          <motion.div
-            animate={
-              prefersReduced
-                ? undefined
-                : {
-                    scale: [1, 1.045, 1],
-                    y: [0, -8, 0],
-                  }
-            }
-            transition={
-              prefersReduced
-                ? undefined
-                : { duration: 6.2, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="md:hidden relative w-full max-w-[360px] aspect-[16/10] mx-auto my-4 origin-bottom will-change-transform"
-          >
+          {/* Mobile Player Preview (Static) */}
+          <div className="md:hidden relative w-full max-w-[360px] aspect-[16/10] mx-auto my-4">
             <Image
               src="/images/hero/player-cutout-v2.png"
               alt={HERO_CONTENT.imageAlt}
@@ -195,7 +123,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
               sizes="90vw"
               className="object-contain"
             />
-          </motion.div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3.5">
             <BriskButton variant="lime" onClick={onOpenEnquiry}>
