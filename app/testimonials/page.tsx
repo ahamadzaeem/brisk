@@ -66,7 +66,6 @@ function WallTacticalCanvas() {
       const cy = h * 0.52;
       const r = Math.min(w, h) * 0.28;
 
-      // Subtle stadium center circle & halfway line
       ctx.strokeStyle = 'rgba(204, 255, 0, 0.08)';
       ctx.lineWidth = 1.1;
       ctx.beginPath();
@@ -141,7 +140,7 @@ function TacticalFootballSVG({ accent = 'lime' }: { accent?: 'lime' | 'orange' }
         r="54"
         fill="rgba(8,11,17,0.8)"
         stroke={stroke}
-        strokeOpacity="0.32"
+        strokeOpacity="0.34"
         strokeWidth="1.5"
       />
       <circle
@@ -156,22 +155,22 @@ function TacticalFootballSVG({ accent = 'lime' }: { accent?: 'lime' | 'orange' }
       <polygon
         points="60,36 81,51 73,76 47,76 39,51"
         fill={stroke}
-        fillOpacity="0.13"
+        fillOpacity="0.14"
         stroke={stroke}
-        strokeOpacity="0.52"
+        strokeOpacity="0.55"
         strokeWidth="1.5"
       />
-      <line x1="60" y1="36" x2="60" y2="8" stroke={stroke} strokeOpacity="0.32" strokeWidth="1.2" />
-      <line x1="81" y1="51" x2="109" y2="42" stroke={stroke} strokeOpacity="0.32" strokeWidth="1.2" />
-      <line x1="73" y1="76" x2="92" y2="100" stroke={stroke} strokeOpacity="0.32" strokeWidth="1.2" />
-      <line x1="47" y1="76" x2="28" y2="100" stroke={stroke} strokeOpacity="0.32" strokeWidth="1.2" />
-      <line x1="39" y1="51" x2="11" y2="42" stroke={stroke} strokeOpacity="0.32" strokeWidth="1.2" />
+      <line x1="60" y1="36" x2="60" y2="8" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
+      <line x1="81" y1="51" x2="109" y2="42" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
+      <line x1="73" y1="76" x2="92" y2="100" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
+      <line x1="47" y1="76" x2="28" y2="100" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
+      <line x1="39" y1="51" x2="11" y2="42" stroke={stroke} strokeOpacity="0.34" strokeWidth="1.2" />
     </svg>
   );
 }
 
 /* ========================================================================= */
-/* MAIN BRISK "WALL OF CHAMPIONS / VOICES" SCROLL-PARALLAX PAGE              */
+/* MAIN BRISK "WALL OF INDIAN FOOTBALLERS" SMOOTH-SCROLL PARALLAX PAGE       */
 /* ========================================================================= */
 
 export default function TestimonialsPage() {
@@ -185,9 +184,14 @@ export default function TestimonialsPage() {
   const [showHud, setShowHud] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const heroInnerRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLElement>(null);
+  const gridVelocityRef = useRef<HTMLDivElement>(null);
+  const colLeftRef = useRef<HTMLDivElement>(null);
   const colCenterRef = useRef<HTMLDivElement>(null);
   const colRightRef = useRef<HTMLDivElement>(null);
+  const watermark1Ref = useRef<HTMLDivElement>(null);
+  const watermark2Ref = useRef<HTMLDivElement>(null);
 
   const filteredWithIndex = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -218,7 +222,7 @@ export default function TestimonialsPage() {
     return [left, center, right];
   }, [filteredWithIndex]);
 
-  // Hero entrance + Global Scroll Progress HUD
+  // Hero Entrance + Hero Scroll Parallax + Global Scroll Progress & Velocity Wave
   useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
@@ -226,15 +230,40 @@ export default function TestimonialsPage() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    let settleTimer: number | undefined;
+
     const ctx = gsap.context(() => {
       gsap.from('.wall-hero-reveal', {
-        y: 26,
+        y: 30,
         opacity: 0,
-        duration: 0.72,
+        duration: 0.78,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
+
+      // Subtle hero depth recession as user scrolls down into the wall
+      if (heroInnerRef.current) {
+        gsap.to(heroInnerRef.current, {
+          y: -46,
+          opacity: 0.42,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroInnerRef.current,
+            start: 'top 14%',
+            end: 'bottom top',
+            scrub: 0.4,
+          },
+        });
+      }
+
+      // Smooth velocity-driven organic tilt wave on the 3-column grid
+      const skewSetter = gridVelocityRef.current
+        ? gsap.quickTo(gridVelocityRef.current, 'skewY', {
+            duration: 0.35,
+            ease: 'power3.out',
+          })
+        : null;
 
       ScrollTrigger.create({
         trigger: root,
@@ -242,29 +271,79 @@ export default function TestimonialsPage() {
         end: 'bottom bottom',
         onUpdate: (self) => {
           setScrollPct(self.progress);
-          setShowHud(self.progress > 0.06);
+          setShowHud(self.progress > 0.055);
+
+          if (skewSetter) {
+            const rawVel = self.getVelocity() / -2400;
+            const clamped = Math.max(-1.35, Math.min(1.35, rawVel));
+            skewSetter(clamped);
+
+            if (settleTimer) window.clearTimeout(settleTimer);
+            settleTimer = window.setTimeout(() => {
+              skewSetter(0);
+            }, 140);
+          }
         },
       });
 
+      // Flanking scroll-spinning tactical footballs
       gsap.utils.toArray<HTMLElement>('.wall-scroll-ball').forEach((ball, idx) => {
         gsap.to(ball, {
-          rotation: idx % 2 === 0 ? 540 : -540,
-          y: idx % 2 === 0 ? -90 : 90,
+          rotation: idx % 2 === 0 ? 640 : -640,
+          y: idx % 2 === 0 ? -120 : 120,
           ease: 'none',
           scrollTrigger: {
             trigger: ball,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.35,
+            scrub: 0.4,
           },
         });
       });
+
+      // Horizontal scrubbed stadium watermarks behind the wall
+      if (watermark1Ref.current && wallRef.current) {
+        gsap.fromTo(
+          watermark1Ref.current,
+          { xPercent: -14 },
+          {
+            xPercent: 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wallRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      if (watermark2Ref.current && wallRef.current) {
+        gsap.fromTo(
+          watermark2Ref.current,
+          { xPercent: 14 },
+          {
+            xPercent: -14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wallRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      if (settleTimer) window.clearTimeout(settleTimer);
+      ctx.revert();
+    };
   }, []);
 
-  // 3-Column Differential Scroll-Velocity Parallax + Card Entrance Choreography
+  // 3-Column Differential Scroll-Velocity Parallax + Scrubbed 3D Card Emergence + Center Focus Glow
   useEffect(() => {
     const wall = wallRef.current;
     if (!wall) return;
@@ -273,39 +352,80 @@ export default function TestimonialsPage() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Crisp GPU-only scroll entrance as cards enter viewport
-      gsap.utils.toArray<HTMLElement>('.wall-card-item').forEach((card) => {
-        gsap.from(card, {
-          y: 34,
-          scale: 0.975,
-          opacity: 0,
-          duration: 0.62,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 91%',
-            once: true,
+      // 1. Scrubbed 3D perspective rise & scale as each card enters the viewport
+      gsap.utils.toArray<HTMLElement>('.wall-card-item').forEach((cardWrap) => {
+        gsap.fromTo(
+          cardWrap,
+          {
+            y: 54,
+            scale: 0.94,
+            opacity: 0.16,
           },
-        });
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: cardWrap,
+              start: 'top 98%',
+              end: 'top 74%',
+              scrub: 0.35,
+            },
+          }
+        );
+
+        // 2. Auto-illuminate card border & neon top bar when passing through center reading band
+        const article = cardWrap.querySelector<HTMLElement>('.testimonial-wall-card');
+        if (article) {
+          ScrollTrigger.create({
+            trigger: cardWrap,
+            start: 'top 56%',
+            end: 'bottom 44%',
+            onToggle: (self) => {
+              if (self.isActive) {
+                article.setAttribute('data-focus', 'true');
+              } else {
+                article.removeAttribute('data-focus');
+              }
+            },
+          });
+        }
       });
 
-      // Desktop 3-column differential scroll parallax (when full wall is active)
+      // 3. Desktop 3-column differential scroll-velocity parallax glide
       if (!searchQuery.trim() && filteredWithIndex.length >= 12) {
         const mm = gsap.matchMedia();
         mm.add('(min-width: 1024px)', () => {
-          if (colCenterRef.current) {
+          if (colLeftRef.current) {
             gsap.fromTo(
-              colCenterRef.current,
-              { y: 42 },
+              colLeftRef.current,
+              { y: -24 },
               {
-                y: -68,
+                y: 48,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: wall,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.45,
+                  scrub: 0.5,
+                },
+              }
+            );
+          }
+
+          if (colCenterRef.current) {
+            gsap.fromTo(
+              colCenterRef.current,
+              { y: 78 },
+              {
+                y: -128,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: wall,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.5,
                 },
               }
             );
@@ -314,15 +434,15 @@ export default function TestimonialsPage() {
           if (colRightRef.current) {
             gsap.fromTo(
               colRightRef.current,
-              { y: 18 },
+              { y: 26 },
               {
-                y: -34,
+                y: -58,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: wall,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.45,
+                  scrub: 0.5,
                 },
               }
             );
@@ -387,6 +507,29 @@ export default function TestimonialsPage() {
       </div>
 
       {/* =================================================================== */}
+      {/* FIXED RIGHT-EDGE VERTICAL NEON SCROLL PROGRESS RAIL (DESKTOP)       */}
+      {/* =================================================================== */}
+      <div
+        aria-hidden="true"
+        className={`fixed right-3 lg:right-5 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-2 transition-opacity duration-300 ${
+          showHud ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <span className="font-display font-bold text-[10px] tracking-[0.16em] text-[#ccff00]">
+          {Math.round(scrollPct * 100)}%
+        </span>
+        <div className="w-[3px] h-32 rounded-full bg-white/10 overflow-hidden">
+          <div
+            className="w-full h-full origin-top bg-gradient-to-b from-[#ccff00] via-[#ccff00] to-[#ff5500]"
+            style={{ transform: `scaleY(${Math.max(0.04, scrollPct)})` }}
+          />
+        </div>
+        <span className="font-display font-bold text-[10px] tracking-[0.14em] text-slate-400">
+          50
+        </span>
+      </div>
+
+      {/* =================================================================== */}
       {/* CENTERED BRISK STADIUM HERO ("WALL OF INDIAN FOOTBALLERS.")         */}
       {/* =================================================================== */}
       <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-14 overflow-hidden">
@@ -408,7 +551,10 @@ export default function TestimonialsPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-6">
+        <div
+          ref={heroInnerRef}
+          className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-6 will-change-transform"
+        >
           <div className="wall-hero-reveal flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_26px_rgba(255,85,0,0.36)]">
               <Quote className="w-3.5 h-3.5" />
@@ -500,30 +646,54 @@ export default function TestimonialsPage() {
       {/* =================================================================== */}
       <section
         ref={wallRef}
-        className="relative pt-4 pb-24 sm:pb-32 px-5 sm:px-8 lg:px-12 bg-[#020305]"
+        className="relative pt-6 pb-28 sm:pb-36 px-5 sm:px-8 lg:px-12 bg-[#020305] overflow-hidden"
       >
         {/* Fast GPU-Safe Ambient Stadium Glow Pools (Zero CSS blur filter) */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 16% 18%, rgba(204,255,0,0.055) 0%, transparent 38%), radial-gradient(circle at 84% 46%, rgba(255,85,0,0.055) 0%, transparent 40%), radial-gradient(circle at 22% 78%, rgba(204,255,0,0.05) 0%, transparent 38%)',
+              'radial-gradient(circle at 16% 18%, rgba(204,255,0,0.06) 0%, transparent 38%), radial-gradient(circle at 84% 46%, rgba(255,85,0,0.06) 0%, transparent 40%), radial-gradient(circle at 22% 78%, rgba(204,255,0,0.055) 0%, transparent 38%)',
           }}
           aria-hidden="true"
         />
 
+        {/* Horizontal Scroll-Scrubbed Giant Background Stadium Watermarks */}
+        <div
+          ref={watermark1Ref}
+          className="pointer-events-none absolute inset-x-0 top-[28%] flex justify-center select-none will-change-transform"
+          aria-hidden="true"
+        >
+          <span className="font-display font-bold uppercase text-[15vw] leading-none tracking-tighter text-white/[0.025] whitespace-nowrap">
+            PRECISION · DISCIPLINE · MASTERY
+          </span>
+        </div>
+
+        <div
+          ref={watermark2Ref}
+          className="pointer-events-none absolute inset-x-0 top-[66%] flex justify-center select-none will-change-transform"
+          aria-hidden="true"
+        >
+          <span className="font-display font-bold uppercase text-[15vw] leading-none tracking-tighter text-[#ccff00]/[0.025] whitespace-nowrap">
+            50 VOICES · INDIAN FOOTBALL
+          </span>
+        </div>
+
         {/* Flanking Scroll-Spinning Tactical Footballs */}
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[18%] left-5 w-32 h-32 opacity-40">
+        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[16%] left-5 w-32 h-32 opacity-45">
           <TacticalFootballSVG accent="lime" />
         </div>
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[52%] right-5 w-36 h-36 opacity-40">
+        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[50%] right-5 w-36 h-36 opacity-45">
           <TacticalFootballSVG accent="orange" />
         </div>
-        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[84%] left-6 w-32 h-32 opacity-35">
+        <div className="wall-scroll-ball pointer-events-none hidden 2xl:block absolute top-[82%] left-6 w-32 h-32 opacity-40">
           <TacticalFootballSVG accent="lime" />
         </div>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto">
+        <div
+          ref={gridVelocityRef}
+          className="relative z-10 max-w-[1380px] mx-auto will-change-transform"
+        >
           {filteredWithIndex.length > 0 ? (
             <>
               {/* Mobile & Tablet (<1024px): 1 / 2-Column Responsive Masonry */}
@@ -541,10 +711,10 @@ export default function TestimonialsPage() {
 
               {/* Desktop (lg+): Staggered 3-Column Differential Scroll-Velocity Wall */}
               <div className="hidden lg:grid lg:grid-cols-3 lg:gap-6 xl:gap-7 items-start">
-                {/* Column 1 (Left Wing) */}
-                <div className="space-y-6 xl:space-y-7">
+                {/* Column 1 (Left Wing — Downward Counter-Drift) */}
+                <div ref={colLeftRef} className="space-y-6 xl:space-y-7 will-change-transform">
                   {colLeft.map(({ item, originalIndex }) => (
-                    <div key={item.id} className="wall-card-item">
+                    <div key={item.id} className="wall-card-item will-change-transform">
                       <TestimonialCard
                         item={item}
                         accent={originalIndex % 2 === 1 ? 'lime' : 'orange'}
@@ -554,15 +724,15 @@ export default function TestimonialsPage() {
                   ))}
                 </div>
 
-                {/* Column 2 (Center Pitch — Staggered Offset + Counter-Velocity Parallax) */}
+                {/* Column 2 (Center Pitch — Staggered Offset + Strong Upward Parallax Glide) */}
                 <div
                   ref={colCenterRef}
                   className={`space-y-6 xl:space-y-7 will-change-transform ${
-                    !searchQuery.trim() ? 'pt-10' : ''
+                    !searchQuery.trim() ? 'pt-12' : ''
                   }`}
                 >
                   {colCenter.map(({ item, originalIndex }) => (
-                    <div key={item.id} className="wall-card-item">
+                    <div key={item.id} className="wall-card-item will-change-transform">
                       <TestimonialCard
                         item={item}
                         accent={originalIndex % 2 === 1 ? 'lime' : 'orange'}
@@ -572,15 +742,15 @@ export default function TestimonialsPage() {
                   ))}
                 </div>
 
-                {/* Column 3 (Right Wing — Gentle Intermediate Offset + Parallax) */}
+                {/* Column 3 (Right Wing — Intermediate Offset + Medium Upward Glide) */}
                 <div
                   ref={colRightRef}
                   className={`space-y-6 xl:space-y-7 will-change-transform ${
-                    !searchQuery.trim() ? 'pt-4' : ''
+                    !searchQuery.trim() ? 'pt-5' : ''
                   }`}
                 >
                   {colRight.map(({ item, originalIndex }) => (
-                    <div key={item.id} className="wall-card-item">
+                    <div key={item.id} className="wall-card-item will-change-transform">
                       <TestimonialCard
                         item={item}
                         accent={originalIndex % 2 === 1 ? 'lime' : 'orange'}

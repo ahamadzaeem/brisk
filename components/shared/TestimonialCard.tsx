@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useId, useState } from 'react';
+import React, { useCallback, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { PlayerTestimonial } from '@/data/testimonials';
 
@@ -37,7 +37,7 @@ export function PlayerFaceCutout({
     <div className="relative shrink-0">
       {/* Subtle Tactical Orbit Ring */}
       <span
-        className={`pointer-events-none absolute -inset-1 rounded-full border border-dashed opacity-25 group-hover:opacity-80 group-hover:rotate-45 transition-all duration-700 ${
+        className={`pointer-events-none absolute -inset-1 rounded-full border border-dashed opacity-30 group-hover:opacity-85 group-hover:rotate-45 transition-all duration-700 ${
           isLime ? 'border-[#ccff00]/65' : 'border-[#ff5500]/65'
         }`}
         aria-hidden="true"
@@ -46,8 +46,8 @@ export function PlayerFaceCutout({
       <div
         className={`relative ${dims} rounded-full p-[2px] transition-transform duration-500 group-hover:scale-105 ${
           isLime
-            ? 'bg-gradient-to-br from-[#ccff00] via-[#ccff00]/45 to-[#ff5500]/55 shadow-[0_0_18px_rgba(204,255,0,0.22)]'
-            : 'bg-gradient-to-br from-[#ff5500] via-[#ff5500]/45 to-[#ccff00]/55 shadow-[0_0_18px_rgba(255,85,0,0.22)]'
+            ? 'bg-gradient-to-br from-[#ccff00] via-[#ccff00]/45 to-[#ff5500]/55 shadow-[0_0_18px_rgba(204,255,0,0.24)]'
+            : 'bg-gradient-to-br from-[#ff5500] via-[#ff5500]/45 to-[#ccff00]/55 shadow-[0_0_18px_rgba(255,85,0,0.24)]'
         }`}
       >
         <div className="relative h-full w-full rounded-full overflow-hidden bg-gradient-to-b from-[#172030] via-[#0d121b] to-[#07090e] flex items-end justify-center">
@@ -103,7 +103,8 @@ export function PlayerFaceCutout({
 
 /**
  * Displays ONLY the player's small circular face cutout, player name, and
- * quoted testimony (strictly NO club name).
+ * quoted testimony (strictly NO club name), with zero-re-render floodlight
+ * cursor sheen and scroll-focus illumination support.
  */
 export function TestimonialCard({
   item,
@@ -114,7 +115,16 @@ export function TestimonialCard({
   className = '',
 }: TestimonialCardProps) {
   const isLime = accent === 'lime';
+  const cardRef = useRef<HTMLElement>(null);
   const paragraphs = item.testimony.split('\n\n').filter(Boolean);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  }, []);
 
   const borderState = isActive
     ? isLime
@@ -124,20 +134,34 @@ export function TestimonialCard({
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0e121a] via-[#0a0d13] to-[#080a0f] border ${borderState} p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.6)] ${
+      ref={cardRef}
+      data-accent={accent}
+      onMouseMove={handleMouseMove}
+      className={`testimonial-wall-card group relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0e121a] via-[#0a0d13] to-[#080a0f] border ${borderState} p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.6)] ${
         isLime
-          ? 'hover:border-[#ccff00]/75 hover:shadow-[0_24px_56px_rgba(204,255,0,0.14)]'
-          : 'hover:border-[#ff5500]/75 hover:shadow-[0_24px_56px_rgba(255,85,0,0.16)]'
+          ? 'hover:border-[#ccff00]/80 hover:shadow-[0_24px_56px_rgba(204,255,0,0.15)]'
+          : 'hover:border-[#ff5500]/80 hover:shadow-[0_24px_56px_rgba(255,85,0,0.17)]'
       } ${className}`}
     >
+      {/* Interactive Stadium Floodlight Cursor Sheen (Zero React Re-renders) */}
+      <span
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: isLime
+            ? 'radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(204,255,0,0.09), transparent 70%)'
+            : 'radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(255,85,0,0.1), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
       {/* Top Neon Sweep Hairline */}
       <span
-        className={`pointer-events-none absolute top-0 inset-x-0 h-[2px] origin-left ${
+        className={`testimonial-top-sweep pointer-events-none absolute top-0 inset-x-0 h-[2px] origin-left ${
           isActive ? 'scale-x-100' : 'scale-x-0'
         } group-hover:scale-x-100 transition-transform duration-500 ease-out ${
           isLime
-            ? 'bg-gradient-to-r from-[#ccff00] via-[#ccff00]/70 to-transparent'
-            : 'bg-gradient-to-r from-[#ff5500] via-[#ff5500]/70 to-transparent'
+            ? 'bg-gradient-to-r from-[#ccff00] via-[#ccff00]/75 to-transparent'
+            : 'bg-gradient-to-r from-[#ff5500] via-[#ff5500]/75 to-transparent'
         }`}
         aria-hidden="true"
       />
@@ -169,8 +193,8 @@ export function TestimonialCard({
             {item.name}
           </h3>
           <span
-            className={`mt-1.5 block h-[2px] w-7 group-hover:w-14 rounded-full transition-all duration-500 ${
-              isLime ? 'bg-[#ccff00]/80' : 'bg-[#ff5500]/80'
+            className={`testimonial-name-bar mt-1.5 block h-[2px] w-7 group-hover:w-14 rounded-full transition-all duration-500 ${
+              isLime ? 'bg-[#ccff00]/85' : 'bg-[#ff5500]/85'
             }`}
             aria-hidden="true"
           />

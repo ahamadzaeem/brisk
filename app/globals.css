@@ -154,3 +154,40 @@ section img[class*="object-cover"] {
   backface-visibility: hidden;
   -webkit-transform: translateZ(0);
 }
+
+/* Lenis smooth-scroll foundation */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Active scroll-focus state for testimonial wall cards (DOM attribute driven — zero React re-renders) */
+.testimonial-wall-card[data-focus="true"][data-accent="lime"] {
+  border-color: rgba(204, 255, 0, 0.52);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 28px rgba(204, 255, 0, 0.1);
+}
+
+.testimonial-wall-card[data-focus="true"][data-accent="orange"] {
+  border-color: rgba(255, 85, 0, 0.52);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 85, 0, 0.12);
+}
+
+.testimonial-wall-card[data-focus="true"] .testimonial-top-sweep {
+  transform: scaleX(1);
+}
+
+.testimonial-wall-card[data-focus="true"] .testimonial-name-bar {
+  width: 3.5rem;
+}
