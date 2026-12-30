@@ -2,7 +2,6 @@
 
 import React, { useId, useState } from 'react';
 import Image from 'next/image';
-import { Quote } from 'lucide-react';
 import { PlayerTestimonial } from '@/data/testimonials';
 
 interface TestimonialCardProps {
@@ -31,15 +30,15 @@ export function PlayerFaceCutout({
 
   const dims =
     size === 'lg'
-      ? 'h-16 w-16 sm:h-20 sm:w-20'
-      : 'h-14 w-14 sm:h-16 sm:w-16';
+      ? 'h-[60px] w-[60px] sm:h-16 sm:w-16'
+      : 'h-[52px] w-[52px] sm:h-14 sm:w-14';
 
   return (
     <div className="relative shrink-0">
-      {/* Subtle Tactical Dashed Orbit Ring */}
+      {/* Subtle Tactical Orbit Ring */}
       <span
-        className={`pointer-events-none absolute -inset-1.5 rounded-full border border-dashed opacity-35 group-hover:opacity-85 group-hover:rotate-45 transition-all duration-700 ${
-          isLime ? 'border-[#ccff00]/60' : 'border-[#ff5500]/60'
+        className={`pointer-events-none absolute -inset-1 rounded-full border border-dashed opacity-25 group-hover:opacity-80 group-hover:rotate-45 transition-all duration-700 ${
+          isLime ? 'border-[#ccff00]/65' : 'border-[#ff5500]/65'
         }`}
         aria-hidden="true"
       />
@@ -47,8 +46,8 @@ export function PlayerFaceCutout({
       <div
         className={`relative ${dims} rounded-full p-[2px] transition-transform duration-500 group-hover:scale-105 ${
           isLime
-            ? 'bg-gradient-to-br from-[#ccff00] via-[#ccff00]/45 to-[#ff5500]/60 shadow-[0_0_22px_rgba(204,255,0,0.26)]'
-            : 'bg-gradient-to-br from-[#ff5500] via-[#ff5500]/45 to-[#ccff00]/60 shadow-[0_0_22px_rgba(255,85,0,0.26)]'
+            ? 'bg-gradient-to-br from-[#ccff00] via-[#ccff00]/45 to-[#ff5500]/55 shadow-[0_0_18px_rgba(204,255,0,0.22)]'
+            : 'bg-gradient-to-br from-[#ff5500] via-[#ff5500]/45 to-[#ccff00]/55 shadow-[0_0_18px_rgba(255,85,0,0.22)]'
         }`}
       >
         <div className="relative h-full w-full rounded-full overflow-hidden bg-gradient-to-b from-[#172030] via-[#0d121b] to-[#07090e] flex items-end justify-center">
@@ -57,7 +56,7 @@ export function PlayerFaceCutout({
               src={image}
               alt={name}
               fill
-              sizes={size === 'lg' ? '80px' : '64px'}
+              sizes="64px"
               onError={() => setImgError(true)}
               className="object-cover object-top"
             />
@@ -104,7 +103,7 @@ export function PlayerFaceCutout({
 
 /**
  * Displays ONLY the player's small circular face cutout, player name, and
- * testimony (strictly NO club name).
+ * quoted testimony (strictly NO club name).
  */
 export function TestimonialCard({
   item,
@@ -117,65 +116,44 @@ export function TestimonialCard({
   const isLime = accent === 'lime';
   const paragraphs = item.testimony.split('\n\n').filter(Boolean);
 
-  const activeClasses = isActive
+  const borderState = isActive
     ? isLime
-      ? 'border-[#ccff00]/85 shadow-[0_24px_60px_rgba(204,255,0,0.18)]'
-      : 'border-[#ff5500]/85 shadow-[0_24px_60px_rgba(255,85,0,0.2)]'
-    : 'border-white/12';
+      ? 'border-[#ccff00]/75 shadow-[0_22px_54px_rgba(204,255,0,0.14)]'
+      : 'border-[#ff5500]/75 shadow-[0_22px_54px_rgba(255,85,0,0.16)]'
+    : 'border-white/[0.1]';
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#0d131d] via-[#090d14] to-[#070a10] border ${activeClasses} p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.52)] ${
+      className={`group relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0e121a] via-[#0a0d13] to-[#080a0f] border ${borderState} p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.6)] ${
         isLime
-          ? 'hover:border-[#ccff00]/85 hover:shadow-[0_22px_54px_rgba(204,255,0,0.16)]'
-          : 'hover:border-[#ff5500]/85 hover:shadow-[0_22px_54px_rgba(255,85,0,0.18)]'
+          ? 'hover:border-[#ccff00]/75 hover:shadow-[0_24px_56px_rgba(204,255,0,0.14)]'
+          : 'hover:border-[#ff5500]/75 hover:shadow-[0_24px_56px_rgba(255,85,0,0.16)]'
       } ${className}`}
     >
-      {/* Top Accent Sweep Bar */}
+      {/* Top Neon Sweep Hairline */}
       <span
-        className={`pointer-events-none absolute top-0 inset-x-0 h-[3px] origin-left ${
-          isActive ? 'scale-x-100' : 'scale-x-[0.22]'
+        className={`pointer-events-none absolute top-0 inset-x-0 h-[2px] origin-left ${
+          isActive ? 'scale-x-100' : 'scale-x-0'
         } group-hover:scale-x-100 transition-transform duration-500 ease-out ${
-          isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+          isLime
+            ? 'bg-gradient-to-r from-[#ccff00] via-[#ccff00]/70 to-transparent'
+            : 'bg-gradient-to-r from-[#ff5500] via-[#ff5500]/70 to-transparent'
         }`}
         aria-hidden="true"
       />
 
-      {/* Subtle Corner Tactical Brackets */}
-      <span
-        className={`pointer-events-none absolute bottom-3.5 right-3.5 h-3 w-3 border-b-2 border-r-2 rounded-br-sm opacity-25 group-hover:opacity-80 transition-opacity ${
-          isLime ? 'border-[#ccff00]' : 'border-[#ff5500]'
-        }`}
-        aria-hidden="true"
-      />
+      {/* Optional Subtle Number Watermark */}
+      {indexBadge && (
+        <span
+          className="pointer-events-none absolute top-5 right-6 font-display font-bold text-xl tracking-[0.08em] text-white/[0.08] group-hover:text-white/25 transition-colors select-none"
+          aria-hidden="true"
+        >
+          {indexBadge}
+        </span>
+      )}
 
-      {/* Optional Squad Index Watermark + Quote Icon */}
-      <div
-        className="pointer-events-none absolute top-4 right-5 flex items-center gap-2.5"
-        aria-hidden="true"
-      >
-        {indexBadge && (
-          <span
-            className={`font-display font-bold text-3xl sm:text-4xl leading-none tracking-tight transition-colors duration-300 ${
-              isActive
-                ? isLime
-                  ? 'text-[#ccff00]/35'
-                  : 'text-[#ff5500]/35'
-                : 'text-white/[0.08] group-hover:text-white/20'
-            }`}
-          >
-            {indexBadge}
-          </span>
-        )}
-        <Quote
-          className={`w-7 h-7 opacity-20 group-hover:opacity-45 transition-opacity ${
-            isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'
-          }`}
-        />
-      </div>
-
-      {/* Header: Small Circular Face Cutout + Player Name ONLY (No Club Name) */}
-      <div className="relative z-10 flex items-center gap-4 pr-16">
+      {/* Header: Circular Player Face Cutout + Bold Uppercase Player Name ONLY */}
+      <div className="relative z-10 flex items-center gap-3.5 pr-10">
         <PlayerFaceCutout
           name={item.name}
           image={item.image}
@@ -183,25 +161,51 @@ export function TestimonialCard({
           size={size}
         />
         <div className="min-w-0">
-          <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-white tracking-tight leading-tight group-hover:text-[#ccff00] transition-colors">
+          <h3
+            className={`font-display font-bold uppercase text-lg sm:text-[21px] text-white tracking-[0.03em] leading-tight transition-colors ${
+              isLime ? 'group-hover:text-[#ccff00]' : 'group-hover:text-[#ff5500]'
+            }`}
+          >
             {item.name}
           </h3>
           <span
-            className={`mt-2 block h-[2px] ${
-              isActive ? 'w-16' : 'w-9'
-            } group-hover:w-16 rounded-full transition-all duration-500 ${
-              isLime ? 'bg-[#ccff00]' : 'bg-[#ff5500]'
+            className={`mt-1.5 block h-[2px] w-7 group-hover:w-14 rounded-full transition-all duration-500 ${
+              isLime ? 'bg-[#ccff00]/80' : 'bg-[#ff5500]/80'
             }`}
             aria-hidden="true"
           />
         </div>
       </div>
 
-      {/* Player Testimony */}
-      <div className="relative z-10 space-y-3 text-sm sm:text-[15px] text-slate-200/95 leading-relaxed">
-        {paragraphs.map((para, idx) => (
-          <p key={idx}>{para}</p>
-        ))}
+      {/* Quoted Testimony */}
+      <div className="relative z-10 space-y-3 text-[14.5px] sm:text-[15px] italic text-slate-200/90 leading-[1.68]">
+        {paragraphs.map((para, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === paragraphs.length - 1;
+          return (
+            <p key={idx}>
+              {isFirst && (
+                <span
+                  className={`not-italic font-semibold mr-0.5 ${
+                    isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                  }`}
+                >
+                  &ldquo;
+                </span>
+              )}
+              {para}
+              {isLast && (
+                <span
+                  className={`not-italic font-semibold ml-0.5 ${
+                    isLime ? 'text-[#ccff00]' : 'text-[#ff5500]'
+                  }`}
+                >
+                  &rdquo;
+                </span>
+              )}
+            </p>
+          );
+        })}
       </div>
     </article>
   );
