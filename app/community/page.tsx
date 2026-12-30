@@ -614,9 +614,10 @@ export default function CommunityPage() {
             <span className="text-[#ccff00]">AROUND THE PLAYER.</span>
           </h1>
 
-          <p className="com-hero max-w-3xl mx-auto text-base sm:text-xl text-slate-200 leading-relaxed">
-            Developing a footballer should never be the responsibility of one coach alone. It takes
-            a community.
+          <p className="com-hero max-w-4xl mx-auto text-base sm:text-xl text-slate-200 leading-relaxed">
+            Developing a footballer should never be the responsibility of one coach alone.
+            <br />
+            It takes a community.
           </p>
 
           {/* 360° Ecosystem Circle Strip */}
