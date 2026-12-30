@@ -829,17 +829,17 @@ export default function LearnFromRealPlayersPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-6xl mx-auto text-center space-y-6">
           <div className="rp-hero-stagger">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm lg:text-base tracking-[0.2em] px-6 py-2.5 shadow-[0_0_24px_rgba(255,85,0,0.45)]">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="inline-flex items-center gap-2.5 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.2em] px-8 py-3 shadow-[0_0_28px_rgba(255,85,0,0.48)]">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
               LEARN FROM THE REAL PLAYERS
             </span>
           </div>
 
-          <h1 className="rp-hero-stagger font-display font-bold uppercase leading-[0.92] text-4xl sm:text-6xl lg:text-[78px] tracking-tight text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
-            <span className="block">SEE HOW THE PROFESSIONALS DO IT.</span>
-            <span className="block text-[#ccff00]">THEN MAKE IT YOURS.</span>
+          <h1 className="rp-hero-stagger font-display font-bold uppercase leading-[0.98] text-2xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[62px] tracking-tight text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
+            <span className="block sm:whitespace-nowrap">SEE HOW THE PROFESSIONALS DO IT.</span>
+            <span className="block text-[#ccff00] sm:whitespace-nowrap">THEN MAKE IT YOURS.</span>
           </h1>
 
           {/* 5 Execution Quality Pills */}
