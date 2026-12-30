@@ -106,8 +106,9 @@ const WHY_PRO_REASONS = [
     tag: 'TECHNIQUE',
     icon: Eye,
     accent: 'lime' as const,
-    image: '/images/people/pro-demo-action.jpg',
-    imageAlt: 'Professional footballer demonstrating cone dribbling technique under floodlights',
+    image: '/images/real-players/reason-01-technique.jpg',
+    imagePosition: 'object-[50%_18%]',
+    imageAlt: 'Indian professional footballer demonstrating sharp ball control and striking technique under floodlights',
     title: 'SEE THE TECHNIQUE',
     desc: 'Players can clearly observe how a professional performs the movement, helping them understand the correct technique and execution.',
   },
@@ -116,6 +117,7 @@ const WHY_PRO_REASONS = [
     icon: Target,
     accent: 'orange' as const,
     image: '/images/values/value-04.jpg',
+    imagePosition: 'object-[50%_22%]',
     imageAlt: 'Professional football demonstration and pitch guidance',
     title: 'LEARN THROUGH REAL EXAMPLES',
     desc: 'Professional demonstrations give players a realistic reference point for what quality execution can look like.',
@@ -124,8 +126,9 @@ const WHY_PRO_REASONS = [
     tag: 'BIOMECHANICS',
     icon: Sliders,
     accent: 'lime' as const,
-    image: '/images/values/value-08.jpg',
-    imageAlt: 'High-speed body positioning, balance and sprint mechanics on wet turf',
+    image: '/images/real-players/reason-03-biomechanics.jpg',
+    imagePosition: 'object-[50%_20%]',
+    imageAlt: 'Indian footballer accelerating through laser speed-timing gates showing sprint posture, balance and biomechanics',
     title: 'UNDERSTAND THE DETAILS',
     desc: 'Body positioning, balance, movement, timing, control and speed can be difficult to understand through written instructions alone. Seeing them performed makes those details easier to recognise.',
   },
@@ -133,8 +136,9 @@ const WHY_PRO_REASONS = [
     tag: 'CONSISTENCY',
     icon: Repeat,
     accent: 'orange' as const,
-    image: '/images/values/value-06.jpg',
-    imageAlt: 'Structured agility ladder, hurdles and training footballs set up for practice',
+    image: '/images/real-players/reason-04-consistency.jpg',
+    imagePosition: 'object-[50%_18%]',
+    imageAlt: 'Focused Indian footballers performing disciplined cone slalom repetitions under floodlights',
     title: 'BUILD BETTER TRAINING HABITS',
     desc: 'Players have a professional example to follow during their individual practice, helping them focus on quality rather than simply completing repetitions.',
   },
@@ -142,8 +146,9 @@ const WHY_PRO_REASONS = [
     tag: 'MOTIVATION',
     icon: Flame,
     accent: 'lime' as const,
-    image: '/images/values/value-01.jpg',
-    imageAlt: 'Ambitious young footballer with ball looking out across a floodlit pitch',
+    image: '/images/real-players/reason-05-motivation.jpg',
+    imagePosition: 'object-[50%_22%]',
+    imageAlt: 'Energetic Indian young players sprinting on the ball alongside professional footballers',
     title: 'MAKE INDIVIDUAL TRAINING MORE ENGAGING',
     desc: 'Professional-player demonstrations bring the training closer to the real game and can give young players greater motivation to practise consistently.',
   },
@@ -151,8 +156,9 @@ const WHY_PRO_REASONS = [
     tag: 'PRO PATHWAY',
     icon: Trophy,
     accent: 'orange' as const,
-    image: '/images/values/value-05.jpg',
-    imageAlt: 'Aerial view of a full floodlit professional 11v11 football stadium pitch',
+    image: '/images/real-players/reason-06-pro-pathway.jpg',
+    imagePosition: 'object-[50%_18%]',
+    imageAlt: 'Indian footballer stepping onto a full professional stadium pitch with club coaches watching on the touchline',
     title: 'CONNECT TRAINING TO THE PROFESSIONAL GAME',
     desc: 'Every drill becomes part of a bigger picture — developing the technical and physical qualities required to progress towards higher levels of football.',
   },
@@ -344,11 +350,11 @@ function ProDrillSequencer() {
     >
       <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-black">
         <Image
-          src="/images/people/pro-demo-action.jpg"
-          alt="Professional footballer demonstrating high-speed cone drill under stadium floodlights"
+          src="/images/real-players/drill-demo-sequencer.jpg"
+          alt="Indian professional footballer demonstrating high-speed cone drill under stadium floodlights"
           fill
           sizes="(max-width: 1024px) 100vw, 48vw"
-          className="object-cover object-center opacity-90 transition-transform duration-700 hover:scale-105"
+          className="object-cover object-[50%_18%] opacity-95 transition-transform duration-700 hover:scale-105"
         />
         <div
           className="absolute inset-0"
@@ -569,14 +575,14 @@ function ProReasonCard({
         aria-hidden="true"
       />
 
-      <div className="relative h-44 w-full overflow-hidden">
+      <div className="relative h-48 sm:h-52 w-full overflow-hidden">
         <div className="rp-img-parallax absolute -inset-y-4 inset-x-0">
           <Image
             src={reason.image}
             alt={reason.imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+            className={`object-cover ${reason.imagePosition ?? 'object-center'} opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out`}
           />
         </div>
         <div
@@ -1224,11 +1230,12 @@ export default function LearnFromRealPlayersPage() {
               </div>
             </div>
 
-            <div className="relative z-10 max-w-4xl mx-auto space-y-6">
-              <h3 className="font-display font-bold uppercase leading-[0.96] text-3xl sm:text-5xl lg:text-[56px] text-white">
-                NOT JUST A DRILL VIDEO.
-                <br />
-                <span className="text-[#ccff00]">A PROFESSIONAL EXAMPLE TO LEARN FROM.</span>
+            <div className="relative z-10 max-w-6xl mx-auto space-y-6">
+              <h3 className="font-display font-bold uppercase leading-[1.02] text-2xl sm:text-4xl lg:text-[46px] xl:text-[52px] text-white">
+                <span className="block sm:whitespace-nowrap">NOT JUST A DRILL VIDEO.</span>
+                <span className="block text-[#ccff00] sm:whitespace-nowrap">
+                  A PROFESSIONAL EXAMPLE TO LEARN FROM.
+                </span>
               </h3>
 
               <div className="space-y-3 max-w-3xl mx-auto text-base sm:text-xl text-slate-100 leading-relaxed">
@@ -1242,7 +1249,7 @@ export default function LearnFromRealPlayersPage() {
               </div>
 
               <div className="pt-6 border-t border-white/15 flex flex-col items-center gap-6">
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 font-display font-bold uppercase text-2xl sm:text-3xl lg:text-4xl tracking-tight">
+                <div className="flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-5 font-display font-bold uppercase text-sm sm:text-xl md:text-2xl lg:text-[30px] xl:text-[34px] tracking-tight whitespace-nowrap">
                   <span className="text-white">REAL PLAYERS.</span>
                   <span className="text-[#ff5500]">•</span>
                   <span className="text-[#ff5500]">REAL DEMONSTRATIONS.</span>
