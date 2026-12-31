@@ -789,27 +789,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
               const isDark = idx % 2 === 0;
               const isFeatured = item.num === '09' || item.num === '10';
               const useDarkSurface = isDark || isFeatured;
-              const imgMap: Record<string, string> = {
-                '01': '/images/stage2/s2-01-schooling.jpg',
-                '02': '/images/stage2/s2-02-routine.jpg',
-                '03': '/images/stage2/s2-03-academic.jpg',
-                '04': '/images/stage2/s2-04-lifestyle.jpg',
-                '05': '/images/stage2/s2-05-training.jpg',
-                '06': '/images/stage2/s2-06-strength.jpg',
-                '07': '/images/stage2/s2-07-recovery.jpg',
-                '08': '/images/stage2/s2-08-nutrition.jpg',
-                '09': '/images/stage2/s2-09-coaches.jpg',
-                '10': '/images/stage2/s2-10-players.jpg',
-                '11': '/images/stage2/s2-11-train-pros.jpg',
-                '12': '/images/pillars/pillar-12.jpg',
-                '13': '/images/stage2/s2-13-analysis.jpg',
-                '14': '/images/stage2/s2-14-football-iq.jpg',
-                '15': '/images/pillars/pillar-04.jpg',
-                '16': '/images/pillars/pillar-12.jpg',
-                '17': '/images/pillars/pillar-11.jpg',
-                '18': '/images/pillars/pillar-13.jpg',
-              };
-              const bgImg = imgMap[item.num] || '/images/pillars/pillar-05.jpg';
+              const bgImg = `/images/stage2/centered/s2-${item.num}.jpg`;
 
               return (
                 <div
@@ -849,17 +829,15 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 680px"
-                      className={`object-cover transform-gpu transition-transform duration-700 ease-out group-hover:scale-105 ${
-                        item.num === '07' || item.num === '10' ? 'object-[92%_22%]' : 'object-[50%_22%]'
-                      } ${
+                      className={`object-cover object-center transform-gpu transition-transform duration-700 ease-out group-hover:scale-105 ${
                         useDarkSurface ? 'opacity-85' : 'opacity-65'
                       }`}
                     />
                     <div
                       className={`absolute inset-0 ${
                         useDarkSurface
-                          ? 'bg-gradient-to-r from-[#000000]/80 via-[#000000]/42 to-[#000000]/12'
-                          : 'bg-gradient-to-r from-white/88 via-white/55 to-white/20'
+                          ? 'bg-gradient-to-b from-[#000000]/68 via-[#000000]/34 to-[#000000]/78'
+                          : 'bg-gradient-to-b from-white/76 via-white/44 to-white/82'
                       }`}
                     />
                     {/* Zero-Filter Radial Ambient Glows & Tactical Corner Ring */}
