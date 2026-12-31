@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { Country, State } from 'country-state-city';
 import {
   ArrowUpRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Mail,
   MapPin,
@@ -138,7 +140,14 @@ export default function ContactPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<PlayerContactFormData>(INITIAL_FORM);
+  const [selectedCountryIso, setSelectedCountryIso] = useState('IN');
   const [sameAsContact, setSameAsContact] = useState(false);
+
+  const allCountries = useMemo(() => Country.getAllCountries(), []);
+  const availableStates = useMemo(
+    () => (selectedCountryIso ? State.getStatesOfCountry(selectedCountryIso) : []),
+    [selectedCountryIso]
+  );
   const [submittedLinks, setSubmittedLinks] = useState<{
     whatsappUrl: string;
     mailtoUrl: string;
@@ -562,30 +571,85 @@ export default function ContactPage() {
                       <label htmlFor="player-country" className={labelCls}>
                         Country <span className="text-[#ff5500]">*</span>
                       </label>
-                      <input
-                        id="player-country"
-                        type="text"
-                        required
-                        value={form.country}
-                        onChange={(e) => updateField('country', e.target.value)}
-                        placeholder="e.g. India"
-                        className={inputCls}
-                      />
+                      <div className="relative">
+                        <select
+                          id="player-country"
+                          required
+                          value={selectedCountryIso}
+                          onChange={(e) => {
+                            const iso = e.target.value;
+                            setSelectedCountryIso(iso);
+                            const match = allCountries.find((c) => c.isoCode === iso);
+                            setForm((prev) => ({
+                              ...prev,
+                              country: match ? match.name : '',
+                              state: '',
+                            }));
+                          }}
+                          className={`${inputCls} appearance-none pr-10 cursor-pointer`}
+                        >
+                          <option value="" className="bg-[#0a0e16] text-slate-400">
+                            Select country
+                          </option>
+                          {allCountries.map((c) => (
+                            <option
+                              key={c.isoCode}
+                              value={c.isoCode}
+                              className="bg-[#0a0e16] text-white"
+                            >
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                          aria-hidden="true"
+                        />
+                      </div>
                     </div>
 
                     <div>
                       <label htmlFor="player-state" className={labelCls}>
-                        State <span className="text-[#ff5500]">*</span>
+                        State / Province <span className="text-[#ff5500]">*</span>
                       </label>
-                      <input
-                        id="player-state"
-                        type="text"
-                        required
-                        value={form.state}
-                        onChange={(e) => updateField('state', e.target.value)}
-                        placeholder="e.g. Kerala"
-                        className={inputCls}
-                      />
+                      {availableStates.length > 0 ? (
+                        <div className="relative">
+                          <select
+                            id="player-state"
+                            required
+                            value={form.state}
+                            onChange={(e) => updateField('state', e.target.value)}
+                            className={`${inputCls} appearance-none pr-10 cursor-pointer`}
+                          >
+                            <option value="" className="bg-[#0a0e16] text-slate-400">
+                              Select state / province
+                            </option>
+                            {availableStates.map((s) => (
+                              <option
+                                key={`${selectedCountryIso}-${s.isoCode}`}
+                                value={s.name}
+                                className="bg-[#0a0e16] text-white"
+                              >
+                                {s.name}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      ) : (
+                        <input
+                          id="player-state"
+                          type="text"
+                          required
+                          value={form.state}
+                          onChange={(e) => updateField('state', e.target.value)}
+                          placeholder="Enter state / region"
+                          className={inputCls}
+                        />
+                      )}
                     </div>
 
                     <div className="sm:col-span-2">
