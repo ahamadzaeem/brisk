@@ -19,6 +19,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
     const vid = videoRef.current;
     if (!vid) return;
     vid.muted = true;
+    vid.playbackRate = 2;
     if (prefersReduced) {
       vid.pause();
     } else {
@@ -42,6 +43,9 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
           muted
           playsInline
           preload="auto"
+          onLoadedMetadata={(e) => {
+            e.currentTarget.playbackRate = 2;
+          }}
           aria-hidden="true"
           className="h-full w-full object-cover object-center"
         />
