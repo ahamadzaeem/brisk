@@ -155,6 +155,29 @@ section img[class*="object-cover"] {
   -webkit-transform: translateZ(0);
 }
 
+/* Safari/macOS/iOS WebKit safety: ensure Tailwind v4 dark hex opacity utilities
+   never fall back to 100% solid opaque bricks (replaces color-mix with pure rgba) */
+.bg-\[\#090c10\]\/90,
+.bg-\[\#090c10\]\/92,
+.bg-\[\#090c11\]\/90,
+.bg-\[\#090c11\]\/88 {
+  background-color: rgba(9, 12, 16, 0.64) !important;
+}
+
+.bg-\[\#0b0e13\]\/92,
+.bg-\[\#0a0d12\]\/95,
+.bg-\[\#0a0d13\]\/92,
+.bg-\[\#0a0d13\]\/90,
+.bg-\[\#0a0e15\]\/95,
+.bg-\[\#0a0e16\]\/95,
+.bg-\[\#0a0f18\]\/95,
+.bg-\[\#0d1117\]\/90,
+.bg-\[\#090d14\]\/95,
+.bg-\[\#09090b\]\/90,
+.bg-\[\#09090b\]\/85 {
+  background-color: rgba(10, 13, 19, 0.68) !important;
+}
+
 /* Lenis smooth-scroll foundation */
 html.lenis,
 html.lenis body {

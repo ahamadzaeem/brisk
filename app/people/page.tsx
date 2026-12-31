@@ -515,7 +515,7 @@ export default function PeoplePage() {
           </div>
 
           {/* 2. WIDER COMMUNITY STORY + 5 CONNECTED SIDES OF FOOTBALL */}
-          <div className="people-flow-block relative overflow-hidden rounded-[32px] bg-[#0a0d12]/95 border border-white/15 p-8 sm:p-11 lg:p-14 shadow-[0_24px_65px_rgba(0,0,0,0.55)] space-y-8">
+          <div className="people-flow-block relative overflow-hidden rounded-[32px] bg-[rgba(10,13,18,0.62)] border border-white/15 p-8 sm:p-11 lg:p-14 shadow-[0_24px_65px_rgba(0,0,0,0.48)] space-y-8">
             <div
               className="pointer-events-none absolute top-0 left-10 right-1/3 h-[2px] bg-gradient-to-r from-[#ccff00] via-[#ff5500] to-transparent"
               aria-hidden="true"

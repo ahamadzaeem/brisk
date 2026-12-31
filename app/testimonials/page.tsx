@@ -1015,7 +1015,7 @@ export default function TestimonialsPage() {
               </div>
             </>
           ) : (
-            <div className="max-w-xl mx-auto rounded-3xl bg-[#0a0e15]/95 border border-white/15 p-12 text-center space-y-4">
+            <div className="max-w-xl mx-auto rounded-3xl bg-[rgba(10,14,21,0.68)] border border-white/15 p-12 text-center space-y-4">
               <p className="font-display font-bold uppercase text-2xl text-white">
                 No matching player found
               </p>
@@ -1037,7 +1037,7 @@ export default function TestimonialsPage() {
       {/* =================================================================== */}
       {/* CLOSING BRISK STADIUM CTA                                           */}
       {/* =================================================================== */}
-      <section className="relative z-10 py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#05080f]/90 border-t border-white/10">
+      <section className="relative z-10 py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[rgba(5,8,15,0.68)] border-t border-white/10">
         <div className="max-w-[1380px] mx-auto">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f1726]/95 via-[#090d15]/95 to-[#160d08]/95 border border-white/15 p-8 sm:p-14 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
             <LightTrails />

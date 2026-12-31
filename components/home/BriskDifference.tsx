@@ -132,7 +132,7 @@ export function BriskDifference() {
         </div>
 
         {/* 7-Step Flowing Kinetic Pathway Ribbon (Zero Card Boxes) */}
-        <div className="bd-steps-grid relative rounded-3xl bg-[#0a0c10]/85 border border-white/12 p-6 sm:p-10">
+        <div className="bd-steps-grid relative rounded-3xl bg-[rgba(10,12,16,0.60)] border border-white/15 p-6 sm:p-10">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {DIFFERENCE_STEPS.map((step, i) => (
               <React.Fragment key={step}>
@@ -155,7 +155,7 @@ export function BriskDifference() {
         </div>
 
         {/* Bold Closing Commitment + Tagline */}
-        <div className="rounded-3xl bg-[#0a1017]/95 border border-white/15 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="rounded-3xl bg-[rgba(10,16,23,0.64)] border border-white/15 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">
             <p className="font-display font-bold uppercase text-xl sm:text-2xl text-white leading-snug">
               BRISK DOESN’T WANT TO BE JUST THE PLACE WHERE YOUR FOOTBALL JOURNEY STARTED.

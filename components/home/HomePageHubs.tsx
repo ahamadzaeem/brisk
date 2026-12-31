@@ -1249,7 +1249,7 @@ export function HomePageHubs() {
             {IMPACT_BENCHMARKS.map((text, idx) => (
               <div
                 key={text}
-                className="relative rounded-2xl bg-[#0a0d13]/92 border border-white/12 hover:border-[#ccff00]/60 p-5 sm:p-6 transition-all duration-300 hover:translate-x-1"
+                className="relative rounded-2xl bg-[rgba(10,13,19,0.62)] border border-white/15 hover:border-[#ccff00]/60 p-5 sm:p-6 transition-all duration-300 hover:translate-x-1"
               >
                 <span
                   className={`pointer-events-none absolute -left-[31px] sm:-left-[39px] top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-[#06080c] ${
@@ -1318,7 +1318,7 @@ export function HomePageHubs() {
                 <Link
                   key={item.title}
                   href="/global-connections"
-                  className={`group relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0d13]/92 p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[155px] ${
+                  className={`group relative overflow-hidden rounded-3xl border border-white/15 bg-[rgba(10,13,19,0.62)] p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[155px] ${
                     isLime ? 'hover:border-[#ccff00]/75' : 'hover:border-[#ff5500]/75'
                   }`}
                 >
@@ -1351,7 +1351,7 @@ export function HomePageHubs() {
           </div>
 
           {/* 6-Step Global Journey Progression Ribbon */}
-          <div className="hub-reveal rounded-2xl bg-[#0a0d13]/90 border border-white/12 px-5 py-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <div className="hub-reveal rounded-2xl bg-[rgba(10,13,19,0.64)] border border-white/15 px-5 py-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {GLOBAL_ROUTE.map((step, i) => (
               <React.Fragment key={step}>
                 <span

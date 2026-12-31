@@ -1055,7 +1055,7 @@ export default function MissionPage() {
             {MISSION_MANIFESTO.map((m) => (
               <div
                 key={m.num}
-                className={`group relative overflow-hidden rounded-2xl border border-white/12 bg-[#090c10]/90 p-6 sm:p-7 space-y-3.5 hover:-translate-y-1.5 ${m.hoverBorder} transition-all duration-300 shadow-[0_16px_40px_rgba(0,0,0,0.45)]`}
+                className={`group relative overflow-hidden rounded-2xl border border-white/15 bg-[rgba(9,12,16,0.62)] p-6 sm:p-7 space-y-3.5 hover:-translate-y-1.5 ${m.hoverBorder} transition-all duration-300 shadow-[0_16px_40px_rgba(0,0,0,0.4)]`}
               >
                 <span
                   className={`pointer-events-none absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 ${m.bracket}`}

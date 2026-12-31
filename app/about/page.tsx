@@ -720,7 +720,7 @@ export default function AboutPage() {
 
               {/* Tomorrow Manifesto Quote on Right */}
               <div className="lg:col-span-5 about-hero-stagger">
-                <div className="rounded-2xl bg-[#090c10]/90 border-l-4 border-[#ccff00] border-y border-r border-y-white/10 border-r-white/10 p-6 sm:p-7">
+                <div className="rounded-2xl bg-[rgba(9,12,16,0.62)] border-l-4 border-[#ccff00] border-y border-r border-y-white/15 border-r-white/15 p-6 sm:p-7">
                   <p className="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.08] text-white">
                     We don’t just focus on how players train today.{' '}
                     <span className="text-[#ccff00]">
@@ -733,7 +733,7 @@ export default function AboutPage() {
 
             {/* Open, Scannable Visual Breakdown of the Short About Description */}
             <div className="about-hero-stagger space-y-6 pt-4 border-t border-white/15">
-              <div className="relative overflow-hidden rounded-2xl bg-[#07090d]/90 border border-white/15 p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
+              <div className="relative overflow-hidden rounded-2xl bg-[rgba(7,9,13,0.62)] border border-white/15 p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.45)]">
                 <div
                   className="pointer-events-none absolute top-0 left-6 right-1/2 h-[2px] bg-gradient-to-r from-[#ccff00]/80 to-transparent"
                   aria-hidden="true"
@@ -771,7 +771,7 @@ export default function AboutPage() {
                   return (
                     <div
                       key={item.num}
-                      className="group relative rounded-2xl bg-[#090c10]/92 border border-white/15 hover:border-[#ccff00]/65 p-5 transition-all duration-300 hover:-translate-y-1"
+                      className="group relative rounded-2xl bg-[rgba(9,12,16,0.60)] border border-white/15 hover:border-[#ccff00]/65 p-5 transition-all duration-300 hover:-translate-y-1"
                     >
                       <div className="mb-3">
                         <span
@@ -889,7 +889,7 @@ export default function AboutPage() {
                   return (
                     <div
                       key={pillar.label}
-                      className="group rounded-2xl bg-[#0d1016]/90 border border-white/12 hover:border-[#ccff00]/55 p-4 sm:p-5 flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1"
+                      className="group rounded-2xl bg-[rgba(13,16,22,0.60)] border border-white/15 hover:border-[#ccff00]/55 p-4 sm:p-5 flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1"
                     >
                       <span
                         className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
@@ -1400,7 +1400,7 @@ export default function AboutPage() {
             {/* Clean Visual Culmination */}
             <div className="about-flow-block pt-6 space-y-10">
               {/* Open, High-Contrast Objective Finale */}
-              <div className="rounded-[32px] bg-[#090c10]/92 border border-white/15 p-8 sm:p-12 lg:p-14 text-center space-y-7 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+              <div className="rounded-[32px] bg-[rgba(9,12,16,0.56)] border border-white/20 p-8 sm:p-12 lg:p-14 text-center space-y-7 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
                 <span className="inline-block rounded-full bg-[#ff5500]/15 border border-[#ff5500]/45 text-[#ff5500] font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-5 py-2">
                   CONNECTED BY ONE COMMON OBJECTIVE
                 </span>
