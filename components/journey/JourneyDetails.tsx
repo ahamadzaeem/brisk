@@ -2037,15 +2037,39 @@ export function Stage3FullPathway() {
                         }`}
                       >
                         <div className="s3-parallax-img absolute -inset-y-5 inset-x-0 will-change-transform">
-                          <Image
-                            src={meta.image}
-                            alt={pillar.title}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 760px"
-                            className={`object-cover transform-gpu scale-[1.04] grayscale-[18%] group-hover:grayscale-0 group-hover:scale-[1.09] transition-[transform,filter] duration-700 ease-out ${
-                              pillar.num === '07' || pillar.num === '13' || pillar.num === '14' ? 'object-[92%_22%]' : 'object-[50%_22%]'
-                            }`}
-                          />
+                          {(() => {
+                            const stage3Focus: Record<string, string> = {
+                              '01': 'object-[65%_22%]',
+                              '02': 'object-[52%_20%]',
+                              '03': 'object-[46%_20%]',
+                              '04': 'object-[50%_20%]',
+                              '05': 'object-[56%_22%]',
+                              '06': 'object-[60%_18%]',
+                              '07': 'object-[68%_22%]',
+                              '08': 'object-[62%_20%]',
+                              '09': 'object-[52%_22%]',
+                              '10': 'object-[42%_22%]',
+                              '11': 'object-[56%_22%]',
+                              '12': 'object-[62%_22%]',
+                              '13': 'object-[68%_20%]',
+                              '14': 'object-[66%_22%]',
+                              '15': 'object-[52%_20%]',
+                              '16': 'object-[52%_20%]',
+                              '17': 'object-[50%_18%]',
+                              '18': 'object-[52%_22%]',
+                            };
+                            return (
+                              <Image
+                                src={meta.image}
+                                alt={pillar.title}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 760px"
+                                className={`object-cover transform-gpu scale-[1.04] grayscale-[18%] group-hover:grayscale-0 group-hover:scale-[1.09] transition-[transform,filter] duration-700 ease-out ${
+                                  stage3Focus[pillar.num] ?? 'object-[50%_22%]'
+                                }`}
+                              />
+                            );
+                          })()}
                         </div>
 
                         {/* Subtle Editorial Gradient Vignette */}
