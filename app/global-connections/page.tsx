@@ -109,8 +109,8 @@ const GLOBAL_PATHWAY_STEPS = [
   {
     badge: 'CLUB TRIAL',
     text: 'They may earn an opportunity to trial with a professional club.',
-    image: '/images/impact/impact-04-access.jpg',
-    imageAlt: 'Professional club trial environment',
+    image: '/images/global-connections/club-trial.jpg',
+    imageAlt: 'Smiling Indian footballer shaking hands with a European club coach during a trial session',
     icon: Target,
     accent: 'orange' as const,
   },
