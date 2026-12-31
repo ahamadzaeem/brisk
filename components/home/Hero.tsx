@@ -1,16 +1,10 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { HERO_CONTENT } from '@/data/homepage';
 import { BriskButton } from '@/components/shared/Button';
-import { CapabilityBar } from '@/components/home/CapabilityBar';
 
 interface HeroProps {
   onOpenEnquiry: () => void;
@@ -26,20 +20,15 @@ const SWOOSH_UPPER_RIM_PATH =
 const SWOOSH_INNER_HIGHLIGHT_PATH =
   'M 75 935 C 295 705, 675 385, 1135 218 C 1285 162, 1425 140, 1472 160';
 
-function InteractiveOrangeSwoosh({
+function LoopingOrangeSwoosh({
   prefersReduced,
-  springX,
-  springY,
   glowId = 'hero-swoosh',
 }: {
   prefersReduced: boolean | null;
-  springX?: ReturnType<typeof useSpring>;
-  springY?: ReturnType<typeof useSpring>;
   glowId?: string;
 }) {
   return (
-    <motion.div
-      style={prefersReduced || !springX || !springY ? undefined : { x: springX, y: springY }}
+    <div
       className="pointer-events-none absolute inset-0 z-[5] will-change-transform"
       aria-hidden="true"
     >
@@ -49,27 +38,42 @@ function InteractiveOrangeSwoosh({
         className="h-full w-full overflow-visible"
       >
         <defs>
+          <clipPath id={`${glowId}-clip`}>
+            <path d={SWOOSH_BLADE_FILL_PATH} />
+          </clipPath>
+
           {/* Deep flame orange -> vibrant amber body gradient matching reference */}
           <linearGradient id={`${glowId}-body`} x1="4%" y1="94%" x2="95%" y2="14%">
-            <stop offset="0%" stopColor="#ff4500" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#ff3d00" stopOpacity="0.96" />
             <stop offset="28%" stopColor="#ff6200" stopOpacity="1" />
             <stop offset="62%" stopColor="#ff7b00" stopOpacity="1" />
             <stop offset="88%" stopColor="#ff9d00" stopOpacity="1" />
             <stop offset="100%" stopColor="#ff5e00" stopOpacity="0.98" />
           </linearGradient>
 
-          {/* Glossy specular sheen sweeping across the blade */}
+          {/* Golden-yellow glowing edge rim */}
           <linearGradient id={`${glowId}-rim`} x1="0%" y1="95%" x2="98%" y2="12%">
             <stop offset="0%" stopColor="#ffe566" stopOpacity="0.95" />
             <stop offset="48%" stopColor="#ffb703" stopOpacity="0.92" />
             <stop offset="84%" stopColor="#ffeb3b" stopOpacity="1" />
-            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.88" />
           </linearGradient>
 
+          {/* Sweeping diagonal specular light reflection across blade body */}
+          <linearGradient id={`${glowId}-sheen`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="35%" stopColor="#ffe88a" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.82" />
+            <stop offset="65%" stopColor="#ffea55" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0" />
+          </linearGradient>
+
+          {/* Bright traveling rim-highlight reflection */}
           <linearGradient id={`${glowId}-pulse`} x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#fff8d6" stopOpacity="0" />
-            <stop offset="45%" stopColor="#fff3b0" stopOpacity="1" />
-            <stop offset="55%" stopColor="#ffea00" stopOpacity="0.95" />
+            <stop offset="40%" stopColor="#ffe97f" stopOpacity="0.95" />
+            <stop offset="52%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="65%" stopColor="#ffea00" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#ff5500" stopOpacity="0" />
           </linearGradient>
 
@@ -90,78 +94,132 @@ function InteractiveOrangeSwoosh({
           </filter>
         </defs>
 
-        {/* Soft Ambient Outer Flame Halo */}
+        {/* Soft Breathing Ambient Outer Flame Halo */}
         <motion.path
           d={SWOOSH_BLADE_FILL_PATH}
           fill={`url(#${glowId}-body)`}
-          opacity="0.34"
           filter={`url(#${glowId}-outer)`}
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 0.34, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: '50% 80%' }}
+          initial={prefersReduced ? false : { opacity: 0.28 }}
+          animate={
+            prefersReduced
+              ? undefined
+              : { opacity: [0.24, 0.46, 0.24] }
+          }
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
         />
 
         {/* Main Solid Tapered Glossy Orange Blade */}
-        <motion.path
+        <path
           d={SWOOSH_BLADE_FILL_PATH}
           fill={`url(#${glowId}-body)`}
           stroke={`url(#${glowId}-rim)`}
           strokeWidth="4.5"
           strokeLinejoin="round"
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: '50% 80%' }}
         />
 
-        {/* Glossy Golden Inner Edge Highlight */}
-        <motion.path
+        {/* Continuous Looping Specular Gloss Reflection Sweeping Across Blade */}
+        {!prefersReduced && (
+          <g clipPath={`url(#${glowId}-clip)`}>
+            <motion.g
+              initial={{ x: -550 }}
+              animate={{ x: 1850 }}
+              transition={{
+                duration: 2.8,
+                repeat: Infinity,
+                repeatDelay: 0.45,
+                ease: 'easeInOut',
+              }}
+            >
+              <polygon
+                points="-140,0 200,0 40,1000 -300,1000"
+                fill={`url(#${glowId}-sheen)`}
+                opacity="0.9"
+              />
+              <polygon
+                points="230,0 315,0 155,1000 70,1000"
+                fill="#fff3b0"
+                opacity="0.32"
+              />
+            </motion.g>
+          </g>
+        )}
+
+        {/* Crisp Inner Highlight Line with Looping Reflection Flow */}
+        <path
           d={SWOOSH_INNER_HIGHLIGHT_PATH}
           fill="none"
           stroke="#fff099"
-          strokeOpacity="0.65"
-          strokeWidth="6"
+          strokeOpacity="0.45"
+          strokeWidth="4"
           strokeLinecap="round"
-          filter={`url(#${glowId}-crisp)`}
-          initial={prefersReduced ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.05, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         />
+        {!prefersReduced && (
+          <motion.path
+            d={SWOOSH_INNER_HIGHLIGHT_PATH}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            filter={`url(#${glowId}-crisp)`}
+            strokeDasharray="190 1550"
+            initial={{ strokeDashoffset: 1740 }}
+            animate={{ strokeDashoffset: 0 }}
+            transition={{
+              duration: 2.4,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+          />
+        )}
 
-        {/* Razor-Sharp Traveling Energy Glint Along Top Curved Rim */}
+        {/* Primary Traveling Reflection Line Along Outer Curved Rim */}
         {!prefersReduced && (
           <motion.path
             d={SWOOSH_UPPER_RIM_PATH}
             fill="none"
             stroke={`url(#${glowId}-pulse)`}
-            strokeWidth="6.5"
+            strokeWidth="7"
             strokeLinecap="round"
             filter={`url(#${glowId}-crisp)`}
-            strokeDasharray="220 2100"
-            initial={{ strokeDashoffset: 2320 }}
+            strokeDasharray="280 2050"
+            initial={{ strokeDashoffset: 2330 }}
             animate={{ strokeDashoffset: 0 }}
             transition={{
-              duration: 3.1,
+              duration: 2.6,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+          />
+        )}
+
+        {/* Secondary Counter-Timed Reflection Line Along Full Rim */}
+        {!prefersReduced && (
+          <motion.path
+            d={SWOOSH_BLADE_FILL_PATH}
+            fill="none"
+            stroke="#fff3b0"
+            strokeOpacity="0.88"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            filter={`url(#${glowId}-crisp)`}
+            strokeDasharray="160 3200"
+            initial={{ strokeDashoffset: 0 }}
+            animate={{ strokeDashoffset: -3360 }}
+            transition={{
+              duration: 3.4,
               repeat: Infinity,
               ease: 'linear',
             }}
           />
         )}
       </svg>
-    </motion.div>
+    </div>
   );
 }
 
 export function Hero({ onOpenEnquiry }: HeroProps) {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Subtle interactive pointer parallax strictly for the orange swoosh behind the static player
-  const swooshX = useMotionValue(0);
-  const swooshY = useMotionValue(0);
-  const springX = useSpring(swooshX, { stiffness: 75, damping: 20, mass: 0.55 });
-  const springY = useSpring(swooshY, { stiffness: 75, damping: 20, mass: 0.55 });
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -175,29 +233,10 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
     }
   }, [prefersReduced]);
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLElement>) => {
-      if (prefersReduced) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      swooshX.set(nx * 26);
-      swooshY.set(ny * 16);
-    },
-    [prefersReduced, swooshX, swooshY]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    swooshX.set(0);
-    swooshY.set(0);
-  }, [swooshX, swooshY]);
-
   return (
     <section
       id="home"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-between pt-20 sm:pt-24 pb-2 overflow-hidden"
+      className="relative w-full lg:aspect-[16/9] min-h-[620px] bg-[#000000] flex flex-col justify-center pt-20 sm:pt-24 pb-10 overflow-hidden"
     >
       {/* Animated Stadium Video Background (2x Speed) + Lighter Left Black Text Overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -232,13 +271,11 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
         />
       </div>
 
-      {/* Center-Right: Interactive Coded Orange Swoosh (Behind) + Static Player Cutout (Front) */}
-      <div className="hidden md:flex items-end justify-end absolute right-[-2%] lg:right-[0%] bottom-[-22px] z-10 w-[74%] lg:w-[76%] max-w-[1220px] pointer-events-none">
+      {/* Center-Right: Continuous Looping Glossy Orange Blade (Behind) + Static Player Cutout (Front) */}
+      <div className="hidden md:flex items-end justify-end absolute right-[-2%] lg:right-[0%] bottom-[-18px] z-10 w-[74%] lg:w-[76%] max-w-[1220px] pointer-events-none">
         <div className="relative w-full aspect-[16/10]">
-          <InteractiveOrangeSwoosh
+          <LoopingOrangeSwoosh
             prefersReduced={prefersReduced}
-            springX={springX}
-            springY={springY}
             glowId="hero-swoosh-desktop"
           />
           <Image
@@ -253,7 +290,7 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 my-auto py-6 lg:pb-10">
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 py-6 lg:pb-10">
         <div className="max-w-lg lg:max-w-[580px]">
           <div className="flex items-center gap-2.5 mb-3.5">
             <span className="text-[#ff5500] font-black text-xl leading-none" aria-hidden="true">
@@ -290,9 +327,9 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             </svg>
           </div>
 
-          {/* Mobile Player Preview + Interactive Coded Orange Swoosh */}
+          {/* Mobile Player Preview + Continuous Looping Glossy Orange Blade */}
           <div className="md:hidden relative w-full max-w-[360px] aspect-[16/10] mx-auto my-4">
-            <InteractiveOrangeSwoosh
+            <LoopingOrangeSwoosh
               prefersReduced={prefersReduced}
               glowId="hero-swoosh-mobile"
             />
@@ -315,11 +352,6 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             </BriskButton>
           </div>
         </div>
-      </div>
-
-      {/* Bottom: Integrated Capability Bar inside the 16:9 Hero Frame */}
-      <div className="relative z-20 w-full mt-2">
-        <CapabilityBar />
       </div>
     </section>
   );
