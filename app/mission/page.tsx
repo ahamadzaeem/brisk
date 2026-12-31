@@ -1002,11 +1002,11 @@ export default function MissionPage() {
           <div className="mv-reveal group relative overflow-hidden rounded-[32px] border border-[#ccff00]/30 bg-[#080b0e] py-12 sm:py-16 px-7 sm:px-12 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image
-                src="/images/professional-pathway/stage3-pathway.jpg"
+                src="/images/mission/foundation-development.jpg"
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-55 transform-gpu group-hover:opacity-65 group-hover:scale-[1.03] transition-all duration-700"
+                className="object-cover object-[50%_22%] opacity-60 transform-gpu group-hover:opacity-70 group-hover:scale-[1.03] transition-all duration-700"
               />
               <div
                 className="absolute inset-0"
