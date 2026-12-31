@@ -11,7 +11,7 @@ export const FOOTBALL_LEVELS = [
 
 export type FootballLevel = (typeof FOOTBALL_LEVELS)[number];
 
-export const GENDER_OPTIONS = ['Male', 'Female', 'Other'] as const;
+export const GENDER_OPTIONS = ['Male', 'Female'] as const;
 
 export const QUICK_POSITIONS = [
   'Forward / Striker',

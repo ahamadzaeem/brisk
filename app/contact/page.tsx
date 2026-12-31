@@ -537,7 +537,7 @@ export default function ContactPage() {
                       <span className={labelCls}>
                         Gender <span className="text-[#ff5500]">*</span>
                       </span>
-                      <div className="grid grid-cols-3 gap-3">
+                      <div className="grid grid-cols-2 gap-3">
                         {GENDER_OPTIONS.map((g) => {
                           const active = form.gender === g;
                           return (
