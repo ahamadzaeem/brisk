@@ -1486,7 +1486,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '01': {
     phase: 'trials',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: ShieldCheck,
     image: '/images/stage3/s3-01-readiness.jpg',
   },
@@ -1500,7 +1500,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '03': {
     phase: 'trials',
     surface: 'white',
-    layout: 'split-left',
+    layout: 'panoramic',
     icon: Flag,
     image: '/images/stage3/s3-03-india-exposure.jpg',
   },
@@ -1514,7 +1514,7 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '05': {
     phase: 'performance',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: Compass,
     image: '/images/stage3/s3-05-transition.jpg',
   },
@@ -1528,14 +1528,14 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '07': {
     phase: 'performance',
     surface: 'white',
-    layout: 'split-left',
+    layout: 'panoramic',
     icon: Brain,
     image: '/images/stage3/s3-07-psychology.jpg',
   },
   '08': {
     phase: 'performance',
     surface: 'black',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: TrendingUp,
     image: '/images/stage3/s3-08-continuing.jpg',
     isStepChain: true,
@@ -1543,14 +1543,14 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '09': {
     phase: 'contracts',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: FileText,
     image: '/images/stage3/s3-09-contracts.jpg',
   },
   '10': {
     phase: 'contracts',
     surface: 'black',
-    layout: 'split-left',
+    layout: 'panoramic',
     icon: Handshake,
     image: '/images/stage3/s3-10-representation.jpg',
   },
@@ -1571,35 +1571,35 @@ const STAGE_3_PILLAR_META: Record<string, Stage3PillarMeta> = {
   '13': {
     phase: 'career',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: HeartPulse,
     image: '/images/stage3/s3-13-rehab.jpg',
   },
   '14': {
     phase: 'career',
     surface: 'black',
-    layout: 'split-left',
+    layout: 'panoramic',
     icon: GraduationCap,
     image: '/images/stage3/s3-14-academic.jpg',
   },
   '15': {
     phase: 'career',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: Sparkles,
     image: '/images/stage3/s3-15-branding.jpg',
   },
   '16': {
     phase: 'career',
     surface: 'black',
-    layout: 'split-left',
+    layout: 'panoramic',
     icon: Award,
     image: '/images/stage3/s3-16-lifeskills.jpg',
   },
   '17': {
     phase: 'career',
     surface: 'white',
-    layout: 'split-right',
+    layout: 'panoramic',
     icon: Users,
     image: '/images/stage3/s3-17-family.jpg',
   },
@@ -2036,7 +2036,7 @@ export function Stage3FullPathway() {
                             : 'border-black/[0.08] bg-zinc-100'
                         }`}
                       >
-                        <div className="s3-parallax-img absolute -inset-y-5 inset-x-0 will-change-transform">
+                        <div className="s3-parallax-img absolute -inset-y-2 inset-x-0 will-change-transform">
                           {(() => {
                             const stage3Focus: Record<string, string> = {
                               '01': 'object-[65%_22%]',
@@ -2248,7 +2248,7 @@ export function Stage3FullPathway() {
                               </div>
                             ) : (
                               <>
-                                {mediaWindow('aspect-[21/9]')}
+                                {mediaWindow('aspect-[16/9] sm:aspect-[16/8.2]')}
 
                                 <div className="space-y-3.5">
                                   <h4
