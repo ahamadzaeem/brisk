@@ -16,12 +16,15 @@ interface HeroProps {
   onOpenEnquiry: () => void;
 }
 
-const SWOOSH_MAIN_PATH =
-  'M 28 910 C 310 560, 860 155, 1460 185 C 1545 190, 1560 250, 1465 315 C 1220 480, 910 660, 620 825';
-const SWOOSH_UPPER_PATH =
-  'M 75 880 C 360 540, 880 190, 1425 205';
-const SWOOSH_LOWER_PATH =
-  'M 1455 280 C 1230 435, 930 615, 650 785';
+// Filled tapered aerodynamic blade matching the exact silhouette of the reference orange swoop
+const SWOOSH_BLADE_FILL_PATH =
+  'M 22 965 C 215 745, 585 385, 1085 205 C 1270 138, 1455 112, 1525 148 C 1562 167, 1560 218, 1518 272 C 1435 375, 1270 505, 1095 628 C 940 735, 815 805, 765 825 C 885 710, 1145 480, 1345 300 C 1405 246, 1438 205, 1416 196 C 1388 184, 1275 215, 1125 278 C 720 448, 325 742, 48 968 Z';
+
+const SWOOSH_UPPER_RIM_PATH =
+  'M 24 964 C 216 744, 585 385, 1085 205 C 1270 138, 1455 112, 1525 148 C 1562 167, 1560 218, 1518 272 C 1435 375, 1270 505, 1095 628';
+
+const SWOOSH_INNER_HIGHLIGHT_PATH =
+  'M 75 935 C 295 705, 675 385, 1135 218 C 1285 162, 1425 140, 1472 160';
 
 function InteractiveOrangeSwoosh({
   prefersReduced,
@@ -46,22 +49,40 @@ function InteractiveOrangeSwoosh({
         className="h-full w-full overflow-visible"
       >
         <defs>
-          <linearGradient id={`${glowId}-grad`} x1="0%" y1="90%" x2="96%" y2="18%">
-            <stop offset="0%" stopColor="#ff4500" stopOpacity="0.92" />
-            <stop offset="35%" stopColor="#ff6a00" stopOpacity="1" />
-            <stop offset="72%" stopColor="#ff9d00" stopOpacity="1" />
-            <stop offset="100%" stopColor="#ffd000" stopOpacity="0.95" />
+          {/* Deep flame orange -> vibrant amber body gradient matching reference */}
+          <linearGradient id={`${glowId}-body`} x1="4%" y1="94%" x2="95%" y2="14%">
+            <stop offset="0%" stopColor="#ff4500" stopOpacity="0.95" />
+            <stop offset="28%" stopColor="#ff6200" stopOpacity="1" />
+            <stop offset="62%" stopColor="#ff7b00" stopOpacity="1" />
+            <stop offset="88%" stopColor="#ff9d00" stopOpacity="1" />
+            <stop offset="100%" stopColor="#ff5e00" stopOpacity="0.98" />
+          </linearGradient>
+
+          {/* Glossy specular sheen sweeping across the blade */}
+          <linearGradient id={`${glowId}-rim`} x1="0%" y1="95%" x2="98%" y2="12%">
+            <stop offset="0%" stopColor="#ffe566" stopOpacity="0.95" />
+            <stop offset="48%" stopColor="#ffb703" stopOpacity="0.92" />
+            <stop offset="84%" stopColor="#ffeb3b" stopOpacity="1" />
+            <stop offset="100%" stopColor="#ff6a00" stopOpacity="0.85" />
           </linearGradient>
 
           <linearGradient id={`${glowId}-pulse`} x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="45%" stopColor="#fff3b0" stopOpacity="0.95" />
-            <stop offset="55%" stopColor="#ccff00" stopOpacity="0.9" />
+            <stop offset="0%" stopColor="#fff8d6" stopOpacity="0" />
+            <stop offset="45%" stopColor="#fff3b0" stopOpacity="1" />
+            <stop offset="55%" stopColor="#ffea00" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#ff5500" stopOpacity="0" />
           </linearGradient>
 
-          <filter id={`${glowId}-blur`} x="-15%" y="-15%" width="130%" height="130%">
-            <feGaussianBlur stdDeviation="14" result="blur" />
+          <filter id={`${glowId}-outer`} x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="16" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id={`${glowId}-crisp`} x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -69,74 +90,59 @@ function InteractiveOrangeSwoosh({
           </filter>
         </defs>
 
-        {/* Soft Ambient Orange Back-Glow Ribbon */}
+        {/* Soft Ambient Outer Flame Halo */}
         <motion.path
-          d={SWOOSH_MAIN_PATH}
-          fill="none"
-          stroke={`url(#${glowId}-grad)`}
-          strokeWidth="44"
-          strokeLinecap="round"
+          d={SWOOSH_BLADE_FILL_PATH}
+          fill={`url(#${glowId}-body)`}
+          opacity="0.34"
+          filter={`url(#${glowId}-outer)`}
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 0.34, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: '50% 80%' }}
+        />
+
+        {/* Main Solid Tapered Glossy Orange Blade */}
+        <motion.path
+          d={SWOOSH_BLADE_FILL_PATH}
+          fill={`url(#${glowId}-body)`}
+          stroke={`url(#${glowId}-rim)`}
+          strokeWidth="4.5"
           strokeLinejoin="round"
-          opacity="0.24"
-          filter={`url(#${glowId}-blur)`}
-          initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.24 }}
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: '50% 80%' }}
         />
 
-        {/* Bold Signature BRISK Sweeping Orange Ribbon */}
+        {/* Glossy Golden Inner Edge Highlight */}
         <motion.path
-          d={SWOOSH_MAIN_PATH}
+          d={SWOOSH_INNER_HIGHLIGHT_PATH}
           fill="none"
-          stroke={`url(#${glowId}-grad)`}
-          strokeWidth="20"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter={`url(#${glowId}-blur)`}
-          initial={prefersReduced ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-        />
-
-        {/* Crisp Inner Highlight Core */}
-        <motion.path
-          d={SWOOSH_UPPER_PATH}
-          fill="none"
-          stroke="#ffe082"
-          strokeOpacity="0.72"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          initial={prefersReduced ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.25, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        />
-
-        {/* Lower Secondary Return Edge */}
-        <motion.path
-          d={SWOOSH_LOWER_PATH}
-          fill="none"
-          stroke="#ff7a00"
+          stroke="#fff099"
           strokeOpacity="0.65"
-          strokeWidth="3"
+          strokeWidth="6"
           strokeLinecap="round"
+          filter={`url(#${glowId}-crisp)`}
           initial={prefersReduced ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 1.2, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.05, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         />
 
-        {/* Live Traveling Energy Pulse Along the Arc */}
+        {/* Razor-Sharp Traveling Energy Glint Along Top Curved Rim */}
         {!prefersReduced && (
           <motion.path
-            d={SWOOSH_MAIN_PATH}
+            d={SWOOSH_UPPER_RIM_PATH}
             fill="none"
             stroke={`url(#${glowId}-pulse)`}
-            strokeWidth="7"
+            strokeWidth="6.5"
             strokeLinecap="round"
-            strokeDasharray="240 1850"
-            initial={{ strokeDashoffset: 2090 }}
+            filter={`url(#${glowId}-crisp)`}
+            strokeDasharray="220 2100"
+            initial={{ strokeDashoffset: 2320 }}
             animate={{ strokeDashoffset: 0 }}
             transition={{
-              duration: 3.4,
+              duration: 3.1,
               repeat: Infinity,
               ease: 'linear',
             }}
