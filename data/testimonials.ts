@@ -48,7 +48,7 @@ export const PLAYER_TESTIMONIALS: PlayerTestimonial[] = [
   {
     id: 'muhammed-rafi',
     name: 'Muhammed Rafi',
-    image: '/images/testimonials/muhammed-rafi.jpg',
+    image: '/images/testimonials/muhammed-rafi.png',
     testimony:
       'Get ready for a game-changing experience at our BRISK PRO FOOTBALL MASTERY, where your ambitions meet expertise for an unstoppable match!\n\nExperience the power of personalized coaching from the comfort of your home. Our top-tier coaches bring their knowledge and passion directly to you, elevating your skills.\n\nEnroll in BRISK PRO FOOTBALL MASTERY and be part of a winning team dedicated to your success.',
   },
