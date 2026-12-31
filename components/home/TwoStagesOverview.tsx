@@ -440,7 +440,7 @@ export function TwoStagesOverview() {
                       alt={st.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105"
                     />
                     <div
                       className="absolute inset-0"

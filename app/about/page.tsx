@@ -916,7 +916,7 @@ export default function AboutPage() {
                 alt="Young Indian footballer holding a football stepping from the tunnel onto a packed floodlit stadium pitch"
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-70"
+                className="object-cover object-[50%_22%] opacity-70"
               />
               <div
                 className="absolute inset-0"
@@ -1259,7 +1259,7 @@ export default function AboutPage() {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center opacity-70"
+                className="object-cover object-[50%_22%] opacity-70"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#080a0d]/58 via-[#080a0d]/40 to-[#080a0d]/72" />
 

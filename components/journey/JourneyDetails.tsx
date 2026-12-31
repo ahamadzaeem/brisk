@@ -982,7 +982,11 @@ export function Stage1FullModel() {
                       alt={st.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      className={`object-cover transition-transform duration-700 group-hover:scale-105 ${
+                        cardImg === '/images/brisk-residential-campus.jpg'
+                          ? 'object-center'
+                          : 'object-[50%_20%]'
+                      }`}
                     />
                     {/* Seamless directional blend into card body */}
                     <div

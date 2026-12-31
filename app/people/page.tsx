@@ -495,7 +495,7 @@ export default function PeoplePage() {
                 fill
                 priority
                 sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                className="object-cover object-[50%_22%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
               />
               <div
                 className="absolute inset-0"
@@ -721,7 +721,7 @@ export default function PeoplePage() {
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center opacity-55"
+              className="object-cover object-[50%_24%] opacity-55"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#090c10]/76 via-[#090c10]/64 to-[#090c10]/88" />
 

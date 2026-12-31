@@ -955,7 +955,7 @@ export function HomePageHubs() {
                         alt={stage.title}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        className="object-cover object-[50%_20%] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       <div
                         className="absolute inset-0"
@@ -1427,7 +1427,7 @@ export function HomePageHubs() {
                 alt="Brisk coaching huddle around young footballers"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center opacity-70 group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-[50%_26%] opacity-70 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-[#090c11]/45 to-[#090c11]/30" />
 
@@ -1716,7 +1716,7 @@ export function HomePageHubs() {
                 alt="The football professionals, coaches, technical experts and performance specialists behind Brisk"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-transparent to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">

@@ -314,7 +314,7 @@ export function ProfessionalPathway({ onOpenEnquiry, afterIntroSlot }: Professio
               alt={STAGE_THREE_CONTENT.imageAlt}
               fill
               sizes="100vw"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="object-cover object-[50%_24%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div
               className="absolute inset-0"

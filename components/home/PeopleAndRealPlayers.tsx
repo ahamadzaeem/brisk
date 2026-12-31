@@ -300,7 +300,7 @@ export function PeopleAndRealPlayers({ onOpenEnquiry }: PeopleAndRealPlayersProp
                   alt="The football professionals, coaches, and performance specialists behind BRISK Pro Football Mastery"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
             </div>

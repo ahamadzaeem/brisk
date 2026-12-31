@@ -1064,7 +1064,7 @@ export default function LearnFromRealPlayersPage() {
                     alt="Stage 1 individualized football drill videos performed by real professional footballers"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-[#090c11]/25 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">

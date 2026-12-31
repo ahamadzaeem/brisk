@@ -25,7 +25,7 @@ export function PeopleBehindGame({ onOpenEnquiry }: PeopleBehindGameProps) {
               alt={PEOPLE_CONTENT.imageAlt}
               fill
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_24%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-5 bg-[#000000]/90 border border-white/15 rounded-full px-4 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-[#ccff00]">
