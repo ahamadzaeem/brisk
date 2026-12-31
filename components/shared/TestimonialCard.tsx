@@ -30,12 +30,12 @@ export function PlayerFaceCutout({
 
   const dims =
     size === 'lg'
-      ? 'h-[80px] w-[80px] sm:h-[92px] sm:w-[92px]'
+      ? 'h-[108px] w-[108px] sm:h-[124px] sm:w-[124px]'
       : size === 'sm'
-      ? 'h-[46px] w-[46px] sm:h-[52px] sm:w-[52px]'
-      : 'h-[68px] w-[68px] sm:h-[76px] sm:w-[76px]';
+      ? 'h-[52px] w-[52px] sm:h-[58px] sm:w-[58px]'
+      : 'h-[92px] w-[92px] sm:h-[104px] sm:w-[104px]';
 
-  const imgSizes = size === 'lg' ? '92px' : size === 'sm' ? '52px' : '76px';
+  const imgSizes = size === 'lg' ? '124px' : size === 'sm' ? '58px' : '104px';
 
   return (
     <div className="relative shrink-0">
@@ -181,7 +181,7 @@ export function TestimonialCard({
       )}
 
       {/* Header: Circular Player Face Cutout + Bold Uppercase Player Name ONLY */}
-      <div className="relative z-10 flex items-center gap-3.5 pr-10">
+      <div className="relative z-10 flex items-center gap-4 pr-8">
         <PlayerFaceCutout
           name={item.name}
           image={item.image}
