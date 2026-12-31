@@ -8,7 +8,7 @@ interface TestimonialCardProps {
   item: PlayerTestimonial;
   accent?: 'lime' | 'orange';
   indexBadge?: string;
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   isActive?: boolean;
   className?: string;
 }
@@ -22,7 +22,7 @@ export function PlayerFaceCutout({
   name: string;
   image?: string;
   isLime: boolean;
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
 }) {
   const gradId = useId();
   const [imgError, setImgError] = useState(false);
@@ -30,8 +30,12 @@ export function PlayerFaceCutout({
 
   const dims =
     size === 'lg'
-      ? 'h-[60px] w-[60px] sm:h-16 sm:w-16'
-      : 'h-[52px] w-[52px] sm:h-14 sm:w-14';
+      ? 'h-[80px] w-[80px] sm:h-[92px] sm:w-[92px]'
+      : size === 'sm'
+      ? 'h-[46px] w-[46px] sm:h-[52px] sm:w-[52px]'
+      : 'h-[68px] w-[68px] sm:h-[76px] sm:w-[76px]';
+
+  const imgSizes = size === 'lg' ? '92px' : size === 'sm' ? '52px' : '76px';
 
   return (
     <div className="relative shrink-0">
@@ -56,9 +60,9 @@ export function PlayerFaceCutout({
               src={image}
               alt={name}
               fill
-              sizes="64px"
+              sizes={imgSizes}
               onError={() => setImgError(true)}
-              className="object-cover object-top"
+              className="object-cover object-center"
             />
           ) : (
             /* Clean Circular Player Face Cutout Silhouette Slot */

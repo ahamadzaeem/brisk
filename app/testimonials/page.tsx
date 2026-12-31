@@ -880,6 +880,7 @@ export default function TestimonialsPage() {
                     name={p.name}
                     image={p.image}
                     isLime={isLime}
+                    size="sm"
                   />
                   <span className="font-display font-bold uppercase text-xs sm:text-sm tracking-[0.06em] text-slate-200 group-hover:text-white whitespace-nowrap">
                     {p.name}
