@@ -41,7 +41,7 @@ export const PLAYER_TESTIMONIALS: PlayerTestimonial[] = [
   {
     id: 'abdul-rabeeh',
     name: 'Abdul Rabeeh',
-    image: '/images/testimonials/abdul-rabeeh.jpg',
+    image: '/images/testimonials/abdul-rabeeh.png',
     testimony:
       'Passionate about football? Dreaming of becoming a pro footballer? Want to train like professionals?\n\nJoin BRISK PRO FOOTBALL MASTERY now and kick-start your journey to football stardom. Elevate your game with the best.',
   },
