@@ -15,13 +15,13 @@ const DRAWER_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About BRISK', href: '/about' },
   { label: 'Three Stage Pathway', href: '/journey' },
+  { label: 'Learn From Real Players', href: '/learn-from-real-players' },
+  { label: 'Voices from the World of Professional Football', href: '/testimonials' },
+  { label: 'People Behind BRISK', href: '/people' },
   { label: 'Our DNA', href: '/mission' },
   { label: 'Impact', href: '/impact' },
   { label: 'Global Connections', href: '/global-connections' },
   { label: 'Community', href: '/community' },
-  { label: 'Learn From Real Players', href: '/learn-from-real-players' },
-  { label: 'People Behind BRISK', href: '/people' },
-  { label: 'Voices from the World of Professional Football', href: '/testimonials' },
   { label: 'Contact', href: '/contact' },
 ];
 

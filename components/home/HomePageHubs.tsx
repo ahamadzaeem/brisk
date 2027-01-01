@@ -1025,6 +1025,305 @@ export function HomePageHubs() {
         />
       </section>
 
+
+      <SectionDivider variant="torn" topBg="#000000" bottomBg="#ffffff" />
+
+      {/* =================================================================== */}
+      {/* 6. LEARN FROM REAL PLAYERS PREVIEW -> /learn-from-real-players      */}
+      {/* =================================================================== */}
+      <section className="relative bg-[#ffffff] text-[#000000] py-16 sm:py-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(0,0,0,0.055) 1px, transparent 0)',
+            backgroundSize: '28px 28px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
+          {/* 3-Column Signature Header */}
+          <div className="hub-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="font-display font-bold text-sm text-[#ff5500]">//</span>
+                <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#ff5500]">
+                  LEARN FROM THE REAL PLAYERS
+                </p>
+              </div>
+              <h2 className="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.92] tracking-tight text-[#000000]">
+                LEARN FROM
+                <span className="block text-[#ff5500]">REAL PLAYERS.</span>
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 space-y-2.5">
+              <p className="font-display font-bold uppercase text-lg sm:text-xl text-[#000000]">
+                SEE HOW THE PROFESSIONALS DO IT. THEN MAKE IT YOURS.
+              </p>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                Stage 1 individualized training drills are demonstrated through videos performed by
+                real professional footballers — showing movement, technique, speed and body
+                position in action.
+              </p>
+            </div>
+
+            <div className="lg:col-span-3 flex flex-wrap items-center justify-between lg:justify-end gap-4">
+              <div className="font-script font-bold text-3xl sm:text-4xl leading-[0.95] -rotate-6 select-none">
+                <span className="block text-[#000000]">Same Journey.</span>
+                <span className="block text-[#ff5500]">Higher Possibilities.</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Train-Style Infinite Leftward Looping Player Showcase */}
+          <div className="hub-reveal player-train-wrap relative -mx-5 sm:-mx-8 lg:-mx-12 overflow-hidden py-3">
+            {/* Soft Left & Right Edge Fades */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#ffffff] to-transparent z-20"
+              aria-hidden="true"
+            />
+
+            <div className="animate-player-train flex w-max">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1 ? true : undefined}
+                  className="flex shrink-0 gap-5 pr-5"
+                >
+                  {PRO_PLAYERS.map((player) => (
+                    <Link
+                      key={`${dup}-${player.id}`}
+                      href="/learn-from-real-players"
+                      tabIndex={dup === 1 ? -1 : undefined}
+                      className="group relative w-[250px] sm:w-[285px] lg:w-[305px] shrink-0 rounded-[22px] overflow-hidden bg-[#000000] shadow-[0_18px_42px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] transition-all duration-500 hover:-translate-y-1.5 min-h-[380px] sm:min-h-[410px] flex flex-col justify-end"
+                    >
+                      <Image
+                        src={player.image}
+                        alt={player.name}
+                        fill
+                        sizes="(max-width: 640px) 250px, (max-width: 1024px) 285px, 305px"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.86) 85%, rgba(0,0,0,0.96) 100%)',
+                        }}
+                      />
+                      <div className="relative z-10 p-5 space-y-2">
+                        <h3 className="text-xl font-bold text-white leading-tight">
+                          {player.name}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-[11px] px-3 py-0.5">
+                            {player.badge}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Interactive 5-Step Pro Drill Loop Bar + Page Redirection CTA */}
+          <div className="hub-reveal rounded-3xl bg-[#090c11] text-white p-6 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-[0_22px_55px_rgba(15,23,42,0.18)]">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5500]/20 border border-[#ff5500]/50 px-3.5 py-1.5 font-display font-bold uppercase text-[11px] tracking-[0.18em] text-[#ff5500] mr-1">
+                <Play className="w-3 h-3 fill-current" />
+                PRO DRILL LOOP
+              </span>
+              {DRILL_STEPS.map((step, idx) => {
+                const active = idx === activeDrillStep;
+                return (
+                  <button
+                    key={step}
+                    type="button"
+                    onClick={() => setActiveDrillStep(idx)}
+                    className={`rounded-full px-4 py-1.5 font-display font-bold uppercase text-sm tracking-[0.12em] transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#ccff00] text-black scale-105 shadow-[0_0_18px_rgba(204,255,0,0.35)]'
+                        : 'bg-white/[0.06] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {step}
+                  </button>
+                );
+              })}
+            </div>
+
+            <Link
+              href="/learn-from-real-players"
+              className="inline-flex items-center gap-2.5 shrink-0 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors"
+            >
+              <span>Explore Pro Demonstrations</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+
+      <SectionDivider variant="torn" topBg="#ffffff" bottomBg="#080b10" />
+
+      {/* =================================================================== */}
+      {/* 8. TESTIMONIALS & PLAYER VOICES (id="stories") — 5 RANDOM PLAYERS   */}
+      {/* =================================================================== */}
+      <section
+        id="stories"
+        className="relative py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#080b10] text-white border-t border-white/10 overflow-hidden"
+      >
+        <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
+          <div className="hub-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-4 max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2">
+                <Target className="w-4 h-4" />
+                VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
+              </span>
+              <h2 className="font-display font-bold uppercase leading-[0.92] text-4xl sm:text-5xl lg:text-[58px] text-white">
+                VOICES OF{' '}
+                <span className="text-[#ccff00]">INDIAN FOOTBALLERS.</span>
+              </h2>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Hear directly from players across India on training, personal growth and stepping
+                into professional football with BRISK PRO FOOTBALL MASTERY.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setRandomTestimonials(pickRandomTestimonials(5))}
+                className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-display font-bold uppercase text-xs tracking-[0.16em] px-5 py-3.5 transition-colors cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5 text-[#ccff00]" />
+                <span>Shuffle 5</span>
+              </button>
+              <Link
+                href="/testimonials"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.28)]"
+              >
+                <span>View All Voices</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="hub-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 items-stretch">
+            {randomTestimonials.map((item, idx) => (
+              <TestimonialCard
+                key={item.id}
+                item={item}
+                accent={idx % 2 === 0 ? 'lime' : 'orange'}
+                className={`lg:col-span-2 ${idx === 3 ? 'lg:col-start-2' : ''}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* =================================================================== */}
+      {/* 7. PEOPLE BEHIND BRISK PREVIEW -> /people                           */}
+      {/* =================================================================== */}
+      <section
+        id="people"
+        className="relative pt-16 sm:pt-24 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-12 bg-[#050608] text-white overflow-hidden"
+      >
+        <HubPitchCanvas theme="dark" opacityClass="opacity-45" />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Cinema Group Photo Showcase Box */}
+          <Link
+            href="/people"
+            className="hub-reveal group lg:col-span-7 relative rounded-[30px] overflow-hidden border border-white/15 bg-[#090c11] shadow-[0_26px_75px_rgba(0,0,0,0.7)] block"
+          >
+            <span
+              className="pointer-events-none absolute top-4 left-4 z-20 w-4 h-4 border-t-2 border-l-2 border-[#ccff00]"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute top-4 right-4 z-20 w-4 h-4 border-t-2 border-r-2 border-[#ff5500]"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <Image
+                src="/images/people/people-ecosystem.jpg"
+                alt="The football professionals, coaches, technical experts and performance specialists behind Brisk"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-display font-bold uppercase text-lg sm:text-2xl text-white">
+                  ONE GAME. <span className="text-[#ff5500]">MANY EXPERTS.</span>{' '}
+                  <span className="text-[#ccff00]">ONE PURPOSE.</span>
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Right: Summary + 5 Sides of Football + Redirection CTA */}
+          <div className="hub-reveal lg:col-span-5 space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-6 py-2 shadow-[0_0_24px_rgba(255,85,0,0.42)]">
+              <Users className="w-4 h-4" />
+              PEOPLE BEHIND BRISK
+            </span>
+
+            <h2 className="font-display font-bold uppercase leading-[0.93] text-3xl sm:text-5xl text-white">
+              BUILT BY PEOPLE WHO <span className="text-[#ccff00]">KNOW THE GAME.</span>
+            </h2>
+
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Connected to the highest levels of the professional football ecosystem across five
+              vital disciplines — shaping how Brisk athletes learn, train, develop and prepare for
+              the modern game.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {PEOPLE_DOMAINS.map((dom) => {
+                const Icon = dom.icon;
+                const isLime = dom.accent === 'lime';
+                return (
+                  <span
+                    key={dom.label}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-display font-bold uppercase text-xs tracking-[0.16em] ${
+                      isLime
+                        ? 'bg-[#ccff00]/12 border-[#ccff00]/45 text-[#ccff00]'
+                        : 'bg-[#ff5500]/12 border-[#ff5500]/45 text-white'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {dom.label}
+                  </span>
+                );
+              })}
+            </div>
+
+            <div className="pt-2">
+              <Link
+                href="/people"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.3)]"
+              >
+                <span>Meet The People Behind Brisk</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <SectionDivider variant="torn" topBg="#050608" bottomBg="#f4f1e8" />
+
       {/* =================================================================== */}
       {/* 2. OUR DNA PREVIEW -> /mission (WARM ARCHITECTURAL BLUEPRINT)       */}
       {/* =================================================================== */}
@@ -1158,6 +1457,9 @@ export function HomePageHubs() {
         />
       </section>
 
+
+      <SectionDivider variant="torn" topBg="#f4f1e8" bottomBg="#06080c" />
+
       {/* =================================================================== */}
       {/* 3. OUR IMPACT PREVIEW -> /impact                                    */}
       {/* =================================================================== */}
@@ -1273,6 +1575,7 @@ export function HomePageHubs() {
         </div>
       </section>
 
+
       {/* =================================================================== */}
       {/* 4. GLOBAL CONNECTIONS PREVIEW -> /global-connections                */}
       {/* =================================================================== */}
@@ -1378,6 +1681,9 @@ export function HomePageHubs() {
           aria-hidden="true"
         />
       </section>
+
+
+      <SectionDivider variant="torn" topBg="#080a0e" bottomBg="#f4f1e8" />
 
       {/* =================================================================== */}
       {/* 5. OUR COMMUNITY PREVIEW -> /community (360° PLAYER ECOSYSTEM)      */}
@@ -1541,298 +1847,6 @@ export function HomePageHubs() {
         </div>
       </section>
 
-      <SectionDivider variant="torn" topBg="#f4f1e8" bottomBg="#ffffff" />
-
-      {/* =================================================================== */}
-      {/* 6. LEARN FROM REAL PLAYERS PREVIEW -> /learn-from-real-players      */}
-      {/* =================================================================== */}
-      <section className="relative bg-[#ffffff] text-[#000000] py-16 sm:py-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(0,0,0,0.055) 1px, transparent 0)',
-            backgroundSize: '28px 28px',
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
-          {/* 3-Column Signature Header */}
-          <div className="hub-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="font-display font-bold text-sm text-[#ff5500]">//</span>
-                <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#ff5500]">
-                  LEARN FROM THE REAL PLAYERS
-                </p>
-              </div>
-              <h2 className="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.92] tracking-tight text-[#000000]">
-                LEARN FROM
-                <span className="block text-[#ff5500]">REAL PLAYERS.</span>
-              </h2>
-            </div>
-
-            <div className="lg:col-span-5 space-y-2.5">
-              <p className="font-display font-bold uppercase text-lg sm:text-xl text-[#000000]">
-                SEE HOW THE PROFESSIONALS DO IT. THEN MAKE IT YOURS.
-              </p>
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-                Stage 1 individualized training drills are demonstrated through videos performed by
-                real professional footballers — showing movement, technique, speed and body
-                position in action.
-              </p>
-            </div>
-
-            <div className="lg:col-span-3 flex flex-wrap items-center justify-between lg:justify-end gap-4">
-              <div className="font-script font-bold text-3xl sm:text-4xl leading-[0.95] -rotate-6 select-none">
-                <span className="block text-[#000000]">Same Journey.</span>
-                <span className="block text-[#ff5500]">Higher Possibilities.</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Train-Style Infinite Leftward Looping Player Showcase */}
-          <div className="hub-reveal player-train-wrap relative -mx-5 sm:-mx-8 lg:-mx-12 overflow-hidden py-3">
-            {/* Soft Left & Right Edge Fades */}
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#ffffff] to-transparent z-20"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#ffffff] to-transparent z-20"
-              aria-hidden="true"
-            />
-
-            <div className="animate-player-train flex w-max">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1 ? true : undefined}
-                  className="flex shrink-0 gap-5 pr-5"
-                >
-                  {PRO_PLAYERS.map((player) => (
-                    <Link
-                      key={`${dup}-${player.id}`}
-                      href="/learn-from-real-players"
-                      tabIndex={dup === 1 ? -1 : undefined}
-                      className="group relative w-[250px] sm:w-[285px] lg:w-[305px] shrink-0 rounded-[22px] overflow-hidden bg-[#000000] shadow-[0_18px_42px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.32)] transition-all duration-500 hover:-translate-y-1.5 min-h-[380px] sm:min-h-[410px] flex flex-col justify-end"
-                    >
-                      <Image
-                        src={player.image}
-                        alt={player.name}
-                        fill
-                        sizes="(max-width: 640px) 250px, (max-width: 1024px) 285px, 305px"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.86) 85%, rgba(0,0,0,0.96) 100%)',
-                        }}
-                      />
-                      <div className="relative z-10 p-5 space-y-2">
-                        <h3 className="text-xl font-bold text-white leading-tight">
-                          {player.name}
-                        </h3>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center rounded-full bg-[#ccff00] text-black font-bold text-[11px] px-3 py-0.5">
-                            {player.badge}
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Interactive 5-Step Pro Drill Loop Bar + Page Redirection CTA */}
-          <div className="hub-reveal rounded-3xl bg-[#090c11] text-white p-6 sm:p-7 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-[0_22px_55px_rgba(15,23,42,0.18)]">
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5500]/20 border border-[#ff5500]/50 px-3.5 py-1.5 font-display font-bold uppercase text-[11px] tracking-[0.18em] text-[#ff5500] mr-1">
-                <Play className="w-3 h-3 fill-current" />
-                PRO DRILL LOOP
-              </span>
-              {DRILL_STEPS.map((step, idx) => {
-                const active = idx === activeDrillStep;
-                return (
-                  <button
-                    key={step}
-                    type="button"
-                    onClick={() => setActiveDrillStep(idx)}
-                    className={`rounded-full px-4 py-1.5 font-display font-bold uppercase text-sm tracking-[0.12em] transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#ccff00] text-black scale-105 shadow-[0_0_18px_rgba(204,255,0,0.35)]'
-                        : 'bg-white/[0.06] text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {step}
-                  </button>
-                );
-              })}
-            </div>
-
-            <Link
-              href="/learn-from-real-players"
-              className="inline-flex items-center gap-2.5 shrink-0 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors"
-            >
-              <span>Explore Pro Demonstrations</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <SectionDivider variant="torn" topBg="#ffffff" bottomBg="#050608" />
-
-      {/* =================================================================== */}
-      {/* 7. PEOPLE BEHIND BRISK PREVIEW -> /people                           */}
-      {/* =================================================================== */}
-      <section
-        id="people"
-        className="relative pt-16 sm:pt-24 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-12 bg-[#050608] text-white overflow-hidden"
-      >
-        <HubPitchCanvas theme="dark" opacityClass="opacity-45" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left: Cinema Group Photo Showcase Box */}
-          <Link
-            href="/people"
-            className="hub-reveal group lg:col-span-7 relative rounded-[30px] overflow-hidden border border-white/15 bg-[#090c11] shadow-[0_26px_75px_rgba(0,0,0,0.7)] block"
-          >
-            <span
-              className="pointer-events-none absolute top-4 left-4 z-20 w-4 h-4 border-t-2 border-l-2 border-[#ccff00]"
-              aria-hidden="true"
-            />
-            <span
-              className="pointer-events-none absolute top-4 right-4 z-20 w-4 h-4 border-t-2 border-r-2 border-[#ff5500]"
-              aria-hidden="true"
-            />
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <Image
-                src="/images/people/people-ecosystem.jpg"
-                alt="The football professionals, coaches, technical experts and performance specialists behind Brisk"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display font-bold uppercase text-lg sm:text-2xl text-white">
-                  ONE GAME. <span className="text-[#ff5500]">MANY EXPERTS.</span>{' '}
-                  <span className="text-[#ccff00]">ONE PURPOSE.</span>
-                </span>
-              </div>
-            </div>
-          </Link>
-
-          {/* Right: Summary + 5 Sides of Football + Redirection CTA */}
-          <div className="hub-reveal lg:col-span-5 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.18em] px-6 py-2 shadow-[0_0_24px_rgba(255,85,0,0.42)]">
-              <Users className="w-4 h-4" />
-              PEOPLE BEHIND BRISK
-            </span>
-
-            <h2 className="font-display font-bold uppercase leading-[0.93] text-3xl sm:text-5xl text-white">
-              BUILT BY PEOPLE WHO <span className="text-[#ccff00]">KNOW THE GAME.</span>
-            </h2>
-
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Connected to the highest levels of the professional football ecosystem across five
-              vital disciplines — shaping how Brisk athletes learn, train, develop and prepare for
-              the modern game.
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {PEOPLE_DOMAINS.map((dom) => {
-                const Icon = dom.icon;
-                const isLime = dom.accent === 'lime';
-                return (
-                  <span
-                    key={dom.label}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-display font-bold uppercase text-xs tracking-[0.16em] ${
-                      isLime
-                        ? 'bg-[#ccff00]/12 border-[#ccff00]/45 text-[#ccff00]'
-                        : 'bg-[#ff5500]/12 border-[#ff5500]/45 text-white'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    {dom.label}
-                  </span>
-                );
-              })}
-            </div>
-
-            <div className="pt-2">
-              <Link
-                href="/people"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.3)]"
-              >
-                <span>Meet The People Behind Brisk</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 8. TESTIMONIALS & PLAYER VOICES (id="stories") — 5 RANDOM PLAYERS   */}
-      {/* =================================================================== */}
-      <section
-        id="stories"
-        className="relative py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#080b10] text-white border-t border-white/10 overflow-hidden"
-      >
-        <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
-          <div className="hub-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2">
-                <Target className="w-4 h-4" />
-                VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
-              </span>
-              <h2 className="font-display font-bold uppercase leading-[0.92] text-4xl sm:text-5xl lg:text-[58px] text-white">
-                VOICES OF{' '}
-                <span className="text-[#ccff00]">INDIAN FOOTBALLERS.</span>
-              </h2>
-              <p className="text-base text-slate-300 leading-relaxed">
-                Hear directly from players across India on training, personal growth and stepping
-                into professional football with BRISK PRO FOOTBALL MASTERY.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => setRandomTestimonials(pickRandomTestimonials(5))}
-                className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-display font-bold uppercase text-xs tracking-[0.16em] px-5 py-3.5 transition-colors cursor-pointer"
-              >
-                <Shuffle className="w-3.5 h-3.5 text-[#ccff00]" />
-                <span>Shuffle 5</span>
-              </button>
-              <Link
-                href="/testimonials"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.28)]"
-              >
-                <span>View All Voices</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="hub-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 items-stretch">
-            {randomTestimonials.map((item, idx) => (
-              <TestimonialCard
-                key={item.id}
-                item={item}
-                accent={idx % 2 === 0 ? 'lime' : 'orange'}
-                className={`lg:col-span-2 ${idx === 3 ? 'lg:col-start-2' : ''}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

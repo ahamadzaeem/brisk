@@ -31,7 +31,7 @@ export function HomeClient() {
         <HomePageHubs />
 
         {/* 10. Our Ultimate Ambition (Centered Stadium Climax) */}
-        <SectionDivider variant="stadium-line" topBg="#080b10" bottomBg="#000000" />
+        <SectionDivider variant="torn" topBg="#f4f1e8" bottomBg="#000000" />
         <UltimateAmbition onOpenEnquiry={() => setEnquiryOpen(true)} />
       </main>
 
