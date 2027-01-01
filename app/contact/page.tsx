@@ -30,6 +30,7 @@ import {
   GENDER_OPTIONS,
   PlayerContactFormData,
   QUICK_POSITIONS,
+  WEB3FORMS_ACCESS_KEY,
   formatPlayerEnquiryPlainEmail,
   formatPlayerEnquiryText,
 } from '@/data/contact';
@@ -154,6 +155,9 @@ export default function ContactPage() {
     rawText: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [emailFeedback, setEmailFeedback] = useState('');
 
   useEffect(() => {
     const el = pageRef.current;
@@ -236,18 +240,71 @@ export default function ContactPage() {
     return { whatsappUrl, mailtoUrl, rawText: emailBody };
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const links = buildRedirectLinks(form);
     setSubmittedLinks(links);
+    setSubmitting(true);
+    setEmailStatus('idle');
+    setEmailFeedback('');
 
-    // 1. Redirect details to WhatsApp in a new tab
+    // 1. Open WhatsApp with the complete formatted player details
     window.open(links.whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    // 2. Trigger default Mail client with the complete player details
-    window.setTimeout(() => {
-      window.location.href = links.mailtoUrl;
-    }, 350);
+    // 2. Submit all player details directly to email via Web3Forms
+    try {
+      const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append(
+        'subject',
+        `BRISK Player Enquiry — ${form.fullName.trim()} (${form.footballLevel})`
+      );
+      formData.append('from_name', form.fullName.trim() || 'BRISK Website Player Enquiry');
+      formData.append('name', form.fullName.trim());
+      formData.append('email', form.email.trim());
+      formData.append('Age', form.age.trim());
+      formData.append('Date of Birth', form.dob.trim());
+      formData.append('Gender', form.gender.trim());
+      formData.append('Country', form.country.trim());
+      formData.append('State', form.state.trim());
+      formData.append('City', form.city.trim());
+      formData.append('Parent / Guardian Name', form.guardianName.trim() || 'Not Applicable');
+      formData.append('Contact Number', form.contactNumber.trim());
+      formData.append('WhatsApp Number', form.whatsappNumber.trim());
+      formData.append('Current Football Level', form.footballLevel.trim());
+      formData.append('Years of Football Experience', form.yearsOfExperience.trim());
+      formData.append(
+        'Current Club / Academy',
+        form.currentClubOrAcademy.trim() || 'Not Applicable'
+      );
+      formData.append('Current Playing Position', form.playingPosition.trim());
+      formData.append('message', links.rawText);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        setEmailStatus('success');
+        setEmailFeedback(
+          'Your player enquiry has been sent directly to our team via email and opened in WhatsApp.'
+        );
+      } else {
+        setEmailStatus('error');
+        setEmailFeedback(
+          data.message || 'Could not deliver automatically via email. Please use the Send via Email button below.'
+        );
+      }
+    } catch {
+      setEmailStatus('error');
+      setEmailFeedback(
+        'Network error while sending via email. Please use the direct Send via Email button below.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopyDetails = async () => {
@@ -892,32 +949,45 @@ export default function ContactPage() {
                 <div className="pt-4 space-y-4">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-3 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.18em] py-4 px-8 transition-all duration-300 cursor-pointer shadow-[0_0_30px_rgba(204,255,0,0.32)]"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-3 rounded-full bg-[#ccff00] hover:bg-[#ff5500] disabled:opacity-70 disabled:cursor-not-allowed text-black hover:text-white font-display font-bold uppercase text-sm sm:text-base tracking-[0.18em] py-4 px-8 transition-all duration-300 cursor-pointer shadow-[0_0_30px_rgba(204,255,0,0.32)]"
                   >
                     <Trophy className="w-5 h-5" />
-                    <span>Send Player Details to WhatsApp &amp; Email</span>
+                    <span>
+                      {submitting
+                        ? 'Sending Player Details...'
+                        : 'Send Player Details to WhatsApp & Email'}
+                    </span>
                     <ArrowUpRight className="w-5 h-5" />
                   </button>
 
                   <p className="text-center text-xs text-slate-400">
-                    Submitting opens your complete formatted player profile directly in{' '}
-                    <span className="text-[#ccff00] font-semibold">WhatsApp</span> and your{' '}
-                    <span className="text-[#ff5500] font-semibold">Email</span> app simultaneously.
+                    Submitting sends your complete player profile directly to our{' '}
+                    <span className="text-[#ff5500] font-semibold">Email</span> and opens{' '}
+                    <span className="text-[#ccff00] font-semibold">WhatsApp</span> simultaneously.
                   </p>
                 </div>
 
-                {/* Instant Fallback / Direct Channel Action Panel */}
+                {/* Instant Confirmation / Direct Channel Action Panel */}
                 {submittedLinks && (
                   <div className="rounded-3xl bg-gradient-to-br from-[#111c09] via-[#0b1017] to-[#170d08] border border-[#ccff00]/50 p-6 sm:p-7 space-y-4">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-6 h-6 text-[#ccff00] shrink-0 mt-0.5" />
+                      <CheckCircle2
+                        className={`w-6 h-6 shrink-0 mt-0.5 ${
+                          emailStatus === 'error' ? 'text-[#ff5500]' : 'text-[#ccff00]'
+                        }`}
+                      />
                       <div className="space-y-1">
                         <h4 className="font-display font-bold uppercase text-lg sm:text-xl text-white">
-                          Player Profile Ready — Redirected to WhatsApp &amp; Mail
+                          {emailStatus === 'success'
+                            ? 'Player Enquiry Submitted Successfully'
+                            : emailStatus === 'error'
+                            ? 'Email Delivery Issue — Use Direct Links'
+                            : 'Player Profile Ready — Submitting to Email & WhatsApp'}
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                          If your browser blocked either window, use the direct buttons below to
-                          send your complete details via both WhatsApp and Email:
+                          {emailFeedback ||
+                            'Sending your complete details directly to our email inbox and WhatsApp:'}
                         </p>
                       </div>
                     </div>

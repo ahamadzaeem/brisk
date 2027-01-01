@@ -24,6 +24,8 @@ export const QUICK_POSITIONS = [
   'Goalkeeper',
 ] as const;
 
+export const WEB3FORMS_ACCESS_KEY = '91b1c0fa-dabe-4a90-acba-3dd82083cb57';
+
 /**
  * Official BRISK contact details displayed on /contact and used for
  * WhatsApp + Email enquiry redirection. Update these values anytime.
