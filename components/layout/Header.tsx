@@ -135,7 +135,7 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
           <aside
             ref={panelRef}
             aria-label="Site Navigation"
-            className="relative z-10 w-full sm:w-[460px] lg:w-[44vw] max-w-[600px] h-full bg-[#05080d] border-l border-white/15 text-white flex flex-col justify-between p-5 sm:px-8 sm:py-6 lg:px-10 lg:py-6 overflow-y-auto shadow-2xl"
+            className="relative z-10 w-full sm:w-[480px] lg:w-[48vw] max-w-[660px] h-full bg-[#05080d] border-l border-white/15 text-white flex flex-col justify-between p-5 sm:px-9 sm:py-5 lg:px-11 lg:py-6 overflow-y-auto shadow-2xl"
           >
             {/* Top Bar */}
             <div className="flex items-center justify-between border-b border-white/10 pb-3 shrink-0">
@@ -152,8 +152,8 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
               </button>
             </div>
 
-            {/* Navigation Links */}
-            <nav className="py-2 flex flex-col">
+            {/* Navigation Links — scales to fill the frame with zero scroll needed */}
+            <nav className="flex-1 flex flex-col justify-center py-2">
               {DRAWER_LINKS.map((item, idx) => {
                 const isActive =
                   item.href === '/'
@@ -165,19 +165,22 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
                     key={item.label}
                     href={item.href}
                     onClick={closeMenu}
-                    className={`drawer-nav-item group flex items-center justify-between py-2 border-b border-white/8 transition-colors ${
+                    className={`drawer-nav-item group flex items-center justify-between gap-3 py-[clamp(0.4rem,1.05vh,0.75rem)] border-b border-white/8 transition-colors ${
                       isActive ? 'text-[#ccff00]' : 'text-white hover:text-[#ccff00]'
                     }`}
                   >
-                    <div className="flex items-baseline gap-3.5">
-                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
+                    <div className="flex items-baseline gap-3.5 min-w-0">
+                      <span className="font-display font-bold text-xs sm:text-sm text-[#ff5500] tabular-nums shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-display font-bold uppercase text-lg sm:text-xl lg:text-[21px] leading-tight tracking-tight">
+                      <span
+                        className="font-display font-bold uppercase leading-[1.08] tracking-tight"
+                        style={{ fontSize: 'clamp(1.05rem, 2.7vh, 1.62rem)' }}
+                      >
                         {item.label}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </Link>
                 );
               })}
