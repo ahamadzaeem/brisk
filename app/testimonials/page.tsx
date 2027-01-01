@@ -806,8 +806,8 @@ export default function TestimonialsPage() {
           className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-6 will-change-transform"
         >
           <div className="wall-hero-reveal flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_26px_rgba(255,85,0,0.38)]">
-              <Quote className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base lg:text-xl tracking-[0.18em] px-7 sm:px-10 py-3 sm:py-3.5 shadow-[0_0_32px_rgba(255,85,0,0.42)]">
+              <Quote className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 shrink-0" />
               VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
             </span>
           </div>

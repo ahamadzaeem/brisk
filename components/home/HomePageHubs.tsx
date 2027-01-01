@@ -1183,8 +1183,8 @@ export function HomePageHubs() {
         <div className="relative z-10 max-w-[1440px] mx-auto space-y-10">
           <div className="hub-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-4 max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2">
-                <Target className="w-4 h-4" />
+              <span className="inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-sm sm:text-base lg:text-lg tracking-[0.18em] px-7 sm:px-9 py-2.5 sm:py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.38)]">
+                <Target className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                 VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
               </span>
               <h2 className="font-display font-bold uppercase leading-[0.92] text-4xl sm:text-5xl lg:text-[58px] text-white">
