@@ -12,7 +12,7 @@ interface HeaderProps {
 }
 
 const DRAWER_LINKS = [
-  { label: 'BRISK', href: '/' },
+  { label: 'Home', href: '/' },
   { label: 'About BRISK', href: '/about' },
   { label: 'Three Stage Pathway', href: '/journey' },
   { label: 'Our DNA', href: '/mission' },
@@ -135,10 +135,10 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
           <aside
             ref={panelRef}
             aria-label="Site Navigation"
-            className="relative z-10 w-full sm:w-[480px] lg:w-[46vw] max-w-[640px] h-full bg-[#05080d] border-l border-white/15 text-white flex flex-col justify-between p-7 sm:p-10 lg:p-12 overflow-y-auto shadow-2xl"
+            className="relative z-10 w-full sm:w-[460px] lg:w-[44vw] max-w-[600px] h-full bg-[#05080d] border-l border-white/15 text-white flex flex-col justify-between p-5 sm:px-8 sm:py-6 lg:px-10 lg:py-6 overflow-y-auto shadow-2xl"
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 shrink-0">
               <span className="font-display font-bold uppercase tracking-[0.22em] text-xs text-[#ccff00]">
                 BRISK NAVIGATION
               </span>
@@ -146,14 +146,14 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
                 type="button"
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
-                className="w-10 h-10 rounded-full border border-white/20 hover:border-[#ff5500] hover:text-[#ff5500] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-white/20 hover:border-[#ff5500] hover:text-[#ff5500] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Navigation Links */}
-            <nav className="py-8 flex flex-col gap-3">
+            <nav className="py-2 flex flex-col">
               {DRAWER_LINKS.map((item, idx) => {
                 const isActive =
                   item.href === '/'
@@ -165,26 +165,26 @@ export function Header({ onOpenEnquiry }: HeaderProps) {
                     key={item.label}
                     href={item.href}
                     onClick={closeMenu}
-                    className={`drawer-nav-item group flex items-center justify-between py-3 border-b border-white/8 transition-colors ${
+                    className={`drawer-nav-item group flex items-center justify-between py-2 border-b border-white/8 transition-colors ${
                       isActive ? 'text-[#ccff00]' : 'text-white hover:text-[#ccff00]'
                     }`}
                   >
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-display font-bold text-sm text-[#ff5500] tabular-nums">
+                    <div className="flex items-baseline gap-3.5">
+                      <span className="font-display font-bold text-xs text-[#ff5500] tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-tight">
+                      <span className="font-display font-bold uppercase text-lg sm:text-xl lg:text-[21px] leading-tight tracking-tight">
                         {item.label}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </Link>
                 );
               })}
             </nav>
 
             {/* Bottom CTA */}
-            <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-3.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
               <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
                 From Potential to Professional
               </p>
