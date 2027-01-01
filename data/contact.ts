@@ -30,13 +30,12 @@ export const QUICK_POSITIONS = [
  */
 export const BRISK_CONTACT = {
   contactNumbers: [
-    { label: 'Player Admissions Desk', display: '+91 98470 00000', tel: '+919847000000' },
-    { label: 'Programme Support Desk', display: '+91 98470 00001', tel: '+919847000001' },
+    { label: 'Official Contact', display: '+91 98472 03000', tel: '+919847203000' },
   ],
   whatsapp: {
-    display: '+91 98470 00000',
+    display: '+91 98472 03000',
     /** Digits only (country code + number, no + or spaces) for wa.me links */
-    digits: '919847000000',
+    digits: '919847203000',
   },
   email: 'info@briskfootballmastery.com',
   address: {
