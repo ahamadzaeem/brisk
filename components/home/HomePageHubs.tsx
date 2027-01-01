@@ -1790,7 +1790,7 @@ export function HomePageHubs() {
             <div className="space-y-4 max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-6 py-2">
                 <Target className="w-4 h-4" />
-                PLAYER TESTIMONIALS
+                VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
               </span>
               <h2 className="font-display font-bold uppercase leading-[0.92] text-4xl sm:text-5xl lg:text-[58px] text-white">
                 VOICES OF{' '}
@@ -1815,7 +1815,7 @@ export function HomePageHubs() {
                 href="/testimonials"
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#ccff00] hover:bg-[#ff5500] text-black hover:text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.16em] px-7 py-3.5 transition-colors shadow-[0_0_25px_rgba(204,255,0,0.28)]"
               >
-                <span>View All Testimonials</span>
+                <span>View All Voices</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>

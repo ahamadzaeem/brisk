@@ -808,7 +808,7 @@ export default function TestimonialsPage() {
           <div className="wall-hero-reveal flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-sm tracking-[0.22em] px-6 py-2 shadow-[0_0_26px_rgba(255,85,0,0.38)]">
               <Quote className="w-3.5 h-3.5" />
-              PLAYER TESTIMONIALS
+              VOICES FROM THE WORLD OF PROFESSIONAL FOOTBALL
             </span>
           </div>
 
