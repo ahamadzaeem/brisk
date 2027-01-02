@@ -706,28 +706,19 @@ export function Stage1FullModel() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Single GPU-composited scale + dimmer scrub per card (no conflicting entrance transform!)
-      const cards = gsap.utils.toArray<HTMLElement>('.s1-stack-card');
-      cards.forEach((card, i) => {
-        if (i < cards.length - 1) {
-          const nextCard = cards[i + 1];
-          const dimmer = card.querySelector<HTMLElement>('.s1-card-dimmer');
+      // Single GPU-composited scale + dimmer scrub per card on DESKTOP ONLY
+      // (On mobile, natural vertical flow ensures 100% of every card's content is visible!)
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.s1-stack-card');
+        cards.forEach((card, i) => {
+          if (i < cards.length - 1) {
+            const nextCard = cards[i + 1];
+            const dimmer = card.querySelector<HTMLElement>('.s1-card-dimmer');
 
-          gsap.to(card, {
-            scale: 0.95 - Math.min(i, 3) * 0.008,
-            force3D: true,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 80%',
-              end: 'top 18%',
-              scrub: true,
-            },
-          });
-
-          if (dimmer) {
-            gsap.to(dimmer, {
-              opacity: 0.72,
+            gsap.to(card, {
+              scale: 0.95 - Math.min(i, 3) * 0.008,
+              force3D: true,
               ease: 'none',
               scrollTrigger: {
                 trigger: nextCard,
@@ -736,8 +727,21 @@ export function Stage1FullModel() {
                 scrub: true,
               },
             });
+
+            if (dimmer) {
+              gsap.to(dimmer, {
+                opacity: 0.72,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: nextCard,
+                  start: 'top 80%',
+                  end: 'top 18%',
+                  scrub: true,
+                },
+              });
+            }
           }
-        }
+        });
       });
     }, sec);
 
@@ -792,8 +796,8 @@ export function Stage1FullModel() {
           </h2>
         </div>
 
-        {/* Sticky 3D Vertical Card-Stacking Flow (01 -> 12) */}
-        <div className="s1-cards-area space-y-12 sm:space-y-16 pb-0">
+        {/* Sticky 3D Vertical Card-Stacking Flow on Desktop | Full Vertical Cards on Mobile */}
+        <div className="s1-cards-area space-y-6 sm:space-y-10 lg:space-y-16 pb-0">
           {TWELVE_STEPS.map((st, idx) => {
             const cardImg = stepImages[idx % stepImages.length];
             const imgLeft = idx % 2 === 1;
@@ -808,7 +812,7 @@ export function Stage1FullModel() {
                   top: `${96 + Math.min(idx, 4) * 6}px`,
                   zIndex: idx + 1,
                 }}
-                className="s1-stack-card sticky origin-top will-change-transform rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#090e15] shadow-2xl transition-colors duration-200"
+                className="s1-stack-card relative lg:sticky origin-top will-change-transform rounded-[22px] sm:rounded-[28px] overflow-hidden border border-white/15 hover:border-[#ccff00]/60 bg-[#090e15] shadow-2xl transition-colors duration-200"
               >
                 {/* Solid Opaque Darkening Overlay When Covered by Next Card (Prevents Ghosting!) */}
                 <div
@@ -864,10 +868,10 @@ export function Stage1FullModel() {
                   </span>
                 </div>
 
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[450px] sm:min-h-[480px]">
-                  {/* Content Side */}
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[480px]">
+                  {/* Content Side (Below photo on mobile so image + full copy breathe naturally) */}
                   <div
-                    className={`lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 ${
+                    className={`order-2 lg:col-span-7 p-5 sm:p-8 lg:p-12 flex flex-col justify-center space-y-4 ${
                       imgLeft ? 'lg:order-2' : 'lg:order-1'
                     }`}
                   >
@@ -971,9 +975,9 @@ export function Stage1FullModel() {
                     )}
                   </div>
 
-                  {/* Image Side (Alternating Left / Right) with Tactical HUD Overlay */}
+                  {/* Image Side (Top on mobile, Alternating Left / Right on desktop) */}
                   <div
-                    className={`lg:col-span-5 relative min-h-[250px] lg:min-h-full overflow-hidden group ${
+                    className={`order-1 lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-full overflow-hidden group ${
                       imgLeft ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
@@ -988,12 +992,12 @@ export function Stage1FullModel() {
                           : 'object-[50%_20%]'
                       }`}
                     />
-                    {/* Seamless directional blend into card body */}
+                    {/* Seamless blend: bottom-to-top on mobile, directional side blend on desktop */}
                     <div
-                      className={`absolute inset-0 ${
+                      className={`absolute inset-0 bg-gradient-to-t from-[#090e15] via-transparent to-transparent ${
                         imgLeft
-                          ? 'bg-gradient-to-r from-black/30 via-transparent to-[#090e15]'
-                          : 'bg-gradient-to-l from-black/30 via-transparent to-[#090e15]'
+                          ? 'lg:bg-gradient-to-r lg:from-black/30 lg:via-transparent lg:to-[#090e15]'
+                          : 'lg:bg-gradient-to-l lg:from-black/30 lg:via-transparent lg:to-[#090e15]'
                       }`}
                     />
                     {cardImg === '/images/brisk-residential-campus.jpg' && (
@@ -1818,7 +1822,7 @@ export function Stage3FullPathway() {
       className="relative space-y-8 sm:space-y-10"
     >
       {/* Full-Width Edge-to-Edge Editorial Header with Live Tactical Animation Backdrop */}
-      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden bg-[#09090c] py-12 sm:py-16 px-6">
+      <div className="relative w-full rounded-3xl lg:rounded-none lg:w-screen lg:left-1/2 lg:-translate-x-1/2 overflow-hidden bg-[#09090c] py-10 sm:py-16 px-5 sm:px-6">
           {/* Live Animated Tactical Rings, Sweeping Trails & Floodlights */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div
@@ -2121,7 +2125,7 @@ export function Stage3FullPathway() {
                             transform:
                               'perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
                           }}
-                          className={`group relative rounded-[28px] overflow-hidden p-7 sm:p-9 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform ${
+                          className={`group relative rounded-[22px] sm:rounded-[28px] overflow-hidden p-5 sm:p-8 lg:p-10 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform ${
                             isDark
                               ? `bg-[#141418] text-white border ${
                                   isActive

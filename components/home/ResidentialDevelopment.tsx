@@ -562,18 +562,37 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
         },
       });
 
-      gsap.utils.toArray<HTMLElement>('.s2-pillar-card').forEach((card, i) => {
-        gsap.from(card, {
-          x: i % 2 === 0 ? -36 : 36,
-          y: 20,
-          duration: 0.65,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 86%',
-            once: true,
-          },
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        gsap.utils.toArray<HTMLElement>('.s2-pillar-card').forEach((card, i) => {
+          gsap.from(card, {
+            x: i % 2 === 0 ? -36 : 36,
+            y: 20,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+      });
+      mm.add('(max-width: 1023px)', () => {
+        gsap.utils.toArray<HTMLElement>('.s2-pillar-card').forEach((card) => {
+          gsap.from(card, {
+            y: 28,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              once: true,
+            },
+          });
         });
       });
     }, el);
@@ -812,7 +831,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                   </div>
 
                   <div
-                    className={`s2-pillar-card will-change-transform w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-7 sm:p-10 transition-colors duration-200 ${
+                    className={`s2-pillar-card will-change-transform w-full lg:w-[calc(50%-3.5rem)] group relative overflow-hidden rounded-3xl p-5 sm:p-8 lg:p-10 transition-colors duration-200 ${
                       isFeatured
                         ? item.num === '09'
                           ? 'bg-gradient-to-br from-[#142006] via-[#070b0f] to-[#000000] text-white border-2 border-[#ccff00] shadow-[0_16px_48px_rgba(204,255,0,0.22)]'
@@ -856,17 +875,17 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
                     />
                   </div>
 
-                  <div className="relative z-10 space-y-8">
+                  <div className="relative z-10 space-y-5 sm:space-y-8">
                     {item.num === '09' && (
                       <div className="inline-flex items-center gap-2 rounded-full font-display font-bold uppercase text-xs sm:text-sm tracking-[0.2em] px-5 py-2 bg-[#ccff00] text-[#000000] shadow-[0_0_28px_rgba(204,255,0,0.6)]">
                         <span>★ ELITE COACHING ACCESS</span>
                       </div>
                     )}
-                    <div className="max-w-4xl space-y-3">
-                      <p className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                    <div className="max-w-4xl space-y-2.5 sm:space-y-3">
+                      <p className="text-xs sm:text-base font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
                         // PILLAR {item.num}
                       </p>
-                      <h3 className="font-display font-bold uppercase leading-[0.94] text-3xl sm:text-5xl">
+                      <h3 className="font-display font-bold uppercase leading-[0.96] text-2xl sm:text-4xl lg:text-5xl">
                         {item.title}
                       </h3>
                       <p
@@ -1006,7 +1025,7 @@ export function ResidentialDevelopment({ onOpenEnquiry }: ResidentialDevelopment
             <div className="lg:col-span-7 space-y-4">
               <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl leading-[0.95] text-white">
                 WE DON’T ASK A YOUNG PLAYER TO CHOOSE BETWEEN EDUCATION AND FOOTBALL.
-                <span className="block text-[#ccff00] whitespace-nowrap mt-1">
+                <span className="block text-[#ccff00] sm:whitespace-nowrap mt-1">
                   WE BUILD BOTH.
                 </span>
               </h3>

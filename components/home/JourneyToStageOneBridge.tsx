@@ -69,12 +69,12 @@ export function JourneyToStageOneBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center space-y-10 sm:space-y-14">
-        <div className="inline-flex items-center gap-3.5 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-2xl sm:text-4xl lg:text-[48px] leading-none tracking-[0.08em] px-8 sm:px-10 py-4 shadow-[0_0_32px_rgba(204,255,0,0.45)]">
-          <Sparkles className="w-7 h-7 sm:w-9 sm:h-9 shrink-0" />
+        <div className="inline-flex items-center gap-2.5 sm:gap-3.5 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-base sm:text-3xl lg:text-[48px] leading-tight sm:leading-none tracking-[0.06em] sm:tracking-[0.08em] px-5 sm:px-10 py-3 sm:py-4 shadow-[0_0_32px_rgba(204,255,0,0.45)]">
+          <Sparkles className="w-5 h-5 sm:w-8 sm:h-8 shrink-0" />
           <span>KICKOFF · STAGE 01 BEGINS</span>
         </div>
 
-        <h3 className="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-4xl mx-auto">
+        <h3 className="font-display font-bold uppercase text-2xl sm:text-5xl lg:text-[56px] leading-[0.98] sm:leading-[0.95] text-white max-w-4xl mx-auto">
           EVERY PRO CAREER STARTS WITH{' '}
           <span className="text-[#ccff00]">THE FIRST STRUCTURED STEP.</span>
         </h3>

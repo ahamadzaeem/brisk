@@ -92,7 +92,7 @@ export function StageTwoToThreeBridge() {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="relative overflow-hidden rounded-[32px] bg-[#0b0c10] border border-[#ff5500]/45 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#0b0c10] border border-[#ff5500]/45 p-6 sm:p-12 lg:p-14 text-center space-y-5 sm:space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
           {/* Epic Tunnel Walkout Background + Tactical Motion Overlays */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <Image
@@ -120,12 +120,12 @@ export function StageTwoToThreeBridge() {
             />
           </div>
 
-          <div className="relative z-10 inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-base sm:text-xl tracking-[0.18em] px-7 py-3 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
-            <Trophy className="w-5 h-5 text-[#ccff00]" />
+          <div className="relative z-10 inline-flex items-center gap-2 sm:gap-3 rounded-full bg-[#ff5500] text-white font-display font-bold uppercase text-xs sm:text-base lg:text-xl tracking-[0.14em] sm:tracking-[0.18em] px-5 sm:px-7 py-2.5 sm:py-3 shadow-[0_0_24px_rgba(255,85,0,0.4)]">
+            <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-[#ccff00] shrink-0" />
             <span>STAGE 02 → STAGE 03 · THE FINAL STEP</span>
           </div>
 
-          <h3 className="relative z-10 font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] text-white max-w-5xl mx-auto tracking-tight">
+          <h3 className="relative z-10 font-display font-bold uppercase text-2xl sm:text-5xl lg:text-[56px] leading-[0.98] sm:leading-[0.95] text-white max-w-5xl mx-auto tracking-tight">
             <span className="block">PREPARED ON THE PITCH.</span>
             <span className="block text-[#ccff00] mt-1.5">
               READY FOR THE PROFESSIONAL GAME.

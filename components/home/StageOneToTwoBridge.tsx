@@ -201,7 +201,7 @@ export function StageOneToTwoBridge() {
         />
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-2 sm:pt-4 pb-20 space-y-20 sm:space-y-24">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-2 sm:pt-4 pb-16 sm:pb-20 space-y-14 sm:space-y-24">
         {/* ================================================================= */}
         {/* BEAT 1: THE FOUNDATION OF THE JOURNEY                             */}
         {/* ================================================================= */}
@@ -237,16 +237,16 @@ export function StageOneToTwoBridge() {
             </svg>
           </div>
 
-          <div className="relative z-10 space-y-5">
-            <div className="bridge-reveal inline-flex items-center gap-3 rounded-full bg-[#ff5500] text-white px-8 sm:px-10 py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
-              <span className="text-2xl sm:text-4xl lg:text-[44px] leading-none font-display font-bold uppercase tracking-[0.06em] text-white">
+          <div className="relative z-10 space-y-4 sm:space-y-5">
+            <div className="bridge-reveal inline-flex items-center gap-2 sm:gap-3 rounded-full bg-[#ff5500] text-white px-5 sm:px-10 py-2.5 sm:py-3.5 shadow-[0_0_28px_rgba(255,85,0,0.45)]">
+              <span className="text-base sm:text-3xl lg:text-[44px] leading-tight sm:leading-none font-display font-bold uppercase tracking-[0.06em] text-white">
                 THE FOUNDATION OF THE JOURNEY
               </span>
             </div>
 
-            <h2 className="bridge-reveal font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] tracking-tight text-white">
-              <span className="block sm:whitespace-nowrap">POTENTIAL IS ONLY THE BEGINNING.</span>
-              <span className="block sm:whitespace-nowrap text-[#ccff00] mt-1.5">
+            <h2 className="bridge-reveal font-display font-bold uppercase text-2xl sm:text-5xl lg:text-[54px] leading-[1.02] sm:leading-[0.98] tracking-tight text-white">
+              <span className="block lg:whitespace-nowrap">POTENTIAL IS ONLY THE BEGINNING.</span>
+              <span className="block lg:whitespace-nowrap text-[#ccff00] mt-1.5">
                 DEVELOPMENT IS WHAT GIVES IT DIRECTION.
               </span>
             </h2>
@@ -301,8 +301,44 @@ export function StageOneToTwoBridge() {
             </div>
           </div>
 
-          {/* Isometric Pitch Flight Diagram */}
-          <div className="relative h-[240px] sm:h-[300px] w-full rounded-2xl border border-white/10 bg-black/50 overflow-hidden">
+          {/* Mobile: Clean Vertical Stage 01 -> Stage 02 Transition Flow */}
+          <div className="md:hidden flex flex-col items-center gap-0 py-2">
+            <div className="w-full rounded-2xl bg-black/90 border border-[#ff5500]/60 px-5 py-4 text-center shadow-[0_10px_28px_rgba(255,85,0,0.18)]">
+              <p className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-[#ff5500]">
+                STAGE 01 · FOUNDATION
+              </p>
+              <p className="font-display font-bold uppercase text-xl text-white mt-1">
+                ONLINE DEVELOPMENT
+              </p>
+              <p className="text-xs text-slate-300 mt-1">
+                Personalized assessment, coaching &amp; daily discipline
+              </p>
+            </div>
+
+            {/* Vertical Animated Connector Track */}
+            <div className="relative h-32 w-full flex items-center justify-center">
+              <div className="h-full w-[3px] rounded-full bg-gradient-to-b from-[#ff5500] via-[#ccff00] to-[#ccff00] opacity-70" />
+              <div className="absolute top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black border-2 border-[#ccff00] flex items-center justify-center shadow-[0_0_24px_rgba(204,255,0,0.7)] animate-bounce">
+                <DetailedFootballSvg className="w-9 h-9" />
+              </div>
+              <ArrowDown className="absolute -bottom-1 w-5 h-5 text-[#ccff00]" />
+            </div>
+
+            <div className="w-full rounded-2xl bg-black/90 border border-[#ccff00]/65 px-5 py-4 text-center shadow-[0_10px_28px_rgba(204,255,0,0.16)]">
+              <p className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-[#ccff00]">
+                STAGE 02 · IMMERSION
+              </p>
+              <p className="font-display font-bold uppercase text-xl text-white mt-1">
+                RESIDENTIAL CENTER
+              </p>
+              <p className="text-xs text-slate-300 mt-1">
+                Full-time football, schooling, sports science &amp; pro exposure
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop/Tablet: Isometric Pitch Flight Diagram */}
+          <div className="hidden md:block relative h-[260px] lg:h-[300px] w-full rounded-2xl border border-white/10 bg-black/50 overflow-hidden">
             {/* Turf stripe subtle pattern */}
             <div
               className="absolute inset-0 opacity-30"
@@ -412,12 +448,12 @@ export function StageOneToTwoBridge() {
             />
 
             <div className="relative z-10 space-y-4 max-w-5xl mx-auto">
-              <p className="inline-flex items-center gap-3 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-lg sm:text-2xl lg:text-3xl tracking-[0.14em] px-8 py-3.5 shadow-[0_0_28px_rgba(204,255,0,0.4)]">
-                <Sparkles className="w-6 h-6 sm:w-7 sm:h-7" />
+              <p className="inline-flex items-center gap-2 sm:gap-3 rounded-full bg-[#ccff00] text-black font-display font-bold uppercase text-sm sm:text-2xl lg:text-3xl tracking-[0.12em] px-5 sm:px-8 py-2.5 sm:py-3.5 shadow-[0_0_28px_rgba(204,255,0,0.4)]">
+                <Sparkles className="w-4 h-4 sm:w-7 sm:h-7 shrink-0" />
                 <span>WELCOME TO THE NEXT STAGE</span>
               </p>
 
-              <h3 className="font-display font-bold uppercase text-4xl sm:text-6xl lg:text-[70px] leading-[0.93] text-white pt-2">
+              <h3 className="font-display font-bold uppercase text-2xl sm:text-5xl lg:text-[70px] leading-[0.96] text-white pt-2">
                 <span className="block">WELCOME TO</span>
                 <span className="block text-[#ccff00] mt-1">
                   BRISK RESIDENTIAL DEVELOPMENT CENTER
