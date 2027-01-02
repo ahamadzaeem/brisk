@@ -346,28 +346,28 @@ export function PeopleAndRealPlayers({ onOpenEnquiry }: PeopleAndRealPlayersProp
               aria-hidden="true"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 pb-8 border-b border-white/12 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 pb-8 border-b border-white/12 items-center">
               <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl lg:text-2xl text-[#ff5500] whitespace-nowrap flex-shrink-0">
+                <span className="font-display font-bold text-lg sm:text-xl lg:text-2xl text-[#ff5500] whitespace-nowrap flex-shrink-0">
                   01 //
                 </span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-white tracking-tight whitespace-nowrap">
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-4xl xl:text-5xl text-white tracking-tight sm:whitespace-nowrap">
                   ONE GAME.
                 </h3>
               </div>
               <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl lg:text-2xl text-[#ccff00] whitespace-nowrap flex-shrink-0">
+                <span className="font-display font-bold text-lg sm:text-xl lg:text-2xl text-[#ccff00] whitespace-nowrap flex-shrink-0">
                   02 //
                 </span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-[#ccff00] tracking-tight whitespace-nowrap">
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-4xl xl:text-5xl text-[#ccff00] tracking-tight sm:whitespace-nowrap">
                   MANY EXPERTS.
                 </h3>
               </div>
               <div className="flex items-baseline gap-3">
-                <span className="font-display font-bold text-xl lg:text-2xl text-[#ff5500] whitespace-nowrap flex-shrink-0">
+                <span className="font-display font-bold text-lg sm:text-xl lg:text-2xl text-[#ff5500] whitespace-nowrap flex-shrink-0">
                   03 //
                 </span>
-                <h3 className="font-display font-bold uppercase text-3xl sm:text-4xl xl:text-5xl text-white tracking-tight whitespace-nowrap">
+                <h3 className="font-display font-bold uppercase text-2xl sm:text-4xl xl:text-5xl text-white tracking-tight sm:whitespace-nowrap">
                   ONE PURPOSE.
                 </h3>
               </div>

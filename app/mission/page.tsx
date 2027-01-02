@@ -1173,7 +1173,7 @@ export default function MissionPage() {
                     key={mid}
                     className={`mv-bridge-mid-${idx} relative z-10 shrink-0 rounded-2xl border border-white/15 bg-[#0d0f14] px-5 py-3 text-slate-300 transition-colors`}
                   >
-                    <span className="font-display font-bold uppercase text-lg sm:text-xl lg:text-2xl tracking-tight whitespace-nowrap">
+                    <span className="font-display font-bold uppercase text-base sm:text-xl lg:text-2xl tracking-tight sm:whitespace-nowrap">
                       {mid}
                     </span>
                   </div>

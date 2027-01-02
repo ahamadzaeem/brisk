@@ -1249,7 +1249,7 @@ export default function LearnFromRealPlayersPage() {
               </div>
 
               <div className="pt-6 border-t border-white/15 flex flex-col items-center gap-6">
-                <div className="flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-5 font-display font-bold uppercase text-sm sm:text-xl md:text-2xl lg:text-[30px] xl:text-[34px] tracking-tight whitespace-nowrap">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 sm:gap-4 lg:gap-5 font-display font-bold uppercase text-base sm:text-xl md:text-2xl lg:text-[30px] xl:text-[34px] tracking-tight sm:whitespace-nowrap">
                   <span className="text-white">REAL PLAYERS.</span>
                   <span className="text-[#ff5500]">•</span>
                   <span className="text-[#ff5500]">REAL DEMONSTRATIONS.</span>

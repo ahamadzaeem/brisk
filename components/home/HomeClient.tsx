@@ -15,7 +15,7 @@ export function HomeClient() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#000000] relative">
+    <div className="min-h-screen flex flex-col bg-[#000000] relative overflow-x-clip">
       <LoadingScreen />
       <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
 
