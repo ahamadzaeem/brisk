@@ -9,7 +9,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#000000] text-white relative">
+    <div className="min-h-screen flex flex-col bg-[#000000] text-white relative overflow-x-clip">
       <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
       <main className="flex-1 pt-20 sm:pt-24">{children}</main>
       <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
